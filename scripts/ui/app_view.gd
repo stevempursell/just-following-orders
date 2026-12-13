@@ -31,7 +31,7 @@ func setup(d: Node, name_: String) -> void:
 	back_btn.custom_minimum_size = Vector2(64, 72)
 	back_btn.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	var cc := CenterContainer.new()
-	cc.set_anchors_preset(Control.PRESET_FULL_RECT)
+	cc.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	cc.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var bi := Icon.make("back", UI.INK, 34)
 	cc.add_child(bi)
@@ -142,7 +142,7 @@ func render(top: bool = false) -> void:
 	else:
 		var m := UI.margin(content, 22, 22, 22, 40)
 		holder = UI.scroll(m)
-	holder.set_anchors_preset(Control.PRESET_FULL_RECT)
+	holder.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	body.add_child(holder)
 	if holder is ScrollContainer and not top:
 		var pos: int = _scroll_pos.get(stack.size(), 0)

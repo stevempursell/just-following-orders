@@ -1,931 +1,2159 @@
 {
-  "en_screen_yellow": {
-    "retailer": "everythingnow",
-    "name": "SunScreen 6ft Fence Privacy Screen, Marigold Yellow, 6' x 25' Roll, Windscreen Shade Cover Mesh for Backyard Patio Deck Neighbor",
-    "category": "Garden & Outdoor",
-    "price": 32.99,
-    "seller": "SUNSCREEN OUTDOOR CO.",
-    "rating": 4.4,
-    "review_count": 1288,
-    "sponsored": false,
-    "featured": true,
-    "keywords": "privacy screen fence cover windscreen yellow marigold shade mesh neighbor block view backyard 6ft six foot garden outdoor",
-    "desc": "Turn any chain-link or wood fence into a solid wall of color. 90% visual blockage means the view stops at your property line, and the view of you stops there too.\n\nSized for standard 6 ft fences. Reinforced brass grommets every 2 ft, bound edges, 50 zip ties included. Marigold Yellow is our brightest shade: customers describe it as cheerful, sunny, and visible from the end of the street.",
-    "specs": {"Dimensions": "6 ft x 25 ft", "Fits fence height": "6 ft", "Color": "Marigold Yellow", "Material": "HDPE mesh, 160 GSM", "Visual blockage": "90%", "Grommets": "Brass, every 2 ft", "Included": "50 zip ties", "UV rated": "Yes, 5 years"},
-    "ship": ["en_std", "en_exp"],
-    "units": 1,
-    "moq": 1,
-    "stock": 40,
-    "art": {"kind": "screen", "color": "#F2C230", "color2": "#8A6D1F", "label": ""},
-    "reviews": [
-      {"name": "Hank R.", "stars": 5, "title": "Neighbors finally stopped staring", "text": "Six foot fence, six foot screen. Went up in an afternoon. The guy next door used to watch me mow. Now he watches a yellow wall. Can't see a thing through it.", "verified": true},
-      {"name": "Lorraine P.", "stars": 4, "title": "Color is... a lot", "text": "More mustard than marigold, still VERY yellow. If you want subtle, buy the gray. If you want people to know where you live, this is it.", "verified": true},
-      {"name": "D. Okonkwo", "stars": 5, "title": "Blocks the view, not the breeze", "text": "90% is not marketing. I stood on the other side and could only see shapes. Wind goes through fine, no sail effect.", "verified": true},
-      {"name": "Marcy T.", "stars": 3, "title": "Zip ties are flimsy", "text": "Screen is great. Two of the included zip ties snapped. Buy better ones.", "verified": true}
-    ]
+ "en_screen_yellow": {
+  "retailer": "everythingnow",
+  "name": "SunScreen 6ft Fence Privacy Screen, Marigold Yellow, 6' x 25' Roll, Windscreen Shade Cover Mesh for Backyard Patio Deck Neighbor",
+  "category": "Garden & Outdoor",
+  "price": 32.99,
+  "seller": "SUNSCREEN OUTDOOR CO.",
+  "rating": 4.4,
+  "review_count": 1288,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "privacy screen fence cover windscreen yellow marigold shade mesh neighbor block view backyard 6ft six foot garden outdoor",
+  "desc": "Turn any chain-link or wood fence into a solid wall of color. 90% visual blockage means the view stops at your property line, and the view of you stops there too.\n\nSized for standard 6 ft fences. Reinforced brass grommets every 2 ft, bound edges, 50 zip ties included. Marigold Yellow is our brightest shade: customers describe it as cheerful, sunny, and visible from the end of the street.",
+  "specs": {
+   "Dimensions": "6 ft x 25 ft",
+   "Fits fence height": "6 ft",
+   "Color": "Marigold Yellow",
+   "Material": "HDPE mesh, 160 GSM",
+   "Visual blockage": "90%",
+   "Grommets": "Brass, every 2 ft",
+   "Included": "50 zip ties",
+   "UV rated": "Yes, 5 years"
   },
-  "en_screen_gray": {
-    "retailer": "everythingnow",
-    "name": "SunScreen 6ft Fence Privacy Screen, Slate Gray, 6' x 25' Roll, Windscreen Shade Cover Mesh for Backyard Patio Deck Neighbor",
-    "category": "Garden & Outdoor",
-    "price": 27.99,
-    "seller": "SUNSCREEN OUTDOOR CO.",
-    "rating": 4.5,
-    "review_count": 3402,
-    "sponsored": false,
-    "featured": false,
-    "keywords": "privacy screen fence cover windscreen gray grey slate shade mesh neighbor block view backyard 6ft six foot garden outdoor",
-    "desc": "The same SunScreen you know, in a color that does not ask for attention. 90% visual blockage, reinforced brass grommets, bound edges.\n\nSlate Gray blends into fences, sheds, overcast skies and the general mood of a Tuesday. Our best seller with homeowners' associations.",
-    "specs": {"Dimensions": "6 ft x 25 ft", "Fits fence height": "6 ft", "Color": "Slate Gray", "Material": "HDPE mesh, 160 GSM", "Visual blockage": "90%", "Grommets": "Brass, every 2 ft", "Included": "50 zip ties", "UV rated": "Yes, 5 years"},
-    "ship": ["en_std", "en_exp"],
-    "units": 1,
-    "moq": 1,
-    "stock": 120,
-    "art": {"kind": "screen", "color": "#6E7378", "color2": "#3C4044", "label": ""},
-    "reviews": [
-      {"name": "Phil G.", "stars": 5, "title": "Invisible in the best way", "text": "Nobody has noticed it, which is the point. Including the neighbor, who now can't see in.", "verified": true},
-      {"name": "Sandra W.", "stars": 4, "title": "Does what it says", "text": "Same quality as the yellow one my sister bought, just gray. HOA approved it without a meeting, which has never happened before.", "verified": true},
-      {"name": "Theo M.", "stars": 5, "title": "Solid", "text": "90% blockage, 6 ft tall, sturdy grommets. It is a gray rectangle and it is a good one.", "verified": true}
-    ]
+  "ship": [
+   "en_std",
+   "en_exp"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 40,
+  "art": {
+   "kind": "screen",
+   "color": "#F2C230",
+   "color2": "#8A6D1F",
+   "label": ""
   },
-  "en_duck": {
-    "retailer": "everythingnow",
-    "name": "GIGADUCK 8 FT Giant Inflatable Yellow Rubber Duck, Lawn Yard Decoration Pool Party Blow Up Duck with Built-in Fan & LED",
-    "category": "Garden & Outdoor",
-    "price": 39.99,
-    "seller": "QUAKVENTURE",
-    "rating": 4.7,
-    "review_count": 952,
-    "sponsored": true,
-    "featured": false,
-    "keywords": "inflatable duck giant yellow rubber duck yard lawn decoration blow up big large party pool outdoor fun",
-    "desc": "EIGHT FEET of pure joy! The GIGADUCK inflates in 60 seconds and stands proud on any lawn, porch or roof (roof not recommended). Built-in quiet fan and warm LED glow so he's visible day AND night.\n\nThe ultimate conversation starter. Your house will never be overlooked again.",
-    "specs": {"Height": "8 ft (2.4 m)", "Color": "Classic Yellow", "Material": "210D polyester", "Fan": "Built-in, 12V", "Lighting": "6 warm LEDs", "Includes": "Stakes, tethers, adapter"},
-    "ship": ["en_std", "en_exp"],
-    "units": 1,
-    "moq": 1,
-    "stock": 65,
-    "art": {"kind": "duck", "color": "#FFD21F", "color2": "#F28A1E", "label": ""},
-    "reviews": [
-      {"name": "Kayla B.", "stars": 5, "title": "The whole street comes to look at it", "text": "I put it up on Saturday. By Sunday there were strangers taking selfies at my fence. A man asked if it had a name. It draws a crowd. Wouldn't buy it if you value privacy, but I love him.", "verified": true},
-      {"name": "Ron D.", "stars": 5, "title": "It draws a crowd", "text": "Neighbors I have never met now come over to stare at it. Kids from three streets over. My wife says we are a landmark now. She does not mean it nicely.", "verified": true},
-      {"name": "Yvette L.", "stars": 5, "title": "AMAZING DUCK", "text": "I received this product free in exchange for my honest review. Honestly this is the best duck. 10/10 big and yellow.", "verified": false},
-      {"name": "Gus F.", "stars": 3, "title": "Fan hums all night", "text": "Very yellow, very big. Everyone looks at it. Everyone. All the time.", "verified": true}
-    ]
+  "reviews": [
+   {
+    "name": "Hank R.",
+    "stars": 5,
+    "title": "Neighbors finally stopped staring",
+    "text": "Six foot fence, six foot screen. Went up in an afternoon. The guy next door used to watch me mow. Now he watches a yellow wall. Can't see a thing through it.",
+    "verified": true
+   },
+   {
+    "name": "Lorraine P.",
+    "stars": 4,
+    "title": "Color is... a lot",
+    "text": "More mustard than marigold, still VERY yellow. If you want subtle, buy the gray. If you want people to know where you live, this is it.",
+    "verified": true
+   },
+   {
+    "name": "D. Okonkwo",
+    "stars": 5,
+    "title": "Blocks the view, not the breeze",
+    "text": "90% is not marketing. I stood on the other side and could only see shapes. Wind goes through fine, no sail effect.",
+    "verified": true
+   },
+   {
+    "name": "Marcy T.",
+    "stars": 3,
+    "title": "Zip ties are flimsy",
+    "text": "Screen is great. Two of the included zip ties snapped. Buy better ones.",
+    "verified": true
+   }
+  ]
+ },
+ "en_screen_gray": {
+  "retailer": "everythingnow",
+  "name": "SunScreen 6ft Fence Privacy Screen, Slate Gray, 6' x 25' Roll, Windscreen Shade Cover Mesh for Backyard Patio Deck Neighbor",
+  "category": "Garden & Outdoor",
+  "price": 27.99,
+  "seller": "SUNSCREEN OUTDOOR CO.",
+  "rating": 4.5,
+  "review_count": 3402,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "privacy screen fence cover windscreen gray grey slate shade mesh neighbor block view backyard 6ft six foot garden outdoor",
+  "desc": "The same SunScreen you know, in a color that does not ask for attention. 90% visual blockage, reinforced brass grommets, bound edges.\n\nSlate Gray blends into fences, sheds, overcast skies and the general mood of a Tuesday. Our best seller with homeowners' associations.",
+  "specs": {
+   "Dimensions": "6 ft x 25 ft",
+   "Fits fence height": "6 ft",
+   "Color": "Slate Gray",
+   "Material": "HDPE mesh, 160 GSM",
+   "Visual blockage": "90%",
+   "Grommets": "Brass, every 2 ft",
+   "Included": "50 zip ties",
+   "UV rated": "Yes, 5 years"
   },
-  "en_airdancer": {
-    "retailer": "everythingnow",
-    "name": "WAVVLR 18FT Yellow Air Dancer Tube Man Inflatable with 1HP Blower, Wacky Waving Arm Flailing Advertising Sky Puppet",
-    "category": "Garden & Outdoor",
-    "price": 89.00,
-    "seller": "WAVVLR",
-    "rating": 4.3,
-    "review_count": 411,
-    "sponsored": false,
-    "featured": false,
-    "keywords": "air dancer tube man inflatable yellow waving wacky sky dancer blower advertising tall big attention outdoor",
-    "desc": "18 feet of tireless enthusiasm. Our commercial-grade 1HP blower keeps your WAVVLR dancing 24/7, rain or shine, without breaks, complaints or a union.\n\nUsed by car lots, grand openings and homeowners who are making a point.",
-    "specs": {"Height": "18 ft", "Color": "Yellow", "Blower": "1 HP, 120V, included", "Blower noise": "85 dB", "Material": "Ripstop nylon", "Duty cycle": "Continuous"},
-    "ship": ["en_std", "en_exp"],
-    "units": 1,
-    "moq": 1,
-    "stock": 22,
-    "art": {"kind": "tube", "color": "#FFD400", "color2": "#D9480F", "label": ""},
-    "reviews": [
-      {"name": "Carl V.", "stars": 2, "title": "Got a noise complaint in two days", "text": "The dancer is great. The blower is a leaf blower that never stops. 85 dB is like standing next to a lawnmower. Neighbor filed a noise complaint with the council. Fair.", "verified": true},
-      {"name": "Big Mike's Tires", "stars": 5, "title": "Sales up", "text": "Put it by the road. People pull in. Can't hear the customers but sales are up.", "verified": true},
-      {"name": "Jen A.", "stars": 3, "title": "Loud", "text": "Fun for a birthday. Could not hear the birthday.", "verified": true}
-    ]
+  "ship": [
+   "en_std",
+   "en_exp"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 120,
+  "art": {
+   "kind": "screen",
+   "color": "#6E7378",
+   "color2": "#3C4044",
+   "label": ""
   },
-  "en_plush_stego": {
-    "retailer": "everythingnow",
-    "name": "DINOPALS Plush Stegosaurus with Roar Button, 3-Level Volume Control (Whisper / Normal / Loud), Soft Dinosaur Stuffed Animal Toy for Toddlers Kids 2+",
-    "category": "Toys & Games",
-    "price": 24.99,
-    "seller": "DINOPALS",
-    "rating": 4.8,
-    "review_count": 2210,
-    "sponsored": false,
-    "featured": true,
-    "keywords": "dinosaur dino plush stegosaurus stuffed animal toy roar sound volume soft toddler kids gift birthday 2 3 4 year old",
-    "desc": "Meet Stego, the softest dinosaur in the Jurassic. Squeeze his tummy for a friendly ROAR. A three-position volume switch under the velcro flap lets grown-ups choose Whisper, Normal or Loud, so everybody wins.\n\nMachine washable (remove sound box). Plush tail spikes, no hard parts.",
-    "specs": {"Length": "16 in", "Age range": "2+", "Sound": "Roar button", "Volume": "3 levels: Whisper / Normal / Loud", "Battery": "2x AAA, included", "Small parts": "None"},
-    "ship": ["en_std", "en_exp"],
-    "units": 1,
-    "moq": 1,
-    "stock": 75,
-    "art": {"kind": "plush", "color": "#6CC24A", "color2": "#F2A93B", "label": ""},
-    "reviews": [
-      {"name": "Priyanka S. (mom of 2)", "stars": 5, "title": "The volume dial saved my marriage", "text": "My son is three and roars at everything. The dial under the flap goes down to Whisper, which is about as loud as a polite cough. He thinks it's roaring. I think it's peaceful. We are both right.", "verified": true},
-      {"name": "Dan W.", "stars": 5, "title": "Perfect for a 4 year old", "text": "Soft, sturdy, survived a week of being thrown down stairs. Roar is cute not scary.", "verified": true},
-      {"name": "Grandma Bea", "stars": 5, "title": "Grandson loves it", "text": "His parents keep it on Whisper. He switches it to Loud when they leave the room. Everyone is happy, briefly.", "verified": true}
-    ]
+  "reviews": [
+   {
+    "name": "Phil G.",
+    "stars": 5,
+    "title": "Invisible in the best way",
+    "text": "Nobody has noticed it, which is the point. Including the neighbor, who now can't see in.",
+    "verified": true
+   },
+   {
+    "name": "Sandra W.",
+    "stars": 4,
+    "title": "Does what it says",
+    "text": "Same quality as the yellow one my sister bought, just gray. HOA approved it without a meeting, which has never happened before.",
+    "verified": true
+   },
+   {
+    "name": "Theo M.",
+    "stars": 5,
+    "title": "Solid",
+    "text": "90% blockage, 6 ft tall, sturdy grommets. It is a gray rectangle and it is a good one.",
+    "verified": true
+   }
+  ]
+ },
+ "en_duck": {
+  "retailer": "everythingnow",
+  "name": "GIGADUCK 8 FT Giant Inflatable Yellow Rubber Duck, Lawn Yard Decoration Pool Party Blow Up Duck with Built-in Fan & LED",
+  "category": "Garden & Outdoor",
+  "price": 39.99,
+  "seller": "QUAKVENTURE",
+  "rating": 4.7,
+  "review_count": 952,
+  "sponsored": true,
+  "featured": false,
+  "keywords": "inflatable duck giant yellow rubber duck yard lawn decoration blow up big large party pool outdoor fun",
+  "desc": "EIGHT FEET of pure joy! The GIGADUCK inflates in 60 seconds and stands proud on any lawn, porch or roof (roof not recommended). Built-in quiet fan and warm LED glow so he's visible day AND night.\n\nThe ultimate conversation starter. Your house will never be overlooked again.",
+  "specs": {
+   "Height": "8 ft (2.4 m)",
+   "Color": "Classic Yellow",
+   "Material": "210D polyester",
+   "Fan": "Built-in, 12V",
+   "Lighting": "6 warm LEDs",
+   "Includes": "Stakes, tethers, adapter"
   },
-  "en_rex_roarmax": {
-    "retailer": "everythingnow",
-    "name": "ROARMAX Walking T-Rex Robot Dinosaur Toy with REAL ROAR Sound & Lights, Moving Tail, Kids Dino Toy Boys Girls 3 4 5 6 Year Old Gift",
-    "category": "Toys & Games",
-    "price": 34.99,
-    "seller": "ROARMAX OFFICIAL STORE",
-    "rating": 4.6,
-    "review_count": 3877,
-    "sponsored": true,
-    "featured": false,
-    "keywords": "dinosaur dino t-rex trex tyrannosaurus robot walking toy roar sound lights kids gift birthday 3 4 5 year old",
-    "desc": "He WALKS. He ROARS. He LIGHTS UP. RoarMax brings the most realistic T-Rex roar ever put in a toy, with a stomping walk and glowing red eyes.\n\nAdjustable volume knob for parents (see specs). Ages 3+.",
-    "specs": {"Height": "11 in", "Age range": "3+", "Sound level": "up to 95 dB", "Volume control": "Rotary knob", "Battery": "3x AA (not included)", "Functions": "Walk, roar, light-up eyes, swinging tail"},
-    "ship": ["en_std", "en_exp"],
-    "units": 1,
-    "moq": 1,
-    "stock": 140,
-    "art": {"kind": "dino", "color": "#3E8E41", "color2": "#C0392B", "label": "ROAR"},
-    "reviews": [
-      {"name": "Tom H.", "stars": 2, "title": "Volume knob does nothing", "text": "Kid loves it. The volume knob spins all the way around and the roar is the same every time: deafening. 95 dB is not a typo. The dog lives under the bed now.", "verified": true},
-      {"name": "Alicia R.", "stars": 5, "title": "My son is obsessed", "text": "He walks it up and down the hallway all day. We bought earplugs. For us.", "verified": true},
-      {"name": "Kenji O.", "stars": 5, "title": "Best dinosaur", "text": "I received this product free in exchange for my honest review. Very realistic roar!! Very loud!! Kids love!!", "verified": false},
-      {"name": "Rachel M.", "stars": 1, "title": "Knob is decorative", "text": "I took the back off. The volume knob is not connected to anything. It is a knob glued to a dinosaur.", "verified": true}
-    ]
+  "ship": [
+   "en_std",
+   "en_exp"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 65,
+  "art": {
+   "kind": "duck",
+   "color": "#FFD21F",
+   "color2": "#F28A1E",
+   "label": ""
   },
-  "en_dig_kit": {
-    "retailer": "everythingnow",
-    "name": "PALEOPAL Dino Excavation Dig Kit, Dig Up 6 Dinosaur Fossils with Real Tools, STEM Science Archaeology Gift for Kids",
-    "category": "Toys & Games",
-    "price": 19.99,
-    "seller": "PALEOPAL",
-    "rating": 4.5,
-    "review_count": 1740,
-    "sponsored": false,
-    "featured": false,
-    "keywords": "dinosaur dino dig kit excavation fossil skeleton stem science archaeology toy kids gift birthday quiet",
-    "desc": "Become a real paleontologist! Chip, brush and dig six dinosaur skeletons out of a solid plaster brick using the included chisel, hammer and brush. Fully silent fun. No batteries, no roars.\n\nIncludes fact cards and safety goggles. Adult supervision recommended.",
-    "specs": {"Age range": "Ages 6+", "Contents": "Plaster brick, 6 skeletons, chisel, hammer, brush, goggles", "Sound": "None", "Batteries": "None", "Warning": "Contains small parts. Produces dust."},
-    "ship": ["en_std", "en_exp"],
-    "units": 1,
-    "moq": 1,
-    "stock": 90,
-    "art": {"kind": "box", "color": "#C9A26B", "color2": "#5B3A1E", "label": "DIG"},
-    "reviews": [
-      {"name": "Heather N.", "stars": 3, "title": "Plaster dust everywhere", "text": "My 7 year old loved it. My carpet did not. Plaster dust everywhere: rug, couch, cat. Do it outside or on a sheet.", "verified": true},
-      {"name": "Marcus J.", "stars": 5, "title": "Kept him busy for hours", "text": "Quiet, educational, and he felt very important with the goggles on. Great for 6 and up.", "verified": true},
-      {"name": "Steph K.", "stars": 2, "title": "Too hard for little ones", "text": "Bought for my 4 year old. The plaster is hard, the hammer is real. I did most of the digging. It says 6+ on the box for a reason.", "verified": true}
-    ]
+  "reviews": [
+   {
+    "name": "Kayla B.",
+    "stars": 5,
+    "title": "The whole street comes to look at it",
+    "text": "I put it up on Saturday. By Sunday there were strangers taking selfies at my fence. A man asked if it had a name. It draws a crowd. Wouldn't buy it if you value privacy, but I love him.",
+    "verified": true
+   },
+   {
+    "name": "Ron D.",
+    "stars": 5,
+    "title": "It draws a crowd",
+    "text": "Neighbors I have never met now come over to stare at it. Kids from three streets over. My wife says we are a landmark now. She does not mean it nicely.",
+    "verified": true
+   },
+   {
+    "name": "Yvette L.",
+    "stars": 5,
+    "title": "AMAZING DUCK",
+    "text": "I received this product free in exchange for my honest review. Honestly this is the best duck. 10/10 big and yellow.",
+    "verified": false
+   },
+   {
+    "name": "Gus F.",
+    "stars": 3,
+    "title": "Fan hums all night",
+    "text": "Very yellow, very big. Everyone looks at it. Everyone. All the time.",
+    "verified": true
+   }
+  ]
+ },
+ "en_airdancer": {
+  "retailer": "everythingnow",
+  "name": "WAVVLR 18FT Yellow Air Dancer Tube Man Inflatable with 1HP Blower, Wacky Waving Arm Flailing Advertising Sky Puppet",
+  "category": "Garden & Outdoor",
+  "price": 89.0,
+  "seller": "WAVVLR",
+  "rating": 4.3,
+  "review_count": 411,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "air dancer tube man inflatable yellow waving wacky sky dancer blower advertising tall big attention outdoor",
+  "desc": "18 feet of tireless enthusiasm. Our commercial-grade 1HP blower keeps your WAVVLR dancing 24/7, rain or shine, without breaks, complaints or a union.\n\nUsed by car lots, grand openings and homeowners who are making a point.",
+  "specs": {
+   "Height": "18 ft",
+   "Color": "Yellow",
+   "Blower": "1 HP, 120V, included",
+   "Blower noise": "85 dB",
+   "Material": "Ripstop nylon",
+   "Duty cycle": "Continuous"
   },
-  "en_enzyme": {
-    "retailer": "everythingnow",
-    "name": "BIOBANISH Professional Strength Enzyme Odor Eliminator, 1 Gallon, Pet Urine Stain & Smell Remover Deodorizer for Carpet Basement Garage",
-    "category": "Household Supplies",
-    "price": 24.99,
-    "seller": "BIOBANISH LABS",
-    "rating": 4.6,
-    "review_count": 5531,
-    "sponsored": false,
-    "featured": true,
-    "keywords": "odor eliminator smell remover enzyme cleaner deodorizer pet urine stain carpet basement organic gallon spray neutralizer",
-    "desc": "Destroys organic odors at the source: pets, food, and more. BioBanish's live enzyme formula breaks down the proteins that cause odor instead of covering them with perfume. Light lemon scent fades as it works.\n\nSafe on carpet, concrete, upholstery and most sealed surfaces. Soak, wait, blot. For severe odors, repeat.",
-    "specs": {"Volume": "1 gallon (128 fl oz)", "Formula": "Bio-enzymatic, non-toxic", "Scent": "Light lemon", "Works on": "Urine, vomit, food, protein-based organic odors", "Surfaces": "Carpet, concrete, upholstery, tile", "Time to effect": "24 to 48 hours"},
-    "ship": ["en_std", "en_exp"],
-    "units": 1,
-    "moq": 1,
-    "stock": 210,
-    "art": {"kind": "jug", "color": "#7FC241", "color2": "#F5E663", "label": "ENZYME"},
-    "reviews": [
-      {"name": "Corinne D.", "stars": 5, "title": "Two cats, zero smell", "text": "My senior cat stopped using the box in the spare room. One soak and two days later the room smells like nothing. Actually works, unlike sprays that just add flowers.", "verified": true},
-      {"name": "Raj P.", "stars": 5, "title": "Saved the garage", "text": "Fish freezer died while we were on vacation. Two weeks. You can imagine. This got it out of the concrete.", "verified": true},
-      {"name": "Anonymous", "stars": 5, "title": "Large organic situation. Resolved.", "text": "Had a large organic situation in the basement. Used four gallons. Situation is no longer detectable. Would prefer not to elaborate. Fast shipping.", "verified": true},
-      {"name": "Tammy L.", "stars": 4, "title": "Good but be patient", "text": "Dog accident on the rug. First day it smelled like lemon and dog. Second day just lemon. Third day nothing.", "verified": true}
-    ]
+  "ship": [
+   "en_std",
+   "en_exp"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 22,
+  "art": {
+   "kind": "tube",
+   "color": "#FFD400",
+   "color2": "#D9480F",
+   "label": ""
   },
-  "en_charcoal": {
-    "retailer": "everythingnow",
-    "name": "PURABOO Bamboo Charcoal Air Purifying Bags, 12 Pack, Natural Activated Charcoal Odor Absorber Deodorizer for Closet Car Basement Shoes",
-    "category": "Household Supplies",
-    "price": 18.99,
-    "seller": "PURABOO",
-    "rating": 4.3,
-    "review_count": 8810,
-    "sponsored": false,
-    "featured": false,
-    "keywords": "charcoal bags bamboo odor absorber smell remover deodorizer natural closet basement car shoes moisture",
-    "desc": "Nature's quiet solution. Activated bamboo charcoal traps odors and moisture without fragrance or chemicals. Hang in closets, cars, basements and shoes.\n\nPlease be patient: charcoal works gently. Most homes notice a difference in 2 to 3 weeks. Recharge monthly in sunlight.",
-    "specs": {"Contents": "12 bags x 200 g", "Material": "Activated bamboo charcoal, linen bag", "Scent": "None", "Time to full effect": "2 to 3 weeks", "Lifespan": "Up to 2 years with monthly sun recharge"},
-    "ship": ["en_std", "en_exp"],
-    "units": 1,
-    "moq": 1,
-    "stock": 300,
-    "art": {"kind": "bag", "color": "#2D2D2D", "color2": "#B8A77E", "label": ""},
-    "reviews": [
-      {"name": "Wendy C.", "stars": 4, "title": "Works, slowly", "text": "Closet was musty. After about three weeks it wasn't. Not a fast fix. If you have guests coming Friday, this is not your product.", "verified": true},
-      {"name": "Oscar B.", "stars": 3, "title": "Patience required", "text": "Gym bag still smelled after a week. By week three, better. Ok.", "verified": true},
-      {"name": "Lena F.", "stars": 5, "title": "Love that there's no perfume", "text": "Natural, no fragrance. Basement is much fresher after a month.", "verified": true}
-    ]
+  "reviews": [
+   {
+    "name": "Carl V.",
+    "stars": 2,
+    "title": "Got a noise complaint in two days",
+    "text": "The dancer is great. The blower is a leaf blower that never stops. 85 dB is like standing next to a lawnmower. Neighbor filed a noise complaint with the council. Fair.",
+    "verified": true
+   },
+   {
+    "name": "Big Mike's Tires",
+    "stars": 5,
+    "title": "Sales up",
+    "text": "Put it by the road. People pull in. Can't hear the customers but sales are up.",
+    "verified": true
+   },
+   {
+    "name": "Jen A.",
+    "stars": 3,
+    "title": "Loud",
+    "text": "Fun for a birthday. Could not hear the birthday.",
+    "verified": true
+   }
+  ]
+ },
+ "en_plush_stego": {
+  "retailer": "everythingnow",
+  "name": "DINOPALS Plush Stegosaurus with Roar Button, 3-Level Volume Control (Whisper / Normal / Loud), Soft Dinosaur Stuffed Animal Toy for Toddlers Kids 2+",
+  "category": "Toys & Games",
+  "price": 24.99,
+  "seller": "DINOPALS",
+  "rating": 4.8,
+  "review_count": 2210,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "dinosaur dino plush stegosaurus stuffed animal toy roar sound volume soft toddler kids gift birthday 2 3 4 year old",
+  "desc": "Meet Stego, the softest dinosaur in the Jurassic. Squeeze his tummy for a friendly ROAR. A three-position volume switch under the velcro flap lets grown-ups choose Whisper, Normal or Loud, so everybody wins.\n\nMachine washable (remove sound box). Plush tail spikes, no hard parts.",
+  "specs": {
+   "Length": "16 in",
+   "Age range": "2+",
+   "Sound": "Roar button",
+   "Volume": "3 levels: Whisper / Normal / Loud",
+   "Battery": "2x AAA, included",
+   "Small parts": "None"
   },
-  "en_desksense": {
-    "retailer": "everythingnow",
-    "name": "DESKSENSE Desk Occupancy Sensors 6-Pack, PIR Motion Only, Workplace Utilization Monitor with App Dashboard, Discreet Under-Desk Mount",
-    "category": "Office Electronics",
-    "price": 179.00,
-    "seller": "DESKSENSE WORKPLACE",
-    "rating": 4.2,
-    "review_count": 188,
-    "sponsored": false,
-    "featured": false,
-    "keywords": "desk occupancy sensor employee monitor workplace utilization motion pir office tracking discreet under desk app dashboard attendance",
-    "desc": "Know which desks are actually in use. Each DeskSense puck mounts under a desk and detects body presence with a passive infrared (PIR) motion sensor. That's all it does. No camera, no microphone, no keystrokes, no recordings.\n\nOccupancy data appears in the free DeskSense app dashboard: hourly heat maps, arrival and departure times, and away-from-desk minutes. Battery lasts 2 years. Setup takes ten minutes for six desks.",
-    "specs": {"Pack size": "6 sensors", "Detection": "PIR motion / presence only", "Camera": "None", "Microphone": "None", "Data": "Occupancy events only, app dashboard", "Mounting": "Under-desk adhesive, low profile", "Battery": "CR2477, ~2 years", "Connectivity": "Bluetooth hub included"},
-    "ship": ["en_std", "en_exp"],
-    "units": 1,
-    "moq": 1,
-    "stock": 18,
-    "art": {"kind": "sensor", "color": "#E8ECEF", "color2": "#2F8FCE", "label": "PIR"},
-    "reviews": [
-      {"name": "Facilities, Lindqvist & Moor", "stars": 5, "title": "Passed our privacy review", "text": "Our counsel read the spec sheet. PIR only, no camera, no mic. Approved in one meeting. The dashboard is clean.", "verified": true},
-      {"name": "Derek S.", "stars": 4, "title": "Discreet, accurate", "text": "Nobody has noticed them under the desks. The dashboard told me our meeting room is empty 80% of the time. Useful and slightly sad.", "verified": true},
-      {"name": "Joanne T.", "stars": 3, "title": "Can't tell if they're working, just if they're there", "text": "It knows someone is at the desk. It does not know if they're doing anything. Fair enough, it's a motion sensor.", "verified": true}
-    ]
+  "ship": [
+   "en_std",
+   "en_exp"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 75,
+  "art": {
+   "kind": "plush",
+   "color": "#6CC24A",
+   "color2": "#F2A93B",
+   "label": ""
   },
-  "en_workleaf": {
-    "retailer": "everythingnow",
-    "name": "WORKLEAF AI Productivity Plant, Smart Planter with Engagement Analytics, Office Desk Decor Succulent Pot with App, Boost Team Focus",
-    "category": "Office Electronics",
-    "price": 149.00,
-    "seller": "WORKLEAF INC.",
-    "rating": 4.7,
-    "review_count": 96,
-    "sponsored": true,
-    "featured": false,
-    "keywords": "ai plant smart planter productivity employee monitor engagement office desk decor discreet analytics sensor app focus",
-    "desc": "The most discreet productivity tool ever made is a plant. WorkLeaf blends into any desk while its onboard AI gathers ambient engagement insights: focus periods, collaboration energy, and conversational sentiment across your open plan.\n\nInsights refresh every 15 minutes in the WorkLeaf app. Real succulent included. Water every two weeks. The plant does the rest.",
-    "specs": {"Pot size": "5 in", "Plant": "Live succulent (Echeveria)", "Sensors": "light, humidity, far-field microphone array (4)", "Range": "Up to 30 ft radius", "Insights": "Focus score, sentiment, talk-time ratio", "Storage": "Cloud, 90-day retention", "Power": "USB-C"},
-    "ship": ["en_std", "en_exp"],
-    "units": 1,
-    "moq": 1,
-    "stock": 34,
-    "art": {"kind": "plant", "color": "#5FA35A", "color2": "#E2E2DC", "label": "AI"},
-    "reviews": [
-      {"name": "Chad K., CEO", "stars": 5, "title": "Game changer for culture", "text": "I received this product free in exchange for my honest review. WorkLeaf gave me insights I never knew I needed. Sentiment dashboard is incredible.", "verified": false},
-      {"name": "Maya I.", "stars": 1, "title": "IT HAS MICROPHONES", "text": "Our manager put one on every pod. Read the specs: four far-field mics. The 'sentiment score' is it listening to us. We moved it into the supply closet. It now reports that the supply closet is very focused.", "verified": true},
-      {"name": "Brent O.", "stars": 5, "title": "Looks great", "text": "Very nice pot. Plant is healthy. Haven't figured out the app yet.", "verified": true}
-    ]
+  "reviews": [
+   {
+    "name": "Priyanka S. (mom of 2)",
+    "stars": 5,
+    "title": "The volume dial saved my marriage",
+    "text": "My son is three and roars at everything. The dial under the flap goes down to Whisper, which is about as loud as a polite cough. He thinks it's roaring. I think it's peaceful. We are both right.",
+    "verified": true
+   },
+   {
+    "name": "Dan W.",
+    "stars": 5,
+    "title": "Perfect for a 4 year old",
+    "text": "Soft, sturdy, survived a week of being thrown down stairs. Roar is cute not scary.",
+    "verified": true
+   },
+   {
+    "name": "Grandma Bea",
+    "stars": 5,
+    "title": "Grandson loves it",
+    "text": "His parents keep it on Whisper. He switches it to Loud when they leave the room. Everyone is happy, briefly.",
+    "verified": true
+   }
+  ]
+ },
+ "en_rex_roarmax": {
+  "retailer": "everythingnow",
+  "name": "ROARMAX Walking T-Rex Robot Dinosaur Toy with REAL ROAR Sound & Lights, Moving Tail, Kids Dino Toy Boys Girls 3 4 5 6 Year Old Gift",
+  "category": "Toys & Games",
+  "price": 34.99,
+  "seller": "ROARMAX OFFICIAL STORE",
+  "rating": 4.6,
+  "review_count": 3877,
+  "sponsored": true,
+  "featured": false,
+  "keywords": "dinosaur dino t-rex trex tyrannosaurus robot walking toy roar sound lights kids gift birthday 3 4 5 year old",
+  "desc": "He WALKS. He ROARS. He LIGHTS UP. RoarMax brings the most realistic T-Rex roar ever put in a toy, with a stomping walk and glowing red eyes.\n\nAdjustable volume knob for parents (see specs). Ages 3+.",
+  "specs": {
+   "Height": "11 in",
+   "Age range": "3+",
+   "Sound level": "up to 95 dB",
+   "Volume control": "Rotary knob",
+   "Battery": "3x AA (not included)",
+   "Functions": "Walk, roar, light-up eyes, swinging tail"
   },
-  "en_jiggler": {
-    "retailer": "everythingnow",
-    "name": "IDLESHIELD Undetectable Mouse Jiggler, USB Mouse Mover Keeps Computer Awake, Prevents Screen Lock & Away Status, No Software Plug and Play",
-    "category": "Office Electronics",
-    "price": 12.99,
-    "seller": "IDLESHIELD",
-    "rating": 4.6,
-    "review_count": 12904,
-    "sponsored": false,
-    "featured": false,
-    "keywords": "mouse jiggler mover undetectable usb keep awake computer active status idle screen lock office employee work from home",
-    "desc": "Keep your computer awake and your status green. IdleShield simulates tiny mouse movements so idle computers look active to screensavers, sleep timers and status indicators.\n\nRegisters as a generic USB device. No software, no drivers, no questions. Works on any computer.",
-    "specs": {"Interface": "USB-A", "Detection by IT": "Appears as generic HID device", "Modes": "Zen (invisible movement) / Visible", "Software": "None required", "Size": "1.5 in"},
-    "ship": ["en_std", "en_exp"],
-    "units": 1,
-    "moq": 1,
-    "stock": 500,
-    "art": {"kind": "device", "color": "#1E1E1E", "color2": "#39D353", "label": "USB"},
-    "reviews": [
-      {"name": "Anon", "stars": 5, "title": "Status: Available (I am at the gym)", "text": "Makes my laptop look busy all day. My manager thinks I'm the most active person on the team. I am the most rested.", "verified": true},
-      {"name": "Kevin", "stars": 5, "title": "Bought 3 for coworkers", "text": "Team gift. Everyone is now very active. Productivity metrics up 40%.", "verified": true},
-      {"name": "Brenda H.", "stars": 2, "title": "Not what I thought", "text": "I thought this tracked mouse activity. It fakes mouse activity. Returning.", "verified": true}
-    ]
+  "ship": [
+   "en_std",
+   "en_exp"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 140,
+  "art": {
+   "kind": "dino",
+   "color": "#3E8E41",
+   "color2": "#C0392B",
+   "label": "ROAR"
   },
-  "en_frostking": {
-    "retailer": "everythingnow",
-    "name": "FrostKing 15 Cu Ft Chest Freezer, Deep Freeze Garage Ready, Adjustable Thermostat, Removable Storage Baskets, White",
-    "category": "Appliances",
-    "price": 449.00,
-    "seller": "FROSTKING APPLIANCE",
-    "rating": 4.5,
-    "review_count": 2066,
-    "sponsored": false,
-    "featured": true,
-    "keywords": "chest freezer deep freezer 15 cu ft large garage basement frozen storage white appliance",
-    "desc": "Room for a season's worth of groceries, game, or bulk buys. The FrostKing 15 holds steady at -10 F even in an unheated garage, with three removable baskets and a defrost drain.\n\nSimple, reliable, no frills. Want a locking lid? See the FrostKing PRO.",
-    "specs": {"Capacity": "15 cu ft", "Dimensions": "62 x 30 x 34 in", "Temp range": "-10 F to 10 F", "Garage ready": "Yes, 0 F to 110 F ambient", "Baskets": "3, removable", "Lock": "No", "Color": "White"},
-    "ship": ["en_std", "en_exp"],
-    "units": 1,
-    "moq": 1,
-    "stock": 12,
-    "art": {"kind": "freezer", "color": "#F4F6F8", "color2": "#8DA4B8", "label": "15"},
-    "reviews": [
-      {"name": "Duane K.", "stars": 4, "title": "Great freezer, wish it had a lock", "text": "Holds a whole deer. Runs quiet. Only complaint: wish it had a lock. The teenagers raid the ice cream.", "verified": true},
-      {"name": "Beth A.", "stars": 5, "title": "Garage champion", "text": "Kept everything frozen through a 105 degree summer. Big enough to sit in. I didn't. I checked.", "verified": true},
-      {"name": "M. Ferreira", "stars": 4, "title": "No lock, FYI", "text": "Good unit but there is no lock on the lid. If you need one, the PRO has it. I bought a strap.", "verified": true}
-    ]
+  "reviews": [
+   {
+    "name": "Tom H.",
+    "stars": 2,
+    "title": "Volume knob does nothing",
+    "text": "Kid loves it. The volume knob spins all the way around and the roar is the same every time: deafening. 95 dB is not a typo. The dog lives under the bed now.",
+    "verified": true
+   },
+   {
+    "name": "Alicia R.",
+    "stars": 5,
+    "title": "My son is obsessed",
+    "text": "He walks it up and down the hallway all day. We bought earplugs. For us.",
+    "verified": true
+   },
+   {
+    "name": "Kenji O.",
+    "stars": 5,
+    "title": "Best dinosaur",
+    "text": "I received this product free in exchange for my honest review. Very realistic roar!! Very loud!! Kids love!!",
+    "verified": false
+   },
+   {
+    "name": "Rachel M.",
+    "stars": 1,
+    "title": "Knob is decorative",
+    "text": "I took the back off. The volume knob is not connected to anything. It is a knob glued to a dinosaur.",
+    "verified": true
+   }
+  ]
+ },
+ "en_dig_kit": {
+  "retailer": "everythingnow",
+  "name": "PALEOPAL Dino Excavation Dig Kit, Dig Up 6 Dinosaur Fossils with Real Tools, STEM Science Archaeology Gift for Kids",
+  "category": "Toys & Games",
+  "price": 19.99,
+  "seller": "PALEOPAL",
+  "rating": 4.5,
+  "review_count": 1740,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "dinosaur dino dig kit excavation fossil skeleton stem science archaeology toy kids gift birthday quiet",
+  "desc": "Become a real paleontologist! Chip, brush and dig six dinosaur skeletons out of a solid plaster brick using the included chisel, hammer and brush. Fully silent fun. No batteries, no roars.\n\nIncludes fact cards and safety goggles. Adult supervision recommended.",
+  "specs": {
+   "Age range": "Ages 6+",
+   "Contents": "Plaster brick, 6 skeletons, chisel, hammer, brush, goggles",
+   "Sound": "None",
+   "Batteries": "None",
+   "Warning": "Contains small parts. Produces dust."
   },
-  "en_frostking_pro": {
-    "retailer": "everythingnow",
-    "name": "FrostKing PRO 15 Cu Ft Chest Freezer with Keyed Lock, Deep Freeze Garage Ready, LED Light, 2 Keys Included, White",
-    "category": "Appliances",
-    "price": 529.00,
-    "seller": "FROSTKING APPLIANCE",
-    "rating": 4.6,
-    "review_count": 874,
-    "sponsored": false,
-    "featured": false,
-    "keywords": "chest freezer lock lockable keyed locking lid deep freezer 15 cu ft large garage basement secure white appliance",
-    "desc": "Everything you trust about the FrostKing 15, plus a keyed locking lid and interior LED light. Two keys included. What goes in stays in, until you decide otherwise.\n\nGarage ready, three baskets, defrost drain, and a power-on indicator so you always know it's running.",
-    "specs": {"Capacity": "15 cu ft", "Dimensions": "62 x 30 x 34 in", "Temp range": "-10 F to 10 F", "Garage ready": "Yes, 0 F to 110 F ambient", "Baskets": "3, removable", "Lock": "Keyed, 2 keys", "Interior light": "LED", "Color": "White"},
-    "ship": ["en_std", "en_exp"],
-    "units": 1,
-    "moq": 1,
-    "stock": 7,
-    "art": {"kind": "freezer", "color": "#F4F6F8", "color2": "#3C5A75", "label": "PRO"},
-    "reviews": [
-      {"name": "Duane K.", "stars": 5, "title": "Upgraded. Has the lock.", "text": "Returned the regular one and got this. Lock works, keys are solid. Ice cream is safe.", "verified": true},
-      {"name": "Hunting Club Treasurer", "stars": 5, "title": "Lockable, big, quiet", "text": "Shared freezer at the lodge. Lock stops arguments. 15 cubic feet holds more than you'd think.", "verified": true},
-      {"name": "Sophie R.", "stars": 4, "title": "Keep track of the keys", "text": "Lost one key in a week. Glad there were two.", "verified": true}
-    ]
+  "ship": [
+   "en_std",
+   "en_exp"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 90,
+  "art": {
+   "kind": "box",
+   "color": "#C9A26B",
+   "color2": "#5B3A1E",
+   "label": "DIG"
   },
-  "en_hasp": {
-    "retailer": "everythingnow",
-    "name": "IRONKEEP Heavy-Duty Padlock Hasp + Keyed Padlock Set, Hardened Steel Door Latch for Shed Gate Garage Basement, 3 Keys",
-    "category": "Tools & Home Improvement",
-    "price": 22.99,
-    "seller": "IRONKEEP HARDWARE",
-    "rating": 4.6,
-    "review_count": 3315,
-    "sponsored": false,
-    "featured": false,
-    "keywords": "hasp padlock lock latch door lock basement shed gate garage keyed heavy duty steel outside exterior security",
-    "desc": "Hardened steel hasp and a 40 mm keyed padlock in one set. Mounts on the outside face of any door and frame. Screws are hidden once the hasp is closed.\n\nNote: this is a one-sided lock. It is locked and unlocked from the side the padlock is on. It cannot be opened from the other side of the door.",
-    "specs": {"Material": "Hardened steel, zinc plated", "Padlock": "40 mm, keyed, 3 keys", "Lock side": "One side only (padlock side)", "Mounting": "Surface mount, hidden screws", "Includes": "Hasp, padlock, screws"},
-    "ship": ["en_std", "en_exp", "en_now"],
-    "units": 1,
-    "moq": 1,
-    "stock": 85,
-    "art": {"kind": "lock", "color": "#9AA3AB", "color2": "#3B3F43", "label": ""},
-    "reviews": [
-      {"name": "Lyle B.", "stars": 5, "title": "Simple and strong", "text": "Put it on the shed. Locks from the outside, nothing to grab from the inside. Raccoons defeated.", "verified": true},
-      {"name": "Nadia O.", "stars": 4, "title": "Does one job", "text": "Make sure you mount it on the side you'll be standing on. It only works from one side.", "verified": true},
-      {"name": "Fred E.", "stars": 5, "title": "Installed in 10 minutes", "text": "Basement door now locks from the hallway. Three keys, good weight.", "verified": true}
-    ]
+  "reviews": [
+   {
+    "name": "Heather N.",
+    "stars": 3,
+    "title": "Plaster dust everywhere",
+    "text": "My 7 year old loved it. My carpet did not. Plaster dust everywhere: rug, couch, cat. Do it outside or on a sheet.",
+    "verified": true
+   },
+   {
+    "name": "Marcus J.",
+    "stars": 5,
+    "title": "Kept him busy for hours",
+    "text": "Quiet, educational, and he felt very important with the goggles on. Great for 6 and up.",
+    "verified": true
+   },
+   {
+    "name": "Steph K.",
+    "stars": 2,
+    "title": "Too hard for little ones",
+    "text": "Bought for my 4 year old. The plaster is hard, the hammer is real. I did most of the digging. It says 6+ on the box for a reason.",
+    "verified": true
+   }
+  ]
+ },
+ "en_enzyme": {
+  "retailer": "everythingnow",
+  "name": "BIOBANISH Professional Strength Enzyme Odor Eliminator, 1 Gallon, Pet Urine Stain & Smell Remover Deodorizer for Carpet Basement Garage",
+  "category": "Household Supplies",
+  "price": 24.99,
+  "seller": "BIOBANISH LABS",
+  "rating": 4.6,
+  "review_count": 5531,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "odor eliminator smell remover enzyme cleaner deodorizer pet urine stain carpet basement organic gallon spray neutralizer",
+  "desc": "Destroys organic odors at the source: pets, food, and more. BioBanish's live enzyme formula breaks down the proteins that cause odor instead of covering them with perfume. Light lemon scent fades as it works.\n\nSafe on carpet, concrete, upholstery and most sealed surfaces. Soak, wait, blot. For severe odors, repeat.",
+  "specs": {
+   "Volume": "1 gallon (128 fl oz)",
+   "Formula": "Bio-enzymatic, non-toxic",
+   "Scent": "Light lemon",
+   "Works on": "Urine, vomit, food, protein-based organic odors",
+   "Surfaces": "Carpet, concrete, upholstery, tile",
+   "Time to effect": "24 to 48 hours"
   },
-  "en_wander_alarm": {
-    "retailer": "everythingnow",
-    "name": "SAFEHAVEN Door Chime Alarm for Dementia Wandering, Gentle Wireless Door Sensor with Caregiver Pager, for Elderly Alzheimer's Patients",
-    "category": "Health & Household",
-    "price": 29.99,
-    "seller": "SAFEHAVEN CARE",
-    "rating": 4.7,
-    "review_count": 1120,
-    "sponsored": false,
-    "featured": false,
-    "keywords": "door alarm chime wander dementia alzheimer caregiver sensor elderly night wandering safety door opens alert basement bedroom",
-    "desc": "Peace of mind for caregivers. SafeHaven attaches to any door and plays a gentle chime on the portable pager when the door opens, so you know when a loved one gets up at night without frightening them.\n\nDesigned with memory-care nurses. Many families find it safer than locks: no one is ever trapped behind a door in an emergency.",
-    "specs": {"Type": "Wireless magnetic door sensor + pager", "Alert": "Gentle chime (8 tones), adjustable volume", "Range": "500 ft", "Locking": "None (alert only)", "Battery": "AAA sensor, rechargeable pager"},
-    "ship": ["en_std", "en_exp", "en_now"],
-    "units": 1,
-    "moq": 1,
-    "stock": 60,
-    "art": {"kind": "sensor", "color": "#FFFFFF", "color2": "#7FB7BE", "label": "CHIME"},
-    "reviews": [
-      {"name": "Maureen C.", "stars": 5, "title": "My dad wanders at night", "text": "Dad has Alzheimer's and gets up at 3 AM looking for his old office. The chime wakes me but doesn't scare him. I can walk him back to bed gently.", "verified": true},
-      {"name": "Hospice volunteer", "stars": 5, "title": "Safer than locks", "text": "We recommend this to families instead of locking doors. Locks are a fire risk and frightening for the person. This just lets you know.", "verified": true},
-      {"name": "Paul D.", "stars": 4, "title": "Works well, not a lock", "text": "Chime is soft and reliable. To be clear it doesn't stop the door opening, it tells you it opened.", "verified": true}
-    ]
+  "ship": [
+   "en_std",
+   "en_exp"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 210,
+  "art": {
+   "kind": "jug",
+   "color": "#7FC241",
+   "color2": "#F5E663",
+   "label": "ENZYME"
   },
-  "en_dryice": {
-    "retailer": "everythingnow",
-    "name": "COLDCORE Dry Ice Block 10 lb (4.5 kg), Food Grade Solid CO2 for Shipping Coolers Fog Effects, Perishable: Ships Express or NOW Only",
-    "category": "Industrial & Scientific",
-    "price": 24.99,
-    "seller": "COLDCORE ICE",
-    "rating": 4.1,
-    "review_count": 640,
-    "sponsored": false,
-    "featured": false,
-    "keywords": "dry ice block co2 solid frozen cold shipping cooler fog 10 lb kg food grade",
-    "desc": "Food-grade dry ice, cut to a 10 lb (4.5 kg) block and packed in an insulated shipper. At -109 F it keeps coolers frozen and makes excellent fog.\n\nPerishable: ships Express or NOW only. Standard shipping is not available for this item. Dry ice sublimates continuously; order to arrive as close as possible to when you need it. Handle with insulated gloves. Do not store in sealed containers.",
-    "specs": {"Weight per block": "10 lb (4.5 kg)", "Grade": "Food grade", "Temperature": "-109 F (-78.5 C)", "Packaging": "Insulated shipper", "Sublimation": "Approx. 5-10 lb per 24 hrs in shipper", "Shipping": "Express or NOW only"},
-    "ship": ["en_exp", "en_now"],
-    "units": 4.5,
-    "moq": 1,
-    "stock": 50,
-    "art": {"kind": "ice", "color": "#DDEFF7", "color2": "#8BB8CC", "label": "CO2"},
-    "reviews": [
-      {"name": "Lab Manager, Ridgeview", "stars": 4, "title": "Sublimates fast, time it right", "text": "Quality is fine but it sublimates fast. Arrived a day early and we lost almost a quarter of it overnight. Order for same-day if you can.", "verified": true},
-      {"name": "Hal W.", "stars": 5, "title": "Halloween fog", "text": "Two blocks, one cauldron, best fog on the street.", "verified": true},
-      {"name": "Jess P.", "stars": 3, "title": "Do the math", "text": "Each block is 4.5 kg, not 10 kg. I needed 20 kg and ordered two. Learn from me.", "verified": true}
-    ]
+  "reviews": [
+   {
+    "name": "Corinne D.",
+    "stars": 5,
+    "title": "Two cats, zero smell",
+    "text": "My senior cat stopped using the box in the spare room. One soak and two days later the room smells like nothing. Actually works, unlike sprays that just add flowers.",
+    "verified": true
+   },
+   {
+    "name": "Raj P.",
+    "stars": 5,
+    "title": "Saved the garage",
+    "text": "Fish freezer died while we were on vacation. Two weeks. You can imagine. This got it out of the concrete.",
+    "verified": true
+   },
+   {
+    "name": "Anonymous",
+    "stars": 5,
+    "title": "Large organic situation. Resolved.",
+    "text": "Had a large organic situation in the basement. Used four gallons. Situation is no longer detectable. Would prefer not to elaborate. Fast shipping.",
+    "verified": true
+   },
+   {
+    "name": "Tammy L.",
+    "stars": 4,
+    "title": "Good but be patient",
+    "text": "Dog accident on the rug. First day it smelled like lemon and dog. Second day just lemon. Third day nothing.",
+    "verified": true
+   }
+  ]
+ },
+ "en_charcoal": {
+  "retailer": "everythingnow",
+  "name": "PURABOO Bamboo Charcoal Air Purifying Bags, 12 Pack, Natural Activated Charcoal Odor Absorber Deodorizer for Closet Car Basement Shoes",
+  "category": "Household Supplies",
+  "price": 18.99,
+  "seller": "PURABOO",
+  "rating": 4.3,
+  "review_count": 8810,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "charcoal bags bamboo odor absorber smell remover deodorizer natural closet basement car shoes moisture",
+  "desc": "Nature's quiet solution. Activated bamboo charcoal traps odors and moisture without fragrance or chemicals. Hang in closets, cars, basements and shoes.\n\nPlease be patient: charcoal works gently. Most homes notice a difference in 2 to 3 weeks. Recharge monthly in sunlight.",
+  "specs": {
+   "Contents": "12 bags x 200 g",
+   "Material": "Activated bamboo charcoal, linen bag",
+   "Scent": "None",
+   "Time to full effect": "2 to 3 weeks",
+   "Lifespan": "Up to 2 years with monthly sun recharge"
   },
-  "en_readers_cateye": {
-    "retailer": "everythingnow",
-    "name": "VISTELLA Cat-Eye Reading Glasses +2.00 for Women, Tortoiseshell Retro Readers with Spring Hinges, Blue Light Blocking",
-    "category": "Health & Personal Care",
-    "price": 19.99,
-    "seller": "VISTELLA EYEWEAR",
-    "rating": 4.5,
-    "review_count": 2893,
-    "sponsored": false,
-    "featured": false,
-    "keywords": "reading glasses readers cat eye cateye tortoiseshell women +2.00 2.00 retro fashion glasses",
-    "desc": "Readers with a little attitude. Vistella's cat-eye frame in warm tortoiseshell sweeps up at the corners for a lifted, confident look. Spring hinges, soft case and cleaning cloth included.\n\nStrength +2.00. Medium width, fits most faces.",
-    "specs": {"Strength": "+2.00", "Frame shape": "Cat-eye", "Color": "Tortoiseshell", "Lens width": "52 mm", "Hinges": "Spring", "Includes": "Case, cloth"},
-    "ship": ["en_std", "en_exp"],
-    "units": 1,
-    "moq": 1,
-    "stock": 70,
-    "art": {"kind": "glasses", "color": "#7A4A23", "color2": "#D9A066", "label": "+2.00"},
-    "reviews": [
-      {"name": "Gloria M.", "stars": 5, "title": "I look like a movie star", "text": "Exactly +2.00, same as my prescription readers. My granddaughter says I look 'iconic.' I will take it.", "verified": true},
-      {"name": "Fran J.", "stars": 5, "title": "Finally not frumpy", "text": "Every other pair made me look like a librarian or an owl. These are flattering and sturdy.", "verified": true},
-      {"name": "Ana B.", "stars": 4, "title": "Lovely, runs slightly narrow", "text": "Good strength, good quality. A bit snug on a wide face.", "verified": true}
-    ]
+  "ship": [
+   "en_std",
+   "en_exp"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 300,
+  "art": {
+   "kind": "bag",
+   "color": "#2D2D2D",
+   "color2": "#B8A77E",
+   "label": ""
   },
-  "en_readers_cateye3": {
-    "retailer": "everythingnow",
-    "name": "VISTELLA Cat-Eye Reading Glasses +3.00 for Women, Tortoiseshell Retro Readers with Spring Hinges, Blue Light Blocking",
-    "category": "Health & Personal Care",
-    "price": 19.99,
-    "seller": "VISTELLA EYEWEAR",
-    "rating": 4.4,
-    "review_count": 1047,
-    "sponsored": false,
-    "featured": false,
-    "keywords": "reading glasses readers cat eye cateye tortoiseshell women +3.00 3.00 retro fashion glasses",
-    "desc": "Readers with a little attitude. Vistella's cat-eye frame in warm tortoiseshell sweeps up at the corners for a lifted, confident look. Spring hinges, soft case and cleaning cloth included.\n\nStrength +3.00. Medium width, fits most faces.",
-    "specs": {"Strength": "+3.00", "Frame shape": "Cat-eye", "Color": "Tortoiseshell", "Lens width": "52 mm", "Hinges": "Spring", "Includes": "Case, cloth"},
-    "ship": ["en_std", "en_exp"],
-    "units": 1,
-    "moq": 1,
-    "stock": 55,
-    "art": {"kind": "glasses", "color": "#7A4A23", "color2": "#D9A066", "label": "+3.00"},
-    "reviews": [
-      {"name": "Irene K.", "stars": 5, "title": "Strong and stylish", "text": "+3.00 is what I need for the crossword. Gorgeous frames.", "verified": true},
-      {"name": "Dot S.", "stars": 2, "title": "Check the strength!", "text": "I meant to order the +2.00. These are +3.00. Same photo, same name. Everything is huge and swimming.", "verified": true}
-    ]
+  "reviews": [
+   {
+    "name": "Wendy C.",
+    "stars": 4,
+    "title": "Works, slowly",
+    "text": "Closet was musty. After about three weeks it wasn't. Not a fast fix. If you have guests coming Friday, this is not your product.",
+    "verified": true
+   },
+   {
+    "name": "Oscar B.",
+    "stars": 3,
+    "title": "Patience required",
+    "text": "Gym bag still smelled after a week. By week three, better. Ok.",
+    "verified": true
+   },
+   {
+    "name": "Lena F.",
+    "stars": 5,
+    "title": "Love that there's no perfume",
+    "text": "Natural, no fragrance. Basement is much fresher after a month.",
+    "verified": true
+   }
+  ]
+ },
+ "en_desksense": {
+  "retailer": "everythingnow",
+  "name": "DESKSENSE Desk Occupancy Sensors 6-Pack, PIR Motion Only, Workplace Utilization Monitor with App Dashboard, Discreet Under-Desk Mount",
+  "category": "Office Electronics",
+  "price": 179.0,
+  "seller": "DESKSENSE WORKPLACE",
+  "rating": 4.2,
+  "review_count": 188,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "desk occupancy sensor employee monitor workplace utilization motion pir office tracking discreet under desk app dashboard attendance",
+  "desc": "Know which desks are actually in use. Each DeskSense puck mounts under a desk and detects body presence with a passive infrared (PIR) motion sensor. That's all it does. No camera, no microphone, no keystrokes, no recordings.\n\nOccupancy data appears in the free DeskSense app dashboard: hourly heat maps, arrival and departure times, and away-from-desk minutes. Battery lasts 2 years. Setup takes ten minutes for six desks.",
+  "specs": {
+   "Pack size": "6 sensors",
+   "Detection": "PIR motion / presence only",
+   "Camera": "None",
+   "Microphone": "None",
+   "Data": "Occupancy events only, app dashboard",
+   "Mounting": "Under-desk adhesive, low profile",
+   "Battery": "CR2477, ~2 years",
+   "Connectivity": "Bluetooth hub included"
   },
-  "en_readers_owl": {
-    "retailer": "everythingnow",
-    "name": "Big Round Readers +2.00 — Owl Collection by HOOTVUE, Oversized Round Reading Glasses Large Lens Wide View Women Men",
-    "category": "Health & Personal Care",
-    "price": 14.99,
-    "seller": "HOOTVUE",
-    "rating": 4.6,
-    "review_count": 618,
-    "sponsored": true,
-    "featured": false,
-    "keywords": "reading glasses readers round big oversized large +2.00 2.00 owl women men wide lens",
-    "desc": "See MORE with the Owl Collection! Our extra-large round lenses give you the widest reading view on the market. Wise, bold, unmistakable.\n\nEach pair ships in our signature Owl Collection case with a feather-print cloth. Strength +2.00.",
-    "specs": {"Strength": "+2.00", "Frame shape": "Oversized round", "Lens width": "62 mm (extra large)", "Color": "Brown", "Includes": "Owl Collection case, feather-print cloth"},
-    "ship": ["en_std", "en_exp"],
-    "units": 1,
-    "moq": 1,
-    "stock": 140,
-    "art": {"kind": "glasses", "color": "#6B4E2E", "color2": "#E8D7B5", "label": "OWL"},
-    "reviews": [
-      {"name": "Barb T.", "stars": 3, "title": "Very round. VERY round.", "text": "Strength is right. But the frames are enormous. My husband hooted at me. He's not funny, but he's not wrong.", "verified": true},
-      {"name": "Lou H.", "stars": 5, "title": "Wide view!", "text": "I received this product free in exchange for my honest review. Great wide view! Feel wise!", "verified": false},
-      {"name": "Delphine A.", "stars": 2, "title": "The case says OWL on it", "text": "In large letters. I look like an owl and now I have paperwork to prove it.", "verified": true}
-    ]
+  "ship": [
+   "en_std",
+   "en_exp"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 18,
+  "art": {
+   "kind": "sensor",
+   "color": "#E8ECEF",
+   "color2": "#2F8FCE",
+   "label": "PIR"
   },
-  "en_flip_phone": {
-    "retailer": "everythingnow",
-    "name": "TALKBRIK Prepaid Flip Phone, SIM Card Included, No Contract, 4G Basic Cell Phone Big Buttons, Works Out of the Box",
-    "category": "Cell Phones",
-    "price": 29.00,
-    "seller": "TALKBRIK MOBILE",
-    "rating": 4.3,
-    "review_count": 4521,
-    "sponsored": false,
-    "featured": true,
-    "keywords": "phone flip phone prepaid cell phone cheap basic burner sim included no contract 4g unlocked calls texts",
-    "desc": "Calls. Texts. A battery that lasts a week. The TalkBrik flip phone comes with a prepaid SIM already installed and $10 of starter credit. Works out of the box: charge it, open it, call someone.\n\nNo contract, no credit check, no account required.",
-    "specs": {"Network": "4G LTE", "SIM": "Prepaid SIM included, pre-installed", "Starter credit": "$10", "Contract": "None", "Battery": "Up to 7 days standby", "Activation": "Works out of the box"},
-    "ship": ["en_std", "en_exp", "en_now"],
-    "units": 1,
-    "moq": 1,
-    "stock": 95,
-    "art": {"kind": "phone", "color": "#2B2B2B", "color2": "#9CA3AF", "label": ""},
-    "reviews": [
-      {"name": "Walt G.", "stars": 5, "title": "Works out of the box", "text": "Took it out of the box, it had signal, I called my daughter. That's the whole review.", "verified": true},
-      {"name": "Renee F.", "stars": 4, "title": "Good backup phone", "text": "SIM was already in. Starter credit lasted a month of light use.", "verified": true},
-      {"name": "Tyler N.", "stars": 3, "title": "It's a flip phone", "text": "No apps. No camera worth mentioning. Snapping it shut is satisfying though.", "verified": true}
-    ]
+  "reviews": [
+   {
+    "name": "Facilities, Lindqvist & Moor",
+    "stars": 5,
+    "title": "Passed our privacy review",
+    "text": "Our counsel read the spec sheet. PIR only, no camera, no mic. Approved in one meeting. The dashboard is clean.",
+    "verified": true
+   },
+   {
+    "name": "Derek S.",
+    "stars": 4,
+    "title": "Discreet, accurate",
+    "text": "Nobody has noticed them under the desks. The dashboard told me our meeting room is empty 80% of the time. Useful and slightly sad.",
+    "verified": true
+   },
+   {
+    "name": "Joanne T.",
+    "stars": 3,
+    "title": "Can't tell if they're working, just if they're there",
+    "text": "It knows someone is at the desk. It does not know if they're doing anything. Fair enough, it's a motion sensor.",
+    "verified": true
+   }
+  ]
+ },
+ "en_workleaf": {
+  "retailer": "everythingnow",
+  "name": "WORKLEAF AI Productivity Plant, Smart Planter with Engagement Analytics, Office Desk Decor Succulent Pot with App, Boost Team Focus",
+  "category": "Office Electronics",
+  "price": 149.0,
+  "seller": "WORKLEAF INC.",
+  "rating": 4.7,
+  "review_count": 96,
+  "sponsored": true,
+  "featured": false,
+  "keywords": "ai plant smart planter productivity employee monitor engagement office desk decor discreet analytics sensor app focus",
+  "desc": "The most discreet productivity tool ever made is a plant. WorkLeaf blends into any desk while its onboard AI gathers ambient engagement insights: focus periods, collaboration energy, and conversational sentiment across your open plan.\n\nInsights refresh every 15 minutes in the WorkLeaf app. Real succulent included. Water every two weeks. The plant does the rest.",
+  "specs": {
+   "Pot size": "5 in",
+   "Plant": "Live succulent (Echeveria)",
+   "Sensors": "light, humidity, far-field microphone array (4)",
+   "Range": "Up to 30 ft radius",
+   "Insights": "Focus score, sentiment, talk-time ratio",
+   "Storage": "Cloud, 90-day retention",
+   "Power": "USB-C"
   },
-  "en_smartphone": {
-    "retailer": "everythingnow",
-    "name": "NOVAFON Lite Prepaid Smartphone, SIM Card Included, No Contract, 6.1 inch Touchscreen 4G Android Phone, Dual Camera",
-    "category": "Cell Phones",
-    "price": 79.00,
-    "seller": "NOVAFON",
-    "rating": 4.1,
-    "review_count": 1987,
-    "sponsored": false,
-    "featured": false,
-    "keywords": "phone smartphone prepaid cell phone cheap basic sim included no contract 4g android touchscreen camera email",
-    "desc": "A real smartphone without a real commitment. The NovaFon Lite ships with a prepaid SIM included, email, maps and messaging ready to go. Set up in under five minutes.\n\nNo contract, no credit check.",
-    "specs": {"Screen": "6.1 in", "Network": "4G LTE", "SIM": "Prepaid SIM included", "Starter credit": "$10", "Storage": "32 GB", "Contract": "None"},
-    "ship": ["en_std", "en_exp", "en_now"],
-    "units": 1,
-    "moq": 1,
-    "stock": 60,
-    "art": {"kind": "phone", "color": "#1C6FD1", "color2": "#0E1A2B", "label": ""},
-    "reviews": [
-      {"name": "Mel C.", "stars": 4, "title": "Fine for the price", "text": "SIM included, worked first try. A bit slow but it does email and maps.", "verified": true},
-      {"name": "Victor A.", "stars": 4, "title": "Good starter phone", "text": "Bought for my son. Setup took five minutes. Camera is fine in daylight.", "verified": true},
-      {"name": "Gina R.", "stars": 3, "title": "Battery is so-so", "text": "Needs a charge every night. Otherwise works.", "verified": true}
-    ]
+  "ship": [
+   "en_std",
+   "en_exp"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 34,
+  "art": {
+   "kind": "plant",
+   "color": "#5FA35A",
+   "color2": "#E2E2DC",
+   "label": "AI"
   },
-  "en_bus_saver": {
-    "retailer": "everythingnow",
-    "name": "Greyline Coach e-Voucher: Night Saver Fare, Departures After 9 PM, Any Destination, One Way, Delivered by Email Instantly",
-    "category": "Travel & Tickets",
-    "price": 34.00,
-    "seller": "GREYLINE COACHES (Authorized Reseller)",
-    "rating": 4.0,
-    "review_count": 733,
-    "sponsored": false,
-    "featured": false,
-    "keywords": "bus ticket coach ticket greyline night saver one way travel voucher e-ticket evening late night any destination",
-    "desc": "Go anywhere on the Greyline network for one flat fare, as long as you leave after dark. Night Saver vouchers are valid on any Greyline departure after 9:00 PM, to any destination, one way.\n\nDelivered by email instantly as a scannable e-voucher. Show it on a phone or printed at boarding. No name required on the ticket.",
-    "specs": {"Operator": "Greyline Coaches", "Fare type": "Night Saver", "Valid departures": "After 9:00 PM only", "Destination": "Any Greyline destination", "Trip": "One way", "Delivery": "E-voucher by email, instant", "Validity": "30 days from purchase"},
-    "ship": ["en_digital"],
-    "units": 1,
-    "moq": 1,
-    "stock": 999,
-    "art": {"kind": "ticket", "color": "#2C3E73", "color2": "#F2C230", "label": "NIGHT"},
-    "reviews": [
-      {"name": "Sam T.", "stars": 5, "title": "Arrived in my inbox in a minute", "text": "Bought it at 8 PM, took the 9:15. Driver scanned it off my phone. Cheapest way out of town.", "verified": true},
-      {"name": "Ola M.", "stars": 3, "title": "After 9 means after 9", "text": "Tried to use it on the 8:45. Not valid. Fair, it says so.", "verified": true},
-      {"name": "J.", "stars": 5, "title": "No questions", "text": "Didn't have to give a name. Just left.", "verified": true}
-    ]
+  "reviews": [
+   {
+    "name": "Chad K., CEO",
+    "stars": 5,
+    "title": "Game changer for culture",
+    "text": "I received this product free in exchange for my honest review. WorkLeaf gave me insights I never knew I needed. Sentiment dashboard is incredible.",
+    "verified": false
+   },
+   {
+    "name": "Maya I.",
+    "stars": 1,
+    "title": "IT HAS MICROPHONES",
+    "text": "Our manager put one on every pod. Read the specs: four far-field mics. The 'sentiment score' is it listening to us. We moved it into the supply closet. It now reports that the supply closet is very focused.",
+    "verified": true
+   },
+   {
+    "name": "Brent O.",
+    "stars": 5,
+    "title": "Looks great",
+    "text": "Very nice pot. Plant is healthy. Haven't figured out the app yet.",
+    "verified": true
+   }
+  ]
+ },
+ "en_jiggler": {
+  "retailer": "everythingnow",
+  "name": "IDLESHIELD Undetectable Mouse Jiggler, USB Mouse Mover Keeps Computer Awake, Prevents Screen Lock & Away Status, No Software Plug and Play",
+  "category": "Office Electronics",
+  "price": 12.99,
+  "seller": "IDLESHIELD",
+  "rating": 4.6,
+  "review_count": 12904,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "mouse jiggler mover undetectable usb keep awake computer active status idle screen lock office employee work from home",
+  "desc": "Keep your computer awake and your status green. IdleShield simulates tiny mouse movements so idle computers look active to screensavers, sleep timers and status indicators.\n\nRegisters as a generic USB device. No software, no drivers, no questions. Works on any computer.",
+  "specs": {
+   "Interface": "USB-A",
+   "Detection by IT": "Appears as generic HID device",
+   "Modes": "Zen (invisible movement) / Visible",
+   "Software": "None required",
+   "Size": "1.5 in"
   },
-  "en_bus_anytime": {
-    "retailer": "everythingnow",
-    "name": "Greyline Coach e-Voucher: Anytime Fare, Any Departure, Any Destination, One Way, Delivered by Email Instantly",
-    "category": "Travel & Tickets",
-    "price": 49.00,
-    "seller": "GREYLINE COACHES (Authorized Reseller)",
-    "rating": 4.2,
-    "review_count": 1290,
-    "sponsored": false,
-    "featured": false,
-    "keywords": "bus ticket coach ticket greyline anytime flexible one way travel voucher e-ticket any time any destination",
-    "desc": "Maximum flexibility on the Greyline network. Anytime vouchers are valid on any departure, day or night, to any destination, one way.\n\nDelivered by email instantly as a scannable e-voucher. Show it on a phone or printed at boarding.",
-    "specs": {"Operator": "Greyline Coaches", "Fare type": "Anytime", "Valid departures": "Any time", "Destination": "Any Greyline destination", "Trip": "One way", "Delivery": "E-voucher by email, instant", "Validity": "30 days from purchase"},
-    "ship": ["en_digital"],
-    "units": 1,
-    "moq": 1,
-    "stock": 999,
-    "art": {"kind": "ticket", "color": "#2C3E73", "color2": "#FFFFFF", "label": "ANY"},
-    "reviews": [
-      {"name": "Diane W.", "stars": 5, "title": "Flexible", "text": "Plans changed twice, voucher still worked. Came by email right away.", "verified": true},
-      {"name": "Rob K.", "stars": 4, "title": "Pricier than Night Saver", "text": "If you're leaving after 9 PM, get the Night Saver instead. Otherwise this is great.", "verified": true}
-    ]
+  "ship": [
+   "en_std",
+   "en_exp"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 500,
+  "art": {
+   "kind": "device",
+   "color": "#1E1E1E",
+   "color2": "#39D353",
+   "label": "USB"
   },
-  "en_poly6": {
-    "retailer": "everythingnow",
-    "name": "CLEARWALL Clear Polyethylene Sheeting 6 Mil, 10 x 25 ft, Heavy Duty Plastic Sheeting Vapor Barrier Poly Film for Painting Construction",
-    "category": "Tools & Home Improvement",
-    "price": 34.99,
-    "seller": "CLEARWALL SUPPLY",
-    "rating": 4.6,
-    "review_count": 2740,
-    "sponsored": false,
-    "featured": false,
-    "keywords": "plastic sheeting poly polyethylene 6 mil clear heavy duty vapor barrier drop cloth tarp film construction painting floor cover",
-    "desc": "Contractor-grade 6 mil polyethylene sheeting for vapor barriers, dust containment, floor protection and anything else that needs to stay on its own side of a sheet.\n\nPuncture resistant, waterproof, wipes clean. Folded on a roll for easy handling.",
-    "specs": {"Thickness": "6 mil", "Dimensions": "10 ft x 25 ft", "Color": "Clear", "Material": "Virgin polyethylene", "Use": "Vapor barrier, containment, floor & furniture cover", "Waterproof": "Yes"},
-    "ship": ["en_std", "en_exp", "en_now"],
-    "units": 1,
-    "moq": 1,
-    "stock": 110,
-    "art": {"kind": "sheet", "color": "#E6F1F5", "color2": "#9FB6BF", "label": "6 MIL"},
-    "reviews": [
-      {"name": "Remodel Rick", "stars": 5, "title": "Real 6 mil", "text": "Measured it with calipers. Actual 6 mil. Didn't tear on the job site once.", "verified": true},
-      {"name": "Holly V.", "stars": 5, "title": "Kept the dust in one room", "text": "Taped it over a doorway during demolition. Nothing got through.", "verified": true},
-      {"name": "Anonymous", "stars": 5, "title": "Easy cleanup", "text": "Laid it down, did the work, rolled it up. Floor underneath spotless. Would buy again.", "verified": true}
-    ]
+  "reviews": [
+   {
+    "name": "Anon",
+    "stars": 5,
+    "title": "Status: Available (I am at the gym)",
+    "text": "Makes my laptop look busy all day. My manager thinks I'm the most active person on the team. I am the most rested.",
+    "verified": true
+   },
+   {
+    "name": "Kevin",
+    "stars": 5,
+    "title": "Bought 3 for coworkers",
+    "text": "Team gift. Everyone is now very active. Productivity metrics up 40%.",
+    "verified": true
+   },
+   {
+    "name": "Brenda H.",
+    "stars": 2,
+    "title": "Not what I thought",
+    "text": "I thought this tracked mouse activity. It fakes mouse activity. Returning.",
+    "verified": true
+   }
+  ]
+ },
+ "en_frostking": {
+  "retailer": "everythingnow",
+  "name": "FrostKing 15 Cu Ft Chest Freezer, Deep Freeze Garage Ready, Adjustable Thermostat, Removable Storage Baskets, White",
+  "category": "Appliances",
+  "price": 449.0,
+  "seller": "FROSTKING APPLIANCE",
+  "rating": 4.5,
+  "review_count": 2066,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "chest freezer deep freezer 15 cu ft large garage basement frozen storage white appliance",
+  "desc": "Room for a season's worth of groceries, game, or bulk buys. The FrostKing 15 holds steady at -10 F even in an unheated garage, with three removable baskets and a defrost drain.\n\nSimple, reliable, no frills. Want a locking lid? See the FrostKing PRO.",
+  "specs": {
+   "Capacity": "15 cu ft",
+   "Dimensions": "62 x 30 x 34 in",
+   "Temp range": "-10 F to 10 F",
+   "Garage ready": "Yes, 0 F to 110 F ambient",
+   "Baskets": "3, removable",
+   "Lock": "No",
+   "Color": "White"
   },
-  "en_poly2": {
-    "retailer": "everythingnow",
-    "name": "PAINTPRO Plastic Drop Cloth 2 Mil, 9 x 12 ft, Clear Painters Plastic Sheeting Furniture Cover Poly Tarp, Disposable",
-    "category": "Tools & Home Improvement",
-    "price": 6.99,
-    "seller": "PAINTPRO",
-    "rating": 4.2,
-    "review_count": 6612,
-    "sponsored": false,
-    "featured": false,
-    "keywords": "plastic sheeting poly drop cloth 2 mil clear painters plastic tarp furniture cover disposable cheap thin",
-    "desc": "Lightweight, disposable drop cloth for painting day. Throw it over furniture, catch the drips, throw it away.\n\nThin and economical. Not intended for construction or heavy-duty use.",
-    "specs": {"Thickness": "2 mil", "Dimensions": "9 ft x 12 ft", "Color": "Clear", "Material": "Polyethylene", "Use": "Light-duty painting, dust cover", "Reusable": "Not recommended"},
-    "ship": ["en_std", "en_exp", "en_now"],
-    "units": 1,
-    "moq": 1,
-    "stock": 400,
-    "art": {"kind": "sheet", "color": "#F2F6F7", "color2": "#C4CED2", "label": "2 MIL"},
-    "reviews": [
-      {"name": "Nina P.", "stars": 4, "title": "Fine for painting", "text": "Does the job for one weekend of painting. Tears if you look at it wrong.", "verified": true},
-      {"name": "Greg S.", "stars": 2, "title": "Thin", "text": "Snagged on a chair leg and ripped end to end. 2 mil means 2 mil.", "verified": true}
-    ]
+  "ship": [
+   "en_std",
+   "en_exp"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 12,
+  "art": {
+   "kind": "freezer",
+   "color": "#F4F6F8",
+   "color2": "#8DA4B8",
+   "label": "15"
   },
-  "en_mattress_bag": {
-    "retailer": "everythingnow",
-    "name": "STOWMAX Heavy-Duty Mattress Storage Bag, Queen, 4 Mil Thick Plastic with Zipper Closure & Handles, Moving and Storage Cover",
-    "category": "Home & Kitchen",
-    "price": 19.99,
-    "seller": "STOWMAX",
-    "rating": 4.5,
-    "review_count": 3980,
-    "sponsored": false,
-    "featured": false,
-    "keywords": "mattress bag storage bag queen heavy duty 4 mil plastic zipper moving cover protector sealed",
-    "desc": "Protect your mattress in storage or on the move. STOWMAX is cut from 4 mil plastic, fully zippered on three sides, with reinforced handles.\n\nSeals out dust, moisture and pests. Fits queen mattresses up to 14 in deep.",
-    "specs": {"Size": "Queen (fits up to 60 x 80 x 14 in)", "Thickness": "4 mil", "Closure": "Heavy-duty zipper, 3 sides", "Handles": "6 reinforced", "Color": "Clear"},
-    "ship": ["en_std", "en_exp", "en_now"],
-    "units": 1,
-    "moq": 1,
-    "stock": 150,
-    "art": {"kind": "bag", "color": "#E9EEF0", "color2": "#5A6B73", "label": "QUEEN"},
-    "reviews": [
-      {"name": "Owen L.", "stars": 5, "title": "Survived two moves", "text": "Thick, zipper holds, handles didn't tear. Queen fits with room.", "verified": true},
-      {"name": "Carla F.", "stars": 4, "title": "Sturdy", "text": "Much heavier than the thin ones. Zipper is a bit stiff at first.", "verified": true},
-      {"name": "Anonymous", "stars": 5, "title": "Airtight", "text": "Zipped it shut, taped the pull. Nothing gets in or out. Exactly what I needed.", "verified": true}
-    ]
+  "reviews": [
+   {
+    "name": "Duane K.",
+    "stars": 4,
+    "title": "Great freezer, wish it had a lock",
+    "text": "Holds a whole deer. Runs quiet. Only complaint: wish it had a lock. The teenagers raid the ice cream.",
+    "verified": true
+   },
+   {
+    "name": "Beth A.",
+    "stars": 5,
+    "title": "Garage champion",
+    "text": "Kept everything frozen through a 105 degree summer. Big enough to sit in. I didn't. I checked.",
+    "verified": true
+   },
+   {
+    "name": "M. Ferreira",
+    "stars": 4,
+    "title": "No lock, FYI",
+    "text": "Good unit but there is no lock on the lid. If you need one, the PRO has it. I bought a strap.",
+    "verified": true
+   }
+  ]
+ },
+ "en_frostking_pro": {
+  "retailer": "everythingnow",
+  "name": "FrostKing PRO 15 Cu Ft Chest Freezer with Keyed Lock, Deep Freeze Garage Ready, LED Light, 2 Keys Included, White",
+  "category": "Appliances",
+  "price": 529.0,
+  "seller": "FROSTKING APPLIANCE",
+  "rating": 4.6,
+  "review_count": 874,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "chest freezer lock lockable keyed locking lid deep freezer 15 cu ft large garage basement secure white appliance",
+  "desc": "Everything you trust about the FrostKing 15, plus a keyed locking lid and interior LED light. Two keys included. What goes in stays in, until you decide otherwise.\n\nGarage ready, three baskets, defrost drain, and a power-on indicator so you always know it's running.",
+  "specs": {
+   "Capacity": "15 cu ft",
+   "Dimensions": "62 x 30 x 34 in",
+   "Temp range": "-10 F to 10 F",
+   "Garage ready": "Yes, 0 F to 110 F ambient",
+   "Baskets": "3, removable",
+   "Lock": "Keyed, 2 keys",
+   "Interior light": "LED",
+   "Color": "White"
   },
-  "en_snack_crate": {
-    "retailer": "everythingnow",
-    "name": "MUNCHMORALE Office Snack Crate, 60 Pieces, Variety Pack of Chips Cookies Candy Bars & Healthy-ish Snacks, Team Appreciation Gift Box",
-    "category": "Grocery & Gourmet",
-    "price": 39.99,
-    "seller": "MUNCHMORALE",
-    "rating": 4.7,
-    "review_count": 2240,
-    "sponsored": false,
-    "featured": true,
-    "keywords": "snacks snack box crate variety pack office team gift employee appreciation chips cookies candy gift box morale",
-    "desc": "Nothing says 'we appreciate you' like 60 individually wrapped reasons to stay at your desk. A curated mix of chips, cookies, candy bars, nut packs and three items that are technically healthy.\n\nArrives in a branded wooden-look crate that people will keep for no reason.",
-    "specs": {"Count": "60 pieces", "Mix": "Chips, cookies, candy, nuts, granola", "Serves": "6 to 12 people", "Packaging": "Gift crate", "Allergens": "Contains peanuts, tree nuts, wheat, milk, soy"},
-    "ship": ["en_std", "en_exp"],
-    "units": 1,
-    "moq": 1,
-    "stock": 80,
-    "art": {"kind": "crate", "color": "#C68A4E", "color2": "#E84A3B", "label": "SNACK"},
-    "reviews": [
-      {"name": "Office Manager Pat", "stars": 5, "title": "Instant morale", "text": "Put it in the break room at 10 AM. By noon it was gone and people were nice to each other.", "verified": true},
-      {"name": "Jared M.", "stars": 5, "title": "Team loved it", "text": "Six-person team, 60 snacks. The math works out to 'happy.'", "verified": true},
-      {"name": "Lindsey C.", "stars": 4, "title": "Good variety", "text": "Mostly crowd-pleasers. The kale chips were left alone for a week as a group decision.", "verified": true}
-    ]
+  "ship": [
+   "en_std",
+   "en_exp"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 7,
+  "art": {
+   "kind": "freezer",
+   "color": "#F4F6F8",
+   "color2": "#3C5A75",
+   "label": "PRO"
   },
-  "en_mugs": {
-    "retailer": "everythingnow",
-    "name": "World's Okayest Employee Coffee Mugs 6-Pack, 11 oz Ceramic Funny Office Gift Set for Coworkers Team Staff",
-    "category": "Home & Kitchen",
-    "price": 29.99,
-    "seller": "MUGLARIOUS",
-    "rating": 4.4,
-    "review_count": 905,
-    "sponsored": false,
-    "featured": false,
-    "keywords": "mug mugs coffee funny gift worlds okayest employee 6 pack office team coworker staff ceramic",
-    "desc": "Celebrate your team's consistently adequate performance! Six 11 oz ceramic mugs printed with WORLD'S OKAYEST EMPLOYEE in bold, confident type.\n\nDishwasher and microwave safe. Humor may be received differently by different employees.",
-    "specs": {"Count": "6 mugs", "Capacity": "11 oz", "Material": "Ceramic", "Print": "WORLD'S OKAYEST EMPLOYEE", "Dishwasher safe": "Yes"},
-    "ship": ["en_std", "en_exp"],
-    "units": 1,
-    "moq": 1,
-    "stock": 45,
-    "art": {"kind": "mug", "color": "#FFFFFF", "color2": "#151515", "label": "OKAY"},
-    "reviews": [
-      {"name": "Sheila B.", "stars": 5, "title": "Big laughs", "text": "Handed them out at standup. Most people laughed.", "verified": true},
-      {"name": "Raymond T.", "stars": 2, "title": "Read the room", "text": "Gave these out the week after performance reviews. Several people did not find it funny. One person put theirs in HR's office.", "verified": true},
-      {"name": "Kim D.", "stars": 4, "title": "Good quality mugs", "text": "Print didn't fade in the dishwasher. The joke might.", "verified": true}
-    ]
+  "reviews": [
+   {
+    "name": "Duane K.",
+    "stars": 5,
+    "title": "Upgraded. Has the lock.",
+    "text": "Returned the regular one and got this. Lock works, keys are solid. Ice cream is safe.",
+    "verified": true
+   },
+   {
+    "name": "Hunting Club Treasurer",
+    "stars": 5,
+    "title": "Lockable, big, quiet",
+    "text": "Shared freezer at the lodge. Lock stops arguments. 15 cubic feet holds more than you'd think.",
+    "verified": true
+   },
+   {
+    "name": "Sophie R.",
+    "stars": 4,
+    "title": "Keep track of the keys",
+    "text": "Lost one key in a week. Glad there were two.",
+    "verified": true
+   }
+  ]
+ },
+ "en_hasp": {
+  "retailer": "everythingnow",
+  "name": "IRONKEEP Heavy-Duty Padlock Hasp + Keyed Padlock Set, Hardened Steel Door Latch for Shed Gate Garage Basement, 3 Keys",
+  "category": "Tools & Home Improvement",
+  "price": 22.99,
+  "seller": "IRONKEEP HARDWARE",
+  "rating": 4.6,
+  "review_count": 3315,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "hasp padlock lock latch door lock basement shed gate garage keyed heavy duty steel outside exterior security",
+  "desc": "Hardened steel hasp and a 40 mm keyed padlock in one set. Mounts on the outside face of any door and frame. Screws are hidden once the hasp is closed.\n\nNote: this is a one-sided lock. It is locked and unlocked from the side the padlock is on. It cannot be opened from the other side of the door.",
+  "specs": {
+   "Material": "Hardened steel, zinc plated",
+   "Padlock": "40 mm, keyed, 3 keys",
+   "Lock side": "One side only (padlock side)",
+   "Mounting": "Surface mount, hidden screws",
+   "Includes": "Hasp, padlock, screws"
   },
-  "en_raincoat": {
-    "retailer": "everythingnow",
-    "name": "DRYSKY Women's Men's Yellow Raincoat, Classic Fisherman Rain Jacket with Hood, Waterproof Windbreaker Slicker",
-    "category": "Clothing",
-    "price": 36.99,
-    "seller": "DRYSKY",
-    "rating": 4.4,
-    "review_count": 1532,
-    "sponsored": false,
-    "featured": false,
-    "keywords": "raincoat yellow rain jacket slicker waterproof hood fisherman windbreaker coat",
-    "desc": "The classic yellow slicker, for people who want to be seen in weather. Fully taped seams, snap front, and a hood big enough for a thought.\n\nUnisex sizing. Not a privacy screen, though one reviewer tried.",
-    "specs": {"Color": "Yellow", "Material": "PU-coated polyester", "Waterproof": "Yes, taped seams", "Sizes": "XS to XXL"},
-    "ship": ["en_std", "en_exp"],
-    "units": 1,
-    "moq": 1,
-    "stock": 88,
-    "art": {"kind": "generic", "color": "#FFD21F", "color2": "#2B2B2B", "label": ""},
-    "reviews": [
-      {"name": "Marta O.", "stars": 5, "title": "Bright and dry", "text": "Cars see me from a mile away. I stay dry. Great.", "verified": true},
-      {"name": "Keith J.", "stars": 2, "title": "Did not block the neighbor", "text": "Hung it on the fence. It's a raincoat. He can see right around it.", "verified": true}
-    ]
+  "ship": [
+   "en_std",
+   "en_exp",
+   "en_now"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 85,
+  "art": {
+   "kind": "lock",
+   "color": "#9AA3AB",
+   "color2": "#3B3F43",
+   "label": ""
   },
-  "en_dino_costume": {
-    "retailer": "everythingnow",
-    "name": "REXCAPADE Inflatable T-Rex Costume for Adults, Funny Dinosaur Blow Up Halloween Party Cosplay Suit with Fan",
-    "category": "Clothing",
-    "price": 42.99,
-    "seller": "REXCAPADE",
-    "rating": 4.5,
-    "review_count": 2711,
-    "sponsored": false,
-    "featured": false,
-    "keywords": "dinosaur dino costume t-rex trex adult inflatable halloween party funny blow up suit",
-    "desc": "Become the apex predator of any party. Battery fan inflates the suit in seconds, giving you tiny arms and enormous presence.\n\nFor adults 5 ft to 6 ft 3 in. Not suitable for children. Not suitable for doors narrower than 32 in.",
-    "specs": {"Fits": "Adults 5'0 to 6'3", "Power": "4x AA battery fan", "Material": "Polyester", "Age range": "Adult"},
-    "ship": ["en_std", "en_exp"],
-    "units": 1,
-    "moq": 1,
-    "stock": 64,
-    "art": {"kind": "dino", "color": "#4FA34B", "color2": "#F2D06B", "label": ""},
-    "reviews": [
-      {"name": "Dylan F.", "stars": 5, "title": "Won the costume contest", "text": "Could not hold a drink or open a door. Won anyway.", "verified": true},
-      {"name": "Aunt Carol", "stars": 3, "title": "Not for kids", "text": "Bought it for my nephew's birthday. He is four. He was inside it like a pea in a balloon.", "verified": true}
-    ]
+  "reviews": [
+   {
+    "name": "Lyle B.",
+    "stars": 5,
+    "title": "Simple and strong",
+    "text": "Put it on the shed. Locks from the outside, nothing to grab from the inside. Raccoons defeated.",
+    "verified": true
+   },
+   {
+    "name": "Nadia O.",
+    "stars": 4,
+    "title": "Does one job",
+    "text": "Make sure you mount it on the side you'll be standing on. It only works from one side.",
+    "verified": true
+   },
+   {
+    "name": "Fred E.",
+    "stars": 5,
+    "title": "Installed in 10 minutes",
+    "text": "Basement door now locks from the hallway. Three keys, good weight.",
+    "verified": true
+   }
+  ]
+ },
+ "en_wander_alarm": {
+  "retailer": "everythingnow",
+  "name": "SAFEHAVEN Door Chime Alarm for Dementia Wandering, Gentle Wireless Door Sensor with Caregiver Pager, for Elderly Alzheimer's Patients",
+  "category": "Health & Household",
+  "price": 29.99,
+  "seller": "SAFEHAVEN CARE",
+  "rating": 4.7,
+  "review_count": 1120,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "door alarm chime wander dementia alzheimer caregiver sensor elderly night wandering safety door opens alert basement bedroom",
+  "desc": "Peace of mind for caregivers. SafeHaven attaches to any door and plays a gentle chime on the portable pager when the door opens, so you know when a loved one gets up at night without frightening them.\n\nDesigned with memory-care nurses. Many families find it safer than locks: no one is ever trapped behind a door in an emergency.",
+  "specs": {
+   "Type": "Wireless magnetic door sensor + pager",
+   "Alert": "Gentle chime (8 tones), adjustable volume",
+   "Range": "500 ft",
+   "Locking": "None (alert only)",
+   "Battery": "AAA sensor, rechargeable pager"
   },
-  "en_smoke_detector": {
-    "retailer": "everythingnow",
-    "name": "ALARMLY Smoke Detector, 10-Year Sealed Battery, Photoelectric Fire Alarm with Test Button, Ceiling Mount",
-    "category": "Tools & Home Improvement",
-    "price": 18.49,
-    "seller": "ALARMLY",
-    "rating": 4.6,
-    "review_count": 9203,
-    "sponsored": false,
-    "featured": false,
-    "keywords": "smoke detector alarm fire safety ceiling 10 year battery photoelectric home",
-    "desc": "A smoke detector that detects smoke. That's it. Photoelectric sensor, sealed 10-year battery, loud 85 dB alarm and a big test button.\n\nNo camera. No microphone. No app. No opinions about your productivity.",
-    "specs": {"Sensor": "Photoelectric smoke", "Camera": "None", "Microphone": "None", "Alarm": "85 dB", "Battery": "Sealed lithium, 10 years"},
-    "ship": ["en_std", "en_exp"],
-    "units": 1,
-    "moq": 1,
-    "stock": 230,
-    "art": {"kind": "device", "color": "#FAFAFA", "color2": "#D64545", "label": ""},
-    "reviews": [
-      {"name": "Ellen W.", "stars": 5, "title": "Goes off when there is smoke", "text": "Tested by burning toast, unintentionally. Works.", "verified": true},
-      {"name": "Russ P.", "stars": 4, "title": "Easy install", "text": "Twist on the ceiling, done. No chirping for ten years supposedly.", "verified": true}
-    ]
+  "ship": [
+   "en_std",
+   "en_exp",
+   "en_now"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 60,
+  "art": {
+   "kind": "sensor",
+   "color": "#FFFFFF",
+   "color2": "#7FB7BE",
+   "label": "CHIME"
   },
-  "en_door_stopper": {
-    "retailer": "everythingnow",
-    "name": "WEDGEHOLD Rubber Door Stopper Wedge 4-Pack, Heavy Duty Non-Slip Door Stop for Carpet Tile Wood Floors",
-    "category": "Tools & Home Improvement",
-    "price": 9.99,
-    "seller": "WEDGEHOLD",
-    "rating": 4.5,
-    "review_count": 15420,
-    "sponsored": false,
-    "featured": false,
-    "keywords": "door stopper doorstop wedge rubber hold open door stop non slip",
-    "desc": "Holds doors open. Wedge it under, step on it, walk away. Non-slip rubber grips carpet, tile and wood.\n\nPlease note: a door stop holds a door open. It is not a lock. We receive this question more than you'd think.",
-    "specs": {"Count": "4", "Material": "Natural rubber", "Height range": "Gaps up to 1.25 in", "Locking": "No"},
-    "ship": ["en_std", "en_exp"],
-    "units": 1,
-    "moq": 1,
-    "stock": 600,
-    "art": {"kind": "generic", "color": "#3A3A3A", "color2": "#E36B2C", "label": ""},
-    "reviews": [
-      {"name": "Joan K.", "stars": 5, "title": "Door stays open", "text": "It is a wedge and it is good at it.", "verified": true},
-      {"name": "Nate B.", "stars": 2, "title": "Does not lock", "text": "Tried to use it to keep a door shut from the hallway side. Door opened inward. Wedge slid across the room.", "verified": true}
-    ]
+  "reviews": [
+   {
+    "name": "Maureen C.",
+    "stars": 5,
+    "title": "My dad wanders at night",
+    "text": "Dad has Alzheimer's and gets up at 3 AM looking for his old office. The chime wakes me but doesn't scare him. I can walk him back to bed gently.",
+    "verified": true
+   },
+   {
+    "name": "Hospice volunteer",
+    "stars": 5,
+    "title": "Safer than locks",
+    "text": "We recommend this to families instead of locking doors. Locks are a fire risk and frightening for the person. This just lets you know.",
+    "verified": true
+   },
+   {
+    "name": "Paul D.",
+    "stars": 4,
+    "title": "Works well, not a lock",
+    "text": "Chime is soft and reliable. To be clear it doesn't stop the door opening, it tells you it opened.",
+    "verified": true
+   }
+  ]
+ },
+ "en_dryice": {
+  "retailer": "everythingnow",
+  "name": "COLDCORE Dry Ice Block 10 lb (4.5 kg), Food Grade Solid CO2 for Shipping Coolers Fog Effects, Perishable: Ships Express or NOW Only",
+  "category": "Industrial & Scientific",
+  "price": 24.99,
+  "seller": "COLDCORE ICE",
+  "rating": 4.1,
+  "review_count": 640,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "dry ice block co2 solid frozen cold shipping cooler fog 10 lb kg food grade",
+  "desc": "Food-grade dry ice, cut to a 10 lb (4.5 kg) block and packed in an insulated shipper. At -109 F it keeps coolers frozen and makes excellent fog.\n\nPerishable: ships Express or NOW only. Standard shipping is not available for this item. Dry ice sublimates continuously; order to arrive as close as possible to when you need it. Handle with insulated gloves. Do not store in sealed containers.",
+  "specs": {
+   "Weight per block": "10 lb (4.5 kg)",
+   "Grade": "Food grade",
+   "Temperature": "-109 F (-78.5 C)",
+   "Packaging": "Insulated shipper",
+   "Sublimation": "Approx. 5-10 lb per 24 hrs in shipper",
+   "Shipping": "Express or NOW only"
   },
-  "en_phone_case": {
-    "retailer": "everythingnow",
-    "name": "ARMORVEX Phone Case Shockproof Clear Bumper Cover, Military Grade Drop Protection, Slim Fit Universal 6.1 inch",
-    "category": "Cell Phones",
-    "price": 11.99,
-    "seller": "ARMORVEX",
-    "rating": 4.3,
-    "review_count": 7832,
-    "sponsored": false,
-    "featured": false,
-    "keywords": "phone case cover clear bumper shockproof protective slim cell phone accessory",
-    "desc": "Protects the phone you already have. Air-cushion corners, raised lip for the screen, crystal clear back.\n\nThis is a case. No phone included. Please stop ordering it as a phone.",
-    "specs": {"Fits": "Most 6.1 in phones", "Material": "TPU + polycarbonate", "Phone included": "No"},
-    "ship": ["en_std", "en_exp"],
-    "units": 1,
-    "moq": 1,
-    "stock": 900,
-    "art": {"kind": "phone", "color": "#DCE6EA", "color2": "#AAB8BE", "label": "CASE"},
-    "reviews": [
-      {"name": "Ty L.", "stars": 5, "title": "Dropped it off a ladder", "text": "Phone survived. Case survived. Ladder didn't, unrelated.", "verified": true},
-      {"name": "Margaret E.", "stars": 1, "title": "No phone inside", "text": "Ordered a phone. Got a case. The listing says case. I see that now.", "verified": true}
-    ]
+  "ship": [
+   "en_exp",
+   "en_now"
+  ],
+  "units": 4.5,
+  "moq": 1,
+  "stock": 50,
+  "art": {
+   "kind": "ice",
+   "color": "#DDEFF7",
+   "color2": "#8BB8CC",
+   "label": "CO2"
   },
-  "en_speaker": {
-    "retailer": "everythingnow",
-    "name": "BASSQUAKE Portable Bluetooth Speaker, 30W Loud Stereo Sound, Waterproof IPX7 Wireless Speaker with Deep Bass, 24H Playtime",
-    "category": "Electronics",
-    "price": 32.99,
-    "seller": "BASSQUAKE AUDIO",
-    "rating": 4.5,
-    "review_count": 6610,
-    "sponsored": false,
-    "featured": false,
-    "keywords": "bluetooth speaker portable wireless loud bass waterproof music audio party outdoor",
-    "desc": "30 watts of portable bass for beaches, backyards and grudges. IPX7 waterproof, 24-hour battery, pairs in two seconds.\n\nPlays your music. Does not record anything. Does not listen. We checked with our lawyer, who is also our cousin.",
-    "specs": {"Output": "30 W stereo", "Waterproof": "IPX7", "Battery": "24 hours", "Microphone": "None", "Connectivity": "Bluetooth 5.3"},
-    "ship": ["en_std", "en_exp"],
-    "units": 1,
-    "moq": 1,
-    "stock": 175,
-    "art": {"kind": "device", "color": "#222831", "color2": "#00ADB5", "label": ""},
-    "reviews": [
-      {"name": "Leo V.", "stars": 5, "title": "LOUD", "text": "Filled the backyard. Filled the neighbor's backyard. They came over. Party.", "verified": true},
-      {"name": "Sarah G.", "stars": 4, "title": "Great bass", "text": "Fell in the pool, still works. Bass is a bit much indoors.", "verified": true}
-    ]
+  "reviews": [
+   {
+    "name": "Lab Manager, Ridgeview",
+    "stars": 4,
+    "title": "Sublimates fast, time it right",
+    "text": "Quality is fine but it sublimates fast. Arrived a day early and we lost almost a quarter of it overnight. Order for same-day if you can.",
+    "verified": true
+   },
+   {
+    "name": "Hal W.",
+    "stars": 5,
+    "title": "Halloween fog",
+    "text": "Two blocks, one cauldron, best fog on the street.",
+    "verified": true
+   },
+   {
+    "name": "Jess P.",
+    "stars": 3,
+    "title": "Do the math",
+    "text": "Each block is 4.5 kg, not 10 kg. I needed 20 kg and ordered two. Learn from me.",
+    "verified": true
+   }
+  ]
+ },
+ "en_readers_cateye": {
+  "retailer": "everythingnow",
+  "name": "VISTELLA Cat-Eye Reading Glasses +2.00 for Women, Tortoiseshell Retro Readers with Spring Hinges, Blue Light Blocking",
+  "category": "Health & Personal Care",
+  "price": 19.99,
+  "seller": "VISTELLA EYEWEAR",
+  "rating": 4.5,
+  "review_count": 2893,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "reading glasses readers cat eye cateye tortoiseshell women +2.00 2.00 retro fashion glasses",
+  "desc": "Readers with a little attitude. Vistella's cat-eye frame in warm tortoiseshell sweeps up at the corners for a lifted, confident look. Spring hinges, soft case and cleaning cloth included.\n\nStrength +2.00. Medium width, fits most faces.",
+  "specs": {
+   "Strength": "+2.00",
+   "Frame shape": "Cat-eye",
+   "Color": "Tortoiseshell",
+   "Lens width": "52 mm",
+   "Hinges": "Spring",
+   "Includes": "Case, cloth"
   },
-  "en_gnome": {
-    "retailer": "everythingnow",
-    "name": "GNOMENCLATURE Garden Gnome Statue 14 inch, Funny Gnome Holding Sign 'GO AWAY', Outdoor Lawn Yard Decor Resin Figurine",
-    "category": "Garden & Outdoor",
-    "price": 21.99,
-    "seller": "GNOMENCLATURE",
-    "rating": 4.6,
-    "review_count": 3104,
-    "sponsored": false,
-    "featured": false,
-    "keywords": "garden gnome statue funny yard lawn decor outdoor figurine go away sign neighbor resin",
-    "desc": "Say what you mean, through a gnome. Hand-painted resin, weatherproof, 14 inches of passive aggression.\n\nPlace near fences, paths or anywhere you'd like to be left alone. Results vary by neighbor.",
-    "specs": {"Height": "14 in", "Material": "Weatherproof resin", "Sign text": "GO AWAY", "Finish": "Hand-painted"},
-    "ship": ["en_std", "en_exp"],
-    "units": 1,
-    "moq": 1,
-    "stock": 130,
-    "art": {"kind": "generic", "color": "#D9443B", "color2": "#3F7D3A", "label": "GO"},
-    "reviews": [
-      {"name": "Betty S.", "stars": 5, "title": "Says it for me", "text": "Put him by the gate. The pamphlet people still come but now they apologize.", "verified": true},
-      {"name": "Al R.", "stars": 3, "title": "Neighbor still looks", "text": "Neighbor now looks over the fence to read the gnome. Small but noticeable.", "verified": true}
-    ]
+  "ship": [
+   "en_std",
+   "en_exp"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 70,
+  "art": {
+   "kind": "glasses",
+   "color": "#7A4A23",
+   "color2": "#D9A066",
+   "label": "+2.00"
   },
-  "en_air_freshener": {
-    "retailer": "everythingnow",
-    "name": "FRESHAURA Plug-In Air Freshener Starter Kit, Linen Breeze Scent, 1 Warmer + 3 Refills, Long Lasting Room Fragrance",
-    "category": "Household Supplies",
-    "price": 11.49,
-    "seller": "FRESHAURA",
-    "rating": 4.4,
-    "review_count": 11206,
-    "sponsored": false,
-    "featured": false,
-    "keywords": "air freshener plug in plug-in scent fragrance room odor smell deodorizer linen refill",
-    "desc": "Fill any room with the soft scent of freshly folded linen. Adjustable intensity dial, each refill lasts up to 45 days.\n\nFreshAura adds fragrance to the air. For odors with a source, clean the source.",
-    "specs": {"Scent": "Linen Breeze", "Includes": "1 warmer, 3 refills", "Refill life": "Up to 45 days", "Function": "Fragrance (masks odors)"},
-    "ship": ["en_std", "en_exp"],
-    "units": 1,
-    "moq": 1,
-    "stock": 520,
-    "art": {"kind": "device", "color": "#E8F1F8", "color2": "#7DA9C9", "label": ""},
-    "reviews": [
-      {"name": "Donna F.", "stars": 5, "title": "Smells lovely", "text": "Hallway smells like a hotel now. Very nice.", "verified": true},
-      {"name": "Mike T.", "stars": 2, "title": "Covers, doesn't fix", "text": "Used it for a smell in the basement. Now the basement smells like linen and the smell. The smell won.", "verified": true}
-    ]
+  "reviews": [
+   {
+    "name": "Gloria M.",
+    "stars": 5,
+    "title": "I look like a movie star",
+    "text": "Exactly +2.00, same as my prescription readers. My granddaughter says I look 'iconic.' I will take it.",
+    "verified": true
+   },
+   {
+    "name": "Fran J.",
+    "stars": 5,
+    "title": "Finally not frumpy",
+    "text": "Every other pair made me look like a librarian or an owl. These are flattering and sturdy.",
+    "verified": true
+   },
+   {
+    "name": "Ana B.",
+    "stars": 4,
+    "title": "Lovely, runs slightly narrow",
+    "text": "Good strength, good quality. A bit snug on a wide face.",
+    "verified": true
+   }
+  ]
+ },
+ "en_readers_cateye3": {
+  "retailer": "everythingnow",
+  "name": "VISTELLA Cat-Eye Reading Glasses +3.00 for Women, Tortoiseshell Retro Readers with Spring Hinges, Blue Light Blocking",
+  "category": "Health & Personal Care",
+  "price": 19.99,
+  "seller": "VISTELLA EYEWEAR",
+  "rating": 4.4,
+  "review_count": 1047,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "reading glasses readers cat eye cateye tortoiseshell women +3.00 3.00 retro fashion glasses",
+  "desc": "Readers with a little attitude. Vistella's cat-eye frame in warm tortoiseshell sweeps up at the corners for a lifted, confident look. Spring hinges, soft case and cleaning cloth included.\n\nStrength +3.00. Medium width, fits most faces.",
+  "specs": {
+   "Strength": "+3.00",
+   "Frame shape": "Cat-eye",
+   "Color": "Tortoiseshell",
+   "Lens width": "52 mm",
+   "Hinges": "Spring",
+   "Includes": "Case, cloth"
   },
-  "en_mini_fridge": {
-    "retailer": "everythingnow",
-    "name": "CHILLCUBE Mini Fridge 3.2 Cu Ft with Small Freezer Compartment, Compact Refrigerator for Dorm Office Bedroom, Black",
-    "category": "Appliances",
-    "price": 139.99,
-    "seller": "CHILLCUBE",
-    "rating": 4.3,
-    "review_count": 4410,
-    "sponsored": false,
-    "featured": false,
-    "keywords": "mini fridge compact refrigerator small freezer dorm office bedroom drinks cold",
-    "desc": "Cold drinks within arm's reach. 3.2 cubic feet of fridge with a small freezer shelf that keeps ice cream technically frozen.\n\nPerfect for dorms, offices and people who have decided not to walk to the kitchen anymore.",
-    "specs": {"Capacity": "3.2 cu ft", "Freezer": "Small compartment, approx. 0.3 cu ft", "Lock": "No", "Color": "Black"},
-    "ship": ["en_std", "en_exp"],
-    "units": 1,
-    "moq": 1,
-    "stock": 48,
-    "art": {"kind": "freezer", "color": "#1F1F1F", "color2": "#6B7280", "label": "MINI"},
-    "reviews": [
-      {"name": "Taylor Q.", "stars": 5, "title": "Office essential", "text": "My lunch is safe from the shared fridge now.", "verified": true},
-      {"name": "Hugo N.", "stars": 2, "title": "Freezer is a suggestion", "text": "The freezer part is the size of a paperback. Ice cream becomes soup by Wednesday.", "verified": true}
-    ]
+  "ship": [
+   "en_std",
+   "en_exp"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 55,
+  "art": {
+   "kind": "glasses",
+   "color": "#7A4A23",
+   "color2": "#D9A066",
+   "label": "+3.00"
   },
-  "en_mystery_box": {
-    "retailer": "everythingnow",
-    "name": "MYSTERYMAXX Mystery Box, Guaranteed Value Up to $500!!, Electronics Toys Home Goods Surprise Unboxing Random Lucky Box, What Will You Get?",
-    "category": "Everything",
-    "price": 49.99,
-    "seller": "MYSTERYMAXX LLC",
-    "rating": 3.1,
-    "review_count": 27419,
-    "sponsored": true,
-    "ad_anywhere": true,
-    "featured": false,
-    "keywords": "mystery box surprise random lucky unboxing gift anything everything electronics toys value deal",
-    "desc": "Why search for what you want when you could receive what you get? Every MysteryMaxx box contains items with a combined value of UP TO $500.\n\nContents are selected by our proprietary algorithm based on availability, warehouse space, and a sense of fun. Cannot be returned. Contents cannot be discussed.",
-    "specs": {"Contents": "Undisclosed", "Value": "Up to $500 (minimum not stated)", "Returns": "Not accepted", "Weight": "Varies, 0.2 to 40 lb"},
-    "ship": ["en_std", "en_exp"],
-    "units": 1,
-    "moq": 1,
-    "stock": 9999,
-    "art": {"kind": "box", "color": "#7B2FF7", "color2": "#FFD400", "label": "???"},
-    "reviews": [
-      {"name": "Curtis P.", "stars": 1, "title": "Got a single shoe", "text": "Left shoe. Size 13. Value printed on the tag: $500.", "verified": true},
-      {"name": "Amberlynn K.", "stars": 5, "title": "AMAZING VALUE!!", "text": "I received this product free in exchange for my honest review. So much fun!! Got a phone charger and a lot of packing peanuts!!", "verified": false},
-      {"name": "Yusuf A.", "stars": 2, "title": "It's a box", "text": "Inside was a smaller mystery box. Inside that was a coupon for a mystery box.", "verified": true}
-    ]
-  }
+  "reviews": [
+   {
+    "name": "Irene K.",
+    "stars": 5,
+    "title": "Strong and stylish",
+    "text": "+3.00 is what I need for the crossword. Gorgeous frames.",
+    "verified": true
+   },
+   {
+    "name": "Dot S.",
+    "stars": 2,
+    "title": "Check the strength!",
+    "text": "I meant to order the +2.00. These are +3.00. Same photo, same name. Everything is huge and swimming.",
+    "verified": true
+   }
+  ]
+ },
+ "en_readers_owl": {
+  "retailer": "everythingnow",
+  "name": "Big Round Readers +2.00 — Owl Collection by HOOTVUE, Oversized Round Reading Glasses Large Lens Wide View Women Men",
+  "category": "Health & Personal Care",
+  "price": 14.99,
+  "seller": "HOOTVUE",
+  "rating": 4.6,
+  "review_count": 618,
+  "sponsored": true,
+  "featured": false,
+  "keywords": "reading glasses readers round big oversized large +2.00 2.00 owl women men wide lens",
+  "desc": "See MORE with the Owl Collection! Our extra-large round lenses give you the widest reading view on the market. Wise, bold, unmistakable.\n\nEach pair ships in our signature Owl Collection case with a feather-print cloth. Strength +2.00.",
+  "specs": {
+   "Strength": "+2.00",
+   "Frame shape": "Oversized round",
+   "Lens width": "62 mm (extra large)",
+   "Color": "Brown",
+   "Includes": "Owl Collection case, feather-print cloth"
+  },
+  "ship": [
+   "en_std",
+   "en_exp"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 140,
+  "art": {
+   "kind": "glasses",
+   "color": "#6B4E2E",
+   "color2": "#E8D7B5",
+   "label": "OWL"
+  },
+  "reviews": [
+   {
+    "name": "Barb T.",
+    "stars": 3,
+    "title": "Very round. VERY round.",
+    "text": "Strength is right. But the frames are enormous. My husband hooted at me. He's not funny, but he's not wrong.",
+    "verified": true
+   },
+   {
+    "name": "Lou H.",
+    "stars": 5,
+    "title": "Wide view!",
+    "text": "I received this product free in exchange for my honest review. Great wide view! Feel wise!",
+    "verified": false
+   },
+   {
+    "name": "Delphine A.",
+    "stars": 2,
+    "title": "The case says OWL on it",
+    "text": "In large letters. I look like an owl and now I have paperwork to prove it.",
+    "verified": true
+   }
+  ]
+ },
+ "en_flip_phone": {
+  "retailer": "everythingnow",
+  "name": "TALKBRIK Prepaid Flip Phone, SIM Card Included, No Contract, 4G Basic Cell Phone Big Buttons, Works Out of the Box",
+  "category": "Cell Phones",
+  "price": 29.0,
+  "seller": "TALKBRIK MOBILE",
+  "rating": 4.3,
+  "review_count": 4521,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "phone flip phone prepaid cell phone cheap basic burner sim included no contract 4g unlocked calls texts",
+  "desc": "Calls. Texts. A battery that lasts a week. The TalkBrik flip phone comes with a prepaid SIM already installed and $10 of starter credit. Works out of the box: charge it, open it, call someone.\n\nNo contract, no credit check, no account required.",
+  "specs": {
+   "Network": "4G LTE",
+   "SIM": "Prepaid SIM included, pre-installed",
+   "Starter credit": "$10",
+   "Contract": "None",
+   "Battery": "Up to 7 days standby",
+   "Activation": "Works out of the box"
+  },
+  "ship": [
+   "en_std",
+   "en_exp",
+   "en_now"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 95,
+  "art": {
+   "kind": "phone",
+   "color": "#2B2B2B",
+   "color2": "#9CA3AF",
+   "label": ""
+  },
+  "reviews": [
+   {
+    "name": "Walt G.",
+    "stars": 5,
+    "title": "Works out of the box",
+    "text": "Took it out of the box, it had signal, I called my daughter. That's the whole review.",
+    "verified": true
+   },
+   {
+    "name": "Renee F.",
+    "stars": 4,
+    "title": "Good backup phone",
+    "text": "SIM was already in. Starter credit lasted a month of light use.",
+    "verified": true
+   },
+   {
+    "name": "Tyler N.",
+    "stars": 3,
+    "title": "It's a flip phone",
+    "text": "No apps. No camera worth mentioning. Snapping it shut is satisfying though.",
+    "verified": true
+   }
+  ]
+ },
+ "en_smartphone": {
+  "retailer": "everythingnow",
+  "name": "NOVAFON Lite Prepaid Smartphone, SIM Card Included, No Contract, 6.1 inch Touchscreen 4G Android Phone, Dual Camera",
+  "category": "Cell Phones",
+  "price": 79.0,
+  "seller": "NOVAFON",
+  "rating": 4.1,
+  "review_count": 1987,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "phone smartphone prepaid cell phone cheap basic sim included no contract 4g android touchscreen camera email",
+  "desc": "A real smartphone without a real commitment. The NovaFon Lite ships with a prepaid SIM included, email, maps and messaging ready to go. Set up in under five minutes.\n\nNo contract, no credit check.",
+  "specs": {
+   "Screen": "6.1 in",
+   "Network": "4G LTE",
+   "SIM": "Prepaid SIM included",
+   "Starter credit": "$10",
+   "Storage": "32 GB",
+   "Contract": "None"
+  },
+  "ship": [
+   "en_std",
+   "en_exp",
+   "en_now"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 60,
+  "art": {
+   "kind": "phone",
+   "color": "#1C6FD1",
+   "color2": "#0E1A2B",
+   "label": ""
+  },
+  "reviews": [
+   {
+    "name": "Mel C.",
+    "stars": 4,
+    "title": "Fine for the price",
+    "text": "SIM included, worked first try. A bit slow but it does email and maps.",
+    "verified": true
+   },
+   {
+    "name": "Victor A.",
+    "stars": 4,
+    "title": "Good starter phone",
+    "text": "Bought for my son. Setup took five minutes. Camera is fine in daylight.",
+    "verified": true
+   },
+   {
+    "name": "Gina R.",
+    "stars": 3,
+    "title": "Battery is so-so",
+    "text": "Needs a charge every night. Otherwise works.",
+    "verified": true
+   }
+  ]
+ },
+ "en_bus_saver": {
+  "retailer": "everythingnow",
+  "name": "Greyline Coach e-Voucher: Night Saver Fare, Departures After 9 PM, Any Destination, One Way, Delivered by Email Instantly",
+  "category": "Travel & Tickets",
+  "price": 34.0,
+  "seller": "GREYLINE COACHES (Authorized Reseller)",
+  "rating": 4.0,
+  "review_count": 733,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "bus ticket coach ticket greyline night saver one way travel voucher e-ticket evening late night any destination",
+  "desc": "Go anywhere on the Greyline network for one flat fare, as long as you leave after dark. Night Saver vouchers are valid on any Greyline departure after 9:00 PM, to any destination, one way.\n\nDelivered by email instantly as a scannable e-voucher. Show it on a phone or printed at boarding. No name required on the ticket.",
+  "specs": {
+   "Operator": "Greyline Coaches",
+   "Fare type": "Night Saver",
+   "Valid departures": "After 9:00 PM only",
+   "Destination": "Any Greyline destination",
+   "Trip": "One way",
+   "Delivery": "E-voucher by email, instant",
+   "Validity": "30 days from purchase"
+  },
+  "ship": [
+   "en_digital"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 999,
+  "art": {
+   "kind": "ticket",
+   "color": "#2C3E73",
+   "color2": "#F2C230",
+   "label": "NIGHT"
+  },
+  "reviews": [
+   {
+    "name": "Sam T.",
+    "stars": 5,
+    "title": "Arrived in my inbox in a minute",
+    "text": "Bought it at 8 PM, took the 9:15. Driver scanned it off my phone. Cheapest way out of town.",
+    "verified": true
+   },
+   {
+    "name": "Ola M.",
+    "stars": 3,
+    "title": "After 9 means after 9",
+    "text": "Tried to use it on the 8:45. Not valid. Fair, it says so.",
+    "verified": true
+   },
+   {
+    "name": "J.",
+    "stars": 5,
+    "title": "No questions",
+    "text": "Didn't have to give a name. Just left.",
+    "verified": true
+   }
+  ]
+ },
+ "en_bus_anytime": {
+  "retailer": "everythingnow",
+  "name": "Greyline Coach e-Voucher: Anytime Fare, Any Departure, Any Destination, One Way, Delivered by Email Instantly",
+  "category": "Travel & Tickets",
+  "price": 49.0,
+  "seller": "GREYLINE COACHES (Authorized Reseller)",
+  "rating": 4.2,
+  "review_count": 1290,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "bus ticket coach ticket greyline anytime flexible one way travel voucher e-ticket any time any destination",
+  "desc": "Maximum flexibility on the Greyline network. Anytime vouchers are valid on any departure, day or night, to any destination, one way.\n\nDelivered by email instantly as a scannable e-voucher. Show it on a phone or printed at boarding.",
+  "specs": {
+   "Operator": "Greyline Coaches",
+   "Fare type": "Anytime",
+   "Valid departures": "Any time",
+   "Destination": "Any Greyline destination",
+   "Trip": "One way",
+   "Delivery": "E-voucher by email, instant",
+   "Validity": "30 days from purchase"
+  },
+  "ship": [
+   "en_digital"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 999,
+  "art": {
+   "kind": "ticket",
+   "color": "#2C3E73",
+   "color2": "#FFFFFF",
+   "label": "ANY"
+  },
+  "reviews": [
+   {
+    "name": "Diane W.",
+    "stars": 5,
+    "title": "Flexible",
+    "text": "Plans changed twice, voucher still worked. Came by email right away.",
+    "verified": true
+   },
+   {
+    "name": "Rob K.",
+    "stars": 4,
+    "title": "Pricier than Night Saver",
+    "text": "If you're leaving after 9 PM, get the Night Saver instead. Otherwise this is great.",
+    "verified": true
+   }
+  ]
+ },
+ "en_poly6": {
+  "retailer": "everythingnow",
+  "name": "CLEARWALL Clear Polyethylene Sheeting 6 Mil, 10 x 25 ft, Heavy Duty Plastic Sheeting Vapor Barrier Poly Film for Painting Construction",
+  "category": "Tools & Home Improvement",
+  "price": 34.99,
+  "seller": "CLEARWALL SUPPLY",
+  "rating": 4.6,
+  "review_count": 2740,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "plastic sheeting poly polyethylene 6 mil clear heavy duty vapor barrier drop cloth tarp film construction painting floor cover",
+  "desc": "Contractor-grade 6 mil polyethylene sheeting for vapor barriers, dust containment, floor protection and anything else that needs to stay on its own side of a sheet.\n\nPuncture resistant, waterproof, wipes clean. Folded on a roll for easy handling.",
+  "specs": {
+   "Thickness": "6 mil",
+   "Dimensions": "10 ft x 25 ft",
+   "Color": "Clear",
+   "Material": "Virgin polyethylene",
+   "Use": "Vapor barrier, containment, floor & furniture cover",
+   "Waterproof": "Yes"
+  },
+  "ship": [
+   "en_std",
+   "en_exp",
+   "en_now"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 110,
+  "art": {
+   "kind": "sheet",
+   "color": "#E6F1F5",
+   "color2": "#9FB6BF",
+   "label": "6 MIL"
+  },
+  "reviews": [
+   {
+    "name": "Remodel Rick",
+    "stars": 5,
+    "title": "Real 6 mil",
+    "text": "Measured it with calipers. Actual 6 mil. Didn't tear on the job site once.",
+    "verified": true
+   },
+   {
+    "name": "Holly V.",
+    "stars": 5,
+    "title": "Kept the dust in one room",
+    "text": "Taped it over a doorway during demolition. Nothing got through.",
+    "verified": true
+   },
+   {
+    "name": "Anonymous",
+    "stars": 5,
+    "title": "Easy cleanup",
+    "text": "Laid it down, did the work, rolled it up. Floor underneath spotless. Would buy again.",
+    "verified": true
+   }
+  ]
+ },
+ "en_poly2": {
+  "retailer": "everythingnow",
+  "name": "PAINTPRO Plastic Drop Cloth 2 Mil, 9 x 12 ft, Clear Painters Plastic Sheeting Furniture Cover Poly Tarp, Disposable",
+  "category": "Tools & Home Improvement",
+  "price": 6.99,
+  "seller": "PAINTPRO",
+  "rating": 4.2,
+  "review_count": 6612,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "plastic sheeting poly drop cloth 2 mil clear painters plastic tarp furniture cover disposable cheap thin",
+  "desc": "Lightweight, disposable drop cloth for painting day. Throw it over furniture, catch the drips, throw it away.\n\nThin and economical. Not intended for construction or heavy-duty use.",
+  "specs": {
+   "Thickness": "2 mil",
+   "Dimensions": "9 ft x 12 ft",
+   "Color": "Clear",
+   "Material": "Polyethylene",
+   "Use": "Light-duty painting, dust cover",
+   "Reusable": "Not recommended"
+  },
+  "ship": [
+   "en_std",
+   "en_exp",
+   "en_now"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 400,
+  "art": {
+   "kind": "sheet",
+   "color": "#F2F6F7",
+   "color2": "#C4CED2",
+   "label": "2 MIL"
+  },
+  "reviews": [
+   {
+    "name": "Nina P.",
+    "stars": 4,
+    "title": "Fine for painting",
+    "text": "Does the job for one weekend of painting. Tears if you look at it wrong.",
+    "verified": true
+   },
+   {
+    "name": "Greg S.",
+    "stars": 2,
+    "title": "Thin",
+    "text": "Snagged on a chair leg and ripped end to end. 2 mil means 2 mil.",
+    "verified": true
+   }
+  ]
+ },
+ "en_mattress_bag": {
+  "retailer": "everythingnow",
+  "name": "STOWMAX Heavy-Duty Mattress Storage Bag, Queen, 4 Mil Thick Plastic with Zipper Closure & Handles, Moving and Storage Cover",
+  "category": "Home & Kitchen",
+  "price": 19.99,
+  "seller": "STOWMAX",
+  "rating": 4.5,
+  "review_count": 3980,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "mattress bag storage bag queen heavy duty 4 mil plastic zipper moving cover protector sealed",
+  "desc": "Protect your mattress in storage or on the move. STOWMAX is cut from 4 mil plastic, fully zippered on three sides, with reinforced handles.\n\nSeals out dust, moisture and pests. Fits queen mattresses up to 14 in deep.",
+  "specs": {
+   "Size": "Queen (fits up to 60 x 80 x 14 in)",
+   "Thickness": "4 mil",
+   "Closure": "Heavy-duty zipper, 3 sides",
+   "Handles": "6 reinforced",
+   "Color": "Clear"
+  },
+  "ship": [
+   "en_std",
+   "en_exp",
+   "en_now"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 150,
+  "art": {
+   "kind": "bag",
+   "color": "#E9EEF0",
+   "color2": "#5A6B73",
+   "label": "QUEEN"
+  },
+  "reviews": [
+   {
+    "name": "Owen L.",
+    "stars": 5,
+    "title": "Survived two moves",
+    "text": "Thick, zipper holds, handles didn't tear. Queen fits with room.",
+    "verified": true
+   },
+   {
+    "name": "Carla F.",
+    "stars": 4,
+    "title": "Sturdy",
+    "text": "Much heavier than the thin ones. Zipper is a bit stiff at first.",
+    "verified": true
+   },
+   {
+    "name": "Anonymous",
+    "stars": 5,
+    "title": "Airtight",
+    "text": "Zipped it shut, taped the pull. Nothing gets in or out. Exactly what I needed.",
+    "verified": true
+   }
+  ]
+ },
+ "en_snack_crate": {
+  "retailer": "everythingnow",
+  "name": "MUNCHMORALE Office Snack Crate, 60 Pieces, Variety Pack of Chips Cookies Candy Bars & Healthy-ish Snacks, Team Appreciation Gift Box",
+  "category": "Grocery & Gourmet",
+  "price": 39.99,
+  "seller": "MUNCHMORALE",
+  "rating": 4.7,
+  "review_count": 2240,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "snacks snack box crate variety pack office team gift employee appreciation chips cookies candy gift box morale",
+  "desc": "Nothing says 'we appreciate you' like 60 individually wrapped reasons to stay at your desk. A curated mix of chips, cookies, candy bars, nut packs and three items that are technically healthy.\n\nArrives in a branded wooden-look crate that people will keep for no reason.",
+  "specs": {
+   "Count": "60 pieces",
+   "Mix": "Chips, cookies, candy, nuts, granola",
+   "Serves": "6 to 12 people",
+   "Packaging": "Gift crate",
+   "Allergens": "Contains peanuts, tree nuts, wheat, milk, soy"
+  },
+  "ship": [
+   "en_std",
+   "en_exp"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 80,
+  "art": {
+   "kind": "crate",
+   "color": "#C68A4E",
+   "color2": "#E84A3B",
+   "label": "SNACK"
+  },
+  "reviews": [
+   {
+    "name": "Office Manager Pat",
+    "stars": 5,
+    "title": "Instant morale",
+    "text": "Put it in the break room at 10 AM. By noon it was gone and people were nice to each other.",
+    "verified": true
+   },
+   {
+    "name": "Jared M.",
+    "stars": 5,
+    "title": "Team loved it",
+    "text": "Six-person team, 60 snacks. The math works out to 'happy.'",
+    "verified": true
+   },
+   {
+    "name": "Lindsey C.",
+    "stars": 4,
+    "title": "Good variety",
+    "text": "Mostly crowd-pleasers. The kale chips were left alone for a week as a group decision.",
+    "verified": true
+   }
+  ]
+ },
+ "en_mugs": {
+  "retailer": "everythingnow",
+  "name": "World's Okayest Employee Coffee Mugs 6-Pack, 11 oz Ceramic Funny Office Gift Set for Coworkers Team Staff",
+  "category": "Home & Kitchen",
+  "price": 29.99,
+  "seller": "MUGLARIOUS",
+  "rating": 4.4,
+  "review_count": 905,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "mug mugs coffee funny gift worlds okayest employee 6 pack office team coworker staff ceramic",
+  "desc": "Celebrate your team's consistently adequate performance! Six 11 oz ceramic mugs printed with WORLD'S OKAYEST EMPLOYEE in bold, confident type.\n\nDishwasher and microwave safe. Humor may be received differently by different employees.",
+  "specs": {
+   "Count": "6 mugs",
+   "Capacity": "11 oz",
+   "Material": "Ceramic",
+   "Print": "WORLD'S OKAYEST EMPLOYEE",
+   "Dishwasher safe": "Yes"
+  },
+  "ship": [
+   "en_std",
+   "en_exp"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 45,
+  "art": {
+   "kind": "mug",
+   "color": "#FFFFFF",
+   "color2": "#151515",
+   "label": "OKAY"
+  },
+  "reviews": [
+   {
+    "name": "Sheila B.",
+    "stars": 5,
+    "title": "Big laughs",
+    "text": "Handed them out at standup. Most people laughed.",
+    "verified": true
+   },
+   {
+    "name": "Raymond T.",
+    "stars": 2,
+    "title": "Read the room",
+    "text": "Gave these out the week after performance reviews. Several people did not find it funny. One person put theirs in HR's office.",
+    "verified": true
+   },
+   {
+    "name": "Kim D.",
+    "stars": 4,
+    "title": "Good quality mugs",
+    "text": "Print didn't fade in the dishwasher. The joke might.",
+    "verified": true
+   }
+  ]
+ },
+ "en_raincoat": {
+  "retailer": "everythingnow",
+  "name": "DRYSKY Women's Men's Yellow Raincoat, Classic Fisherman Rain Jacket with Hood, Waterproof Windbreaker Slicker",
+  "category": "Clothing",
+  "price": 36.99,
+  "seller": "DRYSKY",
+  "rating": 4.4,
+  "review_count": 1532,
+  "sponsored": false,
+  "featured": true,
+  "keywords": "raincoat yellow rain jacket slicker waterproof hood fisherman windbreaker coat",
+  "desc": "The classic yellow slicker, for people who want to be seen in weather. Fully taped seams, snap front, and a hood big enough for a thought.\n\nUnisex sizing. Not a privacy screen, though one reviewer tried.",
+  "specs": {
+   "Color": "Yellow",
+   "Material": "PU-coated polyester",
+   "Waterproof": "Yes, taped seams",
+   "Sizes": "XS to XXL"
+  },
+  "ship": [
+   "en_std",
+   "en_exp"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 88,
+  "art": {
+   "kind": "generic",
+   "color": "#FFD21F",
+   "color2": "#2B2B2B",
+   "label": ""
+  },
+  "reviews": [
+   {
+    "name": "Marta O.",
+    "stars": 5,
+    "title": "Bright and dry",
+    "text": "Cars see me from a mile away. I stay dry. Great.",
+    "verified": true
+   },
+   {
+    "name": "Keith J.",
+    "stars": 2,
+    "title": "Did not block the neighbor",
+    "text": "Hung it on the fence. It's a raincoat. He can see right around it.",
+    "verified": true
+   }
+  ]
+ },
+ "en_dino_costume": {
+  "retailer": "everythingnow",
+  "name": "REXCAPADE Inflatable T-Rex Costume for Adults, Funny Dinosaur Blow Up Halloween Party Cosplay Suit with Fan",
+  "category": "Clothing",
+  "price": 42.99,
+  "seller": "REXCAPADE",
+  "rating": 4.5,
+  "review_count": 2711,
+  "sponsored": false,
+  "featured": true,
+  "keywords": "dinosaur dino costume t-rex trex adult inflatable halloween party funny blow up suit",
+  "desc": "Become the apex predator of any party. Battery fan inflates the suit in seconds, giving you tiny arms and enormous presence.\n\nFor adults 5 ft to 6 ft 3 in. Not suitable for children. Not suitable for doors narrower than 32 in.",
+  "specs": {
+   "Fits": "Adults 5'0 to 6'3",
+   "Power": "4x AA battery fan",
+   "Material": "Polyester",
+   "Age range": "Adult"
+  },
+  "ship": [
+   "en_std",
+   "en_exp"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 64,
+  "art": {
+   "kind": "dino",
+   "color": "#4FA34B",
+   "color2": "#F2D06B",
+   "label": ""
+  },
+  "reviews": [
+   {
+    "name": "Dylan F.",
+    "stars": 5,
+    "title": "Won the costume contest",
+    "text": "Could not hold a drink or open a door. Won anyway.",
+    "verified": true
+   },
+   {
+    "name": "Aunt Carol",
+    "stars": 3,
+    "title": "Not for kids",
+    "text": "Bought it for my nephew's birthday. He is four. He was inside it like a pea in a balloon.",
+    "verified": true
+   }
+  ]
+ },
+ "en_smoke_detector": {
+  "retailer": "everythingnow",
+  "name": "ALARMLY Smoke Detector, 10-Year Sealed Battery, Photoelectric Fire Alarm with Test Button, Ceiling Mount",
+  "category": "Tools & Home Improvement",
+  "price": 18.49,
+  "seller": "ALARMLY",
+  "rating": 4.6,
+  "review_count": 9203,
+  "sponsored": false,
+  "featured": true,
+  "keywords": "smoke detector alarm fire safety ceiling 10 year battery photoelectric home",
+  "desc": "A smoke detector that detects smoke. That's it. Photoelectric sensor, sealed 10-year battery, loud 85 dB alarm and a big test button.\n\nNo camera. No microphone. No app. No opinions about your productivity.",
+  "specs": {
+   "Sensor": "Photoelectric smoke",
+   "Camera": "None",
+   "Microphone": "None",
+   "Alarm": "85 dB",
+   "Battery": "Sealed lithium, 10 years"
+  },
+  "ship": [
+   "en_std",
+   "en_exp"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 230,
+  "art": {
+   "kind": "device",
+   "color": "#FAFAFA",
+   "color2": "#D64545",
+   "label": ""
+  },
+  "reviews": [
+   {
+    "name": "Ellen W.",
+    "stars": 5,
+    "title": "Goes off when there is smoke",
+    "text": "Tested by burning toast, unintentionally. Works.",
+    "verified": true
+   },
+   {
+    "name": "Russ P.",
+    "stars": 4,
+    "title": "Easy install",
+    "text": "Twist on the ceiling, done. No chirping for ten years supposedly.",
+    "verified": true
+   }
+  ]
+ },
+ "en_door_stopper": {
+  "retailer": "everythingnow",
+  "name": "WEDGEHOLD Rubber Door Stopper Wedge 4-Pack, Heavy Duty Non-Slip Door Stop for Carpet Tile Wood Floors",
+  "category": "Tools & Home Improvement",
+  "price": 9.99,
+  "seller": "WEDGEHOLD",
+  "rating": 4.5,
+  "review_count": 15420,
+  "sponsored": false,
+  "featured": true,
+  "keywords": "door stopper doorstop wedge rubber hold open door stop non slip",
+  "desc": "Holds doors open. Wedge it under, step on it, walk away. Non-slip rubber grips carpet, tile and wood.\n\nPlease note: a door stop holds a door open. It is not a lock. We receive this question more than you'd think.",
+  "specs": {
+   "Count": "4",
+   "Material": "Natural rubber",
+   "Height range": "Gaps up to 1.25 in",
+   "Locking": "No"
+  },
+  "ship": [
+   "en_std",
+   "en_exp"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 600,
+  "art": {
+   "kind": "generic",
+   "color": "#3A3A3A",
+   "color2": "#E36B2C",
+   "label": ""
+  },
+  "reviews": [
+   {
+    "name": "Joan K.",
+    "stars": 5,
+    "title": "Door stays open",
+    "text": "It is a wedge and it is good at it.",
+    "verified": true
+   },
+   {
+    "name": "Nate B.",
+    "stars": 2,
+    "title": "Does not lock",
+    "text": "Tried to use it to keep a door shut from the hallway side. Door opened inward. Wedge slid across the room.",
+    "verified": true
+   }
+  ]
+ },
+ "en_phone_case": {
+  "retailer": "everythingnow",
+  "name": "ARMORVEX Phone Case Shockproof Clear Bumper Cover, Military Grade Drop Protection, Slim Fit Universal 6.1 inch",
+  "category": "Cell Phones",
+  "price": 11.99,
+  "seller": "ARMORVEX",
+  "rating": 4.3,
+  "review_count": 7832,
+  "sponsored": false,
+  "featured": true,
+  "keywords": "phone case cover clear bumper shockproof protective slim cell phone accessory",
+  "desc": "Protects the phone you already have. Air-cushion corners, raised lip for the screen, crystal clear back.\n\nThis is a case. No phone included. Please stop ordering it as a phone.",
+  "specs": {
+   "Fits": "Most 6.1 in phones",
+   "Material": "TPU + polycarbonate",
+   "Phone included": "No"
+  },
+  "ship": [
+   "en_std",
+   "en_exp"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 900,
+  "art": {
+   "kind": "phone",
+   "color": "#DCE6EA",
+   "color2": "#AAB8BE",
+   "label": "CASE"
+  },
+  "reviews": [
+   {
+    "name": "Ty L.",
+    "stars": 5,
+    "title": "Dropped it off a ladder",
+    "text": "Phone survived. Case survived. Ladder didn't, unrelated.",
+    "verified": true
+   },
+   {
+    "name": "Margaret E.",
+    "stars": 1,
+    "title": "No phone inside",
+    "text": "Ordered a phone. Got a case. The listing says case. I see that now.",
+    "verified": true
+   }
+  ]
+ },
+ "en_speaker": {
+  "retailer": "everythingnow",
+  "name": "BASSQUAKE Portable Bluetooth Speaker, 30W Loud Stereo Sound, Waterproof IPX7 Wireless Speaker with Deep Bass, 24H Playtime",
+  "category": "Electronics",
+  "price": 32.99,
+  "seller": "BASSQUAKE AUDIO",
+  "rating": 4.5,
+  "review_count": 6610,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "bluetooth speaker portable wireless loud bass waterproof music audio party outdoor",
+  "desc": "30 watts of portable bass for beaches, backyards and grudges. IPX7 waterproof, 24-hour battery, pairs in two seconds.\n\nPlays your music. Does not record anything. Does not listen. We checked with our lawyer, who is also our cousin.",
+  "specs": {
+   "Output": "30 W stereo",
+   "Waterproof": "IPX7",
+   "Battery": "24 hours",
+   "Microphone": "None",
+   "Connectivity": "Bluetooth 5.3"
+  },
+  "ship": [
+   "en_std",
+   "en_exp"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 175,
+  "art": {
+   "kind": "device",
+   "color": "#222831",
+   "color2": "#00ADB5",
+   "label": ""
+  },
+  "reviews": [
+   {
+    "name": "Leo V.",
+    "stars": 5,
+    "title": "LOUD",
+    "text": "Filled the backyard. Filled the neighbor's backyard. They came over. Party.",
+    "verified": true
+   },
+   {
+    "name": "Sarah G.",
+    "stars": 4,
+    "title": "Great bass",
+    "text": "Fell in the pool, still works. Bass is a bit much indoors.",
+    "verified": true
+   }
+  ]
+ },
+ "en_gnome": {
+  "retailer": "everythingnow",
+  "name": "GNOMENCLATURE Garden Gnome Statue 14 inch, Funny Gnome Holding Sign 'GO AWAY', Outdoor Lawn Yard Decor Resin Figurine",
+  "category": "Garden & Outdoor",
+  "price": 21.99,
+  "seller": "GNOMENCLATURE",
+  "rating": 4.6,
+  "review_count": 3104,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "garden gnome statue funny yard lawn decor outdoor figurine go away sign neighbor resin",
+  "desc": "Say what you mean, through a gnome. Hand-painted resin, weatherproof, 14 inches of passive aggression.\n\nPlace near fences, paths or anywhere you'd like to be left alone. Results vary by neighbor.",
+  "specs": {
+   "Height": "14 in",
+   "Material": "Weatherproof resin",
+   "Sign text": "GO AWAY",
+   "Finish": "Hand-painted"
+  },
+  "ship": [
+   "en_std",
+   "en_exp"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 130,
+  "art": {
+   "kind": "generic",
+   "color": "#D9443B",
+   "color2": "#3F7D3A",
+   "label": "GO"
+  },
+  "reviews": [
+   {
+    "name": "Betty S.",
+    "stars": 5,
+    "title": "Says it for me",
+    "text": "Put him by the gate. The pamphlet people still come but now they apologize.",
+    "verified": true
+   },
+   {
+    "name": "Al R.",
+    "stars": 3,
+    "title": "Neighbor still looks",
+    "text": "Neighbor now looks over the fence to read the gnome. Small but noticeable.",
+    "verified": true
+   }
+  ]
+ },
+ "en_air_freshener": {
+  "retailer": "everythingnow",
+  "name": "FRESHAURA Plug-In Air Freshener Starter Kit, Linen Breeze Scent, 1 Warmer + 3 Refills, Long Lasting Room Fragrance",
+  "category": "Household Supplies",
+  "price": 11.49,
+  "seller": "FRESHAURA",
+  "rating": 4.4,
+  "review_count": 11206,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "air freshener plug in plug-in scent fragrance room odor smell deodorizer linen refill",
+  "desc": "Fill any room with the soft scent of freshly folded linen. Adjustable intensity dial, each refill lasts up to 45 days.\n\nFreshAura adds fragrance to the air. For odors with a source, clean the source.",
+  "specs": {
+   "Scent": "Linen Breeze",
+   "Includes": "1 warmer, 3 refills",
+   "Refill life": "Up to 45 days",
+   "Function": "Fragrance (masks odors)"
+  },
+  "ship": [
+   "en_std",
+   "en_exp"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 520,
+  "art": {
+   "kind": "device",
+   "color": "#E8F1F8",
+   "color2": "#7DA9C9",
+   "label": ""
+  },
+  "reviews": [
+   {
+    "name": "Donna F.",
+    "stars": 5,
+    "title": "Smells lovely",
+    "text": "Hallway smells like a hotel now. Very nice.",
+    "verified": true
+   },
+   {
+    "name": "Mike T.",
+    "stars": 2,
+    "title": "Covers, doesn't fix",
+    "text": "Used it for a smell in the basement. Now the basement smells like linen and the smell. The smell won.",
+    "verified": true
+   }
+  ]
+ },
+ "en_mini_fridge": {
+  "retailer": "everythingnow",
+  "name": "CHILLCUBE Mini Fridge 3.2 Cu Ft with Small Freezer Compartment, Compact Refrigerator for Dorm Office Bedroom, Black",
+  "category": "Appliances",
+  "price": 139.99,
+  "seller": "CHILLCUBE",
+  "rating": 4.3,
+  "review_count": 4410,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "mini fridge compact refrigerator small freezer dorm office bedroom drinks cold",
+  "desc": "Cold drinks within arm's reach. 3.2 cubic feet of fridge with a small freezer shelf that keeps ice cream technically frozen.\n\nPerfect for dorms, offices and people who have decided not to walk to the kitchen anymore.",
+  "specs": {
+   "Capacity": "3.2 cu ft",
+   "Freezer": "Small compartment, approx. 0.3 cu ft",
+   "Lock": "No",
+   "Color": "Black"
+  },
+  "ship": [
+   "en_std",
+   "en_exp"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 48,
+  "art": {
+   "kind": "freezer",
+   "color": "#1F1F1F",
+   "color2": "#6B7280",
+   "label": "MINI"
+  },
+  "reviews": [
+   {
+    "name": "Taylor Q.",
+    "stars": 5,
+    "title": "Office essential",
+    "text": "My lunch is safe from the shared fridge now.",
+    "verified": true
+   },
+   {
+    "name": "Hugo N.",
+    "stars": 2,
+    "title": "Freezer is a suggestion",
+    "text": "The freezer part is the size of a paperback. Ice cream becomes soup by Wednesday.",
+    "verified": true
+   }
+  ]
+ },
+ "en_mystery_box": {
+  "retailer": "everythingnow",
+  "name": "MYSTERYMAXX Mystery Box, Guaranteed Value Up to $500!!, Electronics Toys Home Goods Surprise Unboxing Random Lucky Box, What Will You Get?",
+  "category": "Everything",
+  "price": 49.99,
+  "seller": "MYSTERYMAXX LLC",
+  "rating": 3.1,
+  "review_count": 27419,
+  "sponsored": true,
+  "ad_anywhere": true,
+  "featured": false,
+  "keywords": "mystery box surprise random lucky unboxing gift anything everything electronics toys value deal",
+  "desc": "Why search for what you want when you could receive what you get? Every MysteryMaxx box contains items with a combined value of UP TO $500.\n\nContents are selected by our proprietary algorithm based on availability, warehouse space, and a sense of fun. Cannot be returned. Contents cannot be discussed.",
+  "specs": {
+   "Contents": "Undisclosed",
+   "Value": "Up to $500 (minimum not stated)",
+   "Returns": "Not accepted",
+   "Weight": "Varies, 0.2 to 40 lb"
+  },
+  "ship": [
+   "en_std",
+   "en_exp"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 9999,
+  "art": {
+   "kind": "box",
+   "color": "#7B2FF7",
+   "color2": "#FFD400",
+   "label": "???"
+  },
+  "reviews": [
+   {
+    "name": "Curtis P.",
+    "stars": 1,
+    "title": "Got a single shoe",
+    "text": "Left shoe. Size 13. Value printed on the tag: $500.",
+    "verified": true
+   },
+   {
+    "name": "Amberlynn K.",
+    "stars": 5,
+    "title": "AMAZING VALUE!!",
+    "text": "I received this product free in exchange for my honest review. So much fun!! Got a phone charger and a lot of packing peanuts!!",
+    "verified": false
+   },
+   {
+    "name": "Yusuf A.",
+    "stars": 2,
+    "title": "It's a box",
+    "text": "Inside was a smaller mystery box. Inside that was a coupon for a mystery box.",
+    "verified": true
+   }
+  ]
+ }
 }

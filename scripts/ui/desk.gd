@@ -28,7 +28,7 @@ var pending_eval := false
 var _interrupt_queue: Array = []
 
 func _ready() -> void:
-	set_anchors_preset(Control.PRESET_FULL_RECT)
+	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	theme = UI.build_theme()
 	_build()
 	G.changed.connect(_update_chrome)
@@ -55,10 +55,10 @@ func _build() -> void:
 	dock_buttons.clear()
 	var bg := ColorRect.new()
 	bg.color = UI.PAPER
-	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
+	bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(bg)
 	var root := VBoxContainer.new()
-	root.set_anchors_preset(Control.PRESET_FULL_RECT)
+	root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	root.add_theme_constant_override("separation", 0)
 	add_child(root)
 	root.add_child(_build_topbar())
@@ -68,7 +68,7 @@ func _build() -> void:
 	root.add_child(content)
 	for a in APPS:
 		var app: AppView = a[3].new()
-		app.set_anchors_preset(Control.PRESET_FULL_RECT)
+		app.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 		app.visible = false
 		content.add_child(app)
 		app.setup(self, a[1])
@@ -89,7 +89,7 @@ func _build() -> void:
 	toast_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(toast_box)
 	overlay = Control.new()
-	overlay.set_anchors_preset(Control.PRESET_FULL_RECT)
+	overlay.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	overlay.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(overlay)
 
@@ -124,7 +124,7 @@ func _build_topbar() -> Control:
 	bar.custom_minimum_size = Vector2(0, 8)
 	progress_bg = ColorRect.new()
 	progress_bg.color = Color(1, 1, 1, 0.12)
-	progress_bg.set_anchors_preset(Control.PRESET_FULL_RECT)
+	progress_bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	bar.add_child(progress_bg)
 	progress = ColorRect.new()
 	progress.color = UI.MUSTARD
@@ -154,7 +154,7 @@ func _build_dock() -> Control:
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		b.custom_minimum_size = Vector2(0, 96)
 		var vv := UI.vbox(2)
-		vv.set_anchors_preset(Control.PRESET_FULL_RECT)
+		vv.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 		vv.alignment = BoxContainer.ALIGNMENT_CENTER
 		vv.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		var ic := Icon.make(a[2], UI.INK2, 40)
@@ -300,14 +300,14 @@ func _on_notify(kind: String, title: String, text: String) -> void:
 func _modal(build: Callable, dim: float = 0.55) -> Control:
 	modal_open = true
 	var layer := Control.new()
-	layer.set_anchors_preset(Control.PRESET_FULL_RECT)
+	layer.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	layer.mouse_filter = Control.MOUSE_FILTER_STOP
 	var shade := ColorRect.new()
 	shade.color = Color(0.05, 0.07, 0.12, dim)
-	shade.set_anchors_preset(Control.PRESET_FULL_RECT)
+	shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	layer.add_child(shade)
 	var center := CenterContainer.new()
-	center.set_anchors_preset(Control.PRESET_FULL_RECT)
+	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	layer.add_child(center)
 	var card: Control = build.call(layer)
 	card.custom_minimum_size.x = min(size.x - 60, 640)

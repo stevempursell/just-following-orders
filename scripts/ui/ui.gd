@@ -285,7 +285,7 @@ static func tappable(content: Control, cb: Callable, bg: Color = PANEL, border: 
 	b.add_theme_stylebox_override("pressed", p)
 	b.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
 	var m := MarginContainer.new()
-	m.set_anchors_preset(Control.PRESET_FULL_RECT)
+	m.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	for side in ["left", "top", "right", "bottom"]:
 		m.add_theme_constant_override("margin_" + side, pad)
 	m.mouse_filter = Control.MOUSE_FILTER_IGNORE

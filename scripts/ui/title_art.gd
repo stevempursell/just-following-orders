@@ -17,8 +17,6 @@ func _draw() -> void:
 	var w := size.x
 	var h := size.y
 	var belt_y := h * 0.6
-	# wall stripe
-	draw_rect(Rect2(0, belt_y - h * 0.32, w, h * 0.02), Color("#E5DCCB"))
 	# belt
 	draw_rect(Rect2(0, belt_y, w, 22), Color("#1F2A44"))
 	draw_rect(Rect2(0, belt_y + 22, w, 8), Color("#161C2C"))

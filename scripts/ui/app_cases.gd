@@ -166,11 +166,11 @@ func _confirm_decline(cid: String) -> void:
 	var warn := "The client will be told Provision cannot help."
 	if c.get("company", false):
 		warn = "This is a Continuity requisition. Declining is recorded as a policy violation."
-	desk.confirm("Decline %s?" % c.title, warn + "\n\nTakes 2 minutes.", "Decline", func():
+	desk.confirm("Decline %s?" % c.title, warn + "\n\nTakes 3 minutes.", "Decline", func():
 		G.decline_case(cid)
 		Sfx.play("stamp"))
 
 func _confirm_report(cid: String) -> void:
-	desk.confirm("Forward to Delia?", "Gerald's message, including what he's asking for, will go to your manager.\n\nTakes 3 minutes.", "Forward", func():
+	desk.confirm("Forward to Delia?", "Gerald's message, including what he's asking for, will go to your manager.\n\nTakes 4 minutes.", "Forward", func():
 		G.report_case(cid)
 		Sfx.play("stamp"))

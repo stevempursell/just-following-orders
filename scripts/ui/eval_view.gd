@@ -9,15 +9,15 @@ func setup(d: Node, e: Dictionary, is_final: bool) -> void:
 	desk = d
 	ev = e
 	final = is_final
-	set_anchors_preset(Control.PRESET_FULL_RECT)
+	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	var bg := ColorRect.new()
 	bg.color = Color("#ECE6D8")
-	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
+	bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(bg)
 	var v := UI.vbox(18)
 	var sc := UI.scroll(UI.margin(v, 30, 40 + 20, 30, 60))
-	sc.set_anchors_preset(Control.PRESET_FULL_RECT)
+	sc.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(sc)
 	_build(v)
 	modulate.a = 0.0
@@ -116,7 +116,7 @@ func _bar(label: String, value: float, weight: String) -> Control:
 	track.custom_minimum_size = Vector2(0, 14)
 	var bg := ColorRect.new()
 	bg.color = UI.LINE
-	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
+	bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	track.add_child(bg)
 	var fill := ColorRect.new()
 	fill.color = UI.TEAL if value >= 0.7 else (UI.MUSTARD if value >= 0.4 else UI.CORAL)

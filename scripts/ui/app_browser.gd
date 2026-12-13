@@ -14,7 +14,7 @@ const THEMES := {
 }
 
 func root_page() -> Dictionary:
-	return {"title": "Browser", "build": _build_home}
+	return {"title": "Browser", "noscroll": true, "build": _build_home}
 
 func _strip() -> Control:
 	if desk.active_case != "" and G.case_inst(desk.active_case).get("state", "") in ["new", "open", "ordered"]:

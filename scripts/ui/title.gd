@@ -5,18 +5,18 @@ var menu: VBoxContainer
 var art: Control
 
 func _ready() -> void:
-	set_anchors_preset(Control.PRESET_FULL_RECT)
+	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	theme = UI.build_theme()
 	var bg := ColorRect.new()
 	bg.color = UI.PAPER
-	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
+	bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(bg)
 	art = preload("res://scripts/ui/title_art.gd").new()
-	art.set_anchors_preset(Control.PRESET_FULL_RECT)
+	art.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(art)
 	var v := UI.vbox(16)
 	var m := UI.margin(v, 48, 130, 48, 70)
-	m.set_anchors_preset(Control.PRESET_FULL_RECT)
+	m.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(m)
 	v.add_child(UI.lbl("PROVISION SERVICES PRESENTS", UI.TINY, UI.INK2, "mono"))
 	var t1 := UI.lbl("JUST\nFOLLOWING\nORDERS", 92, UI.INK, "display")
@@ -90,9 +90,9 @@ func _new_game() -> void:
 func _dialog(title: String, text: String, ok: String, cb: Callable) -> void:
 	var layer := ColorRect.new()
 	layer.color = Color(0.05, 0.07, 0.12, 0.6)
-	layer.set_anchors_preset(Control.PRESET_FULL_RECT)
+	layer.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	var cc := CenterContainer.new()
-	cc.set_anchors_preset(Control.PRESET_FULL_RECT)
+	cc.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	layer.add_child(cc)
 	var p := UI.panel(UI.PANEL, 22, 30)
 	p.custom_minimum_size.x = 620
@@ -116,9 +116,9 @@ func _dialog(title: String, text: String, ok: String, cb: Callable) -> void:
 func _settings() -> void:
 	var layer := ColorRect.new()
 	layer.color = Color(0.05, 0.07, 0.12, 0.6)
-	layer.set_anchors_preset(Control.PRESET_FULL_RECT)
+	layer.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	var cc := CenterContainer.new()
-	cc.set_anchors_preset(Control.PRESET_FULL_RECT)
+	cc.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	layer.add_child(cc)
 	var p := UI.panel(UI.PANEL, 22, 30)
 	p.custom_minimum_size.x = 640
@@ -171,9 +171,9 @@ func _credits() -> void:
 func _dialog_info(title: String, text: String) -> void:
 	var layer := ColorRect.new()
 	layer.color = Color(0.05, 0.07, 0.12, 0.6)
-	layer.set_anchors_preset(Control.PRESET_FULL_RECT)
+	layer.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	var cc := CenterContainer.new()
-	cc.set_anchors_preset(Control.PRESET_FULL_RECT)
+	cc.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	layer.add_child(cc)
 	var p := UI.panel(UI.PANEL, 22, 30)
 	p.custom_minimum_size.x = 640

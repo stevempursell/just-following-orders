@@ -311,7 +311,7 @@ func open_cases() -> Array:
 
 func all_cases_sorted() -> Array:
 	var out: Array = state.cases.keys()
-	var rank := {"new": 0, "open": 1, "ordered": 2, "closed": 3, "reported": 4, "declined": 5, "expired": 6}
+	var rank := {"new": 0, "open": 0, "ordered": 2, "closed": 3, "reported": 4, "declined": 5, "expired": 6}
 	out.sort_custom(func(a, b):
 		var ra: int = rank.get(state.cases[a].state, 9)
 		var rb: int = rank.get(state.cases[b].state, 9)
@@ -463,11 +463,27 @@ func subtotal(items: Array) -> float:
 		s += float(Data.product(it.pid).price) * int(it.qty)
 	return s
 
-## Shipping options valid for every item in a retailer cart.
+## Digital items (only instant delivery) are fulfilled separately, so they never
+## block a physical shipment choice.
+func is_digital(pid: String) -> bool:
+	var p := Data.product(pid)
+	for sid in Data.ship_options_for(pid):
+		if String(Data.ship_option(p.retailer, sid).get("type", "")) != "instant":
+			return false
+	return true
+
+func _physical(items: Array) -> Array:
+	return items.filter(func(it): return not is_digital(it.pid))
+
+## Shipping options valid for every physical item in a retailer cart
+## (or the digital option when the cart is all digital).
 func checkout_options(retailer_id: String) -> Array:
-	var items := cart_items(retailer_id)
-	if items.is_empty():
+	var all := cart_items(retailer_id)
+	if all.is_empty():
 		return []
+	var items := _physical(all)
+	if items.is_empty():
+		items = all
 	var common: Array = Data.ship_options_for(items[0].pid).duplicate()
 	for it in items:
 		var opts := Data.ship_options_for(it.pid)
@@ -511,29 +527,30 @@ func checkout(retailer_id: String, cid: String, ship_id: String) -> Dictionary:
 	# Checkout takes time; the order timestamp is when you finish.
 	spend(Data.cost("checkout"), "Checkout")
 	var t := now()
-	var opt := Data.ship_option(retailer_id, ship_id)
-	var sub := subtotal(items)
-	state.order_seq += 1
-	var oid := "PV-%d" % state.order_seq
-	var q := Shipping.quote(opt, t, oid, sub)
-	if not q.available:
-		# The cutoff passed while you were checking out.
-		return {"ok": false, "error": q.reason}
-	var order := {
-		"id": oid, "retailer": retailer_id, "case": cid,
-		"items": items.map(func(it): return {"pid": it.pid, "qty": int(it.qty), "price": float(Data.product(it.pid).price)}),
-		"ship": ship_id, "ship_name": opt.name, "ship_cost": q.price, "subtotal": sub, "total": sub + q.price,
-		"placed_at": t, "earliest": q.earliest, "latest": q.latest, "deliver_at": q.actual,
-		"status": "processing", "ship_to": case_def(cid).get("ship_to", ""),
-	}
-	state.orders.append(order)
-	for it in items:
-		state.cart.erase(it)
-	ci.orders.append(oid)
+	var physical := _physical(items)
+	var digital: Array = items.filter(func(it): return is_digital(it.pid))
+	var groups: Array = []
+	if physical.is_empty():
+		groups.append([digital, ship_id])
+	else:
+		groups.append([physical, ship_id])
+		if not digital.is_empty():
+			groups.append([digital, Data.ship_options_for(digital[0].pid)[0]])
+	# Validate availability before creating anything.
+	for g in groups:
+		var q0 := Shipping.quote(Data.ship_option(retailer_id, g[1]), t, "check", subtotal(g[0]))
+		if not q0.available:
+			return {"ok": false, "error": q0.reason}
+	var order := {}
+	for g in groups:
+		order = _make_order(retailer_id, cid, g[0], g[1], t)
+		for it in g[0]:
+			state.cart.erase(it)
+		ci.orders.append(order.id)
 	ci.state = "ordered"
 	_set_flag(cid + ".state", "ordered")
 	var pids: Array = state.flags.get(cid + ".pids", [])
-	for it in order.items:
+	for it in items:
 		if not (it.pid in pids):
 			pids.append(it.pid)
 	_set_flag(cid + ".pids", pids)
@@ -543,6 +560,22 @@ func checkout(retailer_id: String, cid: String, ship_id: String) -> Dictionary:
 	_save_if()
 	changed.emit()
 	return {"ok": true, "order": order}
+
+func _make_order(retailer_id: String, cid: String, items: Array, ship_id: String, t: int) -> Dictionary:
+	var opt := Data.ship_option(retailer_id, ship_id)
+	var sub := subtotal(items)
+	state.order_seq += 1
+	var oid := "PV-%d" % state.order_seq
+	var q := Shipping.quote(opt, t, oid, sub)
+	var order := {
+		"id": oid, "retailer": retailer_id, "case": cid,
+		"items": items.map(func(it): return {"pid": it.pid, "qty": int(it.qty), "price": float(Data.product(it.pid).price)}),
+		"ship": ship_id, "ship_name": opt.name, "ship_cost": q.price, "subtotal": sub, "total": sub + q.price,
+		"placed_at": t, "earliest": q.earliest, "latest": q.latest, "deliver_at": q.actual,
+		"status": "processing", "ship_to": case_def(cid).get("ship_to", ""),
+	}
+	state.orders.append(order)
+	return order
 
 func get_order(oid: String) -> Dictionary:
 	for o in state.orders:

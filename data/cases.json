@@ -183,7 +183,7 @@
   },
   "c009": {
     "number": "UNVERIFIED", "customer": "gerald", "kind": "unverified", "title": "The Way Out",
-    "arrive": {"day": 2, "minute": 795},
+    "arrive": {"day": 2, "minute": 735},
     "subject": "please read this",
     "message": "I don't know who you are. I found your company's invoices in my wife's email.\n\n{gerald_found}\n\nI'm not crazy. I'm not 'wandering.' I'm leaving. Tonight.\n\nI need two things, and I can't buy them myself, everything goes on our joint card and she reads every line:\n\n1. A phone. Prepaid, cheap, working. Mine is on her plan.\n2. A bus ticket out of Oakhaven. The last coach is 9:40 tonight from the depot on Canal Street.\n\nIt has to reach me before 9:30 tonight. Send it to the house; she's out at her sister's until ten. I have $90 in cash I'll mail you after, I swear.\n\nPlease don't tell her. Please don't tell anyone.\n\nGerald Voss",
     "budget": 90, "deadline": {"day": 2, "minute": 1290},

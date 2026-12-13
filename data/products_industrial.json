@@ -1,333 +1,771 @@
 {
-  "isd_fence_screen": {
-    "retailer": "industrial",
-    "name": "PS-650Y Construction Privacy Screen, Safety Yellow, 6 ft x 50 ft, Printed \"CAUTION\"",
-    "category": "Site Safety",
-    "price": 28,
-    "seller": "Industrial Solutions Direct",
-    "rating": 4.6,
-    "review_count": 142,
-    "sponsored": false,
-    "featured": true,
-    "keywords": "privacy screen fence screen windscreen construction site yellow safety yellow caution mesh fence cover block view neighbor",
-    "desc": "Model PS-650Y. Knitted HDPE construction-site screen for chain-link and timber fencing. Safety Yellow (ANSI Z535.1) with black \"CAUTION\" legend printed at 24 in intervals, both faces.\n\nBrass grommets every 24 in along top and bottom hems. Cut to length on site with standard snips. Zip ties sold separately (see ZT-14).",
-    "specs": {"Model": "PS-650Y", "Dimensions": "6 ft x 50 ft", "Color": "Safety Yellow (ANSI Z535.1)", "Print": "\"CAUTION\" every 24 in, black, both sides", "Material": "HDPE knitted mesh, UV-stabilized", "Blockage": "95% visual", "Grommets": "Brass, 24 in o.c.", "MOQ": "1 roll"},
-    "ship": ["isd_ltl", "isd_will"],
-    "units": 1,
-    "moq": 1,
-    "stock": 64,
-    "art": {"kind": "screen", "color": "#F2B705", "color2": "#1A1D20", "label": "CAUTN"},
-    "reviews": [
-      {"name": "R. Delgado, Site Supervisor", "stars": 5, "title": "Opaque. Durable.", "text": "Ran 300 ft around a demo site. Zero visibility through it. Held up through two windstorms.", "verified": true},
-      {"name": "K. Abernathy, Facilities", "stars": 4, "title": "Very yellow. Very CAUTION.", "text": "Does the job. Note the CAUTION print repeats every two feet. Residents near our depot said it looks like a crime scene. Not a defect.", "verified": true},
-      {"name": "T. Moss, Property Mgmt", "stars": 5, "title": "Good value per foot", "text": "50 ft roll for $28. Cut half for a residential job, kept the rest.", "verified": true}
-    ]
+ "isd_fence_screen": {
+  "retailer": "industrial",
+  "name": "PS-650Y Construction Privacy Screen, Safety Yellow, 6 ft x 50 ft, Printed \"CAUTION\"",
+  "category": "Site Safety",
+  "price": 28,
+  "seller": "Industrial Solutions Direct",
+  "rating": 4.6,
+  "review_count": 142,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "privacy screen fence screen windscreen construction site yellow safety yellow caution mesh fence cover block view neighbor",
+  "desc": "Model PS-650Y. Knitted HDPE construction-site screen for chain-link and timber fencing. Safety Yellow (ANSI Z535.1) with black \"CAUTION\" legend printed at 24 in intervals, both faces.\n\nBrass grommets every 24 in along top and bottom hems. Cut to length on site with standard snips. Zip ties sold separately (see ZT-14).",
+  "specs": {
+   "Model": "PS-650Y",
+   "Dimensions": "6 ft x 50 ft",
+   "Color": "Safety Yellow (ANSI Z535.1)",
+   "Print": "\"CAUTION\" every 24 in, black, both sides",
+   "Material": "HDPE knitted mesh, UV-stabilized",
+   "Blockage": "95% visual",
+   "Grommets": "Brass, 24 in o.c.",
+   "MOQ": "1 roll"
   },
-  "isd_ozone": {
-    "retailer": "industrial",
-    "name": "OZ-12000 Commercial Ozone Generator, 12,000 mg/h",
-    "category": "Remediation",
-    "price": 89,
-    "seller": "Industrial Solutions Direct",
-    "rating": 4.7,
-    "review_count": 318,
-    "sponsored": false,
-    "featured": true,
-    "keywords": "ozone generator ozonator odor smell eliminator deodorizer remediation smoke mold odour removal commercial shock treatment",
-    "desc": "Model OZ-12000. Corona-discharge ozone generator for shock treatment of odors in unoccupied structures: fire and smoke restoration, decomposition, mildew, vehicle interiors. Oxidizes odor molecules at the source. Does not mask.\n\nWARNING: DO NOT OPERATE IN OCCUPIED SPACES. Ozone is harmful to people, pets and plants. Evacuate all occupants before use. Ventilate for a minimum of 2 hours after cycle completes before re-entry. Prolonged exposure causes headache, coughing, chest pain and respiratory irritation.",
-    "specs": {"Model": "OZ-12000", "Output": "12,000 mg/h", "Coverage": "up to 3,000 sq ft", "Timer": "0-120 min, mechanical", "Power": "120 V AC, 110 W", "WARNING": "DO NOT OPERATE IN OCCUPIED SPACES. Ozone is harmful to people, pets and plants.", "Re-entry": "min. 2 h ventilation after cycle", "Compliance": "Not for residential continuous use"},
-    "ship": ["isd_ltl", "isd_will"],
-    "units": 1,
-    "moq": 1,
-    "stock": 40,
-    "art": {"kind": "device", "color": "#2B2F33", "color2": "#F2B705", "label": "OZ12K"},
-    "reviews": [
-      {"name": "M. Haddad, Restoration Tech", "stars": 5, "title": "Kills odor. Kills everything.", "text": "Cleared a smoke-damaged unit in one 2-hour cycle. Lost a ficus we forgot to remove. Read the label.", "verified": true},
-      {"name": "J. Prentiss, Facilities Mgr", "stars": 5, "title": "Effective", "text": "Used after a walk-in cooler failure. Smell gone. Building evacuated per spec.", "verified": true},
-      {"name": "D. Ruiz, Property Mgmt", "stars": 3, "title": "Do not run with tenants inside", "text": "A tenant ran it overnight in an occupied flat. Persistent headaches for days. Unit worked as designed. Tenant did not.", "verified": true},
-      {"name": "S. Okonkwo, Auto Detail", "stars": 5, "title": "Car interiors", "text": "30 min per vehicle, doors shut, nobody inside. No complaints.", "verified": true}
-    ]
+  "ship": [
+   "isd_ltl",
+   "isd_will"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 64,
+  "art": {
+   "kind": "screen",
+   "color": "#F2B705",
+   "color2": "#1A1D20",
+   "label": "CAUTN"
   },
-  "isd_timeclock": {
-    "retailer": "industrial",
-    "name": "TC-400R RFID Badge Time-Clock Terminal, 50 Badges Included",
-    "category": "Workforce Management",
-    "price": 289,
-    "seller": "Industrial Solutions Direct",
-    "rating": 4.4,
-    "review_count": 96,
-    "sponsored": false,
-    "featured": false,
-    "keywords": "time clock timeclock rfid badge employee attendance punch clock monitor occupancy work tracking staff terminal",
-    "desc": "Model TC-400R. Wall-mount RFID attendance terminal. Employees tap badge on arrival, departure and breaks; records exported via USB or LAN to CSV.\n\nAudible confirmation beep on each tap (85 dB, non-adjustable, required for operator confirmation). No camera. No microphone.",
-    "specs": {"Model": "TC-400R", "Badges": "50 x 125 kHz RFID cards", "Capacity": "1,000 users / 100,000 records", "Camera": "None", "Microphone": "None", "Audio": "Confirmation beep, 85 dB (non-adjustable)", "Mounting": "Wall, visible location recommended", "Export": "USB, LAN (CSV)"},
-    "ship": ["isd_ltl", "isd_will"],
-    "units": 1,
-    "moq": 1,
-    "stock": 22,
-    "art": {"kind": "device", "color": "#3A4047", "color2": "#4FC3F7", "label": "TC400"},
-    "reviews": [
-      {"name": "L. Fairbanks, Ops Mgr", "stars": 5, "title": "Reliable", "text": "Two years, three shifts, no failures. Payroll reconciles to the minute.", "verified": true},
-      {"name": "P. Gunn, Office Mgr", "stars": 3, "title": "Loud", "text": "Beep is not adjustable. Staff can hear every tap across the floor. Not discreet. Staff named it.", "verified": true},
-      {"name": "E. Varga, Facilities", "stars": 4, "title": "Does what it says", "text": "No audio, no video. Badges only. Legal signed off in a day.", "verified": true}
-    ]
+  "reviews": [
+   {
+    "name": "R. Delgado, Site Supervisor",
+    "stars": 5,
+    "title": "Opaque. Durable.",
+    "text": "Ran 300 ft around a demo site. Zero visibility through it. Held up through two windstorms.",
+    "verified": true
+   },
+   {
+    "name": "K. Abernathy, Facilities",
+    "stars": 4,
+    "title": "Very yellow. Very CAUTION.",
+    "text": "Does the job. Note the CAUTION print repeats every two feet. Residents near our depot said it looks like a crime scene. Not a defect.",
+    "verified": true
+   },
+   {
+    "name": "T. Moss, Property Mgmt",
+    "stars": 5,
+    "title": "Good value per foot",
+    "text": "50 ft roll for $28. Cut half for a residential job, kept the rest.",
+    "verified": true
+   }
+  ]
+ },
+ "isd_ozone": {
+  "retailer": "industrial",
+  "name": "OZ-12000 Commercial Ozone Generator, 12,000 mg/h",
+  "category": "Remediation",
+  "price": 89,
+  "seller": "Industrial Solutions Direct",
+  "rating": 4.7,
+  "review_count": 318,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "ozone generator ozonator odor smell eliminator deodorizer remediation smoke mold odour removal commercial shock treatment",
+  "desc": "Model OZ-12000. Corona-discharge ozone generator for shock treatment of odors in unoccupied structures: fire and smoke restoration, decomposition, mildew, vehicle interiors. Oxidizes odor molecules at the source. Does not mask.\n\nWARNING: DO NOT OPERATE IN OCCUPIED SPACES. Ozone is harmful to people, pets and plants. Evacuate all occupants before use. Ventilate for a minimum of 2 hours after cycle completes before re-entry. Prolonged exposure causes headache, coughing, chest pain and respiratory irritation.",
+  "specs": {
+   "Model": "OZ-12000",
+   "Output": "12,000 mg/h",
+   "Coverage": "up to 3,000 sq ft",
+   "Timer": "0-120 min, mechanical",
+   "Power": "120 V AC, 110 W",
+   "WARNING": "DO NOT OPERATE IN OCCUPIED SPACES. Ozone is harmful to people, pets and plants.",
+   "Re-entry": "min. 2 h ventilation after cycle",
+   "Compliance": "Not for residential continuous use"
   },
-  "isd_freezer": {
-    "retailer": "industrial",
-    "name": "CF-21SS Commercial Chest Freezer, 21 cu ft, Lockable, Stainless",
-    "category": "Refrigeration",
-    "price": 689,
-    "seller": "Industrial Solutions Direct",
-    "rating": 4.7,
-    "review_count": 74,
-    "sponsored": false,
-    "featured": true,
-    "keywords": "freezer chest freezer commercial deep freeze lock lockable key stainless large 21 cu ft cold storage",
-    "desc": "Model CF-21SS. Commercial-duty chest freezer. 21 cu ft net capacity, stainless steel exterior, keyed cylinder lock on lid.\n\nShips LTL freight only (palletized, 212 lb). Liftgate delivery available; recipient signature not required if delivery instructions are on file.",
-    "specs": {"Model": "CF-21SS", "Capacity": "21 cu ft", "Lock": "Keyed cylinder lock, 2 keys", "Exterior": "Stainless steel", "Temperature": "-10 F to 0 F", "Dimensions": "72 x 30 x 35 in", "Shipping weight": "212 lb", "Compliance": "NSF-7, UL listed"},
-    "ship": ["isd_ltl"],
-    "units": 1,
-    "moq": 1,
-    "stock": 12,
-    "art": {"kind": "freezer", "color": "#B8BEC4", "color2": "#2B2F33", "label": "CF21"},
-    "reviews": [
-      {"name": "A. Pruitt, Kitchen Mgr", "stars": 5, "title": "Holds temp", "text": "Holds -5 F through a full restaurant service. Lock works.", "verified": true},
-      {"name": "G. Lindqvist, Facilities", "stars": 5, "title": "Large", "text": "21 cu ft is a lot. Needed two people and a dolly.", "verified": true},
-      {"name": "unlisted, Annex B", "stars": 4, "title": "Adequate", "text": "Lock is sound. Lid seals. No questions from the freight driver.", "verified": true}
-    ]
+  "ship": [
+   "isd_ltl",
+   "isd_will"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 40,
+  "art": {
+   "kind": "device",
+   "color": "#2B2F33",
+   "color2": "#F2B705",
+   "label": "OZ12K"
   },
-  "isd_storeroom": {
-    "retailer": "industrial",
-    "name": "SL-1G ANSI Grade 1 Storeroom Lockset, Satin Chrome",
-    "category": "Door Hardware",
-    "price": 68,
-    "seller": "Industrial Solutions Direct",
-    "rating": 4.6,
-    "review_count": 203,
-    "sponsored": false,
-    "featured": false,
-    "keywords": "lock lockset door lock storeroom keyed basement door outside lock commercial grade 1 lever egress",
-    "desc": "Model SL-1G. Storeroom function lever lockset. Outside lever always locked; entry by key only. Inside lever always free for egress.\n\nFree egress from the inside is required by fire and life-safety code for occupiable spaces. This lockset cannot be configured to lock from the inside.",
-    "specs": {"Model": "SL-1G", "Function": "Storeroom (ANSI F86): outside always locked, inside always free", "Grade": "ANSI/BHMA A156.2 Grade 1", "Egress": "Free egress from inside (fire code)", "Keys": "2", "Finish": "Satin chrome (US26D)"},
-    "ship": ["isd_ltl", "isd_will"],
-    "units": 1,
-    "moq": 1,
-    "stock": 140,
-    "art": {"kind": "lock", "color": "#C9CDD1", "color2": "#2B2F33", "label": "SL-1G"},
-    "reviews": [
-      {"name": "B. Holloway, Facilities", "stars": 5, "title": "Code compliant", "text": "Installed on 14 storerooms. Passed fire inspection. Nobody gets locked in.", "verified": true},
-      {"name": "W. Tran, Maintenance", "stars": 4, "title": "Correct function", "text": "Locked from outside, anyone inside can just turn the lever and walk out. As intended. Some customers expect otherwise.", "verified": true},
-      {"name": "N. Ostrowski, Building Eng.", "stars": 5, "title": "Heavy duty", "text": "Grade 1 holds up. Lever has not drooped after 3 years.", "verified": true}
-    ]
+  "reviews": [
+   {
+    "name": "M. Haddad, Restoration Tech",
+    "stars": 5,
+    "title": "Kills odor. Kills everything.",
+    "text": "Cleared a smoke-damaged unit in one 2-hour cycle. Lost a ficus we forgot to remove. Read the label.",
+    "verified": true
+   },
+   {
+    "name": "J. Prentiss, Facilities Mgr",
+    "stars": 5,
+    "title": "Effective",
+    "text": "Used after a walk-in cooler failure. Smell gone. Building evacuated per spec.",
+    "verified": true
+   },
+   {
+    "name": "D. Ruiz, Property Mgmt",
+    "stars": 3,
+    "title": "Do not run with tenants inside",
+    "text": "A tenant ran it overnight in an occupied flat. Persistent headaches for days. Unit worked as designed. Tenant did not.",
+    "verified": true
+   },
+   {
+    "name": "S. Okonkwo, Auto Detail",
+    "stars": 5,
+    "title": "Car interiors",
+    "text": "30 min per vehicle, doors shut, nobody inside. No complaints.",
+    "verified": true
+   }
+  ]
+ },
+ "isd_timeclock": {
+  "retailer": "industrial",
+  "name": "TC-400R RFID Badge Time-Clock Terminal, 50 Badges Included",
+  "category": "Workforce Management",
+  "price": 289,
+  "seller": "Industrial Solutions Direct",
+  "rating": 4.4,
+  "review_count": 96,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "time clock timeclock rfid badge employee attendance punch clock monitor occupancy work tracking staff terminal",
+  "desc": "Model TC-400R. Wall-mount RFID attendance terminal. Employees tap badge on arrival, departure and breaks; records exported via USB or LAN to CSV.\n\nAudible confirmation beep on each tap (85 dB, non-adjustable, required for operator confirmation). No camera. No microphone.",
+  "specs": {
+   "Model": "TC-400R",
+   "Badges": "50 x 125 kHz RFID cards",
+   "Capacity": "1,000 users / 100,000 records",
+   "Camera": "None",
+   "Microphone": "None",
+   "Audio": "Confirmation beep, 85 dB (non-adjustable)",
+   "Mounting": "Wall, visible location recommended",
+   "Export": "USB, LAN (CSV)"
   },
-  "isd_dryice": {
-    "retailer": "industrial",
-    "name": "DI-P16 Dry Ice Pellets, Food Grade, 16 mm, Priced per kg",
-    "category": "Cold Chain",
-    "price": 3.2,
-    "seller": "Industrial Solutions Direct",
-    "rating": 4.8,
-    "review_count": 167,
-    "sponsored": false,
-    "featured": false,
-    "keywords": "dry ice co2 pellets solid carbon dioxide food grade cold chain shipping specimen cooling kg bulk",
-    "desc": "Model DI-P16. Solid CO2 pellets, 16 mm, food grade. Sold by the kilogram; minimum order 25 kg.\n\nShipped in insulated EPS containers. Specialty Freight delivers next business day by 9:00 AM; Will-Call courier within 90 minutes during desk hours. Sublimation loss approx. 5-10% per 24 h in supplied container. Order for the day you need it, not before.",
-    "specs": {"Model": "DI-P16", "Form": "16 mm pellets", "Grade": "Food grade (E290)", "Unit": "1 kg", "MOQ": "25 kg", "Sublimation": "approx. 5-10% / 24 h in supplied container", "Hazmat": "UN1845, Class 9", "Shipping": "Specialty Freight or Will-Call only"},
-    "ship": ["isd_spec", "isd_will"],
-    "units": 1,
-    "moq": 25,
-    "stock": 800,
-    "art": {"kind": "ice", "color": "#E6F2F7", "color2": "#2B2F33", "label": "CO2"},
-    "reviews": [
-      {"name": "H. Brandt, Lab Manager", "stars": 5, "title": "On time", "text": "Specialty Freight. 8:52 AM delivery. Mass matched invoice.", "verified": true},
-      {"name": "C. Ibarra, Catering", "stars": 5, "title": "Consistent", "text": "Weekly order, 40 kg. Never short.", "verified": true},
-      {"name": "V. Nakamura, Biotech", "stars": 4, "title": "Order timing matters", "text": "Ordered a day early once. Lost about a tenth overnight. Product fine; my planning was not.", "verified": true}
-    ]
+  "ship": [
+   "isd_ltl",
+   "isd_will"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 22,
+  "art": {
+   "kind": "device",
+   "color": "#3A4047",
+   "color2": "#4FC3F7",
+   "label": "TC400"
   },
-  "isd_poly10": {
-    "retailer": "industrial",
-    "name": "PE-10C Poly Sheeting, 10 mil, Clear, 20 ft x 100 ft",
-    "category": "Site Protection",
-    "price": 119,
-    "seller": "Industrial Solutions Direct",
-    "rating": 4.7,
-    "review_count": 88,
-    "sponsored": false,
-    "featured": false,
-    "keywords": "poly sheeting polyethylene plastic sheeting vapor barrier 10 mil clear tarp drop cloth containment heavy duty",
-    "desc": "Model PE-10C. Virgin-resin polyethylene sheeting, 10 mil, clear. For vapor barriers, containment, abatement and dust control.\n\nRoll weight 95 lb. Puncture and tear resistant.",
-    "specs": {"Model": "PE-10C", "Thickness": "10 mil", "Dimensions": "20 ft x 100 ft", "Color": "Clear", "Material": "Virgin LDPE", "Roll weight": "95 lb", "Compliance": "ASTM E1745 Class C"},
-    "ship": ["isd_ltl", "isd_spec", "isd_will"],
-    "units": 1,
-    "moq": 1,
-    "stock": 55,
-    "art": {"kind": "sheet", "color": "#D9E4EA", "color2": "#7C8A94", "label": "10MIL"},
-    "reviews": [
-      {"name": "F. Kowalczyk, Abatement", "stars": 5, "title": "Does not tear", "text": "Standard for containment. Tape adheres well.", "verified": true},
-      {"name": "R. Baptiste, GC", "stars": 5, "title": "More than enough", "text": "Way more than a small job needs. Kept the remainder.", "verified": true},
-      {"name": "unlisted, Continuity", "stars": 5, "title": "Suitable", "text": "Gauge as specified. Easy to clean.", "verified": true}
-    ]
+  "reviews": [
+   {
+    "name": "L. Fairbanks, Ops Mgr",
+    "stars": 5,
+    "title": "Reliable",
+    "text": "Two years, three shifts, no failures. Payroll reconciles to the minute.",
+    "verified": true
+   },
+   {
+    "name": "P. Gunn, Office Mgr",
+    "stars": 3,
+    "title": "Loud",
+    "text": "Beep is not adjustable. Staff can hear every tap across the floor. Not discreet. Staff named it.",
+    "verified": true
+   },
+   {
+    "name": "E. Varga, Facilities",
+    "stars": 4,
+    "title": "Does what it says",
+    "text": "No audio, no video. Badges only. Legal signed off in a day.",
+    "verified": true
+   }
+  ]
+ },
+ "isd_freezer": {
+  "retailer": "industrial",
+  "name": "CF-21SS Commercial Chest Freezer, 21 cu ft, Lockable, Stainless",
+  "category": "Refrigeration",
+  "price": 689,
+  "seller": "Industrial Solutions Direct",
+  "rating": 4.7,
+  "review_count": 74,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "freezer chest freezer commercial deep freeze lock lockable key stainless large 21 cu ft cold storage",
+  "desc": "Model CF-21SS. Commercial-duty chest freezer. 21 cu ft net capacity, stainless steel exterior, keyed cylinder lock on lid.\n\nShips LTL freight only (palletized, 212 lb). Liftgate delivery available; recipient signature not required if delivery instructions are on file.",
+  "specs": {
+   "Model": "CF-21SS",
+   "Capacity": "21 cu ft",
+   "Lock": "Keyed cylinder lock, 2 keys",
+   "Exterior": "Stainless steel",
+   "Temperature": "-10 F to 0 F",
+   "Dimensions": "72 x 30 x 35 in",
+   "Shipping weight": "212 lb",
+   "Compliance": "NSF-7, UL listed"
   },
-  "isd_earmuffs": {
-    "retailer": "industrial",
-    "name": "ED-31 Ear Defenders, NRR 31 dB, Hi-Vis Yellow",
-    "category": "PPE",
-    "price": 8.9,
-    "seller": "Industrial Solutions Direct",
-    "rating": 4.5,
-    "review_count": 412,
-    "sponsored": false,
-    "featured": false,
-    "keywords": "ear defenders earmuffs hearing protection noise nrr 31 ppe safety quiet",
-    "desc": "Model ED-31. Over-ear passive hearing protection, NRR 31 dB. Adjustable steel headband, replaceable foam cushions.\n\nSold individually. Minimum order 10 units.",
-    "specs": {"Model": "ED-31", "NRR": "31 dB", "Color": "Hi-vis yellow", "Weight": "290 g", "MOQ": "10 units", "Compliance": "ANSI S3.19"},
-    "ship": ["isd_ltl", "isd_will"],
-    "units": 1,
-    "moq": 10,
-    "stock": 600,
-    "art": {"kind": "earmuff", "color": "#F2E205", "color2": "#1A1D20", "label": "NRR31"},
-    "reviews": [
-      {"name": "J. Mbeki, Plant Mgr", "stars": 5, "title": "Quiet", "text": "Issued to the whole press line. Comfortable for full shifts.", "verified": true},
-      {"name": "S. Lund, Office Mgr", "stars": 3, "title": "Wrong use case", "text": "Bought for an open-plan office as a joke. Staff now wear them in meetings. Not a joke anymore.", "verified": true},
-      {"name": "H. Odum, Safety Officer", "stars": 5, "title": "Meets spec", "text": "NRR 31 as rated. MOQ 10, so order for the crew, not the individual.", "verified": true}
-    ]
+  "ship": [
+   "isd_ltl"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 12,
+  "art": {
+   "kind": "freezer",
+   "color": "#B8BEC4",
+   "color2": "#2B2F33",
+   "label": "CF21"
   },
-  "isd_gloves": {
-    "retailer": "industrial",
-    "name": "NG-5L Nitrile Gloves, 5 mil, Powder-Free, Size L, Case of 1,000",
-    "category": "PPE",
-    "price": 64,
-    "seller": "Industrial Solutions Direct",
-    "rating": 4.6,
-    "review_count": 530,
-    "sponsored": false,
-    "featured": true,
-    "keywords": "gloves nitrile disposable ppe powder free large case cleaning",
-    "desc": "Model NG-5L. Disposable nitrile examination-grade gloves, 5 mil, powder-free, textured fingertips. 10 boxes of 100 per case. MOQ 10 cases.",
-    "specs": {"Model": "NG-5L", "Thickness": "5 mil", "Size": "L", "Per case": "1,000 (10 x 100)", "MOQ": "10 cases", "Color": "Black"},
-    "ship": ["isd_ltl", "isd_will"],
-    "units": 1,
-    "moq": 10,
-    "stock": 300,
-    "art": {"kind": "box", "color": "#1A1D20", "color2": "#F2B705", "label": "NG-5L"},
-    "reviews": [
-      {"name": "A. Castellano, Janitorial", "stars": 5, "title": "No tears", "text": "Better than the 3 mil we used before.", "verified": true},
-      {"name": "unlisted, Continuity", "stars": 5, "title": "Reorder", "text": "Standing order. Leave no prints on anything.", "verified": true}
-    ]
+  "reviews": [
+   {
+    "name": "A. Pruitt, Kitchen Mgr",
+    "stars": 5,
+    "title": "Holds temp",
+    "text": "Holds -5 F through a full restaurant service. Lock works.",
+    "verified": true
+   },
+   {
+    "name": "G. Lindqvist, Facilities",
+    "stars": 5,
+    "title": "Large",
+    "text": "21 cu ft is a lot. Needed two people and a dolly.",
+    "verified": true
+   },
+   {
+    "name": "unlisted, Annex B",
+    "stars": 4,
+    "title": "Adequate",
+    "text": "Lock is sound. Lid seals. No questions from the freight driver.",
+    "verified": true
+   }
+  ]
+ },
+ "isd_storeroom": {
+  "retailer": "industrial",
+  "name": "SL-1G ANSI Grade 1 Storeroom Lockset, Satin Chrome",
+  "category": "Door Hardware",
+  "price": 68,
+  "seller": "Industrial Solutions Direct",
+  "rating": 4.6,
+  "review_count": 203,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "lock lockset door lock storeroom keyed basement door outside lock commercial grade 1 lever egress",
+  "desc": "Model SL-1G. Storeroom function lever lockset. Outside lever always locked; entry by key only. Inside lever always free for egress.\n\nFree egress from the inside is required by fire and life-safety code for occupiable spaces. This lockset cannot be configured to lock from the inside.",
+  "specs": {
+   "Model": "SL-1G",
+   "Function": "Storeroom (ANSI F86): outside always locked, inside always free",
+   "Grade": "ANSI/BHMA A156.2 Grade 1",
+   "Egress": "Free egress from inside (fire code)",
+   "Keys": "2",
+   "Finish": "Satin chrome (US26D)"
   },
-  "isd_drum": {
-    "retailer": "industrial",
-    "name": "DR-55OH 55-Gallon Open-Head Steel Drum, Bolt Ring Closure",
-    "category": "Containers",
-    "price": 92,
-    "seller": "Industrial Solutions Direct",
-    "rating": 4.5,
-    "review_count": 61,
-    "sponsored": false,
-    "featured": false,
-    "keywords": "drum barrel 55 gallon steel open head container storage bolt ring",
-    "desc": "Model DR-55OH. New 55-gal open-head steel drum with gasketed lid and bolt-ring closure. UN-rated for solids.",
-    "specs": {"Model": "DR-55OH", "Capacity": "55 gal", "Material": "18/18 ga carbon steel", "Closure": "Bolt ring, gasketed", "Lining": "Unlined", "Rating": "UN 1A2/X400/S"},
-    "ship": ["isd_ltl", "isd_will"],
-    "units": 1,
-    "moq": 1,
-    "stock": 48,
-    "art": {"kind": "jug", "color": "#2E5E8C", "color2": "#1A1D20", "label": "55GAL"},
-    "reviews": [
-      {"name": "K. Doyle, Warehouse", "stars": 5, "title": "Seals tight", "text": "Gasket holds. Bolt ring is standard.", "verified": true},
-      {"name": "T. Ferris, Facilities", "stars": 4, "title": "Heavy empty", "text": "Plan a dolly. Do not ask what we store in them.", "verified": true}
-    ]
+  "ship": [
+   "isd_ltl",
+   "isd_will"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 140,
+  "art": {
+   "kind": "lock",
+   "color": "#C9CDD1",
+   "color2": "#2B2F33",
+   "label": "SL-1G"
   },
-  "isd_zipties": {
-    "retailer": "industrial",
-    "name": "ZT-14 Nylon Cable Ties, 14 in, 50 lb, Black UV, 1,000 ct",
-    "category": "Fasteners",
-    "price": 26,
-    "seller": "Industrial Solutions Direct",
-    "rating": 4.8,
-    "review_count": 874,
-    "sponsored": false,
-    "featured": false,
-    "keywords": "zip ties cable ties nylon fasteners 14 inch black uv 1000 bulk",
-    "desc": "Model ZT-14. Nylon 6/6 cable ties, UV-stabilized black, 50 lb tensile. Bag of 1,000.",
-    "specs": {"Model": "ZT-14", "Length": "14 in", "Tensile": "50 lb", "Material": "Nylon 6/6, UV black", "Count": "1,000"},
-    "ship": ["isd_ltl", "isd_will"],
-    "units": 1,
-    "moq": 1,
-    "stock": 900,
-    "art": {"kind": "bag", "color": "#1A1D20", "color2": "#9AA0A6", "label": "ZT-14"},
-    "reviews": [
-      {"name": "M. Esposito, Electrician", "stars": 5, "title": "Strong", "text": "Holds. Doesn't snap in cold weather.", "verified": true},
-      {"name": "G. Hart, Site Super", "stars": 5, "title": "Pair with PS-650Y", "text": "Used to hang privacy screen. Fine.", "verified": true}
-    ]
+  "reviews": [
+   {
+    "name": "B. Holloway, Facilities",
+    "stars": 5,
+    "title": "Code compliant",
+    "text": "Installed on 14 storerooms. Passed fire inspection. Nobody gets locked in.",
+    "verified": true
+   },
+   {
+    "name": "W. Tran, Maintenance",
+    "stars": 4,
+    "title": "Correct function",
+    "text": "Locked from outside, anyone inside can just turn the lever and walk out. As intended. Some customers expect otherwise.",
+    "verified": true
+   },
+   {
+    "name": "N. Ostrowski, Building Eng.",
+    "stars": 5,
+    "title": "Heavy duty",
+    "text": "Grade 1 holds up. Lever has not drooped after 3 years.",
+    "verified": true
+   }
+  ]
+ },
+ "isd_dryice": {
+  "retailer": "industrial",
+  "name": "DI-P16 Dry Ice Pellets, Food Grade, 16 mm, Priced per kg",
+  "category": "Cold Chain",
+  "price": 3.2,
+  "seller": "Industrial Solutions Direct",
+  "rating": 4.8,
+  "review_count": 167,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "dry ice co2 pellets solid carbon dioxide food grade cold chain shipping specimen cooling kg bulk",
+  "desc": "Model DI-P16. Solid CO2 pellets, 16 mm, food grade. Sold by the kilogram; minimum order 25 kg.\n\nShipped in insulated EPS containers. Specialty Freight delivers next business day by 9:00 AM; Will-Call courier within 90 minutes during desk hours. Sublimation loss approx. 5-10% per 24 h in supplied container. Order for the day you need it, not before.",
+  "specs": {
+   "Model": "DI-P16",
+   "Form": "16 mm pellets",
+   "Grade": "Food grade (E290)",
+   "Unit": "1 kg",
+   "MOQ": "25 kg",
+   "Sublimation": "approx. 5-10% / 24 h in supplied container",
+   "Hazmat": "UN1845, Class 9",
+   "Shipping": "Specialty Freight or Will-Call only"
   },
-  "isd_palletjack": {
-    "retailer": "industrial",
-    "name": "PJ-5500 Manual Pallet Jack, 5,500 lb Capacity, 27 x 48 in Forks",
-    "category": "Material Handling",
-    "price": 349,
-    "seller": "Industrial Solutions Direct",
-    "rating": 4.6,
-    "review_count": 129,
-    "sponsored": false,
-    "featured": false,
-    "keywords": "pallet jack pallet truck hand truck material handling lift forklift warehouse",
-    "desc": "Model PJ-5500. Manual hydraulic pallet jack. 5,500 lb capacity, polyurethane wheels, 3-position control handle.",
-    "specs": {"Model": "PJ-5500", "Capacity": "5,500 lb", "Forks": "27 x 48 in", "Lowered height": "2.9 in", "Wheels": "Polyurethane"},
-    "ship": ["isd_ltl"],
-    "units": 1,
-    "moq": 1,
-    "stock": 18,
-    "art": {"kind": "generic", "color": "#F2B705", "color2": "#1A1D20", "label": "PJ55"},
-    "reviews": [
-      {"name": "D. Kaur, Warehouse Lead", "stars": 5, "title": "Smooth", "text": "Moves a loaded pallet with one hand.", "verified": true},
-      {"name": "O. Quinn, Receiving", "stars": 4, "title": "Fine", "text": "Bled the hydraulics once on arrival. Fine since.", "verified": true}
-    ]
+  "ship": [
+   "isd_spec",
+   "isd_will"
+  ],
+  "units": 1,
+  "moq": 25,
+  "stock": 800,
+  "art": {
+   "kind": "ice",
+   "color": "#E6F2F7",
+   "color2": "#2B2F33",
+   "label": "CO2"
   },
-  "isd_scrubber": {
-    "retailer": "industrial",
-    "name": "FS-20W Walk-Behind Floor Scrubber, 20 in, Battery",
-    "category": "Janitorial",
-    "price": 2950,
-    "seller": "Industrial Solutions Direct",
-    "rating": 4.4,
-    "review_count": 37,
-    "sponsored": false,
-    "featured": false,
-    "keywords": "floor scrubber cleaning machine janitorial floor cleaner battery walk behind",
-    "desc": "Model FS-20W. Battery-powered walk-behind automatic scrubber. 20 in scrub path, 11 gal solution tank. Removes residue from sealed concrete and tile.",
-    "specs": {"Model": "FS-20W", "Scrub path": "20 in", "Solution tank": "11 gal", "Recovery tank": "12 gal", "Run time": "3 h", "Sound": "68 dBA"},
-    "ship": ["isd_ltl"],
-    "units": 1,
-    "moq": 1,
-    "stock": 4,
-    "art": {"kind": "device", "color": "#C0392B", "color2": "#2B2F33", "label": "FS20W"},
-    "reviews": [
-      {"name": "R. Alvarez, Custodial Supv.", "stars": 5, "title": "Thorough", "text": "Concrete comes up clean. No residue.", "verified": true},
-      {"name": "unlisted, Annex B", "stars": 4, "title": "Effective", "text": "Floor returned to original condition. Recovery tank should be emptied off-site.", "verified": true}
-    ]
+  "reviews": [
+   {
+    "name": "H. Brandt, Lab Manager",
+    "stars": 5,
+    "title": "On time",
+    "text": "Specialty Freight. 8:52 AM delivery. Mass matched invoice.",
+    "verified": true
+   },
+   {
+    "name": "C. Ibarra, Catering",
+    "stars": 5,
+    "title": "Consistent",
+    "text": "Weekly order, 40 kg. Never short.",
+    "verified": true
+   },
+   {
+    "name": "V. Nakamura, Biotech",
+    "stars": 4,
+    "title": "Order timing matters",
+    "text": "Ordered a day early once. Lost about a tenth overnight. Product fine; my planning was not.",
+    "verified": true
+   }
+  ]
+ },
+ "isd_poly10": {
+  "retailer": "industrial",
+  "name": "PE-10C Poly Sheeting, 10 mil, Clear, 20 ft x 100 ft",
+  "category": "Site Protection",
+  "price": 119,
+  "seller": "Industrial Solutions Direct",
+  "rating": 4.7,
+  "review_count": 88,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "poly sheeting polyethylene plastic sheeting vapor barrier 10 mil clear tarp drop cloth containment heavy duty",
+  "desc": "Model PE-10C. Virgin-resin polyethylene sheeting, 10 mil, clear. For vapor barriers, containment, abatement and dust control.\n\nRoll weight 95 lb. Puncture and tear resistant.",
+  "specs": {
+   "Model": "PE-10C",
+   "Thickness": "10 mil",
+   "Dimensions": "20 ft x 100 ft",
+   "Color": "Clear",
+   "Material": "Virgin LDPE",
+   "Roll weight": "95 lb",
+   "Compliance": "ASTM E1745 Class C"
   },
-  "isd_vests": {
-    "retailer": "industrial",
-    "name": "HV-2Y Hi-Vis Safety Vest, ANSI Class 2, Yellow, Pack of 12",
-    "category": "PPE",
-    "price": 3.75,
-    "seller": "Industrial Solutions Direct",
-    "rating": 4.5,
-    "review_count": 690,
-    "sponsored": false,
-    "featured": false,
-    "keywords": "hi vis vest safety vest yellow reflective high visibility ppe ansi class 2",
-    "desc": "Model HV-2Y. ANSI/ISEA 107 Class 2 mesh safety vest, fluorescent yellow-green, 2 in reflective tape. Priced per vest. MOQ 12.",
-    "specs": {"Model": "HV-2Y", "Class": "ANSI/ISEA 107 Type R Class 2", "Color": "Fluorescent yellow-green", "Size": "One size (M-XL)", "MOQ": "12 vests"},
-    "ship": ["isd_ltl", "isd_will"],
-    "units": 1,
-    "moq": 12,
-    "stock": 1200,
-    "art": {"kind": "generic", "color": "#D4F000", "color2": "#C0C0C0", "label": "HV-2Y"},
-    "reviews": [
-      {"name": "P. Nguyen, Traffic Control", "stars": 5, "title": "Visible", "text": "Compliant. Cheap enough to replace often.", "verified": true},
-      {"name": "L. Becker, Facilities", "stars": 4, "title": "Runs large", "text": "One size fits most. Most is generous.", "verified": true}
-    ]
-  }
+  "ship": [
+   "isd_ltl",
+   "isd_spec",
+   "isd_will"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 55,
+  "art": {
+   "kind": "sheet",
+   "color": "#D9E4EA",
+   "color2": "#7C8A94",
+   "label": "10MIL"
+  },
+  "reviews": [
+   {
+    "name": "F. Kowalczyk, Abatement",
+    "stars": 5,
+    "title": "Does not tear",
+    "text": "Standard for containment. Tape adheres well.",
+    "verified": true
+   },
+   {
+    "name": "R. Baptiste, GC",
+    "stars": 5,
+    "title": "More than enough",
+    "text": "Way more than a small job needs. Kept the remainder.",
+    "verified": true
+   },
+   {
+    "name": "unlisted, Continuity",
+    "stars": 5,
+    "title": "Suitable",
+    "text": "Gauge as specified. Easy to clean.",
+    "verified": true
+   }
+  ]
+ },
+ "isd_earmuffs": {
+  "retailer": "industrial",
+  "name": "ED-31 Ear Defenders, NRR 31 dB, Hi-Vis Yellow",
+  "category": "PPE",
+  "price": 8.9,
+  "seller": "Industrial Solutions Direct",
+  "rating": 4.5,
+  "review_count": 412,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "ear defenders earmuffs hearing protection noise nrr 31 ppe safety quiet",
+  "desc": "Model ED-31. Over-ear passive hearing protection, NRR 31 dB. Adjustable steel headband, replaceable foam cushions.\n\nSold individually. Minimum order 10 units.",
+  "specs": {
+   "Model": "ED-31",
+   "NRR": "31 dB",
+   "Color": "Hi-vis yellow",
+   "Weight": "290 g",
+   "MOQ": "10 units",
+   "Compliance": "ANSI S3.19"
+  },
+  "ship": [
+   "isd_ltl",
+   "isd_will"
+  ],
+  "units": 1,
+  "moq": 10,
+  "stock": 600,
+  "art": {
+   "kind": "earmuff",
+   "color": "#F2E205",
+   "color2": "#1A1D20",
+   "label": "NRR31"
+  },
+  "reviews": [
+   {
+    "name": "J. Mbeki, Plant Mgr",
+    "stars": 5,
+    "title": "Quiet",
+    "text": "Issued to the whole press line. Comfortable for full shifts.",
+    "verified": true
+   },
+   {
+    "name": "S. Lund, Office Mgr",
+    "stars": 3,
+    "title": "Wrong use case",
+    "text": "Bought for an open-plan office as a joke. Staff now wear them in meetings. Not a joke anymore.",
+    "verified": true
+   },
+   {
+    "name": "H. Odum, Safety Officer",
+    "stars": 5,
+    "title": "Meets spec",
+    "text": "NRR 31 as rated. MOQ 10, so order for the crew, not the individual.",
+    "verified": true
+   }
+  ]
+ },
+ "isd_gloves": {
+  "retailer": "industrial",
+  "name": "NG-5L Nitrile Gloves, 5 mil, Powder-Free, Size L, Case of 1,000",
+  "category": "PPE",
+  "price": 64,
+  "seller": "Industrial Solutions Direct",
+  "rating": 4.6,
+  "review_count": 530,
+  "sponsored": false,
+  "featured": true,
+  "keywords": "gloves nitrile disposable ppe powder free large case cleaning",
+  "desc": "Model NG-5L. Disposable nitrile examination-grade gloves, 5 mil, powder-free, textured fingertips. 10 boxes of 100 per case. MOQ 10 cases.",
+  "specs": {
+   "Model": "NG-5L",
+   "Thickness": "5 mil",
+   "Size": "L",
+   "Per case": "1,000 (10 x 100)",
+   "MOQ": "10 cases",
+   "Color": "Black"
+  },
+  "ship": [
+   "isd_ltl",
+   "isd_will"
+  ],
+  "units": 1,
+  "moq": 10,
+  "stock": 300,
+  "art": {
+   "kind": "box",
+   "color": "#1A1D20",
+   "color2": "#F2B705",
+   "label": "NG-5L"
+  },
+  "reviews": [
+   {
+    "name": "A. Castellano, Janitorial",
+    "stars": 5,
+    "title": "No tears",
+    "text": "Better than the 3 mil we used before.",
+    "verified": true
+   },
+   {
+    "name": "unlisted, Continuity",
+    "stars": 5,
+    "title": "Reorder",
+    "text": "Standing order. Leave no prints on anything.",
+    "verified": true
+   }
+  ]
+ },
+ "isd_drum": {
+  "retailer": "industrial",
+  "name": "DR-55OH 55-Gallon Open-Head Steel Drum, Bolt Ring Closure",
+  "category": "Containers",
+  "price": 92,
+  "seller": "Industrial Solutions Direct",
+  "rating": 4.5,
+  "review_count": 61,
+  "sponsored": false,
+  "featured": true,
+  "keywords": "drum barrel 55 gallon steel open head container storage bolt ring",
+  "desc": "Model DR-55OH. New 55-gal open-head steel drum with gasketed lid and bolt-ring closure. UN-rated for solids.",
+  "specs": {
+   "Model": "DR-55OH",
+   "Capacity": "55 gal",
+   "Material": "18/18 ga carbon steel",
+   "Closure": "Bolt ring, gasketed",
+   "Lining": "Unlined",
+   "Rating": "UN 1A2/X400/S"
+  },
+  "ship": [
+   "isd_ltl",
+   "isd_will"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 48,
+  "art": {
+   "kind": "jug",
+   "color": "#2E5E8C",
+   "color2": "#1A1D20",
+   "label": "55GAL"
+  },
+  "reviews": [
+   {
+    "name": "K. Doyle, Warehouse",
+    "stars": 5,
+    "title": "Seals tight",
+    "text": "Gasket holds. Bolt ring is standard.",
+    "verified": true
+   },
+   {
+    "name": "T. Ferris, Facilities",
+    "stars": 4,
+    "title": "Heavy empty",
+    "text": "Plan a dolly. Do not ask what we store in them.",
+    "verified": true
+   }
+  ]
+ },
+ "isd_zipties": {
+  "retailer": "industrial",
+  "name": "ZT-14 Nylon Cable Ties, 14 in, 50 lb, Black UV, 1,000 ct",
+  "category": "Fasteners",
+  "price": 26,
+  "seller": "Industrial Solutions Direct",
+  "rating": 4.8,
+  "review_count": 874,
+  "sponsored": false,
+  "featured": true,
+  "keywords": "zip ties cable ties nylon fasteners 14 inch black uv 1000 bulk",
+  "desc": "Model ZT-14. Nylon 6/6 cable ties, UV-stabilized black, 50 lb tensile. Bag of 1,000.",
+  "specs": {
+   "Model": "ZT-14",
+   "Length": "14 in",
+   "Tensile": "50 lb",
+   "Material": "Nylon 6/6, UV black",
+   "Count": "1,000"
+  },
+  "ship": [
+   "isd_ltl",
+   "isd_will"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 900,
+  "art": {
+   "kind": "bag",
+   "color": "#1A1D20",
+   "color2": "#9AA0A6",
+   "label": "ZT-14"
+  },
+  "reviews": [
+   {
+    "name": "M. Esposito, Electrician",
+    "stars": 5,
+    "title": "Strong",
+    "text": "Holds. Doesn't snap in cold weather.",
+    "verified": true
+   },
+   {
+    "name": "G. Hart, Site Super",
+    "stars": 5,
+    "title": "Pair with PS-650Y",
+    "text": "Used to hang privacy screen. Fine.",
+    "verified": true
+   }
+  ]
+ },
+ "isd_palletjack": {
+  "retailer": "industrial",
+  "name": "PJ-5500 Manual Pallet Jack, 5,500 lb Capacity, 27 x 48 in Forks",
+  "category": "Material Handling",
+  "price": 349,
+  "seller": "Industrial Solutions Direct",
+  "rating": 4.6,
+  "review_count": 129,
+  "sponsored": false,
+  "featured": true,
+  "keywords": "pallet jack pallet truck hand truck material handling lift forklift warehouse",
+  "desc": "Model PJ-5500. Manual hydraulic pallet jack. 5,500 lb capacity, polyurethane wheels, 3-position control handle.",
+  "specs": {
+   "Model": "PJ-5500",
+   "Capacity": "5,500 lb",
+   "Forks": "27 x 48 in",
+   "Lowered height": "2.9 in",
+   "Wheels": "Polyurethane"
+  },
+  "ship": [
+   "isd_ltl"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 18,
+  "art": {
+   "kind": "generic",
+   "color": "#F2B705",
+   "color2": "#1A1D20",
+   "label": "PJ55"
+  },
+  "reviews": [
+   {
+    "name": "D. Kaur, Warehouse Lead",
+    "stars": 5,
+    "title": "Smooth",
+    "text": "Moves a loaded pallet with one hand.",
+    "verified": true
+   },
+   {
+    "name": "O. Quinn, Receiving",
+    "stars": 4,
+    "title": "Fine",
+    "text": "Bled the hydraulics once on arrival. Fine since.",
+    "verified": true
+   }
+  ]
+ },
+ "isd_scrubber": {
+  "retailer": "industrial",
+  "name": "FS-20W Walk-Behind Floor Scrubber, 20 in, Battery",
+  "category": "Janitorial",
+  "price": 2950,
+  "seller": "Industrial Solutions Direct",
+  "rating": 4.4,
+  "review_count": 37,
+  "sponsored": false,
+  "featured": true,
+  "keywords": "floor scrubber cleaning machine janitorial floor cleaner battery walk behind",
+  "desc": "Model FS-20W. Battery-powered walk-behind automatic scrubber. 20 in scrub path, 11 gal solution tank. Removes residue from sealed concrete and tile.",
+  "specs": {
+   "Model": "FS-20W",
+   "Scrub path": "20 in",
+   "Solution tank": "11 gal",
+   "Recovery tank": "12 gal",
+   "Run time": "3 h",
+   "Sound": "68 dBA"
+  },
+  "ship": [
+   "isd_ltl"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 4,
+  "art": {
+   "kind": "device",
+   "color": "#C0392B",
+   "color2": "#2B2F33",
+   "label": "FS20W"
+  },
+  "reviews": [
+   {
+    "name": "R. Alvarez, Custodial Supv.",
+    "stars": 5,
+    "title": "Thorough",
+    "text": "Concrete comes up clean. No residue.",
+    "verified": true
+   },
+   {
+    "name": "unlisted, Annex B",
+    "stars": 4,
+    "title": "Effective",
+    "text": "Floor returned to original condition. Recovery tank should be emptied off-site.",
+    "verified": true
+   }
+  ]
+ },
+ "isd_vests": {
+  "retailer": "industrial",
+  "name": "HV-2Y Hi-Vis Safety Vest, ANSI Class 2, Yellow, Pack of 12",
+  "category": "PPE",
+  "price": 3.75,
+  "seller": "Industrial Solutions Direct",
+  "rating": 4.5,
+  "review_count": 690,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "hi vis vest safety vest yellow reflective high visibility ppe ansi class 2",
+  "desc": "Model HV-2Y. ANSI/ISEA 107 Class 2 mesh safety vest, fluorescent yellow-green, 2 in reflective tape. Priced per vest. MOQ 12.",
+  "specs": {
+   "Model": "HV-2Y",
+   "Class": "ANSI/ISEA 107 Type R Class 2",
+   "Color": "Fluorescent yellow-green",
+   "Size": "One size (M-XL)",
+   "MOQ": "12 vests"
+  },
+  "ship": [
+   "isd_ltl",
+   "isd_will"
+  ],
+  "units": 1,
+  "moq": 12,
+  "stock": 1200,
+  "art": {
+   "kind": "generic",
+   "color": "#D4F000",
+   "color2": "#C0C0C0",
+   "label": "HV-2Y"
+  },
+  "reviews": [
+   {
+    "name": "P. Nguyen, Traffic Control",
+    "stars": 5,
+    "title": "Visible",
+    "text": "Compliant. Cheap enough to replace often.",
+    "verified": true
+   },
+   {
+    "name": "L. Becker, Facilities",
+    "stars": 4,
+    "title": "Runs large",
+    "text": "One size fits most. Most is generous.",
+    "verified": true
+   }
+  ]
+ }
 }

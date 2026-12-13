@@ -288,7 +288,7 @@ func test_save_load_roundtrip() -> void:
 func test_gerald_paths() -> void:
 	# Jump to Wednesday afternoon and help Gerald.
 	G.state.day = 2
-	G.state.minute = 13 * 60 + 20
+	G.state.minute = 12 * 60 + 20
 	G.process_events()
 	ok(G.state.cases.has("c009"), "Gerald's request arrives")
 	G.cart_add("en_flip_phone")
@@ -309,7 +309,7 @@ func test_gerald_paths() -> void:
 
 func test_report_path() -> void:
 	G.state.day = 2
-	G.state.minute = 13 * 60 + 20
+	G.state.minute = 12 * 60 + 20
 	G.process_events()
 	G.report_case("c009")
 	ok(G.state.inbox.any(func(e): return e.id == "d2_report_ack"), "Delia acknowledges report")
