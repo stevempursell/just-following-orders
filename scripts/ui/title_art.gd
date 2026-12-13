@@ -2,10 +2,23 @@ extends Control
 ## Title illustration: parcels riding a conveyor out of frame, forever.
 
 var t := 0.0
-const LABELS := ["FRAGILE", "THIS SIDE UP", "", "DO NOT OPEN", "", "KEEP FROZEN", "", "PERISHABLE"]
+## One parcel is stamped with the build version.
+var LABELS := ["FRAGILE", "THIS SIDE UP", "", "DO NOT OPEN", "v" + str(ProjectSettings.get_setting("application/config/version", "?")), "KEEP FROZEN", "", "PERISHABLE"]
+var _taps := 0
+var _last_tap := 0
 
 func _ready() -> void:
-	mouse_filter = Control.MOUSE_FILTER_IGNORE
+	# Five quick taps anywhere on the art toggle the hidden FPS readout.
+	mouse_filter = Control.MOUSE_FILTER_STOP
+
+func _gui_input(e: InputEvent) -> void:
+	if e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT:
+		var now := Time.get_ticks_msec()
+		_taps = _taps + 1 if now - _last_tap < 600 else 1
+		_last_tap = now
+		if _taps >= 5:
+			_taps = 0
+			Fps.toggle()
 
 func _process(delta: float) -> void:
 	if G.settings.get("reduce_motion", false):
