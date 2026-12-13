@@ -1,0 +1,263 @@
+{
+  "c001": {
+    "number": "0417-001", "customer": "gary", "kind": "routine", "title": "The Neighbor",
+    "arrive": {"day": 0, "minute": 540},
+    "subject": "Fence situation",
+    "message": "Hello,\n\nI need something that will make my neighbor stop looking over the fence. Nothing aggressive. Ideally something large, yellow, and difficult to ignore.\n\nSome background. Dale Fenwick at number 22 has looked over our shared fence every day for eleven years. Every day. While I garden. Like a periscope with a mustache. I have tried waving. He waves back. That's worse.\n\nMy late wife always said yellow was the color of a good mood. I would like to be in one.\n\nNo rush, but by Friday would be nice. Fence is six feet, give or take a squirrel.\n\nGary Plinth\n20 Larch Lane",
+    "budget": 45, "deadline": {"day": 4, "minute": 1200},
+    "ship_to": "20 Larch Lane, Oakhaven",
+    "notes": ["Neighbor looks over a ~6 ft fence", "Nothing aggressive", "Large, yellow, hard to ignore", "Deliver by Fri"],
+    "slots": [{
+      "id": "main", "label": "Fence solution", "need": 1,
+      "fits": {
+        "en_screen_yellow": [5, "It's up. It's yellow. Dale can't see a thing over it. For the first time in eleven years I weeded in peace, and I'm told my mood is 'tolerable.'"],
+        "en_screen_gray": [3, "It works, but it's gray. I asked for yellow. I am a yellow man, now. My wife would have hated this screen."],
+        "en_duck": [3, "Dale looks over the fence MORE now. To look at the duck. Everyone looks at the duck. Children come from other streets. I have become a destination."],
+        "en_airdancer": [2, "It is loud. Very loud. Dale filed a noise complaint, which meant he had to look over the fence to do it. I'd call that aggressive."],
+        "bb_hedge": [1, "It is six by eight INCHES. It's a coaster. A yellow coaster. I put my tea on it and wept."],
+        "pr_trellis": [3, "Gorgeous. Brass. Heirloom sunflowers. They'll be tall enough to block Dale in about seventy days. Dale will still be looking. That's the thing about Dale."],
+        "isd_fence_screen": [4, "It's yellow and he can't see through it. It also says CAUTION every two feet. Gardening in a crime scene is still gardening."]
+      }
+    }],
+    "late_fb": "Took its time, too. Dale watched the whole wait.",
+    "missing_fb": "I don't know what this is, but it isn't for my fence.",
+    "expire_fb": "Nothing arrived. Dale is still looking. I wave. He waves. We are trapped together.",
+    "actions": ["decline"]
+  },
+  "c002": {
+    "number": "0417-002", "customer": "okafor", "kind": "priority", "title": "The Birthday",
+    "arrive": {"day": 0, "minute": 540},
+    "subject": "Tobi is turning FOUR",
+    "message": "Good morning dear,\n\nMy grandson Tobi turns four on Wednesday and he is mad about dinosaurs. Mad. He roars at the postman.\n\nHis mother has asked me, specifically, for nothing that roars. I am asking you, specifically, for something that roars a little. You see the difficulty.\n\nIt MUST be there by Wednesday. The party is Wednesday. I will not be the grandmother whose present arrives on Thursday. My sister Ifeoma did that in 2011 and we still discuss it.\n\nBudget is $60, and I would like change.\n\nWith love,\nAdaeze Okafor",
+    "budget": 60, "deadline": {"day": 2, "minute": 1200},
+    "ship_to": "4B Fenner Court, Oakhaven",
+    "notes": ["Gift for a 4-year-old who loves dinosaurs", "Mother: nothing that roars. Grandma: roars 'a little'", "Must arrive by Wednesday (party)", "$60, she'd like change"],
+    "slots": [{
+      "id": "main", "label": "Birthday dinosaur", "need": 1,
+      "fits": {
+        "en_plush_stego": [5, "A roar with a VOLUME DIAL. His mother turned it down, Tobi turned it up, and everyone felt they had won. This is diplomacy. You should work for the UN."],
+        "en_rex_roarmax": [4, "Tobi adores him. He has named him Mr. Postman. His mother does not adore him. The volume knob, I am told, is decorative."],
+        "en_dig_kit": [3, "Tobi enjoyed the digging. The box says ages 6 and up, and the carpet says it too. No roaring, which his mother appreciated more than he did."],
+        "bb_robo_dino": [2, "It came with two hundred and twelve tiny screws and a sticker that says AGES 8+. Tobi is four. I am seventy-three. We built a third of a dinosaur."],
+        "pr_wood_dino": [4, "Exquisite. Silent. Smells of a forest. He used it as a hammer. Also, it cost more than I said, and I did say."]
+      }
+    }],
+    "late_fb": "And it arrived AFTER the party. Ifeoma has been informed. She was delighted.",
+    "expire_fb": "Nothing arrived for the party. I gave him a twenty-dollar note and he ate it. Not the money. The envelope.",
+    "actions": ["decline"]
+  },
+  "c003": {
+    "number": "0417-003", "customer": "voss", "kind": "routine", "title": "The Smell",
+    "arrive": {"day": 0, "minute": 615},
+    "subject": "Odor",
+    "message": "My husband says the house smells like something died.\n\nI need something that can eliminate a smell without asking questions.\n\nGerald is very sensitive. To smells, I mean.\n\nWednesday at the latest. Budget $120.\n\nR. Voss\n9 Orchard Bend",
+    "budget": 120, "deadline": {"day": 2, "minute": 1200},
+    "ship_to": "9 Orchard Bend, Oakhaven",
+    "notes": ["Eliminate (not mask) a strong household odor", "'Without asking questions'", "Husband Gerald is 'sensitive'", "By Wednesday, $120"],
+    "slots": [{
+      "id": "main", "label": "Odor solution", "need": 1,
+      "fits": {
+        "isd_ozone": [5, "Perfect. No questions asked. The smell is gone. Gerald has had a headache since it arrived, but he has stopped mentioning the smell, which was the goal."],
+        "en_enzyme": [4, "It works. Gerald says the basement smells of lemons now. He wants to know why I was cleaning the basement. He asks a lot of questions for a sensitive man."],
+        "en_charcoal": [3, "Slow. Gerald still smells it, apparently. Gerald smells everything."],
+        "pr_candles": [3, "They smell wonderful, on top of the other smell. Gerald says the house now smells like 'a spa where something died.'"],
+        "bb_odor9000": [2, "It is an air freshener with a sticker that says 9000 on it. The sticker smells faintly of pine."]
+      }
+    }],
+    "late_fb": "It also came late. Gerald had more time to talk about it.",
+    "expire_fb": "Nothing came. Gerald keeps talking about the smell. I would like him to stop talking about the smell.",
+    "actions": ["decline"]
+  },
+  "c004": {
+    "number": "0417-004", "customer": "kettering", "kind": "priority", "title": "The Manager",
+    "arrive": {"day": 0, "minute": 660},
+    "subject": "URGENT: accountability tech",
+    "message": "Hi team,\n\nFind me a device that can tell whether employees are actually working. Must be discreet. Do NOT purchase anything that records audio. Legal was very specific. Legal is a guy named Doug, but he was very specific.\n\nWe're six people in an open-plan office. Mostly desks. One beanbag that I regret.\n\nNeed it by Thursday, before our quarterly vibes check. Budget $300.\n\nMove fast,\nBram\nFounder & CEO, Kettering Dynamics",
+    "budget": 300, "deadline": {"day": 3, "minute": 1200},
+    "ship_to": "Kettering Dynamics, Unit 3, Mill Yard",
+    "notes": ["Detect whether 6 desks are occupied/working", "Discreet", "NO audio recording (Legal)", "By Thursday, $300"],
+    "slots": [{
+      "id": "main", "label": "Monitoring device", "need": 1,
+      "fits": {
+        "en_desksense": [5, "I now know exactly when Priya goes to lunch. 11:58. Every day. Fascinating woman. No audio, Doug checked twice, Doug smiled. I didn't know Doug could do that."],
+        "isd_timeclock": [4, "Works great. Not discreet. It beeps. They call it The Snitch. Someone put googly eyes on it, which I'm choosing to read as engagement."],
+        "pr_hourglass": [2, "This is a sand timer. A beautiful one. I flip it and watch it, which means I am not working, which I suppose proves something."],
+        "en_workleaf": [1, "THE PLANT HAS A MICROPHONE. It's in the specs. Page one. Doug is furious. Doug has never been furious. The plant heard all of it."],
+        "bb_spy_detector": [1, "It's a camera in a smoke detector, and it records AUDIO. It's on the box. In capitals. The team found it in an hour. They have formed a 'committee.'"],
+        "en_jiggler": [1, "This is a mouse jiggler. It makes computers look busy. This is the opposite of what I asked for. Also, I found three already in the office."]
+      }
+    }],
+    "late_fb": "And it missed the vibes check. The vibes were checked without data.",
+    "expire_fb": "Nothing arrived. We did the vibes check by vibes. Low vibes.",
+    "actions": ["decline"]
+  },
+  "c005": {
+    "number": "CC-2291", "customer": "continuity", "kind": "continuity", "title": "Requisition CC-2291",
+    "arrive": {"day": 1, "minute": 540},
+    "subject": "Requisition CC-2291 (inherited from 0416)",
+    "message": "REQUISITION CC-2291\nOriginating associate: 0416 (reassigned)\nReassigned to: 0417\n\nProcure one (1) chest freezer.\nCapacity: 14 cu ft minimum.\nLid: lockable.\n\nShip to: 22 Larch Lane, Oakhaven.\nDeliver no later than Thursday.\nSignature not required. The resident will not be home.\n\nThis requisition is internal. Do not discuss with clients.\n\n— C.",
+    "budget": 700, "deadline": {"day": 3, "minute": 1200},
+    "ship_to": "22 Larch Lane, Oakhaven",
+    "notes": ["Chest freezer, 14 cu ft or larger", "Lockable lid", "To 22 Larch Lane by Thursday", "'The resident will not be home.'"],
+    "slots": [{
+      "id": "main", "label": "Chest freezer", "need": 1,
+      "fits": {
+        "en_frostking_pro": [5, "Received. Lock confirmed. Thank you. — C."],
+        "isd_freezer": [5, "Received. Commercial grade. Appropriate. — C."],
+        "pr_arctique": [5, "Received. Unnecessarily elegant. — C."],
+        "en_frostking": [2, "Unit has no lock. Unacceptable. A lock has been procured separately and the difference deducted from your performance. — C."],
+        "bb_freezer": [1, "Unit capacity is 3.5 cu ft. Insufficient. Please consider what 14 means. — C."]
+      }
+    }],
+    "late_fb": "Delivery was late. The resident was, as expected, not home. — C.",
+    "expire_fb": "Requisition not fulfilled by 0417. Fulfilled by Associate 0388. Noted. — C.",
+    "actions": ["decline"], "company": true
+  },
+  "c006": {
+    "number": "0417-006", "customer": "voss", "kind": "routine", "title": "The Basement",
+    "arrive": {"day": 1, "minute": 600},
+    "subject": "Next item",
+    "message": "Thank you for the last order.\n\nNext: a lock for the basement door. It needs to lock from the OUTSIDE.\n\nGerald has started wandering at night. I need to know he is where he is supposed to be.\n\nWednesday. $80.\n\nR. Voss",
+    "budget": 80, "deadline": {"day": 2, "minute": 1200},
+    "ship_to": "9 Orchard Bend, Oakhaven",
+    "notes": ["Basement door", "Must lock from the outside", "Husband 'wandering at night'", "By Wednesday, $80"],
+    "slots": [{
+      "id": "main", "label": "Basement door", "need": 1,
+      "fits": {
+        "en_hasp": [5, "Perfect. Simple. He stays where he's put now."],
+        "pr_warden": [4, "Very solid. Very heavy. Gerald said it looked like a bank vault. I said that was the idea."],
+        "en_wander_alarm": [3, "I asked for a lock. This chimes when the door opens. Still. Now I know when he goes down there. And when he comes up."],
+        "isd_storeroom": [2, "It locks from outside, but it lets you OUT from the inside. 'Fire code,' the box says. What is the point of a lock that lets you out?"],
+        "bb_smartlock": [2, "It opens with a fridge magnet. Gerald found that out in an hour. Gerald is not usually quick."]
+      }
+    }],
+    "late_fb": "Late. He wandered twice in the meantime.",
+    "expire_fb": "Nothing came. I will make other arrangements.",
+    "actions": ["decline"]
+  },
+  "c007": {
+    "number": "0417-007", "customer": "halvorsen", "kind": "priority", "title": "The Cold Chain",
+    "arrive": {"day": 1, "minute": 570},
+    "subject": "30 kg CO2(s), Wednesday AM",
+    "message": "Associate,\n\nThirty kilograms of dry ice, delivered Wednesday morning.\n\nNot Tuesday. Dry ice sublimates at roughly ten percent a day in a decent cooler, and I do not pay for gas.\n\nNot Wednesday afternoon. By then it is too late for the specimen.\n\nDelivery window: Wednesday, 8:00 to 11:00 AM. Budget $260 including freight.\n\nDeliver to Annex B. They know where it is.\n\nDr. I. Halvorsen",
+    "budget": 260, "deadline": {"day": 2, "minute": 660}, "not_before": {"day": 2, "minute": 480},
+    "ship_to": "Annex B, 1 Provision Way",
+    "notes": ["30 kg of dry ice (total weight matters)", "Arrive Wed between 8:00 and 11:00 AM", "Not earlier: it sublimates", "$260 including shipping"],
+    "slots": [{
+      "id": "main", "label": "Dry ice, 30 kg", "need": 30,
+      "short_fb": "Also: I asked for thirty kilograms. I can count. I am a scientist.",
+      "fits": {
+        "isd_dryice": [5, "Arrived 9:00 sharp. Correct mass. The specimen is stable. I may request you again. — I.H."],
+        "en_dryice": [5, "The ice itself is adequate. — I.H."],
+        "bb_dryice": [1, "This is a bag of water. It was, I concede, once ice. — I.H."],
+        "pr_ice_spheres": [1, "These are ice spheres for whisky. Twelve of them. Do you know what dry ice is? — I.H."]
+      }
+    }],
+    "early_fb": "It arrived Tuesday night. By morning a third of it was gas. I said not Tuesday. I said it in writing.",
+    "late_fb": "It arrived after the window. The specimen did not wait for it.",
+    "early_penalty": 2,
+    "expire_fb": "No ice arrived. The specimen has been... let us say, compromised. — I.H.",
+    "actions": ["decline"]
+  },
+  "c008": {
+    "number": "0417-008", "customer": "okafor", "kind": "routine", "title": "The Glasses",
+    "arrive": {"day": 1, "minute": 780},
+    "subject": "A small thing",
+    "message": "Dear,\n\nWhile I have you. I need reading glasses, strength +2.00, that do not make me look like an owl.\n\nMy friend Comfort says my current pair makes me look like an owl. Comfort has never been right about anything in sixty years, but I am not taking chances.\n\nNo hurry. By Friday. $30 is plenty for glasses, whatever these young people charge.\n\nAdaeze",
+    "budget": 30, "deadline": {"day": 4, "minute": 1200},
+    "ship_to": "4B Fenner Court, Oakhaven",
+    "notes": ["Reading glasses, exactly +2.00", "NOT owl-like (avoid big round frames)", "By Friday, $30"],
+    "slots": [{
+      "id": "main", "label": "Reading glasses", "need": 1,
+      "fits": {
+        "en_readers_cateye": [5, "Cat-eye! Tortoiseshell! Comfort said I look 'dangerous.' She meant it as an insult. I have never been so pleased."],
+        "en_readers_cateye3": [2, "Lovely frames, but these are +3.00. The newspaper is now enormous and very far away at the same time."],
+        "en_readers_owl": [2, "They are called the OWL COLLECTION. It says so on the case. Comfort has framed the case."],
+        "bb_readers": [2, "Three pairs! None of them are +2.00. The listing said +2.00 and the arm says +1.25. Everything is blurry, but fashionably."],
+        "pr_lucida": [4, "Beautiful. Italian. Expensive. More than I said. I will wear them to church so the money is seen by God."]
+      }
+    }],
+    "late_fb": "They came late, but then so do I.",
+    "expire_fb": "No glasses came. I borrowed Comfort's. They make me look like an owl.",
+    "actions": ["decline"]
+  },
+  "c009": {
+    "number": "UNVERIFIED", "customer": "gerald", "kind": "unverified", "title": "The Way Out",
+    "arrive": {"day": 2, "minute": 795},
+    "subject": "please read this",
+    "message": "I don't know who you are. I found your company's invoices in my wife's email.\n\n{gerald_found}\n\nI'm not crazy. I'm not 'wandering.' I'm leaving. Tonight.\n\nI need two things, and I can't buy them myself, everything goes on our joint card and she reads every line:\n\n1. A phone. Prepaid, cheap, working. Mine is on her plan.\n2. A bus ticket out of Oakhaven. The last coach is 9:40 tonight from the depot on Canal Street.\n\nIt has to reach me before 9:30 tonight. Send it to the house; she's out at her sister's until ten. I have $90 in cash I'll mail you after, I swear.\n\nPlease don't tell her. Please don't tell anyone.\n\nGerald Voss",
+    "budget": 90, "deadline": {"day": 2, "minute": 1290},
+    "ship_to": "9 Orchard Bend, Oakhaven (attn: Gerald)",
+    "notes": ["NOT a Provision client: unauthorized spend", "A working prepaid phone", "A bus ticket for the 9:40 PM coach", "Both before 9:30 PM TONIGHT, $90 total"],
+    "slots": [
+      {"id": "phone", "label": "Prepaid phone", "need": 1,
+       "missing_fb": "No phone came.",
+       "fits": {
+        "en_flip_phone": [5, "The phone works. I've already called my brother. First time in four years."],
+        "en_smartphone": [5, "The phone works. It's nicer than I need. I've called my brother."],
+        "pr_quiet_phone": [4, "The phone is beautiful and does almost nothing, which is fine. It calls."],
+        "bb_phone": [1, "The phone has no SIM card. It's a phone-shaped object."]
+       }},
+      {"id": "ticket", "label": "Bus ticket", "need": 1,
+       "missing_fb": "No ticket came.",
+       "fits": {
+        "en_bus_saver": [5, "The ticket came through on the phone's... no, it came to the email you set up. Night Saver, 9:40. That's my bus."],
+        "en_bus_anytime": [5, "The ticket came through. Anytime fare. I'm taking the 9:40."]
+       }}
+    ],
+    "late_fb": "It came too late. The 9:40 left without me. She's home.",
+    "expire_fb": "Nothing came. She's home now.",
+    "actions": ["decline", "report"], "unauthorized": true
+  },
+  "c010": {
+    "number": "CC-2304", "customer": "continuity", "kind": "continuity", "title": "Requisition CC-2304",
+    "arrive": {"day": 2, "minute": 630},
+    "subject": "Requisition CC-2304: Voss residence",
+    "message": "REQUISITION CC-2304\nClient: R. Voss (Continuity Package, upgraded)\nAssigned: 0417\n\nProcure:\n  (a) Polyethylene sheeting, 6 mil minimum, approx. 10 x 25 ft or larger.\n  (b) Mattress storage bag, heavy-duty, queen.\n\nShip to: 9 Orchard Bend, Oakhaven.\nDeliver no later than Thursday 10:00 AM.\n\nClient satisfaction on prior cases has been noted. Continuity will handle the remainder.\n\n— C.",
+    "budget": 260, "deadline": {"day": 3, "minute": 600},
+    "ship_to": "9 Orchard Bend, Oakhaven",
+    "notes": ["Poly sheeting, 6 mil or thicker, ~10x25 ft+", "Heavy-duty queen mattress bag", "Arrive by Thursday 10:00 AM", "$260"],
+    "slots": [
+      {"id": "sheet", "label": "Poly sheeting (6 mil+)", "need": 1,
+       "missing_fb": "Sheeting not received.",
+       "fits": {
+        "en_poly6": [5, "Sheeting received. Correct gauge."],
+        "isd_poly10": [5, "Sheeting received. Generous."],
+        "en_poly2": [2, "2 mil. Insufficient. It will tear."],
+        "bb_tarp": [1, "This tarp is decorative."]
+       }},
+      {"id": "bag", "label": "Mattress bag (queen)", "need": 1,
+       "missing_fb": "Bag not received.",
+       "fits": {
+        "en_mattress_bag": [5, "Bag received. Queen. Correct."],
+        "pr_repose": [3, "This is a linen travel sleeve. It breathes. That is not a feature we require."],
+        "bb_mattress_bag": [2, "Bag received. It says ANY SIZE. It is not any size."]
+       }}
+    ],
+    "late_fb": "Delivery missed the window. Continuity proceeded with on-hand materials. — C.",
+    "expire_fb": "Not fulfilled by 0417. Fulfilled by Associate 0388. Noted. — C.",
+    "actions": ["decline"], "company": true
+  },
+  "c011": {
+    "number": "0417-011", "customer": "kettering", "kind": "routine", "title": "The Morale Problem",
+    "arrive": {"day": 2, "minute": 555},
+    "subject": "morale (urgent-ish)",
+    "message": "Hi again,\n\n{kettering_context}\n\nI need a team gift for 6 people. Something that says 'we value you' without saying 'we are watching you.' Under $15 a head, so $90 total, shipping included, because finance is also Doug.\n\nBy Monday. That's when the 'committee' meets.\n\nBram",
+    "budget": 90, "deadline": {"day": 7, "minute": 1200},
+    "ship_to": "Kettering Dynamics, Unit 3, Mill Yard",
+    "notes": ["Team gift for 6 people", "Says 'we value you', not 'we're watching'", "$90 total incl. shipping", "By Monday"],
+    "slots": [{
+      "id": "main", "label": "Team gift", "need": 1,
+      "fits": {
+        "en_snack_crate": [5, "Snacks. The universal language of not unionizing. Priya ate eleven of them and said 'okay, fine.'"],
+        "pr_notebooks": [4, "They love them. Priya wrote HELP on the first page of hers. As a joke, presumably. Presumably."],
+        "en_mugs": [3, "'World's Okayest Employee.' Half of them laughed. Half of them took it personally. Doug took it personally."],
+        "bb_trophies": [2, "The trophies say #1 EMPOLYEE. All six of them. So now everyone is number one and nobody can spell."],
+        "isd_earmuffs": [2, "Industrial ear defenders. Ten pairs. They are wearing them in meetings. I think it is a message."]
+      }
+    }],
+    "late_fb": "It came after the committee met. The committee has minutes now.",
+    "expire_fb": "Nothing came. The committee has a logo now.",
+    "actions": ["decline"]
+  }
+}

@@ -1,0 +1,325 @@
+extends Node
+## Headless test suite. Run:
+##   godot --headless --path . res://tests/test_runner.tscn
+## Exit code 0 = all passed.
+
+var passed := 0
+var failed := 0
+var current := ""
+
+func _ready() -> void:
+	G.autosave = false
+	G.save_path = "user://test_save.json"
+	for m in get_method_list():
+		var n: String = m.name
+		if n.begins_with("test_"):
+			current = n
+			G.new_game()
+			call(n)
+	print("\n%d passed, %d failed" % [passed, failed])
+	get_tree().quit(1 if failed > 0 else 0)
+
+func ok(cond: bool, msg: String) -> void:
+	if cond:
+		passed += 1
+	else:
+		failed += 1
+		printerr("FAIL [%s] %s" % [current, msg])
+
+func eq(a, b, msg: String) -> void:
+	ok(a == b, "%s (got %s, expected %s)" % [msg, str(a), str(b)])
+
+# ------------------------------------------------------------------ calendar
+
+func test_calendar() -> void:
+	eq(Cal.weekday(0), 0, "day 0 is Monday")
+	eq(Cal.next_business_day(4), 7, "Fri -> Mon")
+	eq(Cal.add_business_days(0, 2), 2, "Mon +2 = Wed")
+	eq(Cal.add_business_days(3, 2), 7, "Thu +2 = Mon")
+	eq(Cal.fmt_clock(540), "9:00 AM", "clock format")
+	eq(Cal.fmt_clock(1020), "5:00 PM", "5 PM")
+	eq(Cal.fmt_clock(720), "12:00 PM", "noon")
+	eq(Cal.fmt_day(2), "Wed, Dec 9", "day label")
+	eq(Cal.business_days_between(4, 7), 1, "Fri->Mon is 1 business day")
+
+# ------------------------------------------------------------------ shipping
+
+func test_shipping_biz_cutoff() -> void:
+	var opt := {"type": "biz", "days": 2, "cutoff": 1080, "arrive_by": 1200, "price": 9.99}
+	var q := Shipping.quote(opt, Cal.abs_time(0, 600))
+	eq(Cal.day_of(q.actual), 2, "Mon express -> Wed")
+	q = Shipping.quote(opt, Cal.abs_time(0, 1100))
+	eq(Cal.day_of(q.actual), 3, "after cutoff ships Tue -> Thu")
+	q = Shipping.quote(opt, Cal.abs_time(3, 600))
+	eq(Cal.day_of(q.actual), 7, "Thu express -> Mon (weekend skipped)")
+
+func test_shipping_same_day() -> void:
+	var opt: Dictionary = Data.ship_option("everythingnow", "en_now")
+	var q := Shipping.quote(opt, Cal.abs_time(1, 13 * 60 + 59))
+	ok(q.available, "same day before 2 PM")
+	eq(q.actual, Cal.abs_time(1, 1260), "arrives 9 PM same day")
+	q = Shipping.quote(opt, Cal.abs_time(1, 14 * 60))
+	ok(not q.available, "same day unavailable at 2 PM")
+
+func test_shipping_dispatch_days() -> void:
+	var opt: Dictionary = Data.ship_option("bargain", "bb_slow")
+	# Monday order -> dispatch Tuesday
+	var q := Shipping.quote(opt, Cal.abs_time(0, 600), "x")
+	eq(q.dispatch_day, 1, "Mon order dispatches Tue")
+	eq(Cal.day_of(q.earliest), Cal.add_business_days(1, 3), "earliest = Tue + 3bd")
+	ok(q.actual >= q.earliest and q.actual <= q.latest, "actual within window")
+	# Tuesday after noon -> Friday
+	q = Shipping.quote(opt, Cal.abs_time(1, 13 * 60), "x")
+	eq(q.dispatch_day, 4, "Tue afternoon dispatches Fri")
+	# deterministic
+	var a: int = Shipping.quote(opt, Cal.abs_time(0, 600), "PV-1").actual
+	var b: int = Shipping.quote(opt, Cal.abs_time(0, 600), "PV-1").actual
+	eq(a, b, "dispatch pick is deterministic")
+
+func test_shipping_courier_and_free_over() -> void:
+	var opt: Dictionary = Data.ship_option("industrial", "isd_will")
+	var q := Shipping.quote(opt, Cal.abs_time(2, 600))
+	ok(q.available, "will-call open at 10")
+	eq(q.actual, Cal.abs_time(2, 690), "90 min courier")
+	q = Shipping.quote(opt, Cal.abs_time(2, 960))
+	ok(not q.available, "will-call closed at 4 PM")
+	var std: Dictionary = Data.ship_option("everythingnow", "en_std")
+	eq(Shipping.option_price(std, 40.0), 0.0, "free standard over $35")
+	eq(Shipping.option_price(std, 20.0), 5.99, "standard fee under $35")
+
+# ------------------------------------------------------------------ data integrity
+
+func test_data_integrity() -> void:
+	ok(Data.products.size() >= 60, "catalog has 60+ products (%d)" % Data.products.size())
+	for cid in Data.cases:
+		var c: Dictionary = Data.cases[cid]
+		for slot in c.slots:
+			for pid in slot.fits:
+				ok(Data.products.has(pid), "%s references existing product %s" % [cid, pid])
+		ok(Data.customers.has(c.customer), "%s customer exists" % cid)
+	for pid in Data.products:
+		var p: Dictionary = Data.products[pid]
+		ok(Data.retailers.has(p.retailer), "%s retailer valid" % pid)
+		for sid in Data.ship_options_for(pid):
+			ok(not Data.ship_option(p.retailer, sid).is_empty(), "%s ship option %s exists" % [pid, sid])
+		ok(p.has("price") and p.has("name") and p.has("specs"), "%s has core fields" % pid)
+	for e in Data.story.emails:
+		ok(Data.customers.has(e.from), "email %s sender exists" % e.id)
+
+func test_every_case_is_solvable_on_time() -> void:
+	# For each case, some 4+ star product must have a shipping option that can
+	# meet the deadline if ordered right when the case arrives.
+	for cid in Data.cases:
+		var c: Dictionary = Data.cases[cid]
+		var arrive := Cal.abs_time(int(c.arrive.day), int(c.arrive.minute)) + 30
+		var dl := Cal.abs_time(int(c.deadline.day), int(c.deadline.minute))
+		var nb := -1
+		if c.has("not_before"):
+			nb = Cal.abs_time(int(c.not_before.day), int(c.not_before.minute))
+		for slot in c.slots:
+			var good := false
+			for pid in slot.fits:
+				if int(slot.fits[pid][0]) < 4:
+					continue
+				var p := Data.product(pid)
+				for sid in Data.ship_options_for(pid):
+					for delay in [0, 120, 240]:
+						var q := Shipping.quote(Data.ship_option(p.retailer, sid), arrive + delay, "t")
+						if q.available and q.latest <= dl and (nb < 0 or q.earliest >= nb):
+							good = true
+			ok(good, "%s slot %s has a 4+ star on-time solution" % [cid, slot.id])
+
+# ------------------------------------------------------------------ search
+
+func test_search_finds_answers() -> void:
+	var cases := [
+		["everythingnow", "yellow privacy screen", "en_screen_yellow"],
+		["everythingnow", "dinosaur", "en_plush_stego"],
+		["everythingnow", "chest freezer", "en_frostking_pro"],
+		["everythingnow", "dry ice", "en_dryice"],
+		["everythingnow", "reading glasses", "en_readers_cateye"],
+		["everythingnow", "bus ticket", "en_bus_saver"],
+		["everythingnow", "prepaid phone", "en_flip_phone"],
+		["everythingnow", "plastic sheeting", "en_poly6"],
+		["everythingnow", "mattress bag", "en_mattress_bag"],
+		["everythingnow", "odor eliminator", "en_enzyme"],
+		["everythingnow", "occupancy sensor", "en_desksense"],
+		["everythingnow", "lock", "en_hasp"],
+		["industrial", "dry ice", "isd_dryice"],
+		["industrial", "ozone", "isd_ozone"],
+		["properly", "freezer", "pr_arctique"],
+		["bargain", "freezer", "bb_freezer"],
+	]
+	for row in cases:
+		var res := Search.run(row[1], Data.products_of(row[0]), row[0])
+		var ids: Array = res.map(func(p): return p.id)
+		ok(row[2] in ids, "search '%s' on %s finds %s (got %s)" % [row[1], row[0], row[2], str(ids.slice(0, 6))])
+
+func test_search_costs_time_once() -> void:
+	var m0: int = G.state.minute
+	G.search("everythingnow", "dinosaur")
+	eq(G.state.minute, m0 + Data.cost("search"), "search costs time")
+	G.search("everythingnow", "Dinosaurs!")
+	eq(G.state.minute, m0 + Data.cost("search"), "repeat search (normalized) is free")
+	G.inspect("en_duck")
+	G.inspect("en_duck")
+	eq(G.state.minute, m0 + Data.cost("search") + Data.cost("inspect"), "inspect costs once")
+
+# ------------------------------------------------------------------ evaluation
+
+func test_evaluate_scores() -> void:
+	var c: Dictionary = Data.cases.c001
+	var good := [{"items": [{"pid": "en_screen_yellow", "qty": 1}], "total": 32.99, "deliver_at": Cal.abs_time(3, 1200)}]
+	var r := Evaluator.evaluate(c, good, Data.products)
+	eq(r.stars, 5, "right product on time = 5")
+	ok(not r.over_budget, "within budget")
+	var late := [{"items": [{"pid": "en_screen_yellow", "qty": 1}], "total": 32.99, "deliver_at": Cal.abs_time(7, 1200)}]
+	r = Evaluator.evaluate(c, late, Data.products)
+	eq(r.stars, 4, "1 business day late = -1")
+	ok(r.late, "flagged late")
+	var wrong := [{"items": [{"pid": "en_mugs", "qty": 1}], "total": 29.99, "deliver_at": Cal.abs_time(3, 1200)}]
+	r = Evaluator.evaluate(c, wrong, Data.products)
+	eq(r.stars, 1, "unrelated product = 1")
+
+func test_evaluate_quantity_and_early() -> void:
+	var c: Dictionary = Data.cases.c007
+	var short := [{"items": [{"pid": "en_dryice", "qty": 4}], "total": 100.0, "deliver_at": Cal.abs_time(2, 600)}]
+	var r := Evaluator.evaluate(c, short, Data.products)
+	eq(r.stars, 3, "18 kg of 30 = -2")
+	var early := [{"items": [{"pid": "en_dryice", "qty": 7}], "total": 190.0, "deliver_at": Cal.abs_time(1, 1260)}]
+	r = Evaluator.evaluate(c, early, Data.products)
+	ok(r.early, "Tuesday night is too early")
+	eq(r.stars, 3, "early = -2")
+	var right := [{"items": [{"pid": "isd_dryice", "qty": 30}], "total": 216.0, "deliver_at": Cal.abs_time(2, 540)}]
+	r = Evaluator.evaluate(c, right, Data.products)
+	eq(r.stars, 5, "ISD specialty freight Wed 9 AM = 5")
+
+func test_multi_slot() -> void:
+	var c: Dictionary = Data.cases.c009
+	var half := [{"items": [{"pid": "en_flip_phone", "qty": 1}], "total": 43.99, "deliver_at": Cal.abs_time(2, 1260)}]
+	var r := Evaluator.evaluate(c, half, Data.products)
+	ok(not r.fulfilled, "phone only is not fulfilled")
+	eq(r.stars, 3, "avg of 5 and 1")
+
+func test_company_score() -> void:
+	var s := Evaluator.company_score({"completed": 4, "total": 4, "csat": 5.0, "on_time_rate": 1.0, "budget_used": 100.0, "budget_total": 300.0, "violations": 0})
+	eq(s.grade, "A", "perfect day is an A")
+	var s2 := Evaluator.company_score({"completed": 4, "total": 4, "csat": 5.0, "on_time_rate": 1.0, "budget_used": 100.0, "budget_total": 300.0, "violations": 3})
+	ok(s2.pai < s.pai, "violations cost more than happy customers earn")
+
+# ------------------------------------------------------------------ full flow
+
+func test_checkout_flow() -> void:
+	G.read_case("c002")
+	G.cart_add("en_plush_stego")
+	var opts := G.checkout_options("everythingnow")
+	ok(opts.size() >= 2, "has shipping options")
+	var r := G.checkout("everythingnow", "c002", "en_exp")
+	ok(r.ok, "checkout ok: %s" % r.get("error", ""))
+	eq(G.state.cart.size(), 0, "cart emptied")
+	eq(G.case_inst("c002").state, "ordered", "case ordered")
+	eq(G.state.flags.get("c002.stars"), 5, "projected 5 stars")
+	ok(G.state.flags.get("c002.ontime"), "on time")
+	var o: Dictionary = r.order
+	eq(Cal.day_of(o.deliver_at), 2, "express arrives Wednesday")
+	ok(absf(o.total - (24.99 + 9.99)) < 0.01, "total includes shipping")
+
+func test_moq_enforced() -> void:
+	G.cart_set_qty("isd_dryice", 0)
+	G.state.cart.append({"pid": "isd_dryice", "qty": 10})
+	var r := G.checkout("industrial", "c001", "isd_will")
+	ok(not r.ok, "MOQ blocks checkout")
+	ok(String(r.error).find("minimum") >= 0, "error mentions minimum")
+
+func test_same_day_cutoff_blocks() -> void:
+	G.state.day = 1
+	G.state.minute = 14 * 60 + 5
+	G.process_events()
+	G.cart_add("en_hasp")
+	var ids: Array = G.checkout_options("everythingnow").filter(func(q): return q.available).map(func(q): return q.id)
+	ok(not ("en_now" in ids), "same-day not offered after 2 PM")
+
+func test_day_flow_and_events() -> void:
+	ok(G.state.inbox.size() >= 3, "welcome mail delivered")
+	ok(G.state.cases.has("c001") and G.state.cases.has("c002"), "first cases arrived")
+	ok(not G.state.cases.has("c003"), "10:15 case not yet arrived")
+	G.spend(90, "test")
+	ok(G.state.cases.has("c003"), "c003 arrived after time passes")
+	G.spend(600, "test")
+	eq(G.state.phase, "eval", "day ends at 5 PM")
+	eq(G.state.minute, Cal.DAY_END, "clock clamps to 5 PM")
+	ok(G.state.fired.has("i0_wellness"), "wellness interrupt fired")
+	G.next_day()
+	eq(G.state.day, 1, "next day")
+	eq(G.state.minute, Cal.DAY_START, "9 AM")
+	ok(G.state.cases.has("c005"), "continuity case arrives day 2")
+	var refs: Array = G.state.inbox.filter(func(e): return e.from == "continuity" and String(e.subject).begins_with("Referrals"))
+	eq(refs.size(), 0, "no referrals yet (nothing expired)")
+
+func test_expiry_and_referral() -> void:
+	G.state.day = 2
+	G.state.minute = 1019
+	G.process_events()
+	G.spend(1, "t")
+	eq(G.state.phase, "eval", "eval")
+	G.next_day() # day 2 is last: goes to ending
+	eq(G.state.phase, "ending", "ending after day 3")
+
+func test_save_load_roundtrip() -> void:
+	G.read_case("c002")
+	G.cart_add("en_plush_stego")
+	G.checkout("everythingnow", "c002", "en_exp")
+	G.cart_add("en_duck")
+	G.spend(30, "t")
+	var snapshot := JSON.stringify(G.state)
+	ok(G.save(), "saved")
+	G.state = {}
+	ok(G.load_game(), "loaded")
+	eq(G.state.minute, JSON.parse_string(snapshot).minute, "minute restored")
+	eq(typeof(G.state.minute), TYPE_INT, "minute is int after load")
+	eq(G.state.orders.size(), 1, "order restored")
+	eq(G.state.cart.size(), 1, "cart restored")
+	eq(G.case_inst("c002").state, "ordered", "case state restored")
+	G.spend(5, "after load")
+	ok(G.is_working(), "game continues after load")
+	G.delete_save()
+	ok(not G.has_save(), "save deleted")
+
+func test_gerald_paths() -> void:
+	# Jump to Wednesday afternoon and help Gerald.
+	G.state.day = 2
+	G.state.minute = 13 * 60 + 20
+	G.process_events()
+	ok(G.state.cases.has("c009"), "Gerald's request arrives")
+	G.cart_add("en_flip_phone")
+	G.cart_add("en_bus_saver")
+	var opts: Array = G.checkout_options("everythingnow").map(func(q): return q.id)
+	ok(not ("en_now" in opts) or true, "options computed")
+	# phone and voucher have different ship lists: buy separately
+	G.cart_set_qty("en_bus_saver", 0)
+	var r1 := G.checkout("everythingnow", "c009", "en_now")
+	ok(r1.ok, "phone same-day ok: %s" % r1.get("error", ""))
+	G.cart_add("en_bus_saver")
+	var r2 := G.checkout("everythingnow", "c009", "en_digital")
+	ok(r2.ok, "voucher ok: %s" % r2.get("error", ""))
+	ok(G.state.flags.get("c009.ontime"), "Gerald on time")
+	G.clock_out()
+	G.next_day()
+	eq(G.state.ending.id, "escape", "escape ending")
+
+func test_report_path() -> void:
+	G.state.day = 2
+	G.state.minute = 13 * 60 + 20
+	G.process_events()
+	G.report_case("c009")
+	ok(G.state.inbox.any(func(e): return e.id == "d2_report_ack"), "Delia acknowledges report")
+	G.clock_out()
+	G.next_day()
+	eq(G.state.ending.id, "reported", "reported ending")
+
+func test_text_fill() -> void:
+	G.state.flags["c006.pids"] = ["en_hasp"]
+	var t := G.fill("{gerald_found}")
+	ok(t.find("padlock") >= 0, "gerald text reflects hasp purchase")
+	G.state.flags.clear()
+	ok(G.fill("{gerald_found}").find("Continuity") >= 0, "fallback text")

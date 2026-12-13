@@ -1,0 +1,58 @@
+{
+  "everythingnow": {
+    "name": "EverythingNow",
+    "tagline": "If it exists, it's in stock. Probably.",
+    "style": "everythingnow",
+    "colors": {"bg": "#FFF8EF", "primary": "#FF6A13", "ink": "#151515", "accent": "#1C6FD1"},
+    "about": "4.1 billion listings. 900,000 sellers. One cart.",
+    "default_ship": ["en_std", "en_exp"],
+    "ship": {
+      "en_std": {"name": "Standard", "type": "biz", "days": 4, "cutoff": 1080, "arrive_by": 1200, "price": 5.99, "free_over": 35},
+      "en_exp": {"name": "Express (2-day)", "type": "biz", "days": 2, "cutoff": 1080, "arrive_by": 1200, "price": 9.99},
+      "en_now": {"name": "NOW Same-Day", "type": "same_day", "cutoff": 840, "arrive_by": 1260, "price": 14.99},
+      "en_digital": {"name": "Instant digital delivery", "type": "instant", "minutes": 5, "price": 0}
+    },
+    "policy": "NOW Same-Day on eligible items when ordered by 2:00 PM. Third-party sellers ship on their own schedules."
+  },
+  "properly": {
+    "name": "Properly",
+    "tagline": "fewer, better things.",
+    "style": "properly",
+    "colors": {"bg": "#F6F1EA", "primary": "#1B1B1B", "ink": "#1B1B1B", "accent": "#9C7A4B"},
+    "about": "Considered objects for considered lives. Returns accepted in their original reverence.",
+    "default_ship": ["pr_std", "pr_over"],
+    "ship": {
+      "pr_std": {"name": "Complimentary Delivery", "type": "biz", "days": 4, "cutoff": 1020, "arrive_by": 1140, "price": 0},
+      "pr_over": {"name": "Premium Overnight", "type": "biz", "days": 1, "cutoff": 960, "arrive_by": 630, "price": 35},
+      "pr_white": {"name": "White-Glove (scheduled)", "type": "biz", "days": 2, "cutoff": 900, "arrive_by": 720, "price": 95}
+    },
+    "policy": "Premium Overnight arrives by 10:30 AM next business day when ordered by 4:00 PM."
+  },
+  "bargain": {
+    "name": "Bargain Basement",
+    "tagline": "PRICES SO LOW WE'RE NOT ALLOWED TO SAY WHY!!",
+    "style": "bargain",
+    "colors": {"bg": "#FFF4C2", "primary": "#E8261C", "ink": "#2A1400", "accent": "#1F8F2E"},
+    "about": "Direct from the warehouse. Which warehouse? Great question!",
+    "default_ship": ["bb_slow", "bb_less"],
+    "ship": {
+      "bb_slow": {"name": "Slow Boat (free)", "type": "dispatch", "dispatch_weekdays": [1, 4], "cutoff": 720, "transit_min": 3, "transit_max": 6, "arrive_by": 1260, "price": 0},
+      "bb_less": {"name": "Less Slow", "type": "dispatch", "dispatch_weekdays": [1, 4], "cutoff": 720, "transit_min": 1, "transit_max": 3, "arrive_by": 1260, "price": 4.0}
+    },
+    "policy": "Orders dispatch Tuesdays and Fridays at noon. Delivery windows are estimates. Estimates are feelings."
+  },
+  "industrial": {
+    "name": "Industrial Solutions Direct",
+    "tagline": "SPEC IT. ORDER IT. FORKLIFT IT.",
+    "style": "industrial",
+    "colors": {"bg": "#ECEEF0", "primary": "#2B2F33", "ink": "#1A1D20", "accent": "#F2B705"},
+    "about": "Commercial supply since 1961. Account holders only. Minimum order quantities apply.",
+    "default_ship": ["isd_ltl", "isd_will"],
+    "ship": {
+      "isd_ltl": {"name": "LTL Freight (3 business days)", "type": "biz", "days": 3, "cutoff": 900, "arrive_by": 1020, "price": 45},
+      "isd_spec": {"name": "Specialty Freight (next business day, 9 AM)", "type": "biz", "days": 1, "cutoff": 720, "arrive_by": 540, "price": 120},
+      "isd_will": {"name": "Will-Call Courier (90 min)", "type": "courier", "open": 480, "close": 960, "minutes": 90, "price": 25}
+    },
+    "policy": "Specialty Freight cutoff 12:00 PM. Will-Call desk closes 4:00 PM. MOQ enforced at checkout."
+  }
+}

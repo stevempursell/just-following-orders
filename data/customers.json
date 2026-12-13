@@ -1,0 +1,14 @@
+{
+  "gary":     {"name": "Gary Plinth", "role": "Retired. Gardener. Watched.", "color": "#E9B949", "addr": "20 Larch Lane, Oakhaven"},
+  "okafor":   {"name": "Adaeze Okafor", "role": "Grandmother of six. Client since 2019.", "color": "#C2577A", "addr": "4B Fenner Court, Oakhaven"},
+  "voss":     {"name": "Renata Voss", "role": "Homeowner. Particular.", "color": "#7A5CC2", "addr": "9 Orchard Bend, Oakhaven"},
+  "kettering":{"name": "Bram Kettering", "role": "Founder & CEO, Kettering Dynamics (6 employees)", "color": "#2F8FCE", "addr": "Kettering Dynamics, Unit 3, Mill Yard"},
+  "halvorsen":{"name": "Dr. Ines Halvorsen", "role": "Independent researcher. Cold-chain specialist.", "color": "#3BA7A0", "addr": "Annex B, 1 Provision Way"},
+  "continuity":{"name": "Office of Client Continuity", "role": "Internal. Priority. Do not discuss.", "color": "#1F2A44", "addr": ""},
+  "gerald":   {"name": "Gerald Voss", "role": "UNVERIFIED — not a Provision client", "color": "#8A8F98", "addr": "9 Orchard Bend, Oakhaven"},
+  "delia":    {"name": "Delia Marsh", "role": "Regional Acquisitions Lead", "color": "#1E7F74", "addr": ""},
+  "pal":      {"name": "PAL", "role": "Provision Assistant Liaison", "color": "#5B6B82", "addr": ""},
+  "people":   {"name": "People & Culture", "role": "Provision Services", "color": "#E2574C", "addr": ""},
+  "ledger":   {"name": "The Oakhaven Ledger", "role": "Local news", "color": "#333333", "addr": ""},
+  "0416":     {"name": "Associate 0416", "role": "Reassigned", "color": "#6B4F3A", "addr": ""}
+}
