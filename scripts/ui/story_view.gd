@@ -1,0 +1,234 @@
+extends Control
+## Full-screen narrative moments: the opening, day cards and the ending.
+
+const DAY_LINES := [
+	"First day. The coffee machine has a laminated sign: PROVISION PROVIDES. It does not provide coffee.",
+	"The chair at Desk 4 leans slightly left. It was adjusted for someone else, and nobody has adjusted it back.",
+	"Someone has left a pastry on your desk with a sticky note: BIG DAY! — D. The pastry is still warm. Nobody saw who brought it.",
+]
+
+const INTRO := [
+	"Congratulations.",
+	"Your application to Provision Services has been accepted.",
+	"Provision is a concierge purchasing firm. Clients tell us what they need. We provide it. Discreetly, on time, and within budget.",
+	"You will not need to meet the clients. You will not need to know why.",
+	"You will be issued a company tablet, a desk, and an associate number.",
+	"Your number is 0417.",
+	"Please arrive at 9:00 AM. Please leave at 5:00 PM.\nPlease do not be here after five.",
+]
+
+var desk: Node
+var on_done: Callable
+var _cards: Array = []
+var _i := 0
+var _holder: VBoxContainer
+var _bg: ColorRect
+
+func _base(color: Color) -> void:
+	set_anchors_preset(Control.PRESET_FULL_RECT)
+	mouse_filter = Control.MOUSE_FILTER_STOP
+	_bg = ColorRect.new()
+	_bg.color = color
+	_bg.set_anchors_preset(Control.PRESET_FULL_RECT)
+	add_child(_bg)
+	_holder = UI.vbox(22)
+	var m := UI.margin(_holder, 48, 120, 48, 80)
+	m.set_anchors_preset(Control.PRESET_FULL_RECT)
+	add_child(m)
+	modulate.a = 0.0
+	create_tween().tween_property(self, "modulate:a", 1.0, 0.4)
+
+func _clear() -> void:
+	for c in _holder.get_children():
+		c.queue_free()
+
+func _fade_in(c: Control, delay: float = 0.0) -> void:
+	c.modulate.a = 0.0
+	var tw := c.create_tween()
+	if delay > 0:
+		tw.tween_interval(delay)
+	tw.tween_property(c, "modulate:a", 1.0, 0.5)
+
+# ---------------------------------------------------------------- intro
+
+func setup_intro(done: Callable) -> void:
+	on_done = done
+	_base(UI.NIGHT)
+	_intro_step()
+
+func _intro_step() -> void:
+	_clear()
+	if _i >= INTRO.size():
+		on_done.call()
+		return
+	_holder.add_child(UI.spacer(0, true))
+	_holder.add_child(UI.lbl("PROVISION SERVICES  ·  OFFER OF EMPLOYMENT", UI.TINY, Color(1, 1, 1, 0.4), "mono"))
+	var l := UI.lbl(INTRO[_i], UI.H2 if _i != 5 else UI.H1, Color("#F3EEE3"), "mono" if _i != 5 else "display")
+	_holder.add_child(l)
+	_type_in(l)
+	_holder.add_child(UI.spacer(0, true))
+	var h := UI.hbox(12)
+	var skip := UI.btn("Skip", func():
+		_i = INTRO.size()
+		_intro_step(), "custom", UI.SMALL, [Color(1, 1, 1, 0.08), Color(1, 1, 1, 0.6)])
+	h.add_child(skip)
+	h.add_child(UI.spacer())
+	var nxt := UI.btn("Continue" if _i < INTRO.size() - 1 else "Accept", func():
+		_i += 1
+		Sfx.play("type")
+		_intro_step(), "custom", UI.BODY, [Color("#F3EEE3"), UI.NIGHT])
+	h.add_child(nxt)
+	_holder.add_child(h)
+
+func _type_in(l: Label) -> void:
+	if G.settings.get("reduce_motion", false):
+		return
+	l.visible_ratio = 0.0
+	var tw := l.create_tween()
+	tw.tween_property(l, "visible_ratio", 1.0, clampf(l.text.length() * 0.025, 0.4, 2.0))
+
+# ---------------------------------------------------------------- day card
+
+func setup_day_card(d: Node) -> void:
+	desk = d
+	_base(UI.NIGHT)
+	var day := int(G.state.day)
+	_holder.add_child(UI.spacer(0, true))
+	var dl := UI.lbl(Cal.WEEKDAYS_LONG[Cal.weekday(day)].to_upper(), 96, Color("#F3EEE3"), "display", false)
+	_holder.add_child(dl)
+	_fade_in(dl)
+	var date := UI.lbl("%s %d  ·  9:00 AM  ·  DAY %d" % [Cal.MONTH.to_upper(), Cal.START_DATE + day, day + 1], UI.BODY, UI.MUSTARD, "mono_bold")
+	_holder.add_child(date)
+	_fade_in(date, 0.3)
+	var line := UI.lbl(DAY_LINES[mini(day, DAY_LINES.size() - 1)], UI.BODY, Color(1, 1, 1, 0.75))
+	_holder.add_child(line)
+	_fade_in(line, 0.8)
+	var n_cases := G.open_cases().size()
+	var mail := G.unread_count()
+	var s := UI.lbl("%d unread message%s  ·  %d open case%s" % [mail, "" if mail == 1 else "s", n_cases, "" if n_cases == 1 else "s"], UI.SMALL, Color(1, 1, 1, 0.5), "medium")
+	_holder.add_child(s)
+	_fade_in(s, 1.2)
+	_holder.add_child(UI.spacer(0, true))
+	var b := UI.btn("Clock in", func():
+		Sfx.play("thud")
+		var tw := create_tween()
+		tw.tween_property(self, "modulate:a", 0.0, 0.3)
+		tw.tween_callback(queue_free), "custom", UI.BODY, [UI.MUSTARD, UI.NIGHT])
+	_holder.add_child(b)
+	_fade_in(b, 1.4)
+
+# ---------------------------------------------------------------- ending
+
+func setup_ending(d: Node) -> void:
+	desk = d
+	_base(Color("#0E1220"))
+	var e: Dictionary = G.state.get("ending", G.pick_ending())
+	_cards = e.cards.duplicate()
+	_cards.append({"kind": "epilogue", "title": e.title, "body": e.epilogue})
+	_cards.append({"kind": "recap"})
+	_show_card()
+
+func _show_card() -> void:
+	_clear()
+	if _i >= _cards.size():
+		return
+	var c: Dictionary = _cards[_i]
+	_holder.add_child(UI.spacer(0, true))
+	match String(c.kind):
+		"news":
+			Sfx.play("news")
+			var p := UI.panel(Color("#F3EEE3"), 4, 30)
+			var v := UI.vbox(12)
+			v.add_child(UI.lbl(c.title, UI.TINY, UI.INK2, "bold"))
+			v.add_child(UI.sep(UI.INK))
+			var parts: PackedStringArray = String(c.body).split("\n\n", false, 1)
+			v.add_child(UI.lbl(parts[0], UI.H2, UI.INK, "serif"))
+			if parts.size() > 1:
+				v.add_child(UI.lbl(parts[1], UI.BODY, UI.INK))
+			p.add_child(v)
+			_holder.add_child(p)
+			_fade_in(p)
+		"email", "note":
+			Sfx.play("mail")
+			var cont: bool = c.get("from", "") == "continuity"
+			var note: bool = c.kind == "note"
+			var bg := UI.NIGHT if cont else (Color("#F7F0DC") if note else UI.PANEL)
+			var fg := Color("#EDEAE2") if cont else UI.INK
+			var font := "mono" if cont else ("type" if note else "regular")
+			var p := UI.panel(bg, 18, 30, Color("#FF8A7E") if cont else UI.LINE, 2)
+			var v := UI.vbox(14)
+			var h := UI.hbox(14)
+			h.add_child(W.avatar(c.from, 56))
+			var hv := UI.vbox(0)
+			hv.add_child(UI.lbl(Data.customer(c.from).name, UI.SMALL, fg, "bold"))
+			hv.add_child(UI.lbl(c.title, UI.SMALL, Color(fg, 0.7), font))
+			h.add_child(hv)
+			v.add_child(h)
+			v.add_child(UI.rich(UI.esc(c.body), UI.BODY, fg, font))
+			p.add_child(v)
+			_holder.add_child(p)
+			_fade_in(p)
+		"epilogue":
+			Sfx.play("thud")
+			var t := UI.lbl(String(c.title).to_upper(), UI.H1, UI.MUSTARD, "display")
+			_holder.add_child(t)
+			_fade_in(t)
+			var b := UI.lbl(c.body, UI.H2, Color("#F3EEE3"), "medium")
+			_holder.add_child(b)
+			_fade_in(b, 0.6)
+		"recap":
+			_build_recap()
+	_holder.add_child(UI.spacer(0, true))
+	if String(c.kind) != "recap":
+		var nb := UI.btn("Continue", func():
+			_i += 1
+			_show_card(), "custom", UI.BODY, [Color("#F3EEE3"), UI.NIGHT])
+		_holder.add_child(nb)
+
+func _build_recap() -> void:
+	var t := UI.lbl("END OF DEMO", UI.H1, Color("#F3EEE3"), "display")
+	_holder.add_child(t)
+	_holder.add_child(UI.lbl("Just Following Orders  ·  Days 1–3", UI.SMALL, Color(1, 1, 1, 0.5), "mono"))
+	var p := UI.panel(Color(1, 1, 1, 0.06), 16, 24)
+	var v := UI.vbox(10)
+	v.add_child(UI.lbl("WHAT YOU DID", UI.TINY, UI.MUSTARD, "black"))
+	for cid in ["c001", "c002", "c003", "c006", "c005", "c009", "c010"]:
+		if not G.state.cases.has(cid):
+			continue
+		var c := G.case_def(cid)
+		var ci := G.case_inst(cid)
+		var what := ""
+		match String(ci.state):
+			"ordered", "closed":
+				var pid: String = G.state.flags.get(cid + ".pid", "")
+				what = Data.product(pid).get("name", "an order") if pid != "" else "an order that didn't fit"
+				if pid == "":
+					var pids: Array = G.state.flags.get(cid + ".pids", [])
+					if not pids.is_empty():
+						what = Data.product(pids[0]).name
+			"declined": what = "Declined"
+			"reported": what = "Forwarded to Delia"
+			"expired": what = "Nothing arrived"
+			_: what = "Unfinished"
+		if what.length() > 60:
+			what = what.substr(0, 58) + "…"
+		var row := UI.vbox(0)
+		row.add_child(UI.lbl(c.title + " · " + Data.customer(c.customer).name, UI.SMALL, Color("#F3EEE3"), "bold"))
+		row.add_child(UI.lbl(what, UI.SMALL, Color(1, 1, 1, 0.65)))
+		v.add_child(row)
+	p.add_child(v)
+	_holder.add_child(p)
+	var tease := UI.lbl("Thursday: new clients, a fifth vendor, and an invitation to Annex B.\nProvision will see you at 9:00 AM.", UI.SMALL, Color(1, 1, 1, 0.6), "medium")
+	_holder.add_child(tease)
+	_holder.add_child(UI.spacer(0, true))
+	var h := UI.hbox(12)
+	var a := UI.btn("Title screen", func(): desk.to_title(), "custom", UI.BODY, [Color(1, 1, 1, 0.1), Color("#F3EEE3")])
+	a.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	var b := UI.btn("Play again", func():
+		G.delete_save()
+		G.new_game()
+		get_tree().reload_current_scene(), "custom", UI.BODY, [Color("#F3EEE3"), UI.NIGHT])
+	b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	h.add_child(a)
+	h.add_child(b)
+	_holder.add_child(h)

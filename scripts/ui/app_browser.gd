@@ -1,0 +1,431 @@
+extends AppView
+## Browser: the four approved vendors plus the local paper.
+## Each vendor site has its own look, search behavior and voice.
+
+var last := {} # retailer -> {query, results: [pid], label}
+var compare_list: Array = []
+
+const THEMES := {
+	"everythingnow": {"bg": Color("#FF6A13"), "fg": Color("#FFFFFF"), "font": "display", "page": Color("#F4F4F2"), "price": Color("#B12704"), "card": Color("#FFFFFF"), "ink": Color("#151515"), "logo": "everything·now"},
+	"properly": {"bg": Color("#F6F1EA"), "fg": Color("#1B1B1B"), "font": "serif", "page": Color("#F6F1EA"), "price": Color("#1B1B1B"), "card": Color("#FFFDF9"), "ink": Color("#1B1B1B"), "logo": "properly."},
+	"bargain": {"bg": Color("#E8261C"), "fg": Color("#FFF200"), "font": "bargain", "page": Color("#FFF4C2"), "price": Color("#E8261C"), "card": Color("#FFFFFF"), "ink": Color("#2A1400"), "logo": "BARGAIN BASEMENT", "hsize": 26},
+	"industrial": {"bg": Color("#2B2F33"), "fg": Color("#F2B705"), "font": "mono_bold", "page": Color("#ECEEF0"), "price": Color("#1A1D20"), "card": Color("#FFFFFF"), "ink": Color("#1A1D20"), "logo": "ISD // INDUSTRIAL SOLUTIONS DIRECT", "hsize": 19},
+	"ledger": {"bg": Color("#222222"), "fg": Color("#F3EEE3"), "font": "serif", "page": Color("#F3EEE3"), "logo": "The Oakhaven Ledger"},
+}
+
+func root_page() -> Dictionary:
+	return {"title": "Browser", "build": _build_home}
+
+func _strip() -> Control:
+	if desk.active_case != "" and G.case_inst(desk.active_case).get("state", "") in ["new", "open", "ordered"]:
+		return W.case_strip(desk.active_case, func(): desk.open_case(desk.active_case))
+	return null
+
+func _wrap(content: Control) -> Control:
+	# Put the case strip above a scrolled page; used for noscroll pages.
+	var v := UI.vbox(0)
+	v.add_theme_constant_override("separation", 0)
+	var s := _strip()
+	if s:
+		v.add_child(s)
+	var sc := UI.scroll(UI.margin(content, 22, 22, 22, 140))
+	v.add_child(sc)
+	if not compare_list.is_empty():
+		v.add_child(_compare_tray())
+	return v
+
+func _build_home() -> Control:
+	var v := UI.vbox(16)
+	v.add_child(UI.lbl("Provision Approved Vendors", UI.H2, UI.INK, "black"))
+	v.add_child(UI.lbl("All purchases must be made through approved vendors and charged to a case.", UI.SMALL, UI.INK2))
+	var grid := GridContainer.new()
+	grid.columns = 2
+	grid.add_theme_constant_override("h_separation", 14)
+	grid.add_theme_constant_override("v_separation", 14)
+	grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	for rid in Data.retailer_order:
+		grid.add_child(_tile(rid))
+	v.add_child(grid)
+	v.add_child(_ledger_tile())
+	return _wrap(v)
+
+func _tile(rid: String) -> Control:
+	var th: Dictionary = THEMES[rid]
+	var r: Dictionary = Data.retailers[rid]
+	var tv := UI.vbox(8)
+	tv.custom_minimum_size = Vector2(0, 190)
+	var logo := UI.lbl(th.logo, UI.H2 if rid != "industrial" else UI.SMALL, th.fg, th.font)
+	tv.add_child(logo)
+	tv.add_child(UI.spacer(0, true))
+	tv.add_child(UI.lbl(r.tagline, UI.TINY, Color(th.fg, 0.85), "medium"))
+	var b := UI.tappable(tv, func(): open_store(rid), th.bg, Color("#00000022") if rid == "properly" else Color.TRANSPARENT, 18, 20)
+	b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	return b
+
+func _ledger_tile() -> Control:
+	var th: Dictionary = THEMES.ledger
+	var h := UI.hbox(16)
+	h.add_child(Icon.make("news", th.fg, 48))
+	var vv := UI.vbox(2)
+	vv.add_child(UI.lbl(th.logo, UI.H2, th.fg, "serif"))
+	var unread := G.unread_news()
+	vv.add_child(UI.lbl(("%d new stories" % unread) if unread > 0 else "Local news", UI.SMALL, Color(th.fg, 0.75)))
+	h.add_child(vv)
+	return UI.tappable(h, open_ledger, th.bg, Color.TRANSPARENT, 18, 22)
+
+# ----------------------------------------------------------- store
+
+func store_theme(rid: String) -> Dictionary:
+	var th: Dictionary = THEMES[rid]
+	return {"bg": th.bg, "fg": th.fg, "font": th.font, "size": th.get("hsize", UI.H2)}
+
+func open_store(rid: String) -> void:
+	stack.resize(1)
+	push({"title": THEMES[rid].logo, "theme": store_theme(rid), "noscroll": true, "build": func(): return _build_store(rid)})
+
+func _build_store(rid: String) -> Control:
+	var th: Dictionary = THEMES[rid]
+	var r: Dictionary = Data.retailers[rid]
+	var v := UI.vbox(14)
+	# search
+	var sh := UI.hbox(10)
+	var le := LineEdit.new()
+	le.placeholder_text = {"everythingnow": "Search 4.1 billion products", "properly": "search, gently", "bargain": "WHAT YOU WANT??", "industrial": "Part no., keyword, spec"}[rid]
+	le.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	le.custom_minimum_size.y = 76
+	le.text = last.get(rid, {}).get("query", "")
+	le.clear_button_enabled = true
+	le.virtual_keyboard_enabled = true
+	var go := func():
+		_do_search(rid, le.text)
+	le.text_submitted.connect(func(_t): go.call())
+	sh.add_child(le)
+	var sb := UI.btn("Search", go, "custom", UI.SMALL, [th.bg if rid != "properly" else UI.INK, th.fg if rid != "properly" else Color.WHITE])
+	sh.add_child(sb)
+	v.add_child(sh)
+	v.add_child(UI.lbl("Searching takes %d min. Repeat searches are free." % Data.cost("search"), UI.TINY, UI.INK2))
+	# categories
+	var flow := HFlowContainer.new()
+	flow.add_theme_constant_override("h_separation", 8)
+	flow.add_theme_constant_override("v_separation", 8)
+	for cat in G.categories(rid):
+		var cb := UI.btn(cat, func(): _do_category(rid, cat), "secondary", UI.TINY)
+		cb.custom_minimum_size = Vector2(0, 52)
+		flow.add_child(cb)
+	v.add_child(flow)
+	# policy
+	var pol := UI.panel(Color(th.bg, 0.10) if rid != "properly" else Color("#EAE2D6"), 12, 14)
+	pol.add_child(UI.lbl("Shipping: " + r.policy, UI.TINY, th.ink if th.has("ink") else UI.INK, "medium"))
+	v.add_child(pol)
+	# results
+	var state: Dictionary = last.get(rid, {})
+	if state.is_empty():
+		v.add_child(UI.lbl({"everythingnow": "Trending now", "properly": "this season", "bargain": "HOT DEAL TODAY!!!", "industrial": "FEATURED STOCK"}[rid], UI.BODY, th.ink, th.font if rid != "industrial" else "mono_bold"))
+		for p in Search.run("", Data.products_of(rid), rid):
+			v.add_child(_result_row(p))
+	else:
+		var res: Array = state.results
+		v.add_child(UI.lbl("%d results for \"%s\"" % [res.size(), state.label], UI.SMALL, UI.INK2, "medium"))
+		if res.is_empty():
+			v.add_child(UI.lbl({"everythingnow": "No results. Have you tried buying something else?", "properly": "nothing here suits that, yet.", "bargain": "NO FOUND!! TRY OTHER WORD!!", "industrial": "0 MATCHES. CHECK SPELLING OR CONTACT YOUR ACCOUNT REP."}[rid], UI.BODY, UI.INK2))
+		for p in res:
+			v.add_child(_result_row(Data.product(p)))
+	var page := _wrap(v)
+	page.add_theme_stylebox_override("panel", UI.box(th.page))
+	var bgp := PanelContainer.new()
+	bgp.add_theme_stylebox_override("panel", UI.box(th.page))
+	bgp.add_child(page)
+	return bgp
+
+func _do_search(rid: String, q: String) -> void:
+	if q.strip_edges() == "":
+		return
+	Sfx.play("type")
+	var res := G.search(rid, q)
+	last[rid] = {"query": q, "label": q, "results": res.map(func(p): return p.id)}
+	render()
+
+func _do_category(rid: String, cat: String) -> void:
+	var res := G.browse_category(rid, cat)
+	last[rid] = {"query": "", "label": cat, "results": res.map(func(p): return p.id)}
+	render()
+
+func _price_lbl(p: Dictionary, size: int) -> Control:
+	var rid: String = p.retailer
+	var th: Dictionary = THEMES[rid]
+	var h := UI.hbox(8)
+	var txt := UI.money(float(p.price))
+	if rid == "properly":
+		h.add_child(UI.lbl(txt, size, th.price, "serif", false))
+	elif rid == "bargain":
+		var was := float(p.price) * (4.0 + absi(hash(p.id)) % 5)
+		var wl := UI.lbl(UI.money(was), UI.TINY, UI.INK2, "regular", false)
+		h.add_child(UI.lbl(txt, size, th.price, "bargain", false))
+		h.add_child(wl)
+	elif rid == "industrial":
+		h.add_child(UI.lbl(txt + (" /ea" if int(p.get("moq", 1)) <= 1 else " /unit"), size, th.price, "mono_bold", false))
+	else:
+		h.add_child(UI.lbl(txt, size, th.price, "black", false))
+	return h
+
+func _badges(p: Dictionary) -> HFlowContainer:
+	var f := HFlowContainer.new()
+	f.add_theme_constant_override("h_separation", 6)
+	f.add_theme_constant_override("v_separation", 6)
+	if p.get("sponsored", false):
+		f.add_child(UI.chip("Sponsored", Color("#E6E6E6"), Color("#555555")))
+	var ship := Data.ship_options_for(p.id)
+	if "en_now" in ship:
+		f.add_child(UI.chip("NOW same-day", Color("#1C6FD1")))
+	if "en_digital" in ship:
+		f.add_child(UI.chip("Digital delivery", Color("#1C6FD1")))
+	if "isd_spec" in ship:
+		f.add_child(UI.chip("Specialty freight", Color("#2B2F33"), Color("#F2B705")))
+	if int(p.get("moq", 1)) > 1:
+		f.add_child(UI.chip("MOQ %d" % int(p.moq), Color("#F2B705"), Color("#1A1D20")))
+	if p.id in compare_list:
+		f.add_child(UI.chip("Comparing", UI.TEAL))
+	return f
+
+func _result_row(p: Dictionary) -> Control:
+	var rid: String = p.retailer
+	var th: Dictionary = THEMES[rid]
+	var h := UI.hbox(16)
+	var art := ProductArt.new().setup(p, Vector2(150, 150))
+	h.add_child(art)
+	var v := UI.vbox(4)
+	var nk: String = {"everythingnow": "medium", "properly": "serif", "bargain": "bold", "industrial": "mono"}[rid]
+	var name_l := UI.lbl(p.name, UI.SMALL if rid != "properly" else UI.BODY, th.ink, nk)
+	v.add_child(name_l)
+	if rid == "industrial":
+		v.add_child(UI.lbl("SKU " + p.id.to_upper().replace("ISD_", "ISD-"), UI.TINY, UI.INK2, "mono"))
+	var rr := UI.hbox(6)
+	rr.add_child(UI.stars(float(p.get("rating", 0)), UI.TINY))
+	rr.add_child(UI.lbl("(%s)" % str(int(p.get("review_count", 0))), UI.TINY, UI.INK2, "regular", false))
+	v.add_child(rr)
+	v.add_child(_price_lbl(p, UI.BODY))
+	v.add_child(_badges(p))
+	h.add_child(v)
+	var bg: Color = th.get("card", UI.PANEL)
+	var b := UI.tappable(h, func(): open_product(p.id), bg, Color("#00000014"), 10 if rid != "properly" else 0, 16)
+	return b
+
+# ----------------------------------------------------------- product
+
+func open_product(pid: String) -> void:
+	G.inspect(pid)
+	var p := Data.product(pid)
+	push({"title": THEMES[p.retailer].logo, "theme": store_theme(p.retailer), "noscroll": true, "build": func(): return _build_product(pid)})
+
+func _build_product(pid: String) -> Control:
+	var p := Data.product(pid)
+	var rid: String = p.retailer
+	var th: Dictionary = THEMES[rid]
+	var v := UI.vbox(16)
+	var art := ProductArt.new().setup(p, Vector2(0, 420))
+	art.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	var art_box := UI.panel(Color.WHITE, 14, 0)
+	art_box.add_child(art)
+	v.add_child(art_box)
+	if rid == "bargain":
+		v.add_child(UI.lbl("*photo for reference", UI.TINY, UI.INK2))
+	v.add_child(_badges(p))
+	var nk: String = {"everythingnow": "bold", "properly": "serif", "bargain": "bargain", "industrial": "mono_bold"}[rid]
+	v.add_child(UI.lbl(p.name, UI.H2 if rid != "bargain" else UI.BODY, th.ink, nk))
+	v.add_child(UI.lbl(("Sold by " if rid != "properly" else "from ") + String(p.get("seller", Data.retailers[rid].name)), UI.SMALL, UI.INK2))
+	var rr := UI.hbox(8)
+	rr.add_child(UI.stars(float(p.get("rating", 0)), UI.BODY))
+	rr.add_child(UI.lbl("%.1f · %d ratings" % [float(p.get("rating", 0)), int(p.get("review_count", 0))], UI.SMALL, UI.INK2, "regular", false))
+	v.add_child(rr)
+	v.add_child(_price_lbl(p, UI.H1))
+	# buy row
+	var in_cart := 0
+	for it in G.state.cart:
+		if it.pid == pid:
+			in_cart = int(it.qty)
+	var moq := int(p.get("moq", 1))
+	var buy := UI.hbox(12)
+	var add := UI.btn("Add to cart" if in_cart == 0 else "In cart (%d) · Add more" % in_cart, func():
+		G.cart_add(pid, moq if in_cart == 0 else 1)
+		Sfx.play("cash", 1.3)
+		desk.toast("cart", "Added to cart", p.name), "custom", UI.BODY, [th.bg if rid != "properly" else UI.INK, th.fg if rid != "properly" else Color.WHITE])
+	add.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	buy.add_child(add)
+	var cmp_on: bool = pid in compare_list
+	var cmp := UI.btn("Compare ✓" if cmp_on else "Compare", func(): _toggle_compare(pid), "secondary", UI.SMALL)
+	buy.add_child(cmp)
+	v.add_child(buy)
+	if moq > 1:
+		v.add_child(UI.lbl("Minimum order quantity: %d units. Units are added at the minimum." % moq, UI.SMALL, UI.CORAL, "bold"))
+	if float(p.get("units", 1)) != 1.0:
+		v.add_child(UI.lbl("Each unit: %s kg" % str(p.units), UI.SMALL, UI.INK2, "medium"))
+	# description
+	v.add_child(_heading("About this item", rid))
+	v.add_child(UI.rich(UI.esc(String(p.get("desc", ""))), UI.SMALL, th.ink, "regular" if rid != "industrial" else "mono"))
+	# specs
+	v.add_child(_heading("Specifications", rid))
+	var specs := UI.panel(Color.WHITE, 12, 16, Color("#00000018"), 2)
+	var sv := UI.vbox(8)
+	var specs_d: Dictionary = p.get("specs", {})
+	for k in specs_d:
+		var row := UI.hbox(12)
+		var kl := UI.lbl(k, UI.SMALL, UI.INK2, "mono" if rid == "industrial" else "medium")
+		kl.custom_minimum_size.x = 230
+		kl.size_flags_horizontal = Control.SIZE_FILL
+		row.add_child(kl)
+		row.add_child(UI.lbl(str(specs_d[k]), UI.SMALL, UI.INK, "mono" if rid == "industrial" else "regular"))
+		sv.add_child(row)
+	specs.add_child(sv)
+	v.add_child(specs)
+	# shipping
+	v.add_child(_heading("Delivery if ordered now", rid))
+	var shipv := UI.vbox(8)
+	for sid in Data.ship_options_for(pid):
+		var opt := Data.ship_option(rid, sid)
+		var q := Shipping.quote(opt, G.now(), "preview", float(p.price))
+		var row := UI.hbox(10)
+		row.add_child(UI.lbl(opt.name, UI.SMALL, UI.INK, "bold"))
+		var txt: String = Shipping.window_label(q, G.now()) if q.available else q.reason
+		row.add_child(UI.lbl(txt, UI.SMALL, UI.INK if q.available else UI.CORAL, "regular"))
+		row.add_child(UI.lbl("Free" if q.price == 0 else UI.money(q.price), UI.SMALL, UI.INK2, "medium", false))
+		shipv.add_child(row)
+	v.add_child(shipv)
+	# reviews
+	var reviews: Array = p.get("reviews", [])
+	v.add_child(_heading("Customer reviews", rid))
+	if not G.has_read_reviews(pid):
+		v.add_child(UI.btn("Read %d reviews  (%d min)" % [reviews.size(), Data.cost("reviews")], func():
+			G.read_reviews(pid)
+			Sfx.play("page")
+			render(), "secondary"))
+	else:
+		for rv in reviews:
+			v.add_child(_review(rv, rid))
+	return _wrap(_page_bg(v, th))
+
+func _page_bg(v: Control, th: Dictionary) -> Control:
+	return v
+
+func _heading(t: String, rid: String) -> Label:
+	var th: Dictionary = THEMES[rid]
+	match rid:
+		"properly": return UI.lbl(t.to_lower(), UI.H2, th.ink, "serif")
+		"bargain": return UI.lbl(t.to_upper() + "!!", UI.BODY, Color("#E8261C"), "bargain")
+		"industrial": return UI.lbl("// " + t.to_upper(), UI.SMALL, th.ink, "mono_bold")
+	return UI.lbl(t, UI.BODY, th.ink, "black")
+
+func _review(rv: Dictionary, rid: String) -> Control:
+	var p := UI.panel(Color.WHITE, 12, 16, Color("#00000014"), 2)
+	var v := UI.vbox(6)
+	var top := UI.hbox(8)
+	top.add_child(UI.stars(float(rv.get("stars", 0)), UI.SMALL))
+	top.add_child(UI.lbl(String(rv.get("title", "")), UI.SMALL, UI.INK, "bold"))
+	v.add_child(top)
+	var who := String(rv.get("name", "Anonymous"))
+	if rv.get("verified", false):
+		who += " · Verified purchase"
+	v.add_child(UI.lbl(who, UI.TINY, UI.INK2))
+	v.add_child(UI.rich(UI.esc(String(rv.get("text", ""))), UI.SMALL, UI.INK, "regular" if rid != "industrial" else "mono"))
+	p.add_child(v)
+	return p
+
+# ----------------------------------------------------------- compare
+
+func _toggle_compare(pid: String) -> void:
+	if pid in compare_list:
+		compare_list.erase(pid)
+	else:
+		if compare_list.size() >= 3:
+			compare_list.pop_front()
+		compare_list.append(pid)
+	render()
+
+func _compare_tray() -> Control:
+	var h := UI.hbox(12)
+	h.add_child(Icon.make("compare", Color.WHITE, 36))
+	h.add_child(UI.lbl("Comparing %d item%s" % [compare_list.size(), "" if compare_list.size() == 1 else "s"], UI.SMALL, Color.WHITE, "bold"))
+	h.add_child(UI.spacer())
+	var clear := UI.btn("Clear", func():
+		compare_list.clear()
+		render(), "custom", UI.TINY, [Color(1, 1, 1, 0.15), Color.WHITE])
+	clear.custom_minimum_size = Vector2(0, 56)
+	h.add_child(clear)
+	var go := UI.btn("Compare", open_compare, "custom", UI.TINY, [Color.WHITE, UI.TEAL_DARK])
+	go.custom_minimum_size = Vector2(0, 56)
+	go.disabled = compare_list.size() < 2
+	h.add_child(go)
+	var p := UI.panel(UI.TEAL_DARK, 0, 14)
+	p.add_child(h)
+	return p
+
+func open_compare() -> void:
+	G.compare(compare_list)
+	push({"title": "Compare", "noscroll": true, "build": _build_compare})
+
+func _build_compare() -> Control:
+	var v := UI.vbox(14)
+	var cols := UI.hbox(12)
+	var keys: Array = []
+	for pid in compare_list:
+		for k in Data.product(pid).get("specs", {}):
+			if not (k in keys):
+				keys.append(k)
+	for pid in compare_list:
+		var p := Data.product(pid)
+		var c := UI.vbox(8)
+		c.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		c.size_flags_stretch_ratio = 1.0
+		var art := ProductArt.new().setup(p, Vector2(0, 180))
+		art.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		c.add_child(art)
+		c.add_child(UI.lbl(Data.retailers[p.retailer].name, UI.TINY, UI.INK2, "bold"))
+		var n := UI.lbl(p.name, UI.TINY, UI.INK, "bold")
+		n.custom_minimum_size.y = 120
+		c.add_child(n)
+		c.add_child(UI.lbl(UI.money(float(p.price)), UI.BODY, UI.INK, "black"))
+		c.add_child(UI.stars(float(p.get("rating", 0)), UI.TINY))
+		if int(p.get("moq", 1)) > 1:
+			c.add_child(UI.lbl("MOQ %d" % int(p.moq), UI.TINY, UI.CORAL, "bold"))
+		var ships: Array = Data.ship_options_for(pid).map(func(s): return Data.ship_option(p.retailer, s).name)
+		c.add_child(UI.lbl("Ships: " + ", ".join(PackedStringArray(ships)), UI.TINY, UI.INK2))
+		for k in keys:
+			var val = p.get("specs", {}).get(k, "—")
+			var cell := UI.vbox(0)
+			cell.add_child(UI.lbl(k, UI.TINY, UI.INK2, "medium"))
+			cell.add_child(UI.lbl(str(val), UI.TINY, UI.INK, "regular"))
+			c.add_child(cell)
+		var b := UI.btn("Open", func(): open_product(pid), "secondary", UI.TINY)
+		c.add_child(b)
+		var pc := UI.panel(UI.PANEL, 14, 12, UI.LINE, 2)
+		pc.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		pc.add_child(c)
+		cols.add_child(pc)
+	v.add_child(cols)
+	return _wrap(v)
+
+# ----------------------------------------------------------- news
+
+func open_ledger() -> void:
+	stack.resize(1)
+	push({"title": "The Oakhaven Ledger", "theme": store_theme("ledger"), "build": _build_ledger})
+
+func _build_ledger() -> Control:
+	var v := UI.vbox(14)
+	v.add_child(UI.lbl("THE OAKHAVEN LEDGER", UI.H1, UI.INK, "serif"))
+	v.add_child(UI.lbl(Cal.fmt_day_long(G.state.day) + " · Est. 1887 · \"All the news that fits.\"", UI.TINY, UI.INK2))
+	v.add_child(UI.sep(UI.INK))
+	var idx: Array = []
+	for i in G.state.news.size():
+		idx.append(i)
+	idx.sort_custom(func(a, b): return G.state.news[a].t > G.state.news[b].t)
+	for i in idx:
+		var n: Dictionary = G.state.news[i]
+		var nv := UI.vbox(4)
+		nv.add_child(UI.lbl(Cal.fmt_day(Cal.day_of(int(n.t))).to_upper(), UI.TINY, UI.CORAL if not n.read else UI.INK2, "bold"))
+		nv.add_child(UI.lbl(n.headline, UI.BODY, UI.INK, "serif"))
+		if n.read:
+			nv.add_child(UI.rich(UI.esc(n.body), UI.SMALL, UI.INK))
+		else:
+			nv.add_child(UI.lbl("Read story  (%d min)" % Data.cost("read_news"), UI.TINY, UI.TEAL, "bold"))
+		v.add_child(UI.tappable(nv, func(): G.read_news(i), UI.PANEL if not n.read else Color("#FBF8F1"), UI.LINE, 4, 18))
+	return v
