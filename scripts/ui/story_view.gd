@@ -192,7 +192,7 @@ func _build_recap() -> void:
 	var p := UI.panel(Color(1, 1, 1, 0.06), 16, 24)
 	var v := UI.vbox(10)
 	v.add_child(UI.lbl("WHAT YOU DID", UI.TINY, UI.MUSTARD, "black"))
-	for cid in ["c001", "c002", "c003", "c006", "c005", "c009", "c010"]:
+	for cid in ["c001", "c002", "c003", "c012", "c006", "c005", "c009", "c010"]:
 		if not G.state.cases.has(cid):
 			continue
 		var c := G.case_def(cid)
@@ -212,10 +212,18 @@ func _build_recap() -> void:
 			_: what = "Unfinished"
 		if what.length() > 60:
 			what = what.substr(0, 58) + "…"
+		if G.state.flags.has(cid + ".rated"):
+			what = UI.stars_text(float(G.state.flags[cid + ".rated"])) + "  " + what
 		var row := UI.vbox(0)
 		row.add_child(UI.lbl(c.title + " · " + Data.customer(c.customer).name, UI.SMALL, Color("#F3EEE3"), "bold"))
 		row.add_child(UI.lbl(what, UI.SMALL, Color(1, 1, 1, 0.65)))
 		v.add_child(row)
+	v.add_child(UI.sep())
+	var w: Dictionary = G.state.wallet
+	var moved := float(w.start_debt) - float(w.debt)
+	v.add_child(UI.lbl("YOU STILL OWE PROVISION " + UI.money(float(w.debt)), UI.SMALL, UI.MUSTARD, "black"))
+	var paid := ("By the time the last parcel landed, you'd paid down %s." % UI.money(moved)) if moved >= 0 else ("By the time the last parcel landed, your balance had grown by %s." % UI.money(-moved))
+	v.add_child(UI.lbl(paid, UI.SMALL, Color(1, 1, 1, 0.65)))
 	p.add_child(v)
 	_holder.add_child(p)
 	var tease := UI.lbl("Thursday: new clients, a fifth vendor, and an invitation to Annex B.\nProvision will see you at 9:00 AM.", UI.SMALL, Color(1, 1, 1, 0.6), "medium")

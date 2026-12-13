@@ -5,6 +5,7 @@
   "kettering":{"name": "Bram Kettering", "role": "Founder & CEO, Kettering Dynamics (6 employees)", "color": "#2F8FCE", "addr": "Kettering Dynamics, Unit 3, Mill Yard"},
   "halvorsen":{"name": "Dr. Ines Halvorsen", "role": "Independent researcher. Cold-chain specialist.", "color": "#3BA7A0", "addr": "Annex B, 1 Provision Way"},
   "continuity":{"name": "Office of Client Continuity", "role": "Internal. Priority. Do not discuss.", "color": "#1F2A44", "addr": ""},
+  "pike":     {"name": "Desmond Pike", "role": "Night-owl brain. Day-shift job.", "color": "#D9822B", "addr": "Flat 3, 40 Canal Street, Oakhaven"},
   "gerald":   {"name": "Gerald Voss", "role": "UNVERIFIED — not a Provision client", "color": "#8A8F98", "addr": "9 Orchard Bend, Oakhaven"},
   "delia":    {"name": "Delia Marsh", "role": "Regional Acquisitions Lead", "color": "#1E7F74", "addr": ""},
   "pal":      {"name": "PAL", "role": "Provision Assistant Liaison", "color": "#5B6B82", "addr": ""},

@@ -65,8 +65,16 @@ func _build(v: VBoxContainer) -> void:
 	mv.add_child(_bar("On-time delivery", sc.ontime, "10%"))
 	mv.add_child(_bar("Client satisfaction", sc.csat, "10%"))
 	mv.add_child(UI.lbl("Spent %s of %s budgeted · %d policy violation%s" % [UI.money(m.budget_used), UI.money(m.budget_total), m.violations, "" if m.violations == 1 else "s"], UI.SMALL, UI.INK2))
+	var rated := int(m.get("rated", 0))
+	var transit := int(m.get("in_transit", 0))
+	var rt := "Client ratings received today: %d." % rated if rated > 0 else "No client ratings received today, so satisfaction is scored at 50% and on-time is assumed."
+	if transit > 0:
+		rt += " %d order%s still in transit; clients rate on delivery." % [transit, "" if transit == 1 else "s"]
+	mv.add_child(UI.lbl(rt, UI.SMALL, UI.INK2))
 	mp.add_child(mv)
 	v.add_child(mp)
+	if ev.has("pay"):
+		v.add_child(_pay_panel(ev.pay))
 	# Cases
 	v.add_child(UI.lbl("CASES", UI.TINY, UI.INK2, "black"))
 	for row in ev.rows:
@@ -149,8 +157,45 @@ func _case_row(row: Dictionary) -> Control:
 		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 		r.add_child(l)
 	else:
+		if int(row.get("due", -1)) >= 0:
+			var tl := UI.lbl("In transit", UI.SMALL, UI.INK2, "bold", false)
+			tl.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+			r.add_child(tl)
+			var dl := UI.lbl("%s spent · arrives %s" % [UI.money(row.spend), Cal.fmt_day(Cal.day_of(int(row.due)))], UI.TINY, UI.CORAL if row.spend > row.budget else UI.INK2, "medium", false)
+			dl.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+			r.add_child(dl)
+			h.add_child(r)
+			p.add_child(h)
+			return p
 		var lab: String = {"declined": "Declined", "expired": "Expired", "reported": "Forwarded", "new": "Not started", "open": "In progress"}.get(row.state, row.state)
 		r.add_child(UI.lbl(lab, UI.SMALL, UI.INK2, "bold", false))
 	h.add_child(r)
 	p.add_child(h)
+	return p
+
+func _pay_panel(pay: Dictionary) -> Control:
+	var p := UI.panel(UI.PANEL, 18, 22, UI.LINE, 2)
+	var v := UI.vbox(8)
+	v.add_child(UI.lbl("YOUR PAY STATEMENT", UI.TINY, UI.INK2, "black"))
+	var lines: Array = pay.get("lines", [])
+	if lines.is_empty():
+		v.add_child(UI.lbl("No pay posted today.", UI.SMALL, UI.INK2))
+	for e in lines:
+		var h := UI.hbox(10)
+		var l := UI.lbl(String(e.label), UI.SMALL, UI.INK)
+		l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		h.add_child(l)
+		var amt := float(e.amount)
+		h.add_child(UI.lbl(("+" if amt >= 0 else "−") + UI.money(absf(amt)), UI.SMALL, UI.TEAL if amt >= 0 else UI.CORAL, "mono_bold", false))
+		v.add_child(h)
+	var net := float(pay.get("net", 0.0))
+	var nh := UI.hbox(10)
+	var nl := UI.lbl("Net today", UI.SMALL, UI.INK, "bold")
+	nl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	nh.add_child(nl)
+	nh.add_child(UI.lbl(("+" if net >= 0 else "−") + UI.money(absf(net)), UI.SMALL, UI.TEAL if net >= 0 else UI.CORAL, "mono_bold", false))
+	v.add_child(nh)
+	v.add_child(UI.lbl("Balance owed to Provision: " + UI.money(float(pay.get("debt", 0.0))), UI.BODY, UI.INK, "black"))
+	v.add_child(UI.lbl("Pay posts when a client rates a delivered case: $%d commission, plus the unspent budget if they rate it 4★ or better." % int(G.pay_cfg("commission", 10)), UI.TINY, UI.INK2))
+	p.add_child(v)
 	return p

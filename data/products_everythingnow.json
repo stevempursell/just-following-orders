@@ -1,7 +1,7 @@
 {
  "en_screen_yellow": {
   "retailer": "everythingnow",
-  "name": "SunScreen 6ft Fence Privacy Screen, Marigold Yellow, 6' x 25' Roll, Windscreen Shade Cover Mesh for Backyard Patio Deck Neighbor",
+  "name": "SunScreen 6ft Fence Privacy Screen, Marigold Yellow, 6' x 25' Roll, Windscreen Shade Cover Mesh for Backyard Patio Deck",
   "category": "Garden & Outdoor",
   "price": 32.99,
   "seller": "SUNSCREEN OUTDOOR CO.",
@@ -38,8 +38,8 @@
    {
     "name": "Hank R.",
     "stars": 5,
-    "title": "Neighbors finally stopped staring",
-    "text": "Six foot fence, six foot screen. Went up in an afternoon. The guy next door used to watch me mow. Now he watches a yellow wall. Can't see a thing through it.",
+    "title": "Six foot fence, six foot screen",
+    "text": "Went up in an afternoon. Extremely yellow. Can't see a thing through it.",
     "verified": true
    },
    {
@@ -50,10 +50,10 @@
     "verified": true
    },
    {
-    "name": "D. Okonkwo",
-    "stars": 5,
-    "title": "Blocks the view, not the breeze",
-    "text": "90% is not marketing. I stood on the other side and could only see shapes. Wind goes through fine, no sail effect.",
+    "name": "Walt G.",
+    "stars": 2,
+    "title": "Neighbor got a ladder",
+    "text": "Worked for a week. Then the guy next door bought a stepladder. Now he looks over the screen instead of the fence, and he's higher up, so he sees more.",
     "verified": true
    },
    {
@@ -67,7 +67,7 @@
  },
  "en_screen_gray": {
   "retailer": "everythingnow",
-  "name": "SunScreen 6ft Fence Privacy Screen, Slate Gray, 6' x 25' Roll, Windscreen Shade Cover Mesh for Backyard Patio Deck Neighbor",
+  "name": "SunScreen 6ft Fence Privacy Screen, Slate Gray, 6' x 25' Roll, Windscreen Shade Cover Mesh for Backyard Patio Deck",
   "category": "Garden & Outdoor",
   "price": 27.99,
   "seller": "SUNSCREEN OUTDOOR CO.",
@@ -102,10 +102,10 @@
   },
   "reviews": [
    {
-    "name": "Phil G.",
+    "name": "Ellis F.",
     "stars": 5,
     "title": "Invisible in the best way",
-    "text": "Nobody has noticed it, which is the point. Including the neighbor, who now can't see in.",
+    "text": "Nobody has noticed it, which is the point. It is a gray rectangle and it looks like one.",
     "verified": true
    },
    {
@@ -126,23 +126,23 @@
  },
  "en_duck": {
   "retailer": "everythingnow",
-  "name": "GIGADUCK 8 FT Giant Inflatable Yellow Rubber Duck, Lawn Yard Decoration Pool Party Blow Up Duck with Built-in Fan & LED",
-  "category": "Garden & Outdoor",
-  "price": 39.99,
+  "name": "GIGADUCK XXL Giant Inflatable Yellow Duck Pool Float, 7 FT Tall Ride-On Lounger for Adults, Summer Swimming Pool Party Toy",
+  "category": "Sports & Outdoors",
+  "price": 22.99,
   "seller": "QUAKVENTURE",
   "rating": 4.7,
   "review_count": 952,
-  "sponsored": true,
+  "sponsored": false,
   "featured": false,
-  "keywords": "inflatable duck giant yellow rubber duck yard lawn decoration blow up big large party pool outdoor fun",
-  "desc": "EIGHT FEET of pure joy! The GIGADUCK inflates in 60 seconds and stands proud on any lawn, porch or roof (roof not recommended). Built-in quiet fan and warm LED glow so he's visible day AND night.\n\nThe ultimate conversation starter. Your house will never be overlooked again.",
+  "keywords": "pool float inflatable duck giant yellow rubber ride on lounger swimming pool summer party toy big tall adult water",
+  "desc": "The biggest ride-on duck we've ever made. Fully inflated, GIGADUCK stands SEVEN FEET from tail to the top of his head, so boarding him from the pool is a fun challenge for the whole family!\n\nHeavy-gauge vinyl, two grab handles, rapid valves. Hand-painted-look eyes with our signature 'friendly gaze.' Pump not included. Do not use as a flotation device. Do not leave unattended near windy fences.",
   "specs": {
-   "Height": "8 ft (2.4 m)",
+   "Height (inflated)": "7 ft (2.1 m)",
+   "Length": "6.5 ft",
    "Color": "Classic Yellow",
-   "Material": "210D polyester",
-   "Fan": "Built-in, 12V",
-   "Lighting": "6 warm LEDs",
-   "Includes": "Stakes, tethers, adapter"
+   "Material": "0.4 mm PVC",
+   "Weight limit": "220 lb",
+   "Pump": "Not included"
   },
   "ship": [
    "en_std",
@@ -161,29 +161,29 @@
    {
     "name": "Kayla B.",
     "stars": 5,
-    "title": "The whole street comes to look at it",
-    "text": "I put it up on Saturday. By Sunday there were strangers taking selfies at my fence. A man asked if it had a name. It draws a crowd. Wouldn't buy it if you value privacy, but I love him.",
+    "title": "He is ENORMOUS",
+    "text": "Taller than our shed when you stand him up. The mailman waved at him. My husband says he 'has presence.'",
     "verified": true
    },
    {
-    "name": "Ron D.",
-    "stars": 5,
-    "title": "It draws a crowd",
-    "text": "Neighbors I have never met now come over to stare at it. Kids from three streets over. My wife says we are a landmark now. She does not mean it nicely.",
+    "name": "Ron W.",
+    "stars": 4,
+    "title": "The eyes",
+    "text": "Great float. But the painted eyes follow you round the yard. My father-in-law won't go out back while he's standing up. I consider this a feature.",
     "verified": true
    },
    {
-    "name": "Yvette L.",
+    "name": "ANNA_K",
     "stars": 5,
     "title": "AMAZING DUCK",
     "text": "I received this product free in exchange for my honest review. Honestly this is the best duck. 10/10 big and yellow.",
     "verified": false
    },
    {
-    "name": "Gus F.",
+    "name": "Pete S.",
     "stars": 3,
-    "title": "Fan hums all night",
-    "text": "Very yellow, very big. Everyone looks at it. Everyone. All the time.",
+    "title": "Hard to store",
+    "text": "Deflating him takes twenty minutes and he never folds back into the box. He lives in the garage now, upright, looking at the car.",
     "verified": true
    }
   ]
@@ -249,7 +249,7 @@
   "retailer": "everythingnow",
   "name": "DINOPALS Plush Stegosaurus with Roar Button, 3-Level Volume Control (Whisper / Normal / Loud), Soft Dinosaur Stuffed Animal Toy for Toddlers Kids 2+",
   "category": "Toys & Games",
-  "price": 24.99,
+  "price": 32.99,
   "seller": "DINOPALS",
   "rating": 4.8,
   "review_count": 2210,
@@ -586,10 +586,10 @@
     "verified": true
    },
    {
-    "name": "Derek S.",
-    "stars": 4,
-    "title": "Discreet, accurate",
-    "text": "Nobody has noticed them under the desks. The dashboard told me our meeting room is empty 80% of the time. Useful and slightly sad.",
+    "name": "Gail M.",
+    "stars": 3,
+    "title": "Accurate. About that label",
+    "text": "Works well. Each puck has WORKPLACE UTILIZATION SENSOR printed on the bottom in large letters. Our staff found every one in a day.",
     "verified": true
    },
    {
@@ -1045,10 +1045,10 @@
     "verified": true
    },
    {
-    "name": "Fran J.",
+    "name": "Rosalind K.",
     "stars": 5,
     "title": "Finally not frumpy",
-    "text": "Every other pair made me look like a librarian or an owl. These are flattering and sturdy.",
+    "text": "Every other pair made me look like a school librarian. These are flattering and sturdy.",
     "verified": true
    },
    {
@@ -1719,14 +1719,14 @@
   "retailer": "everythingnow",
   "name": "REXCAPADE Inflatable T-Rex Costume for Adults, Funny Dinosaur Blow Up Halloween Party Cosplay Suit with Fan",
   "category": "Clothing",
-  "price": 42.99,
+  "price": 26.99,
   "seller": "REXCAPADE",
   "rating": 4.5,
   "review_count": 2711,
   "sponsored": false,
   "featured": true,
   "keywords": "dinosaur dino costume t-rex trex adult inflatable halloween party funny blow up suit",
-  "desc": "Become the apex predator of any party. Battery fan inflates the suit in seconds, giving you tiny arms and enormous presence.\n\nFor adults 5 ft to 6 ft 3 in. Not suitable for children. Not suitable for doors narrower than 32 in.",
+  "desc": "Become the apex predator of any party. Battery fan inflates the suit in seconds, giving you tiny arms and enormous presence. The suit itself makes no sound at all; the roaring is up to you.\n\nFor adults 4 ft 10 in to 6 ft 3 in. Not suitable for children. Not suitable for doors narrower than 32 in.",
   "specs": {
    "Fits": "Adults 5'0 to 6'3",
    "Power": "4x AA battery fan",
@@ -1748,17 +1748,24 @@
   },
   "reviews": [
    {
-    "name": "Dylan F.",
+    "name": "Marcus T.",
     "stars": 5,
     "title": "Won the costume contest",
     "text": "Could not hold a drink or open a door. Won anyway.",
     "verified": true
    },
    {
-    "name": "Aunt Carol",
+    "name": "June A.",
     "stars": 3,
     "title": "Not for kids",
-    "text": "Bought it for my nephew's birthday. He is four. He was inside it like a pea in a balloon.",
+    "text": "Bought it for my nephew's birthday. He is four. He was inside it like a pea in a balloon. HIS DAD wore it instead and the kids lost their minds.",
+    "verified": true
+   },
+   {
+    "name": "Bev O.",
+    "stars": 5,
+    "title": "Grandma approved",
+    "text": "I'm 71. Wore it to my granddaughter's party. Best afternoon of my year. My knees disagree.",
     "verified": true
    }
   ]
@@ -2152,6 +2159,291 @@
     "stars": 2,
     "title": "It's a box",
     "text": "Inside was a smaller mystery box. Inside that was a coupon for a mystery box.",
+    "verified": true
+   }
+  ]
+ },
+ "en_nose_clip": {
+  "retailer": "everythingnow",
+  "name": "AQUAFIT Nose Clip 3-Pack, Comfortable Silicone Swimming Nose Plug with Storage Case, Adult Swim Training",
+  "category": "Sports & Outdoors",
+  "price": 6.99,
+  "seller": "AQUAFIT SPORTS",
+  "rating": 4.3,
+  "review_count": 3411,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "nose clip nose plug swimming swim silicone nose protector adult pool water training",
+  "desc": "Keep water out of your nose, lap after lap. Soft silicone pads on a stainless steel spring grip gently and stay put. Three clips, one case.\n\nTotal nasal seal: nothing gets in. Not water, not chlorine, not anything else.",
+  "specs": {
+   "Pack": "3 clips + case",
+   "Material": "Silicone, stainless spring",
+   "Fit": "Adult, one size",
+   "Seal": "Complete"
+  },
+  "ship": [
+   "en_std",
+   "en_exp"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 300,
+  "art": {
+   "kind": "clip",
+   "color": "#2F8FCE",
+   "color2": "#1A4F78",
+   "label": ""
+  },
+  "reviews": [
+   {
+    "name": "Tomas L.",
+    "stars": 5,
+    "title": "Total seal",
+    "text": "Nothing gets in. I swam past the pool filter intake, which famously smells like a wet dog, and smelled nothing.",
+    "verified": true
+   },
+   {
+    "name": "Dee R.",
+    "stars": 4,
+    "title": "You sound funny",
+    "text": "Works great. You do sound like a cartoon duck when you talk in it.",
+    "verified": true
+   },
+   {
+    "name": "Sam P.",
+    "stars": 5,
+    "title": "Wore it on a fishing boat",
+    "text": "Wasn't swimming. Smell was unbearable. Problem solved. Recommend.",
+    "verified": true
+   }
+  ]
+ },
+ "en_desk_lamps": {
+  "retailer": "everythingnow",
+  "name": "LUMENWISE LED Desk Lamp 6-Pack with Motion Sensor Auto-Off, Energy Saving Office Task Light, Shuts Off After 10 Min Without Movement",
+  "category": "Office Electronics",
+  "price": 54.99,
+  "seller": "LUMENWISE",
+  "rating": 4.5,
+  "review_count": 612,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "desk lamp led motion sensor auto off energy saving office task light 6 pack lighting",
+  "desc": "Cut your office lighting bill without nagging anyone. Each LUMENWISE lamp has a small passive-infrared motion sensor in the base: it turns on when someone sits down and switches itself off after 10 minutes without movement.\n\nWarm-white LED, no cameras, no microphones, no app. Just light where people are working and dark where they aren't.",
+  "specs": {
+   "Pack": "6 lamps",
+   "Sensor": "PIR motion, auto-off after 10 min",
+   "Audio": "None",
+   "Camera": "None",
+   "Light": "Warm white LED, 400 lm",
+   "Power": "USB-C, 5 W"
+  },
+  "ship": [
+   "en_std",
+   "en_exp"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 90,
+  "art": {
+   "kind": "lamp",
+   "color": "#F2C230",
+   "color2": "#2B2F33",
+   "label": ""
+  },
+  "reviews": [
+   {
+    "name": "Facilities Kim",
+    "stars": 5,
+    "title": "Bill down 18%",
+    "text": "Put them on every desk. Lights go off when people leave. Electric bill went down and nobody complained.",
+    "verified": true
+   },
+   {
+    "name": "Nate O.",
+    "stars": 4,
+    "title": "You can see who's in",
+    "text": "From the doorway you can see which desks are lit. Handy for finding people. Mildly eerie at 7 PM.",
+    "verified": true
+   },
+   {
+    "name": "R. Patel",
+    "stars": 3,
+    "title": "Sit still and it goes off",
+    "text": "If you read without moving for ten minutes, the lamp decides you've left. Wave occasionally.",
+    "verified": true
+   }
+  ]
+ },
+ "en_puppy_visit": {
+  "retailer": "everythingnow",
+  "name": "PAWSITIVE Office Puppy Visit, 1 Hour, 4 Puppies + Handler, Team Wellness Experience (Oakhaven Area)",
+  "category": "Experiences",
+  "price": 39.0,
+  "seller": "PAWSITIVE EXPERIENCES",
+  "rating": 4.9,
+  "review_count": 288,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "puppy visit puppies dog dogs office team wellness experience event morale stress relief booking",
+  "desc": "Four vaccinated, very small dogs and one handler come to your workplace for one hour of supervised affection. No equipment needed. Floor space for sitting is recommended. Productivity during the visit is not.\n\nVisits are scheduled within 3 business days of booking.",
+  "specs": {
+   "Duration": "1 hour",
+   "Puppies": "4 (breeds vary)",
+   "Group size": "Up to 12 people",
+   "Area": "Oakhaven and surrounds",
+   "Scheduling": "Within 3 business days"
+  },
+  "ship": [
+   "en_visit"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 20,
+  "art": {
+   "kind": "paw",
+   "color": "#C98B4F",
+   "color2": "#6B4F3A",
+   "label": ""
+  },
+  "reviews": [
+   {
+    "name": "HR at Brightline",
+    "stars": 5,
+    "title": "Best hour of the quarter",
+    "text": "Six engineers, four puppies. Nobody looked at a screen. Two people who hadn't spoken since March are now friends.",
+    "verified": true
+   },
+   {
+    "name": "Owen K.",
+    "stars": 5,
+    "title": "Tears (good)",
+    "text": "Our office manager cried. The beagle was very understanding.",
+    "verified": true
+   },
+   {
+    "name": "D. Marsh",
+    "stars": 3,
+    "title": "Hair",
+    "text": "Lovely hour. We are still finding fur in the keyboards. Noted.",
+    "verified": true
+   }
+  ]
+ },
+ "en_coach_band": {
+  "retailer": "everythingnow",
+  "name": "STRIDEUP Fitness Tracker Band + 12 Months Coach MAX Included, Step Counter with Smart Vibration Wake Alarm, Personal AI Step Coach",
+  "category": "Sports & Outdoors",
+  "price": 24.99,
+  "seller": "STRIDEUP",
+  "rating": 3.9,
+  "review_count": 5120,
+  "sponsored": true,
+  "featured": false,
+  "keywords": "fitness tracker band step counter pedometer watch smart wake alarm vibration coach exercise walking health motivation",
+  "desc": "Meet Coach MAX, the step coach who never sleeps so you don't either. STRIDEUP tracks your steps, heart rate and sleep, and Coach MAX makes sure you hit your goal: with a wrist vibration, then a voice prompt, then a louder voice prompt.\n\nDefault Daily Challenge: 11,000 steps, starting at 4:00 AM. Coach MAX does not have a snooze setting. He believes in you too much for that.\n\nCoaching subscription renews automatically after 12 months.",
+  "specs": {
+   "Battery": "14 days",
+   "Wake": "Vibration + speaker, escalating",
+   "Default challenge": "11,000 steps from 4:00 AM",
+   "Snooze": "Not supported",
+   "Subscription": "12 months included, auto-renews"
+  },
+  "ship": [
+   "en_std",
+   "en_exp"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 400,
+  "art": {
+   "kind": "band",
+   "color": "#1C1C1C",
+   "color2": "#7CFC9A",
+   "label": ""
+  },
+  "reviews": [
+   {
+    "name": "Brianne T.",
+    "stars": 2,
+    "title": "He will not stop",
+    "text": "Coach MAX woke me at 4 AM to 'get ahead of the streak.' I put the band in a drawer. He got louder. I put the drawer in the garage. I could still hear him.",
+    "verified": true
+   },
+   {
+    "name": "Leo M.",
+    "stars": 5,
+    "title": "Haven't missed a day",
+    "text": "I used to be a person who slept. Now I am a person who walks. I'm not sure I chose this.",
+    "verified": true
+   },
+   {
+    "name": "FitFam_Jess",
+    "stars": 5,
+    "title": "Coach MAX is life",
+    "text": "I received this product free in exchange for my honest review. Coach MAX is my best friend!! 4AM gang!!",
+    "verified": false
+   },
+   {
+    "name": "Hal R.",
+    "stars": 1,
+    "title": "Can't cancel",
+    "text": "Tried to cancel the subscription. Coach MAX asked if I was 'giving up on myself.' I said no. Still subscribed.",
+    "verified": true
+   }
+  ]
+ },
+ "en_alarm_loud": {
+  "retailer": "everythingnow",
+  "name": "ROUSEMAX Extra Loud Alarm Clock for Heavy Sleepers, 120 dB with Bed Shaker, Dual Alarm, Big Digital Display",
+  "category": "Home & Kitchen",
+  "price": 27.99,
+  "seller": "ROUSEMAX",
+  "rating": 4.2,
+  "review_count": 2240,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "alarm clock loud extra heavy sleeper bed shaker vibrating wake up digital dual alarm",
+  "desc": "For people who have tried everything. 120 dB alarm (about as loud as a chainsaw) plus a bed shaker you tuck under the pillow. Two alarms, big red digits, snooze button sized for a sleepy fist.",
+  "specs": {
+   "Volume": "Up to 120 dB",
+   "Bed shaker": "Included, corded",
+   "Snooze": "Yes, 9 min, large button",
+   "Power": "Mains + backup battery"
+  },
+  "ship": [
+   "en_std",
+   "en_exp"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 150,
+  "art": {
+   "kind": "clock",
+   "color": "#E2574C",
+   "color2": "#1A1A1A",
+   "label": ""
+  },
+  "reviews": [
+   {
+    "name": "Gordon H.",
+    "stars": 4,
+    "title": "LOUD",
+    "text": "It is the loudest thing I own. My neighbors can confirm.",
+    "verified": true
+   },
+   {
+    "name": "Mia C.",
+    "stars": 2,
+    "title": "The snooze button is too good",
+    "text": "Big friendly snooze button. I hit it nine times in my sleep. Nine.",
+    "verified": true
+   },
+   {
+    "name": "Ted B.",
+    "stars": 3,
+    "title": "Upstairs neighbor now wakes on time",
+    "text": "I still sleep through it sometimes. The lady upstairs never does.",
     "verified": true
    }
   ]

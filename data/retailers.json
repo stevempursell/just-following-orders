@@ -10,7 +10,8 @@
       "en_std": {"name": "Standard", "type": "biz", "days": 4, "cutoff": 1080, "arrive_by": 1200, "price": 5.99, "free_over": 35},
       "en_exp": {"name": "Express (2-day)", "type": "biz", "days": 2, "cutoff": 1080, "arrive_by": 1200, "price": 9.99},
       "en_now": {"name": "NOW Same-Day", "type": "same_day", "cutoff": 840, "arrive_by": 1260, "price": 14.99},
-      "en_digital": {"name": "Instant digital delivery", "type": "instant", "minutes": 5, "price": 0}
+      "en_digital": {"name": "Instant digital delivery", "type": "instant", "minutes": 5, "price": 0},
+      "en_visit": {"name": "Scheduled visit (3 business days)", "type": "biz", "days": 3, "cutoff": 1080, "arrive_by": 900, "price": 0}
     },
     "policy": "NOW Same-Day on eligible items when ordered by 2:00 PM. Third-party sellers ship on their own schedules."
   },

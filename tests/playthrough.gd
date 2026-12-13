@@ -105,15 +105,21 @@ func _play() -> void:
 	# ---------------- Monday
 	if route == "sloppy":
 		await buy("c002", "bargain", "dinosaur", ["bb_robo_dino"], "bb_less", {}, false)
-		await buy("c001", "everythingnow", "yellow duck", ["en_duck"], "en_std", {}, false)
+		await buy("c001", "everythingnow", "yellow privacy screen", ["en_screen_yellow"], "en_std", {}, false)
 	else:
-		await buy("c002", "everythingnow", "dinosaur", ["en_plush_stego"], "en_exp")
-		await buy("c001", "everythingnow", "yellow privacy screen", ["en_screen_yellow"], "en_std")
+		await buy("c002", "everythingnow", "dinosaur costume", ["en_dino_costume"], "en_exp")
+		await buy("c001", "everythingnow", "yellow", ["en_duck"], "en_std")
 	wait_until(10 * 60 + 20)
-	await buy("c003", "everythingnow", "odor eliminator", ["en_enzyme"], "en_exp")
+	if route == "escape":
+		await buy("c003", "everythingnow", "nose clip", ["en_nose_clip"], "en_exp")
+	else:
+		await buy("c003", "everythingnow", "odor eliminator", ["en_enzyme"], "en_exp")
 	wait_until(11 * 60 + 5)
 	_close_overlays()
-	await buy("c004", "everythingnow", "occupancy sensor", ["en_desksense"], "en_exp")
+	if route == "sloppy":
+		await buy("c004", "everythingnow", "occupancy sensor", ["en_desksense"], "en_exp")
+	else:
+		await buy("c004", "everythingnow", "desk lamp motion sensor", ["en_desk_lamps"], "en_exp")
 	await shot("mon_cases")
 	await end_day("mon")
 	check(G.state.day == 1, "Tuesday")
@@ -125,13 +131,17 @@ func _play() -> void:
 	await buy("c007", "industrial", "dry ice", ["isd_dryice"], "isd_spec", {"isd_dryice": 30})
 	wait_until(10 * 60 + 5)
 	await buy("c006", "everythingnow", "dementia door alarm", ["en_wander_alarm"], "en_now")
+	await buy("c012", "everythingnow", "alarm clock", ["en_coach_band"], "en_exp")
 	wait_until(13 * 60 + 5)
 	await buy("c008", "everythingnow", "cat eye reading glasses", ["en_readers_cateye"], "en_exp")
 	await end_day("tue")
 	# ---------------- Wednesday
 	await shot("wed_daystart")
 	wait_until(9 * 60 + 20)
-	await buy("c011", "everythingnow", "snack", ["en_snack_crate"], "en_exp")
+	if route == "sloppy":
+		await buy("c011", "everythingnow", "snack", ["en_snack_crate"], "en_exp")
+	else:
+		await buy("c011", "everythingnow", "puppy", ["en_puppy_visit"], "en_visit")
 	wait_until(10 * 60 + 35)
 	await buy("c010", "everythingnow", "6 mil plastic sheeting", ["en_poly6"], "en_now")
 	await buy("c010", "everythingnow", "mattress bag", ["en_mattress_bag"], "en_now")

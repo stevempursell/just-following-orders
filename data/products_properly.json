@@ -914,5 +914,53 @@
     "verified": true
    }
   ]
+ },
+ "pr_dawn_lamp": {
+  "retailer": "properly",
+  "name": "The Dawn Lamp, Gentle Sunrise Alarm",
+  "category": "bedroom",
+  "price": 165,
+  "seller": "Properly",
+  "rating": 4.8,
+  "review_count": 31,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "sunrise alarm lamp dawn wake light clock gentle morning bedroom",
+  "desc": "wake the way people did before alarms: with light. over thirty minutes the dawn lamp brightens from ember to daylight, so you surface naturally, rested, unhurried. there is no sound. there is nothing to snooze. there is only morning.",
+  "specs": {
+   "Sunrise": "30 minutes, ember to 300 lux",
+   "Sound": "None",
+   "Material": "Hand-thrown stoneware, linen shade",
+   "Power": "Mains"
+  },
+  "ship": [
+   "pr_std",
+   "pr_over"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 8,
+  "art": {
+   "kind": "lamp",
+   "color": "#F3D9A4",
+   "color2": "#9C7A4B",
+   "label": ""
+  },
+  "reviews": [
+   {
+    "name": "Céline",
+    "stars": 5,
+    "title": "a softer life",
+    "text": "I wake before it finishes. I feel like a person in an advertisement.",
+    "verified": true
+   },
+   {
+    "name": "M. Okoro",
+    "stars": 3,
+    "title": "Not for deep sleepers",
+    "text": "Lovely object. My husband slept through it for a week and then asked why the bedroom was so bright.",
+    "verified": true
+   }
+  ]
  }
 }

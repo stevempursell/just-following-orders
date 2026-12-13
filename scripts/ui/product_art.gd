@@ -70,6 +70,11 @@ func _draw() -> void:
 		"bottle": _bottle(c, c2)
 		"jug": _jug(c, c2)
 		"box": _box(c, c2)
+		"band": _band(c, c2)
+		"clock": _clock(c, c2)
+		"lamp": _lamp(c, c2)
+		"paw": _paw(c, c2)
+		"clip": _clip(c, c2)
 		_: _box(c, c2)
 	var label := String(art.get("label", ""))
 	if label != "":
@@ -353,3 +358,40 @@ func _jug(c: Color, c2: Color) -> void:
 	draw_arc(P(0.62, 0.36), S(0.08), -PI * 0.8, PI * 0.1, 12, c, S(0.035))
 	draw_rect(R(0.32, 0.5, 0.34, 0.18), Color(1, 1, 1, 0.8))
 	draw_rect(R(0.36, 0.55, 0.2, 0.03), c2)
+
+func _band(c: Color, c2: Color) -> void:
+	# fitness band: strap loop with a small glowing screen
+	_rrect(R(0.42, 0.12, 0.16, 0.76), c.lightened(0.15), S(0.06))
+	_rrect(R(0.36, 0.36, 0.28, 0.28), c, S(0.05))
+	_rrect(R(0.39, 0.39, 0.22, 0.22), Color("#0B0B0B"), S(0.03))
+	draw_string(UI.font("mono_bold"), P(0.405, 0.53), "4:00", HORIZONTAL_ALIGNMENT_LEFT, -1, int(S(0.07)), c2)
+
+func _clock(c: Color, c2: Color) -> void:
+	_rrect(R(0.2, 0.34, 0.6, 0.42), c, S(0.06))
+	_rrect(R(0.26, 0.42, 0.48, 0.24), c2, S(0.03))
+	draw_string(UI.font("mono_bold"), P(0.3, 0.6), "6:00", HORIZONTAL_ALIGNMENT_LEFT, -1, int(S(0.13)), Color("#FF4A3D"))
+	draw_circle(P(0.3, 0.32), S(0.07), c.darkened(0.15))
+	draw_circle(P(0.7, 0.32), S(0.07), c.darkened(0.15))
+	draw_rect(R(0.26, 0.76, 0.05, 0.06), c2)
+	draw_rect(R(0.69, 0.76, 0.05, 0.06), c2)
+
+func _lamp(c: Color, c2: Color) -> void:
+	_poly([[0.3, 0.42], [0.7, 0.42], [0.6, 0.18], [0.4, 0.18]], c)
+	_poly([[0.34, 0.42], [0.66, 0.42], [0.74, 0.62], [0.26, 0.62]], Color(c, 0.18))
+	draw_rect(R(0.48, 0.42, 0.04, 0.34), c2)
+	_rrect(R(0.34, 0.74, 0.32, 0.08), c2, S(0.02))
+	draw_circle(P(0.6, 0.78), S(0.012), Color("#FF3030"))
+
+func _paw(c: Color, c2: Color) -> void:
+	_ellipse(P(0.5, 0.62), S(0.17), S(0.14), c)
+	for pt in [[0.3, 0.42], [0.42, 0.32], [0.58, 0.32], [0.7, 0.42]]:
+		_ellipse(P(pt[0], pt[1]), S(0.065), S(0.08), c2)
+
+func _clip(c: Color, c2: Color) -> void:
+	# three small U-shaped nose clips
+	for i in 3:
+		var cx := 0.28 + i * 0.22
+		draw_arc(P(cx, 0.5), S(0.07), PI * 1.0, PI * 2.0, 16, c2, S(0.02))
+		_ellipse(P(cx - 0.07, 0.56), S(0.03), S(0.05), c)
+		_ellipse(P(cx + 0.07, 0.56), S(0.03), S(0.05), c)
+	_rrect(R(0.2, 0.7, 0.6, 0.1), Color(c, 0.35), S(0.03))
