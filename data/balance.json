@@ -1,0 +1,16 @@
+{
+  "time_costs": {
+    "read_case": 5,
+    "search": 12,
+    "browse_category": 10,
+    "inspect": 5,
+    "reviews": 7,
+    "compare": 8,
+    "checkout": 8,
+    "decline": 3,
+    "report": 4,
+    "read_news": 3
+  },
+  "demo_days": 3,
+  "notes": "All costs are in in-game minutes. Repeating an action you've already done (same search, same listing) is free."
+}

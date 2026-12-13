@@ -1,0 +1,139 @@
+{
+  "vars": {
+    "gerald_found": {
+      "lines": [
+        {"if": [["c003.pids", "has", "isd_ozone"]], "text": "An 'ozone generator.' She runs it in the basement while I'm home. I've had a headache for three days. The box says DO NOT OPERATE IN OCCUPIED SPACES. I read the box. I'm the occupied space."},
+        {"if": [["c003.pids", "has", "en_enzyme"]], "text": "Enzyme cleaner, a gallon of it. She scrubbed the basement floor at two in the morning. I asked what spilled. She said 'nothing yet.'"},
+        {"if": [["c006.pids", "has", "en_hasp"]], "text": "A padlock and hasp for the basement door. Last night she locked me down there. I got out through the coal chute. I am fifty-two years old."},
+        {"if": [["c006.pids", "has", "pr_warden"]], "text": "A brass deadbolt, keyed on both sides, for the basement. She's told the neighbors I 'wander.' I have never wandered in my life. I barely walk."},
+        {"if": [["c006.pids", "has", "en_wander_alarm"]], "text": "A 'dementia wandering alarm' on the basement door. I don't have dementia. Every time I go near the door it chimes and she appears. She's always so close."},
+        {"if": [["c006.pids", "has", "isd_storeroom"]], "text": "A commercial lock on the basement door. It locks from outside, but you can open it from inside. She was furious about that part. I wasn't supposed to see her be furious about that part."}
+      ],
+      "fallback": "An odor eliminator. A lock for the basement door. Things I never saw arrive. And then a line item from something called 'Client Continuity' that just says PACKAGE (UPGRADED)."
+    },
+    "kettering_context": {
+      "lines": [
+        {"if": [{"any": [["c004.pids", "has", "en_workleaf"], ["c004.pids", "has", "bb_spy_detector"]]}], "text": "So. The team found the device. It was listening. There is a 'committee' now. Doug says the word 'union' isn't illegal to say, but he says it very quietly."},
+        {"if": [["c004.pids", "has", "en_desksense"]], "text": "The sensors are great. Turns out everyone IS working. Constantly. So the problem is morale, which apparently is my department."},
+        {"if": [["c004.pids", "has", "isd_timeclock"]], "text": "The time clock works. They hate it. Someone put googly eyes on it and now it watches the room, which is fair, I suppose."},
+        {"if": [["c004.pids", "has", "pr_hourglass"]], "text": "The hourglass is on my desk. I watch it a lot. The team has noticed that I watch it a lot."},
+        {"if": [["c004.pids", "has", "en_jiggler"]], "text": "I'm told the mouse jiggler 'sent a message.' Mostly the message was that I can't use a website."}
+      ],
+      "fallback": "We never got the device. Things got tense anyway. Someone wrote WE KNOW on the whiteboard. Know what? Nobody will say."
+    }
+  },
+
+  "emails": [
+    {"id": "d0_welcome", "day": 0, "minute": 540, "from": "delia", "kind": "company",
+     "subject": "Welcome aboard, 0417",
+     "body": "Good morning, and welcome to Provision Services!\n\nYou are Associate 0417. You'll be working from Desk 4, which until recently belonged to Associate 0416, who has been reassigned to Client Continuity. Desk 4 has a lovely view of Desk 5.\n\nThe job is simple. Clients send us requests. You find the right product, at the right price, and you get it there on time. Clients pay us for the privilege of never having to think about it. You'll find your open cases under CASES.\n\nA few things to know:\n\n- Your shift is 9:00 to 5:00. Overtime is not authorized. Please do not be here after five.\n- Everything you do takes time. Reading, searching, comparing. Time is the only thing Provision cannot procure. (We have tried.)\n- Stay inside budget. The company card is the company's card.\n- Our clients value discretion. So do we. So should you.\n\nI'll check in at the end of the day with your Performance Review. Don't be nervous! Nervousness is a choice.\n\nWarmly,\nDelia Marsh\nRegional Acquisitions Lead\n\"Need it? Consider it provided.\""},
+    {"id": "d0_pal", "day": 0, "minute": 540, "from": "pal", "kind": "system",
+     "subject": "Getting started with ProvisionOS",
+     "body": "Hello 0417. I am PAL, your Provision Assistant Liaison.\n\nHOW TO WORK A CASE\n1. CASES: open a case to read the request. The case file lists the client's requirements, budget and deadline.\n2. BROWSER: search our four approved vendors. Open listings. Read specifications. Read reviews. Compare.\n3. Add the right product to your CART.\n4. CHECKOUT: charge the order to the case and choose shipping. The delivery estimate is shown before you pay. The deadline is not my problem. It is yours.\n5. ORDERS: track deliveries. Clients rate what arrives.\n\nTIME COSTS\nReading a case: 5 min. Searching: 12 min. Opening a listing: 5 min. Reading reviews: 7 min. Comparing: 8 min. Checkout: 8 min. Revisiting something you have already seen is free. I am generous like that.\n\nClients rate every case from one to five stars. Please see the Policy Handbook regarding ratings.\n\nPAL"},
+    {"id": "d0_policy", "day": 0, "minute": 540, "from": "people", "kind": "company",
+     "subject": "Associate Policy Handbook (abridged)",
+     "body": "PROVISION SERVICES: ASSOCIATE POLICY HANDBOOK (ABRIDGED)\n\n1. Spend no more than the case budget, including shipping.\n2. Purchase only for verified Provision clients.\n3. Do not contact third parties named in a request.\n4. Do not ask clients why.\n5. Any case rated below four (4) stars is referred to the Office of Client Continuity for resolution. No client is ever left unsatisfied.\n6. Requisitions from Client Continuity take priority over all other work and are not to be discussed.\n7. Personal opinions about purchases are not purchases.\n\nThe full handbook (2,340 pages) is available on request. Requests for the full handbook are noted.\n\nPeople & Culture"},
+    {"id": "d0_okafor_ps", "day": 0, "minute": 600, "from": "okafor", "kind": "customer",
+     "subject": "Re: Tobi is turning FOUR",
+     "body": "P.S. Please make sure it arrives by WEDNESDAY. I know I said it already. I am saying it again because I am his grandmother and that is my job.\n\nAlso nothing with batteries that cannot be removed. His mother says that too. But a roar. A little roar.\n\nA."},
+    {"id": "d0_delia_lunch", "day": 0, "minute": 750, "from": "delia", "kind": "company",
+     "subject": "A note on lunch",
+     "body": "Hi 0417,\n\nJust a reminder that Provision does not schedule lunch. We've found that associates who schedule lunch spend the morning thinking about lunch.\n\nYou're welcome to eat at your desk, discreetly, in a way that does not produce crumbs or sound.\n\nD."},
+    {"id": "d0_continuity", "day": 0, "minute": 930, "from": "continuity", "kind": "continuity",
+     "subject": "Acknowledgment",
+     "body": "Associate 0417 provisioned.\nDesk 4. Formerly 0416.\nPersonal effects of the prior associate have been retained.\n\nWe look forward to your work.\n\n— C."},
+
+    {"id": "d1_delia", "day": 1, "minute": 540, "from": "delia", "kind": "company",
+     "subject": "Day two!",
+     "body": "Morning, 0417!\n\nYou survived Monday, which puts you ahead of the national average for Provision associates.\n\nToday you've inherited an open requisition from Associate 0416 on behalf of Client Continuity. Continuity work comes first. It's internal, it's simple, and it is not something we chat about with clients, or friends, or family, or ourselves.\n\nAlso: Dr. Halvorsen is a long-standing partner. She is precise. Be precise.\n\nD."},
+    {"id": "d1_gary", "day": 1, "minute": 585, "from": "gary", "kind": "customer",
+     "subject": "Odd morning",
+     "body": "Hello again,\n\nGot your order confirmation, thank you. Very professional. My wife would have liked your font.\n\nA funny thing. Dale at number 22 didn't look over the fence this morning. First time in eleven years. His car's in the drive. Curtains are shut. The milk is still on the step.\n\nI'm sure it's nothing. I suppose I should be pleased. I find I am not pleased.\n\nGary"},
+    {"id": "d1_people", "day": 1, "minute": 690, "from": "people", "kind": "company",
+     "subject": "Reminder: Policy 3",
+     "body": "A gentle reminder that associates must not contact third parties named in a request, including but not limited to neighbors, husbands, specimens, or Doug.\n\nPeople & Culture"},
+    {"id": "d1_okafor_thanks", "day": 1, "minute": 870, "if": [["c002.state", "==", "ordered"]], "from": "okafor", "kind": "customer",
+     "subject": "Bless you",
+     "body": "I got the little email that says it is on its way. I have printed it out and put it on the fridge. If it arrives Wednesday I will put YOU on the fridge.\n\nA."},
+    {"id": "d1_0416", "day": 1, "minute": 990, "from": "0416", "kind": "note",
+     "subject": "(recovered draft, never sent)",
+     "body": "0417 —\n\nIf you're reading this they gave you my desk. PAL restores drafts. I counted on that.\n\nTwo rules.\n\nOne. Never let a case drop below four stars. You don't want to know what 'referred' means. I found out.\n\nTwo. Look at where the freezers go.\n\nI'm sorry about the chair. It does that.\n\n— 0416"},
+
+    {"id": "d2_delia", "day": 2, "minute": 540, "from": "delia", "kind": "company",
+     "subject": "Big day",
+     "body": "Hi 0417,\n\nContinuity has a priority requisition coming this morning, so please keep your afternoon flexible.\n\nAlso, some housekeeping: if anyone contacts you outside the client portal, forward it to me. That's not a policy. It's a kindness. Mostly to you.\n\nKeep it up. Your numbers are being watched with interest. Positive interest! Mostly.\n\nD."},
+    {"id": "d2_okafor", "day": 2, "minute": 600, "from": "okafor", "kind": "customer",
+     "subject": "A man with a clipboard",
+     "if": [["c002.stars", ">=", 4]],
+     "body": "Dear,\n\nTobi's present has pride of place. Thank you.\n\nA strange thing. A very polite man from your company came to my door this morning with a clipboard, asking whether I was 'fully satisfied.' I said yes, of course. He looked, I think, disappointed. Then he looked past me into the flat for rather a long time.\n\nIs that normal? You can tell me if that is normal.\n\nAdaeze"},
+    {"id": "d2_okafor_low", "day": 2, "minute": 600, "from": "okafor", "kind": "customer",
+     "subject": "A man with a clipboard",
+     "if": [{"any": [["c002.stars", "<", 4], ["!c002.stars"]]}],
+     "body": "Dear,\n\nA very polite man from your company came to my door this morning with a clipboard, asking whether I was 'fully satisfied' with my order for Tobi.\n\nI said it was fine. He wrote for a long time. Longer than 'fine' takes to write. He asked who else lives here, and whether I have family who visit, and what time.\n\nI did not like him. I did not tell him that, because I did not like him.\n\nAdaeze"},
+    {"id": "d2_halvorsen", "day": 2, "minute": 690, "from": "halvorsen", "kind": "customer",
+     "if": [["c007.stars", ">=", 4]],
+     "subject": "Specimen",
+     "body": "Associate,\n\nThe ice was correct. The specimen is stable.\n\nHe is, I am told, comfortable.\n\nI.H."},
+    {"id": "d2_people", "day": 2, "minute": 900, "from": "delia", "kind": "company",
+     "if": [["c009.state", "!=", "reported"]],
+     "subject": "Quick check-in",
+     "body": "0417,\n\nOur mail filter has flagged a message in your queue from an unverified sender. I'm sure you've already handled it appropriately. Appropriately means forwarded to me.\n\nRemember: we don't buy for people who aren't clients. Not because we're cruel. Because they can't pay, and because it's how people get hurt.\n\nD."},
+    {"id": "d2_report_ack", "day": 2, "minute": 0, "trigger": "c009.reported", "from": "delia", "kind": "company",
+     "subject": "Re: FW: please read this",
+     "body": "Thank you, 0417. This is exactly what I mean by discretion.\n\nI've passed it to the appropriate office. Mrs. Voss will be so grateful, and so will you, at review time.\n\nYou can put it out of your mind now. That's what we're for.\n\nD."}
+  ],
+
+  "news": [
+    {"id": "n0_leaf", "day": 0, "minute": 540, "headline": "Council deadlocks on leaf-blower ordinance for 14th month", "body": "Oakhaven's council failed again Monday to agree on permitted leaf-blowing hours, after Councilman Rudd described 7 a.m. as 'basically noon' and was asked to leave."},
+    {"id": "n0_delivery", "day": 0, "minute": 540, "headline": "Record parcel volume as residents 'just order things now'", "body": "Couriers report a 40% rise in deliveries to Oakhaven households this year. 'Nobody leaves the house,' said one driver. 'Things come to them. Lots of things. Big things, sometimes.'"},
+    {"id": "n0_provision", "day": 0, "minute": 780, "headline": "Provision Services named 'Most Discreet Employer' for third year", "body": "The concierge purchasing firm, headquartered on Provision Way, declined to comment on the award, its client list, its number of employees, or what it does."},
+    {"id": "n1_milk", "day": 1, "minute": 600, "headline": "Dairy co-op reports uptick in 'uncollected milk' on doorsteps", "body": "Larch Lane, Orchard Bend and Fenner Court among streets where bottles were left untouched. The co-op urges residents to 'please collect your milk or tell us you have moved.'"},
+    {"id": "n1_kettering", "day": 1, "minute": 840, "headline": "Local tech startup promises 'radical transparency' in hiring post", "body": "Kettering Dynamics, a six-person firm in Mill Yard, says it values 'trust, ownership, and knowing where everyone is at all times.'"},
+    {"id": "n2_fenwick", "day": 2, "minute": 540, "headline": "Larch Lane man missing since Monday", "body": "Dale Fenwick, 64, of 22 Larch Lane has not been seen since Monday evening. His car remains in the drive. A neighbor described him as 'a quiet man who kept an eye on things. On everything, really. Over the fence, mostly.'\n\nPolice say there is no sign of forced entry. A delivery for the address is expected this week."},
+    {"id": "n2_okafor", "day": 2, "minute": 720, "if": [{"any": [["c002.stars", "<", 4], ["!c002.stars"]]}], "headline": "Residents report 'satisfaction surveyors' going door to door", "body": "Several Fenner Court residents say men with clipboards called this week asking about 'household composition.' None could say which company sent them. All described them as 'very polite.'"},
+    {"id": "n2_coach", "day": 2, "minute": 840, "headline": "Greyline adds late coach to the coast", "body": "A new 9:40 p.m. departure from the Canal Street depot will run nightly. 'For people who need to be somewhere else by morning,' said a spokesperson, who then clarified she meant commuters."}
+  ],
+
+  "interrupts": [
+    {"id": "i0_wellness", "day": 0, "minute": 690, "cost": 15, "title": "Mandatory Wellness Moment", "body": "All associates are required to attend a fifteen-minute Wellness Moment. Today's theme: 'Gratitude for Structure.'\n\nYou spend it sitting very still in a room that smells of carpet.", "button": "Feel well"},
+    {"id": "i1_drill", "day": 1, "minute": 840, "cost": 20, "title": "Fire Drill", "body": "This is a drill. The fire is hypothetical. Please proceed to the assembly point, where Delia will count you twice.\n\nOn the way back you notice Annex B has no windows.", "button": "Return to desk"},
+    {"id": "i2_survey", "day": 2, "minute": 720, "cost": 10, "title": "Pulse Survey", "body": "Provision values your voice. Please rate the statement:\n\n'I trust that Provision has my best interests at heart.'\n\nThe only options are 5 and 4. You choose 4. A small light on your monitor blinks once.", "button": "Submit (4)"}
+  ],
+
+  "endings": [
+    {"id": "escape", "if": [["c009.ontime"]],
+     "title": "The 9:40 to the coast",
+     "cards": [
+       {"kind": "email", "from": "gerald", "title": "(no subject)", "body": "I'm on the bus. The phone works. I don't know your name. I don't know what you are, or what your company is. But you did a thing you weren't supposed to do, for someone you didn't know, and I'm going to spend a long time thinking about that.\n\nWhatever you do tomorrow: look at the addresses.\n\nG."},
+       {"kind": "news", "title": "THE OAKHAVEN LEDGER · THURSDAY", "body": "ORCHARD BEND WOMAN REPORTS HUSBAND MISSING\n\nRenata Voss says her husband Gerald, 52, 'wandered off.' She described him as 'confused, lately.' Police noted that a delivery of plastic sheeting arrived at the home that morning, and that Mrs. Voss seemed 'mostly annoyed.'"},
+       {"kind": "email", "from": "continuity", "title": "Requisition CC-2311", "body": "REQUISITION CC-2311\nClient: Provision Services (internal)\nSubject: Associate 0417\n\nProcure one (1) chest freezer.\nCapacity: 14 cu ft minimum.\nLid: lockable.\n\nShip to: Desk 4.\nAssigned associate: 0418.\n\n— C."}
+     ],
+     "epilogue": "You helped Gerald Voss get out. The company noticed.\n\nThursday is going to be a long day."},
+    {"id": "reported", "if": [["c009.state", "==", "reported"]],
+     "title": "Associate of the Week",
+     "cards": [
+       {"kind": "news", "title": "THE OAKHAVEN LEDGER · THURSDAY", "body": "ORCHARD BEND MAN MISSING\n\nGerald Voss, 52, was last seen Wednesday evening at his home on Orchard Bend. His wife says he 'wandered.' A Greyline coach driver says no one matching his description boarded the 9:40."},
+       {"kind": "email", "from": "delia", "title": "Congratulations!", "body": "0417!\n\nI'm delighted to tell you you've been selected for Continuity Orientation. Very few associates are invited this early. 0416 was. Look how well that went for 0416!\n\nPlease report to Annex B at 9:00 AM tomorrow. Dr. Halvorsen will meet you. Dress warmly.\n\nD."}
+     ],
+     "epilogue": "You did exactly what you were told.\n\nTomorrow, they'll show you what that means."},
+    {"id": "bystander", "if": [],
+     "title": "Nothing to do with you",
+     "cards": [
+       {"kind": "news", "title": "THE OAKHAVEN LEDGER · THURSDAY", "body": "ORCHARD BEND MAN MISSING\n\nGerald Voss, 52, was last seen Wednesday evening. Neighbors report a van with no markings in the drive around ten. 'Very polite men,' said one. 'They brought their own sheeting.'"},
+       {"kind": "note", "from": "0416", "title": "(recovered draft, never sent)", "body": "0417 —\n\nYou read his email, didn't you. And you did nothing, because nothing felt safest.\n\nThat's what I did too.\n\nLook where it got me. Actually, don't. Nobody's allowed to.\n\n— 0416"}
+     ],
+     "epilogue": "You didn't buy anything for Gerald Voss. You didn't report him either.\n\nYou're beginning to suspect there's no such thing as not taking part."}
+  ],
+
+  "eval": {
+    "A": ["Exemplary. Your spend discipline is the kind of thing we put on mugs.", "Outstanding work. The Office of Client Continuity has asked for your name. That's a compliment. Probably."],
+    "B": ["Solid work. A few clients were less than delighted, but delight is a luxury and luxuries are budgeted separately.", "Good day. Not a great day. 'Good' is where most careers quietly end, but that's not you! Yet."],
+    "C": ["Adequate. Adequate is a word we use in reviews when we have run out of other words.", "We've seen better. We've seen worse. 0416 was worse, briefly, near the end."],
+    "D": ["This was a difficult day. Difficult days are recorded. Recorded days are reviewed. Reviewed associates are... let's talk tomorrow.", "I'm going to be honest, because honesty is one of our values (number nine). This was not it."],
+    "over_budget": "You exceeded budget on at least one case. The company card is the company's card. I said that on day one. I say it on every day one.",
+    "unauthorized": "You purchased for a non-client. That's a serious policy violation. We will discuss it. 'We' includes people you haven't met.",
+    "declined_company": "You declined a Continuity requisition. Continuity requisitions aren't really declinable. They're more of a formality. It was fulfilled anyway, by someone who didn't decline it.",
+    "referred": "Cases below four stars have been referred to Client Continuity. You don't need to do anything. That's the point.",
+    "continuity_good": "Continuity was very pleased with your requisition work. They don't say that. They said it."
+  }
+}

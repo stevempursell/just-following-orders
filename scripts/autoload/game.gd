@@ -1,0 +1,757 @@
+extends Node
+## Game state, rules and persistence. UI calls into this; it never mutates
+## state directly. Everything here is headless-testable.
+
+signal changed
+signal notify(kind: String, title: String, text: String)
+signal time_spent(minutes: int, reason: String)
+signal interrupt(data: Dictionary)
+signal day_over
+
+const SAVE_PATH := "user://save.json"
+const SETTINGS_PATH := "user://settings.json"
+const SAVE_VERSION := 1
+
+var state: Dictionary = {}
+var settings := {"sfx": 0.8, "music": 0.6, "text_scale": 1.0, "reduce_motion": false}
+var autosave := true
+var save_path := SAVE_PATH
+
+func _ready() -> void:
+	load_settings()
+	get_tree().set_auto_accept_quit(false)
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_WM_CLOSE_REQUEST:
+		if not state.is_empty():
+			save()
+		save_settings()
+		get_tree().quit()
+	elif what == NOTIFICATION_APPLICATION_PAUSED or what == NOTIFICATION_APPLICATION_FOCUS_OUT:
+		if not state.is_empty():
+			save()
+
+# ---------------------------------------------------------------- lifecycle
+
+func new_game() -> void:
+	state = {
+		"version": SAVE_VERSION,
+		"day": 0,
+		"minute": Cal.DAY_START,
+		"phase": "work", # work | eval | ending
+		"flags": {},
+		"cases": {},
+		"inbox": [],
+		"news": [],
+		"orders": [],
+		"cart": [],
+		"seen": {"inspect": {}, "reviews": {}, "search": {}, "compare": {}},
+		"fired": {}, # ids of emails/news/interrupts already delivered
+		"daylog": {},
+		"evals": [],
+		"order_seq": 1040,
+		"pending_interrupts": [],
+		"intro_seen": false,
+	}
+	process_events()
+	_save_if()
+	changed.emit()
+
+func has_save() -> bool:
+	return FileAccess.file_exists(save_path)
+
+func save() -> bool:
+	if state.is_empty():
+		return false
+	var tmp := save_path + ".tmp"
+	var f := FileAccess.open(tmp, FileAccess.WRITE)
+	if f == null:
+		return false
+	f.store_string(JSON.stringify(state))
+	f.close()
+	# Atomic-ish replace so a crash mid-write never corrupts the save.
+	var dir := DirAccess.open(save_path.get_base_dir())
+	if dir == null:
+		return false
+	if FileAccess.file_exists(save_path):
+		dir.remove(save_path.get_file())
+	return dir.rename(tmp.get_file(), save_path.get_file()) == OK
+
+func load_game() -> bool:
+	if not has_save():
+		return false
+	var f := FileAccess.open(save_path, FileAccess.READ)
+	if f == null:
+		return false
+	var d = JSON.parse_string(f.get_as_text())
+	if not (d is Dictionary) or int(d.get("version", 0)) != SAVE_VERSION:
+		return false
+	state = _fix_types(d)
+	changed.emit()
+	return true
+
+func delete_save() -> void:
+	if has_save():
+		DirAccess.remove_absolute(ProjectSettings.globalize_path(save_path))
+
+## JSON turns every number into float; restore ints where the code expects them.
+func _fix_types(d: Dictionary) -> Dictionary:
+	for k in ["day", "minute", "order_seq"]:
+		d[k] = int(d[k])
+	for o in d.orders:
+		for k in ["placed_at", "deliver_at", "earliest", "latest"]:
+			o[k] = int(o[k])
+		for it in o.items:
+			it.qty = int(it.qty)
+	for e in d.inbox:
+		e.t = int(e.t)
+	for n in d.news:
+		n.t = int(n.t)
+	for it in d.cart:
+		it.qty = int(it.qty)
+	for cid in d.cases:
+		d.cases[cid].t = int(d.cases[cid].t)
+	return d
+
+func load_settings() -> void:
+	if FileAccess.file_exists(SETTINGS_PATH):
+		var d = JSON.parse_string(FileAccess.get_file_as_string(SETTINGS_PATH))
+		if d is Dictionary:
+			settings.merge(d, true)
+
+func save_settings() -> void:
+	var f := FileAccess.open(SETTINGS_PATH, FileAccess.WRITE)
+	if f:
+		f.store_string(JSON.stringify(settings))
+
+func _save_if() -> void:
+	if autosave:
+		save()
+
+# ---------------------------------------------------------------- time
+
+func now() -> int:
+	return Cal.abs_time(state.day, state.minute)
+
+func minutes_left() -> int:
+	return maxi(0, Cal.DAY_END - int(state.minute))
+
+func is_working() -> bool:
+	return state.get("phase", "") == "work"
+
+## Spend in-game minutes on an action. Returns false if the day is over.
+func spend(minutes: int, reason: String = "") -> bool:
+	if not is_working():
+		return false
+	if minutes <= 0:
+		return true
+	state.minute = mini(int(state.minute) + minutes, Cal.DAY_END)
+	time_spent.emit(minutes, reason)
+	process_events()
+	if state.minute >= Cal.DAY_END and is_working():
+		end_day()
+	_save_if()
+	changed.emit()
+	return true
+
+func _cost_once(kind: String, key: String, action: String, reason: String) -> int:
+	var seen: Dictionary = state.seen[kind]
+	if seen.has(key):
+		return 0
+	seen[key] = true
+	var c := Data.cost(action)
+	spend(c, reason)
+	return c
+
+# ---------------------------------------------------------------- events
+
+func process_events() -> void:
+	var t := now()
+	var flags: Dictionary = state.flags
+	# Cases arriving
+	for cid in Data.cases:
+		if state.cases.has(cid):
+			continue
+		var c: Dictionary = Data.cases[cid]
+		if Cal.abs_time(int(c.arrive.day), int(c.arrive.minute)) <= t and Cond.check(c.get("if"), flags):
+			state.cases[cid] = {"state": "new", "t": Cal.abs_time(int(c.arrive.day), int(c.arrive.minute)), "read": false, "orders": [], "result": {}}
+			_set_flag(cid + ".state", "new")
+			if state.day == int(c.arrive.day) and t > state.cases[cid].t - 1:
+				notify.emit("case", "New case: " + c.title, Data.customer(c.customer).name)
+	# Emails
+	for e in Data.story.get("emails", []):
+		if state.fired.has(e.id):
+			continue
+		if e.has("trigger"):
+			if Cond.truthy(flags.get(e.trigger)):
+				_deliver_email(e, t)
+			continue
+		var et := Cal.abs_time(int(e.day), int(e.minute))
+		if et <= t and Cond.check(e.get("if"), flags):
+			_deliver_email(e, et)
+		elif et <= t and int(e.day) < int(state.day):
+			state.fired[e.id] = "skipped"
+	# News
+	for n in Data.story.get("news", []):
+		if state.fired.has(n.id):
+			continue
+		var nt := Cal.abs_time(int(n.day), int(n.minute))
+		if nt <= t:
+			if Cond.check(n.get("if"), flags):
+				state.fired[n.id] = true
+				state.news.append({"id": n.id, "t": nt, "headline": n.headline, "body": n.body, "read": false})
+				if int(n.day) == int(state.day):
+					notify.emit("news", "Oakhaven Ledger", n.headline)
+			elif int(n.day) < int(state.day):
+				state.fired[n.id] = "skipped"
+	# Interrupts (only during work, only on their day)
+	for it in Data.story.get("interrupts", []):
+		if state.fired.has(it.id):
+			continue
+		if int(it.day) != int(state.day):
+			if int(it.day) < int(state.day):
+				state.fired[it.id] = "skipped"
+			continue
+		if int(state.minute) >= int(it.minute) and is_working():
+			state.fired[it.id] = true
+			state.minute = mini(int(state.minute) + int(it.cost), Cal.DAY_END)
+			interrupt.emit(it)
+	# Deliveries
+	_process_deliveries(t)
+	# Expiry of unfulfilled cases past their deadline
+	for cid in state.cases:
+		var ci: Dictionary = state.cases[cid]
+		if ci.state in ["new", "open"]:
+			var c: Dictionary = Data.cases[cid]
+			var dl := Cal.abs_time(int(c.deadline.day), int(c.deadline.minute))
+			if t > dl:
+				_expire_case(cid)
+
+func _deliver_email(e: Dictionary, t: int) -> void:
+	state.fired[e.id] = true
+	var cust := Data.customer(e.from)
+	state.inbox.append({
+		"id": e.id, "from": e.from, "from_name": cust.name, "kind": e.get("kind", "company"),
+		"subject": fill(e.subject), "body": fill(e.body), "t": t, "read": false,
+	})
+	if Cal.day_of(t) == int(state.day):
+		notify.emit("mail", cust.name, fill(e.subject))
+
+func add_mail(from: String, subject: String, body: String, kind: String, t: int, id: String = "") -> void:
+	var cust := Data.customer(from)
+	state.inbox.append({"id": id if id != "" else "m%d" % state.inbox.size(), "from": from, "from_name": cust.name,
+		"kind": kind, "subject": subject, "body": body, "t": t, "read": false})
+	if Cal.day_of(t) == int(state.day) and is_working():
+		notify.emit("mail", cust.name, subject)
+
+## Replace {var} placeholders using story.vars (conditional text blocks).
+func fill(text: String) -> String:
+	var vars: Dictionary = Data.story.get("vars", {})
+	for k in vars:
+		var tag: String = "{" + k + "}"
+		if text.find(tag) < 0:
+			continue
+		var parts: Array = []
+		for line in vars[k].get("lines", []):
+			if Cond.check(line.get("if"), state.flags):
+				parts.append(line.text)
+		var s := "\n\n".join(PackedStringArray(parts)) if not parts.is_empty() else String(vars[k].get("fallback", ""))
+		text = text.replace(tag, s)
+	return text
+
+func _set_flag(k: String, v) -> void:
+	state.flags[k] = v
+
+func _process_deliveries(t: int) -> void:
+	for o in state.orders:
+		if o.status != "delivered" and int(o.deliver_at) <= t:
+			o.status = "delivered"
+			var cid: String = o.case
+			var all_done := true
+			for oid in state.cases[cid].orders:
+				var oo := get_order(oid)
+				if oo.status != "delivered":
+					all_done = false
+			if all_done and not state.cases[cid].get("feedback_sent", false):
+				state.cases[cid]["feedback_sent"] = true
+				_send_feedback(cid, int(o.deliver_at))
+		elif o.status == "processing" and t >= int(o.placed_at) + 60:
+			o.status = "shipped"
+
+func _send_feedback(cid: String, t: int) -> void:
+	var c: Dictionary = Data.cases[cid]
+	var res: Dictionary = state.cases[cid].result
+	var stars := int(res.get("stars", 1))
+	var body := "\n\n".join(PackedStringArray(res.get("lines", [])))
+	body += "\n\nRating: " + "★".repeat(stars) + "☆".repeat(5 - stars)
+	if stars < 4 and c.kind != "continuity" and c.kind != "unverified":
+		body += "\n\n[Provision] This case has been referred to Client Continuity."
+	var subj: String = "Re: " + c.subject
+	add_mail(c.customer, subj, body, "feedback", t, "fb_" + cid)
+
+# ---------------------------------------------------------------- cases
+
+func case_def(cid: String) -> Dictionary:
+	return Data.cases.get(cid, {})
+
+func case_inst(cid: String) -> Dictionary:
+	return state.cases.get(cid, {})
+
+func case_deadline(cid: String) -> int:
+	var c := case_def(cid)
+	return Cal.abs_time(int(c.deadline.day), int(c.deadline.minute))
+
+func open_cases() -> Array:
+	var out: Array = []
+	for cid in state.cases:
+		if state.cases[cid].state in ["new", "open"]:
+			out.append(cid)
+	out.sort_custom(func(a, b): return case_deadline(a) < case_deadline(b))
+	return out
+
+func all_cases_sorted() -> Array:
+	var out: Array = state.cases.keys()
+	var rank := {"new": 0, "open": 0, "ordered": 2, "closed": 3, "reported": 4, "declined": 5, "expired": 6}
+	out.sort_custom(func(a, b):
+		var ra: int = rank.get(state.cases[a].state, 9)
+		var rb: int = rank.get(state.cases[b].state, 9)
+		if ra != rb:
+			return ra < rb
+		return case_deadline(a) < case_deadline(b))
+	return out
+
+func read_case(cid: String) -> void:
+	var ci := case_inst(cid)
+	if ci.is_empty():
+		return
+	if not ci.read:
+		ci.read = true
+		if ci.state == "new":
+			ci.state = "open"
+			_set_flag(cid + ".state", "open")
+		spend(Data.cost("read_case"), "Read case")
+		changed.emit()
+
+func decline_case(cid: String) -> void:
+	var ci := case_inst(cid)
+	if ci.is_empty() or not (ci.state in ["new", "open"]):
+		return
+	ci.state = "declined"
+	_set_flag(cid + ".state", "declined")
+	_log("declined", cid)
+	var c := case_def(cid)
+	if c.get("company", false):
+		_set_flag(cid + ".stars", 5) # someone else does it
+	else:
+		_set_flag(cid + ".stars", 1)
+	spend(Data.cost("decline"), "Declined case")
+	process_events()
+	_save_if()
+	changed.emit()
+
+func report_case(cid: String) -> void:
+	var ci := case_inst(cid)
+	if ci.is_empty() or not (ci.state in ["new", "open"]):
+		return
+	ci.state = "reported"
+	_set_flag(cid + ".state", "reported")
+	_set_flag(cid + ".reported", true)
+	_log("reported", cid)
+	spend(Data.cost("report"), "Forwarded to management")
+	process_events()
+	_save_if()
+	changed.emit()
+
+func _expire_case(cid: String) -> void:
+	var ci := case_inst(cid)
+	ci.state = "expired"
+	_set_flag(cid + ".state", "expired")
+	_set_flag(cid + ".stars", 1)
+	_log("expired", cid)
+	var c := case_def(cid)
+	add_mail(c.customer, "Re: " + c.subject, String(c.get("expire_fb", "Nothing arrived.")) + "\n\nRating: ★☆☆☆☆", "feedback", case_deadline(cid), "exp_" + cid)
+
+func _log(kind: String, cid: String) -> void:
+	var key := str(state.day)
+	if not state.daylog.has(key):
+		state.daylog[key] = {"ordered": [], "declined": [], "expired": [], "reported": []}
+	var arr: Array = state.daylog[key][kind]
+	if not (cid in arr):
+		arr.append(cid)
+
+# ---------------------------------------------------------------- browsing
+
+func search(retailer_id: String, query: String) -> Array:
+	var key := retailer_id + "|" + " ".join(Search.tokenize(query))
+	_cost_once("search", key, "search", "Searched " + Data.retailers[retailer_id].name)
+	return Search.run(query, Data.products_of(retailer_id), retailer_id)
+
+func browse_category(retailer_id: String, category: String) -> Array:
+	_cost_once("search", retailer_id + "|cat:" + category, "browse_category", "Browsed " + category)
+	return Data.products_of(retailer_id).filter(func(p): return p.get("category", "") == category)
+
+func categories(retailer_id: String) -> Array:
+	var cats: Array = []
+	for p in Data.products_of(retailer_id):
+		var c: String = p.get("category", "")
+		if c != "" and not (c in cats):
+			cats.append(c)
+	cats.sort()
+	return cats
+
+func inspect(pid: String) -> void:
+	_cost_once("inspect", pid, "inspect", "Inspected listing")
+
+func read_reviews(pid: String) -> void:
+	_cost_once("reviews", pid, "reviews", "Read reviews")
+
+func has_inspected(pid: String) -> bool:
+	return state.seen.inspect.has(pid)
+
+func has_read_reviews(pid: String) -> bool:
+	return state.seen.reviews.has(pid)
+
+func compare(pids: Array) -> void:
+	var s := pids.duplicate()
+	s.sort()
+	_cost_once("compare", ",".join(PackedStringArray(s)), "compare", "Compared products")
+
+# ---------------------------------------------------------------- cart
+
+func cart_add(pid: String, qty: int = 1) -> void:
+	var p := Data.product(pid)
+	for it in state.cart:
+		if it.pid == pid:
+			it.qty += qty
+			changed.emit()
+			_save_if()
+			return
+	state.cart.append({"pid": pid, "qty": maxi(qty, int(p.get("moq", 1)))})
+	changed.emit()
+	_save_if()
+
+func cart_set_qty(pid: String, qty: int) -> void:
+	for it in state.cart:
+		if it.pid == pid:
+			if qty <= 0:
+				state.cart.erase(it)
+			else:
+				it.qty = qty
+			break
+	changed.emit()
+	_save_if()
+
+func cart_count() -> int:
+	var n := 0
+	for it in state.cart:
+		n += int(it.qty)
+	return n
+
+func cart_items(retailer_id: String) -> Array:
+	return state.cart.filter(func(it): return Data.product(it.pid).retailer == retailer_id)
+
+func cart_retailers() -> Array:
+	var out: Array = []
+	for r in Data.retailer_order:
+		if not cart_items(r).is_empty():
+			out.append(r)
+	return out
+
+func subtotal(items: Array) -> float:
+	var s := 0.0
+	for it in items:
+		s += float(Data.product(it.pid).price) * int(it.qty)
+	return s
+
+## Digital items (only instant delivery) are fulfilled separately, so they never
+## block a physical shipment choice.
+func is_digital(pid: String) -> bool:
+	var p := Data.product(pid)
+	for sid in Data.ship_options_for(pid):
+		if String(Data.ship_option(p.retailer, sid).get("type", "")) != "instant":
+			return false
+	return true
+
+func _physical(items: Array) -> Array:
+	return items.filter(func(it): return not is_digital(it.pid))
+
+## Shipping options valid for every physical item in a retailer cart
+## (or the digital option when the cart is all digital).
+func checkout_options(retailer_id: String) -> Array:
+	var all := cart_items(retailer_id)
+	if all.is_empty():
+		return []
+	var items := _physical(all)
+	if items.is_empty():
+		items = all
+	var common: Array = Data.ship_options_for(items[0].pid).duplicate()
+	for it in items:
+		var opts := Data.ship_options_for(it.pid)
+		common = common.filter(func(o): return o in opts)
+	var sub := subtotal(items)
+	var out: Array = []
+	for oid in common:
+		var opt := Data.ship_option(retailer_id, oid)
+		var q := Shipping.quote(opt, now(), "preview", sub)
+		q["id"] = oid
+		q["name"] = opt.name
+		out.append(q)
+	return out
+
+func checkout_problems(retailer_id: String) -> Array:
+	var probs: Array = []
+	for it in cart_items(retailer_id):
+		var p := Data.product(it.pid)
+		var moq := int(p.get("moq", 1))
+		if int(it.qty) < moq:
+			probs.append("%s: minimum order quantity is %d." % [p.name, moq])
+	return probs
+
+## Place an order. Returns {ok, error, order}.
+func checkout(retailer_id: String, cid: String, ship_id: String) -> Dictionary:
+	if not is_working():
+		return {"ok": false, "error": "Your shift is over."}
+	var items := cart_items(retailer_id)
+	if items.is_empty():
+		return {"ok": false, "error": "Cart is empty."}
+	var probs := checkout_problems(retailer_id)
+	if not probs.is_empty():
+		return {"ok": false, "error": probs[0]}
+	var ci := case_inst(cid)
+	if ci.is_empty() or not (ci.state in ["new", "open", "ordered"]):
+		return {"ok": false, "error": "Choose an open case to charge this to."}
+	if not (ship_id in checkout_options(retailer_id).map(func(q): return q.id)):
+		return {"ok": false, "error": "That shipping method isn't available for these items."}
+	if minutes_left() < Data.cost("checkout"):
+		return {"ok": false, "error": "Not enough time left today to complete checkout."}
+	# Checkout takes time; the order timestamp is when you finish.
+	spend(Data.cost("checkout"), "Checkout")
+	var t := now()
+	var physical := _physical(items)
+	var digital: Array = items.filter(func(it): return is_digital(it.pid))
+	var groups: Array = []
+	if physical.is_empty():
+		groups.append([digital, ship_id])
+	else:
+		groups.append([physical, ship_id])
+		if not digital.is_empty():
+			groups.append([digital, Data.ship_options_for(digital[0].pid)[0]])
+	# Validate availability before creating anything.
+	for g in groups:
+		var q0 := Shipping.quote(Data.ship_option(retailer_id, g[1]), t, "check", subtotal(g[0]))
+		if not q0.available:
+			return {"ok": false, "error": q0.reason}
+	var order := {}
+	for g in groups:
+		order = _make_order(retailer_id, cid, g[0], g[1], t)
+		for it in g[0]:
+			state.cart.erase(it)
+		ci.orders.append(order.id)
+	ci.state = "ordered"
+	_set_flag(cid + ".state", "ordered")
+	var pids: Array = state.flags.get(cid + ".pids", [])
+	for it in items:
+		if not (it.pid in pids):
+			pids.append(it.pid)
+	_set_flag(cid + ".pids", pids)
+	_log("ordered", cid)
+	reevaluate(cid)
+	process_events()
+	_save_if()
+	changed.emit()
+	return {"ok": true, "order": order}
+
+func _make_order(retailer_id: String, cid: String, items: Array, ship_id: String, t: int) -> Dictionary:
+	var opt := Data.ship_option(retailer_id, ship_id)
+	var sub := subtotal(items)
+	state.order_seq += 1
+	var oid := "PV-%d" % state.order_seq
+	var q := Shipping.quote(opt, t, oid, sub)
+	var order := {
+		"id": oid, "retailer": retailer_id, "case": cid,
+		"items": items.map(func(it): return {"pid": it.pid, "qty": int(it.qty), "price": float(Data.product(it.pid).price)}),
+		"ship": ship_id, "ship_name": opt.name, "ship_cost": q.price, "subtotal": sub, "total": sub + q.price,
+		"placed_at": t, "earliest": q.earliest, "latest": q.latest, "deliver_at": q.actual,
+		"status": "processing", "ship_to": case_def(cid).get("ship_to", ""),
+	}
+	state.orders.append(order)
+	return order
+
+func get_order(oid: String) -> Dictionary:
+	for o in state.orders:
+		if o.id == oid:
+			return o
+	return {}
+
+func case_orders(cid: String) -> Array:
+	return case_inst(cid).get("orders", []).map(func(oid): return get_order(oid))
+
+## Projected evaluation: computed from what's been ordered and when it will land.
+func reevaluate(cid: String) -> Dictionary:
+	var res := Evaluator.evaluate(case_def(cid), case_orders(cid), Data.products)
+	state.cases[cid].result = res
+	_set_flag(cid + ".stars", res.stars)
+	_set_flag(cid + ".ontime", res.fulfilled and not res.late and not res.early)
+	if not res.best_pids.is_empty():
+		_set_flag(cid + ".pid", res.best_pids[0])
+	return res
+
+# ---------------------------------------------------------------- day flow
+
+func clock_out() -> void:
+	if is_working():
+		end_day()
+		_save_if()
+		changed.emit()
+
+func end_day() -> void:
+	state.phase = "eval"
+	var ev := build_eval(int(state.day))
+	state.evals.append(ev)
+	# Referrals: the company's answer to dissatisfaction.
+	for cid in ev.referred:
+		_set_flag(cid + ".referred", true)
+	day_over.emit()
+
+func build_eval(day: int) -> Dictionary:
+	var log: Dictionary = state.daylog.get(str(day), {"ordered": [], "declined": [], "expired": [], "reported": []})
+	var rows: Array = []
+	var total := 0
+	var completed := 0
+	var stars_sum := 0.0
+	var stars_n := 0
+	var ontime_n := 0
+	var spend_sum := 0.0
+	var budget_sum := 0.0
+	var violations := 0
+	var notes: Array = []
+	var referred: Array = []
+	var continuity := 0
+	var outstanding: Array = []
+	for cid in state.cases:
+		var ci: Dictionary = state.cases[cid]
+		var c := case_def(cid)
+		var arrived_day := Cal.day_of(int(ci.t))
+		if arrived_day > day:
+			continue
+		var touched_today: bool = cid in log.ordered or cid in log.declined or cid in log.expired or cid in log.reported
+		var active: bool = ci.state in ["new", "open"]
+		if not touched_today and not active:
+			continue
+		total += 1
+		var row := {"cid": cid, "title": c.title, "customer": Data.customer(c.customer).name, "state": ci.state, "stars": -1, "spend": 0.0, "budget": float(c.budget), "ontime": null, "kind": c.kind}
+		if cid in log.ordered:
+			completed += 1
+			var r: Dictionary = ci.result
+			row.stars = int(r.stars)
+			row.spend = float(r.spend)
+			row.ontime = not r.late and not r.early
+			stars_sum += r.stars
+			stars_n += 1
+			if row.ontime:
+				ontime_n += 1
+			spend_sum += float(r.spend)
+			budget_sum += float(c.budget)
+			if r.over_budget:
+				violations += 1
+				if not ("over_budget" in notes):
+					notes.append("over_budget")
+			if c.get("unauthorized", false):
+				violations += 2
+				notes.append("unauthorized")
+			if c.kind == "continuity" and r.stars >= 4:
+				continuity += 1
+				if not ("continuity_good" in notes):
+					notes.append("continuity_good")
+			if r.stars < 4 and c.kind != "continuity" and c.kind != "unverified":
+				referred.append(cid)
+		elif cid in log.declined or cid in log.expired:
+			if c.get("company", false):
+				violations += 1
+				notes.append("declined_company")
+			elif c.kind != "unverified":
+				referred.append(cid)
+		elif cid in log.reported:
+			completed += 1
+		elif active:
+			outstanding.append(cid)
+		rows.append(row)
+	var m := {"completed": completed, "total": total, "csat": (stars_sum / stars_n) if stars_n > 0 else -1.0,
+		"on_time_rate": (float(ontime_n) / stars_n) if stars_n > 0 else -1.0,
+		"budget_used": spend_sum, "budget_total": budget_sum, "violations": violations, "continuity": continuity}
+	var score := Evaluator.company_score(m)
+	if not referred.is_empty():
+		notes.append("referred")
+	var lines: Array = Data.story.get("eval", {}).get(score.grade, ["..."])
+	var comment: String = lines[day % lines.size()]
+	for n in notes:
+		var extra = Data.story.get("eval", {}).get(n)
+		if extra:
+			comment += "\n\n" + String(extra)
+	return {"day": day, "rows": rows, "metrics": m, "score": score, "referred": referred, "outstanding": outstanding, "comment": comment, "notes": notes}
+
+func is_last_day() -> bool:
+	return int(state.day) >= int(Data.balance.get("demo_days", 3)) - 1
+
+func next_day() -> void:
+	if state.phase != "eval":
+		return
+	if is_last_day():
+		state.phase = "ending"
+		state.ending = pick_ending()
+		_save_if()
+		changed.emit()
+		return
+	# Overnight: process everything up to the next morning.
+	var refs: Array = state.evals[-1].referred
+	state.day = int(state.day) + 1
+	while not Cal.is_business_day(state.day):
+		state.day += 1
+	state.minute = Cal.DAY_START
+	state.phase = "work"
+	if not refs.is_empty():
+		var body := "The following cases fell below the satisfaction threshold and have been referred:\n\n"
+		for cid in refs:
+			var c := case_def(cid)
+			body += "  %s  %s (%s)\n" % [c.number, c.title, Data.customer(c.customer).name]
+		body += "\nContinuity will restore satisfaction. No further action is required from you.\nPlease do not follow up.\n\n— C."
+		add_mail("continuity", "Referrals: %d case(s)" % refs.size(), body, "continuity", now() - 1, "ref_%d" % state.day)
+	process_events()
+	_save_if()
+	changed.emit()
+
+func pick_ending() -> Dictionary:
+	for e in Data.story.get("endings", []):
+		if Cond.check(e.get("if"), state.flags):
+			return e
+	return Data.story.endings[-1]
+
+# ---------------------------------------------------------------- inbox helpers
+
+func unread_count() -> int:
+	var n := 0
+	for e in state.inbox:
+		if not e.read:
+			n += 1
+	return n
+
+func new_case_count() -> int:
+	var n := 0
+	for cid in state.cases:
+		if state.cases[cid].state == "new":
+			n += 1
+	return n
+
+func mark_read(idx: int) -> void:
+	if idx >= 0 and idx < state.inbox.size() and not state.inbox[idx].read:
+		state.inbox[idx].read = true
+		_save_if()
+		changed.emit()
+
+func read_news(idx: int) -> void:
+	if idx >= 0 and idx < state.news.size() and not state.news[idx].read:
+		state.news[idx].read = true
+		spend(Data.cost("read_news"), "Read the news")
+
+func unread_news() -> int:
+	return state.news.filter(func(n): return not n.read).size()

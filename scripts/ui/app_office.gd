@@ -1,0 +1,95 @@
+extends AppView
+## Office: today's numbers, past reviews, company directory and settings.
+
+func root_page() -> Dictionary:
+	return {"title": "Office", "build": _build_root}
+
+func _build_root() -> Control:
+	var v := UI.vbox(16)
+	# Today
+	var today := G.build_eval(int(G.state.day))
+	var tp := UI.panel(UI.INK, 18, 24)
+	var tv := UI.vbox(10)
+	tv.add_child(UI.lbl("TODAY · " + Cal.fmt_day_long(G.state.day).to_upper(), UI.TINY, Color(1, 1, 1, 0.6), "black"))
+	var m: Dictionary = today.metrics
+	tv.add_child(UI.lbl("%d of %d cases handled" % [m.completed, m.total], UI.H2, Color.WHITE, "black"))
+	tv.add_child(UI.lbl("Spent %s of %s budgeted on handled cases" % [UI.money(m.budget_used), UI.money(m.budget_total)], UI.SMALL, Color(1, 1, 1, 0.8)))
+	tv.add_child(UI.lbl("%s left in your shift" % _dur(G.minutes_left()), UI.SMALL, UI.MUSTARD, "bold"))
+	tv.add_child(UI.lbl("Provision Alignment Index (projected): %d" % today.score.pai, UI.SMALL, Color(1, 1, 1, 0.8)))
+	tp.add_child(tv)
+	v.add_child(tp)
+	if G.is_working():
+		v.add_child(UI.btn("Clock out early", _confirm_clockout, "dark"))
+	# Reviews
+	if not G.state.evals.is_empty():
+		v.add_child(section("Performance reviews"))
+		for ev in G.state.evals:
+			var h := UI.hbox(12)
+			h.add_child(UI.lbl(ev.score.grade, UI.H1, UI.CORAL if ev.score.grade in ["C", "D"] else UI.TEAL, "display", false))
+			var hv := UI.vbox(2)
+			hv.add_child(UI.lbl(Cal.fmt_day_long(int(ev.day)), UI.BODY, UI.INK, "bold"))
+			hv.add_child(UI.lbl("Alignment Index %d · %d/%d handled" % [ev.score.pai, ev.metrics.completed, ev.metrics.total], UI.SMALL, UI.INK2))
+			h.add_child(hv)
+			v.add_child(UI.tappable(h, func(): desk.show_eval(ev, false), UI.PANEL, UI.LINE, 16, 18))
+	# Directory
+	v.add_child(section("Company directory"))
+	for who in ["delia", "pal", "people", "continuity"]:
+		var c := Data.customer(who)
+		var h := UI.hbox(14)
+		h.add_child(W.avatar(who, 52))
+		var hv := UI.vbox(0)
+		hv.add_child(UI.lbl(c.name, UI.SMALL, UI.INK, "bold"))
+		hv.add_child(UI.lbl(c.role, UI.TINY, UI.INK2))
+		h.add_child(hv)
+		var p := UI.panel(UI.PANEL, 14, 14, UI.LINE, 2)
+		p.add_child(h)
+		v.add_child(p)
+	# Settings
+	v.add_child(section("Settings"))
+	v.add_child(_slider("Sound effects", "sfx"))
+	v.add_child(_slider("Music", "music"))
+	var ts := UI.hbox(10)
+	ts.add_child(UI.lbl("Text size", UI.SMALL, UI.INK, "bold"))
+	for opt in [["S", 0.9], ["M", 1.0], ["L", 1.15], ["XL", 1.3]]:
+		var on: bool = is_equal_approx(float(G.settings.text_scale), opt[1])
+		var b := UI.btn(opt[0], func():
+			G.settings.text_scale = opt[1]
+			G.save_settings()
+			desk.rebuild(), "primary" if on else "secondary", UI.SMALL)
+		b.custom_minimum_size = Vector2(80, 64)
+		ts.add_child(b)
+	v.add_child(ts)
+	v.add_child(UI.btn("Save and return to title", func():
+		G.save()
+		desk.to_title(), "secondary"))
+	v.add_child(UI.lbl("Your progress saves automatically after every action.", UI.TINY, UI.INK2))
+	return v
+
+func _slider(label: String, key: String) -> Control:
+	var h := UI.hbox(14)
+	var l := UI.lbl(label, UI.SMALL, UI.INK, "bold", false)
+	l.custom_minimum_size.x = 220
+	h.add_child(l)
+	var s := HSlider.new()
+	s.min_value = 0
+	s.max_value = 1
+	s.step = 0.05
+	s.value = float(G.settings.get(key, 0.7))
+	s.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	s.custom_minimum_size.y = 56
+	s.focus_mode = Control.FOCUS_NONE
+	s.value_changed.connect(func(val):
+		G.settings[key] = val
+		Sfx.update_volume())
+	s.drag_ended.connect(func(_c):
+		G.save_settings()
+		Sfx.play("tap"))
+	h.add_child(s)
+	return h
+
+func _dur(m: int) -> String:
+	return "%dh %02dm" % [m / 60, m % 60]
+
+func _confirm_clockout() -> void:
+	var open := G.open_cases().size()
+	desk.confirm("Clock out now?", "You still have %d open case%s. Unfinished cases carry over, but deadlines don't wait." % [open, "" if open == 1 else "s"], "Clock out", func(): G.clock_out())
