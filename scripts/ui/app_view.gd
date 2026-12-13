@@ -98,8 +98,21 @@ func on_shown() -> void:
 		refresh()
 
 func _remember_scroll() -> void:
-	if body.get_child_count() > 0 and body.get_child(0) is ScrollContainer:
-		_scroll_pos[stack.size()] = body.get_child(0).scroll_vertical
+	# Pages built with noscroll keep their scroller deeper (e.g. under a case strip).
+	var sc := _find_scroll(body)
+	if sc:
+		_scroll_pos[stack.size()] = sc.scroll_vertical
+
+static func _find_scroll(root: Node) -> DragScroll:
+	if root is DragScroll:
+		return root
+	for c in root.get_children():
+		if c.is_queued_for_deletion():
+			continue
+		var f := _find_scroll(c)
+		if f:
+			return f
+	return null
 
 func render(top: bool = false) -> void:
 	_dirty = false
@@ -144,16 +157,11 @@ func render(top: bool = false) -> void:
 		holder = UI.scroll(m)
 	holder.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	body.add_child(holder)
-	if holder is ScrollContainer and not top:
+	if not top:
 		var pos: int = _scroll_pos.get(stack.size(), 0)
-		if pos > 0:
-			_restore_scroll.call_deferred(holder, pos)
-
-func _restore_scroll(sc: ScrollContainer, pos: int) -> void:
-	if is_instance_valid(sc):
-		await get_tree().process_frame
-		if is_instance_valid(sc):
-			sc.scroll_vertical = pos
+		var sc := _find_scroll(holder)
+		if sc and pos > 0:
+			sc.restore(pos)
 
 func section(text: String) -> Label:
 	var l := UI.lbl(text.to_upper(), UI.TINY, UI.INK2, "bold")

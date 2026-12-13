@@ -31,9 +31,19 @@ Built autonomously in one overnight session. The brief said not to ask questions
 
 - `tests/test_runner.gd`: 557 checks covering calendar math, every shipping type, data integrity, every case solvable on time from at least one vendor, search finding the answers, time costs, scoring, checkout rules (MOQ, cutoffs, out-of-time), day flow, expiry, endings, save/load.
 - `tests/playthrough.gd`: drives the real UI for 3 days on four routes. Results at last run: escape → escape ending, report → reported, bystander → bystander, sloppy (wrong items, ignored advice) → escape with referrals. Days end 1:11 PM / 2:24 PM / ~2:30 PM on the efficient route.
+- `tests/scroll_test.gd`: 14 checks of list scrolling with synthetic mouse input (wheel step, drag from a button doesn't click it, fling, tap still clicks, position kept across rebuilds and Back).
 - `tests/screens.gd`: 30 screenshots of every screen, reviewed by eye.
 - Web build driven in headless Chromium with Playwright at 390×844: new game, intro, cases, shop, search, results, save persisted across reload, Continue resumes. No console errors.
 - Linux build launched under xvfb without errors. Windows build exported but **not run** (no Windows/Wine here).
+
+## 0.1.1: scrolling
+
+Reported: scrolling felt weird. Causes found:
+- Any action that costs time or changes the cart rebuilds the open page. Store, product and compare pages keep their scroller under the case strip, so AppView didn't find it and the list jumped to the top after every tap.
+- Godot's wheel step is 1/8 page per unit of wheel factor, and the web build reports a browser wheel notch as factor ~3, so one notch moved ~40% of the screen.
+- Godot only drag-scrolls when a touchscreen exists, so on desktop the lists could not be dragged, and a press that lands on a button never reaches the ScrollContainer.
+
+Fix: `DragScroll` (scripts/ui/drag_scroll.gd), used by `UI.scroll`. It listens on its descendants' gui_input, drags with mouse or touch past a 10 px deadzone, cancels the button press via NOTIFICATION_SCROLL_BEGIN, flings, uses a fixed smoothed 120 px wheel step, and `restore()` re-applies a saved position after layout so rebuilt pages don't flash at the top. Checked in Chromium (desktop mouse + emulated touch) on the web export.
 
 ## Known issues / not done
 

@@ -26,6 +26,9 @@ func _ready() -> void:
 	v.add_child(UI.spacer(0, true))
 	menu = UI.vbox(14)
 	v.add_child(menu)
+	var ver := UI.lbl("v" + str(ProjectSettings.get_setting("application/config/version", "?")), UI.TINY, UI.INK2, "mono")
+	ver.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	v.add_child(ver)
 	_build_menu()
 	Sfx.play_music("music_title")
 
