@@ -52,6 +52,7 @@ func new_game() -> void:
 		"order_seq": 1040,
 		"pending_interrupts": [],
 		"intro_seen": false,
+		"wallet": new_wallet(),
 	}
 	process_events()
 	_save_if()
@@ -94,8 +95,23 @@ func delete_save() -> void:
 	if has_save():
 		DirAccess.remove_absolute(ProjectSettings.globalize_path(save_path))
 
+## Associate pay: a debt you start with, paid down by per-case commission and
+## whatever budget you didn't spend. Everything settles when the client's
+## rating arrives (on delivery), never at checkout.
+func new_wallet() -> Dictionary:
+	var pay: Dictionary = Data.balance.get("pay", {})
+	var debt := float(pay.get("start_debt", 4800))
+	return {"debt": debt, "start_debt": debt, "ledger": [
+		{"t": Cal.abs_time(0, Cal.DAY_START), "label": "Onboarding advance (training, headset, chair)", "amount": -float(pay.get("onboarding", 1950)), "cid": "", "kind": "opening"},
+		{"t": Cal.abs_time(0, Cal.DAY_START), "label": "Balance transferred from Desk 4 (Associate 0416)", "amount": -(debt - float(pay.get("onboarding", 1950))), "cid": "", "kind": "opening"},
+	]}
+
 ## JSON turns every number into float; restore ints where the code expects them.
 func _fix_types(d: Dictionary) -> Dictionary:
+	if not d.has("wallet"):
+		d["wallet"] = new_wallet() # saves from before pay existed
+	for e in d.wallet.ledger:
+		e.t = int(e.t)
 	for k in ["day", "minute", "order_seq"]:
 		d[k] = int(d[k])
 	for o in d.orders:
@@ -288,6 +304,56 @@ func _send_feedback(cid: String, t: int) -> void:
 		body += "\n\n[Provision] This case has been referred to Client Continuity."
 	var subj: String = "Re: " + c.subject
 	add_mail(c.customer, subj, body, "feedback", t, "fb_" + cid)
+	_set_flag(cid + ".delivered", true)
+	_set_flag(cid + ".rated", stars)
+	_log("rated", cid)
+	if stars < 4 and c.kind != "continuity" and c.kind != "unverified":
+		_set_flag(cid + ".referred", true)
+	_settle_pay(cid, res, t)
+
+# ---------------------------------------------------------------- pay
+
+func pay_cfg(key: String, def: float) -> float:
+	return float(Data.balance.get("pay", {}).get(key, def))
+
+func debt() -> float:
+	return float(state.get("wallet", {}).get("debt", 0.0))
+
+func _post(label: String, amount: float, t: int, cid: String = "", kind: String = "") -> void:
+	if is_zero_approx(amount):
+		return
+	var w: Dictionary = state.wallet
+	w.ledger.append({"t": t, "label": label, "amount": amount, "cid": cid, "kind": kind})
+	w.debt = float(w.debt) - amount
+
+## What this case would pay you, given what's been spent and the rating.
+## Used both for settlement and for the checkout preview.
+static func case_pay(c: Dictionary, spend: float, stars: int, commission: float, fee: float) -> Array:
+	var out: Array = []
+	var budget := float(c.get("budget", 0))
+	if c.get("unauthorized", false):
+		out.append(["Unauthorized purchase recovered from wages", -spend])
+		return out
+	out.append(["Commission", commission])
+	if spend > budget + 0.005:
+		out.append(["Over budget: difference deducted", -(spend - budget)])
+	elif stars >= 4:
+		out.append(["Unspent budget (yours to keep)", budget - spend])
+	elif c.kind != "continuity":
+		out.append(["Unspent budget retained (rated below 4★)", 0.0])
+		out.append(["Continuity referral fee", -fee])
+	return out
+
+func _settle_pay(cid: String, res: Dictionary, t: int) -> void:
+	var c := case_def(cid)
+	var lines := case_pay(c, float(res.get("spend", 0.0)), int(res.get("stars", 1)), pay_cfg("commission", 10), pay_cfg("referral_fee", 20))
+	var net := 0.0
+	for l in lines:
+		_post("%s: %s" % [c.title, l[0]], float(l[1]), t, cid, "case")
+		net += float(l[1])
+	if Cal.day_of(t) == int(state.day) and is_working():
+		notify.emit("pay", ("Pay +" if net >= 0 else "Pay −") + UI.money(absf(net)), c.title + " · client rated it")
+
 
 # ---------------------------------------------------------------- cases
 
@@ -370,11 +436,16 @@ func _expire_case(cid: String) -> void:
 	_log("expired", cid)
 	var c := case_def(cid)
 	add_mail(c.customer, "Re: " + c.subject, String(c.get("expire_fb", "Nothing arrived.")) + "\n\nRating: ★☆☆☆☆", "feedback", case_deadline(cid), "exp_" + cid)
+	if not c.get("company", false) and c.kind != "unverified":
+		_set_flag(cid + ".referred", true)
+		_post(c.title + ": Continuity referral fee (expired)", -pay_cfg("referral_fee", 20), case_deadline(cid), cid, "case")
 
 func _log(kind: String, cid: String) -> void:
 	var key := str(state.day)
 	if not state.daylog.has(key):
-		state.daylog[key] = {"ordered": [], "declined": [], "expired": [], "reported": []}
+		state.daylog[key] = {"ordered": [], "declined": [], "expired": [], "reported": [], "rated": []}
+	if not state.daylog[key].has(kind):
+		state.daylog[key][kind] = []
 	var arr: Array = state.daylog[key][kind]
 	if not (cid in arr):
 		arr.append(cid)
@@ -606,15 +677,23 @@ func clock_out() -> void:
 
 func end_day() -> void:
 	state.phase = "eval"
+	var fee := pay_cfg("desk_fee", 40)
+	_post("Desk 4 daily lease (chair, headset, ProvisionOS seat)", -fee, now(), "", "fee")
 	var ev := build_eval(int(state.day))
 	state.evals.append(ev)
-	# Referrals: the company's answer to dissatisfaction.
-	for cid in ev.referred:
-		_set_flag(cid + ".referred", true)
+	state.wallet["eval_idx"] = state.wallet.ledger.size()
 	day_over.emit()
 
+## End-of-day review. Clients rate a case only when it is delivered, so the
+## review covers what was ordered today (spend, compliance) and what was
+## rated today (satisfaction, on-time, referrals), which are rarely the same cases.
 func build_eval(day: int) -> Dictionary:
-	var log: Dictionary = state.daylog.get(str(day), {"ordered": [], "declined": [], "expired": [], "reported": []})
+	var log: Dictionary = state.daylog.get(str(day), {})
+	var l_ordered: Array = log.get("ordered", [])
+	var l_declined: Array = log.get("declined", [])
+	var l_expired: Array = log.get("expired", [])
+	var l_reported: Array = log.get("reported", [])
+	var l_rated: Array = log.get("rated", [])
 	var rows: Array = []
 	var total := 0
 	var completed := 0
@@ -628,28 +707,26 @@ func build_eval(day: int) -> Dictionary:
 	var referred: Array = []
 	var continuity := 0
 	var outstanding: Array = []
+	var in_transit := 0
 	for cid in state.cases:
 		var ci: Dictionary = state.cases[cid]
 		var c := case_def(cid)
 		var arrived_day := Cal.day_of(int(ci.t))
 		if arrived_day > day:
 			continue
-		var touched_today: bool = cid in log.ordered or cid in log.declined or cid in log.expired or cid in log.reported
+		var ordered_today: bool = cid in l_ordered
+		var rated_today: bool = cid in l_rated
+		var touched_today: bool = ordered_today or rated_today or cid in l_declined or cid in l_expired or cid in l_reported
 		var active: bool = ci.state in ["new", "open"]
 		if not touched_today and not active:
 			continue
 		total += 1
-		var row := {"cid": cid, "title": c.title, "customer": Data.customer(c.customer).name, "state": ci.state, "stars": -1, "spend": 0.0, "budget": float(c.budget), "ontime": null, "kind": c.kind}
-		if cid in log.ordered:
+		var row := {"cid": cid, "title": c.title, "customer": Data.customer(c.customer).name, "state": ci.state, "stars": -1, "spend": 0.0, "budget": float(c.budget), "ontime": null, "kind": c.kind, "due": -1}
+		var r: Dictionary = ci.result
+		if ordered_today or rated_today:
 			completed += 1
-			var r: Dictionary = ci.result
-			row.stars = int(r.stars)
-			row.spend = float(r.spend)
-			row.ontime = not r.late and not r.early
-			stars_sum += r.stars
-			stars_n += 1
-			if row.ontime:
-				ontime_n += 1
+			row.spend = float(r.get("spend", 0.0))
+		if ordered_today:
 			spend_sum += float(r.spend)
 			budget_sum += float(c.budget)
 			if r.over_budget:
@@ -659,36 +736,56 @@ func build_eval(day: int) -> Dictionary:
 			if c.get("unauthorized", false):
 				violations += 2
 				notes.append("unauthorized")
+		if rated_today:
+			row.stars = int(r.stars)
+			row.ontime = not r.late and not r.early
+			stars_sum += r.stars
+			stars_n += 1
+			if row.ontime:
+				ontime_n += 1
 			if c.kind == "continuity" and r.stars >= 4:
 				continuity += 1
 				if not ("continuity_good" in notes):
 					notes.append("continuity_good")
 			if r.stars < 4 and c.kind != "continuity" and c.kind != "unverified":
 				referred.append(cid)
-		elif cid in log.declined or cid in log.expired:
+		elif ordered_today:
+			in_transit += 1
+			row.due = int(r.get("delivered_at", -1))
+		elif cid in l_declined or cid in l_expired:
 			if c.get("company", false):
 				violations += 1
 				notes.append("declined_company")
 			elif c.kind != "unverified":
 				referred.append(cid)
-		elif cid in log.reported:
+		elif cid in l_reported:
 			completed += 1
 		elif active:
 			outstanding.append(cid)
 		rows.append(row)
 	var m := {"completed": completed, "total": total, "csat": (stars_sum / stars_n) if stars_n > 0 else -1.0,
 		"on_time_rate": (float(ontime_n) / stars_n) if stars_n > 0 else -1.0,
-		"budget_used": spend_sum, "budget_total": budget_sum, "violations": violations, "continuity": continuity}
+		"budget_used": spend_sum, "budget_total": budget_sum, "violations": violations, "continuity": continuity,
+		"rated": stars_n, "in_transit": in_transit}
 	var score := Evaluator.company_score(m)
 	if not referred.is_empty():
 		notes.append("referred")
+	if stars_n == 0 and in_transit > 0:
+		notes.append("in_transit")
 	var lines: Array = Data.story.get("eval", {}).get(score.grade, ["..."])
 	var comment: String = lines[day % lines.size()]
 	for n in notes:
 		var extra = Data.story.get("eval", {}).get(n)
 		if extra:
 			comment += "\n\n" + String(extra)
-	return {"day": day, "rows": rows, "metrics": m, "score": score, "referred": referred, "outstanding": outstanding, "comment": comment, "notes": notes}
+	var w: Dictionary = state.get("wallet", {})
+	var ledger: Array = w.get("ledger", [])
+	var pay_lines: Array = ledger.slice(int(w.get("eval_idx", 0))).filter(func(e): return e.get("kind", "") != "opening")
+	var net := 0.0
+	for e in pay_lines:
+		net += float(e.amount)
+	var pay := {"lines": pay_lines.duplicate(true), "net": net, "debt": float(w.get("debt", 0.0))}
+	return {"day": day, "rows": rows, "metrics": m, "score": score, "referred": referred, "outstanding": outstanding, "comment": comment, "notes": notes, "pay": pay}
 
 func is_last_day() -> bool:
 	return int(state.day) >= int(Data.balance.get("demo_days", 3)) - 1
@@ -699,6 +796,9 @@ func next_day() -> void:
 	if is_last_day():
 		state.phase = "ending"
 		state.ending = pick_ending()
+		# Epilogue: let every parcel that's already on its way arrive, so the
+		# clients get to rate them and the pay settles. Open cases don't expire.
+		_process_deliveries(Cal.abs_time(int(state.day) + 10, 0))
 		_save_if()
 		changed.emit()
 		return

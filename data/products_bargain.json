@@ -967,5 +967,53 @@
     "verified": true
    }
   ]
+ },
+ "bb_runaway_clock": {
+  "retailer": "bargain",
+  "name": "ALARM CLOCK RUN AWAY WHEEL!! CAN'T SNOOZE ROLLING ROBOT JUMP OFF TABLE WAKE UP GUARANTEE??",
+  "category": "ELECTRONIC",
+  "price": 8.99,
+  "seller": "HAPPY TIME TRADE CO",
+  "rating": 3.1,
+  "review_count": 77,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "alarm clock wake up rolling run away robot wheel loud snooze",
+  "desc": "WAKE UP GUARANTEE!! Clock jump off table and RUN AWAY on wheel so you must catch for stop alarm. Very fun morning!! Battery not include. Wheel suitable for hard floor (not for carpet, not for under bed).",
+  "specs": {
+   "Battery": "4x AAA (not include)",
+   "Wheel": "For hard floor",
+   "Volume": "LOUD (very)",
+   "Under bed": "Not recommend"
+  },
+  "ship": [
+   "bb_slow",
+   "bb_less"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 60,
+  "art": {
+   "kind": "clock",
+   "color": "#3BB54A",
+   "color2": "#1A1A1A",
+   "label": ""
+  },
+  "reviews": [
+   {
+    "name": "Shawn",
+    "stars": 1,
+    "title": "Under the bed forever",
+    "text": "It rolled under the bed day one. It rings there every morning. I can't reach it. I live with it now.",
+    "verified": true
+   },
+   {
+    "name": "bestbuyer99",
+    "stars": 5,
+    "title": "GOOD CLOCK!!",
+    "text": "very good clock very run 5 star",
+    "verified": false
+   }
+  ]
  }
 }

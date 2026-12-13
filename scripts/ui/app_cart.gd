@@ -117,7 +117,13 @@ func _build_checkout(rid: String) -> Control:
 		var left := float(c.budget) - spent - total
 		sumv.add_child(W.kv("Case budget left", UI.money(left) if left >= 0 else "%s OVER" % UI.money(-left), UI.CORAL if left < 0 else UI.GREEN, "bold"))
 		if c.get("unauthorized", false):
-			sumv.add_child(UI.lbl("⚠ Not a Provision client. This purchase will be flagged.", UI.SMALL, UI.CORAL, "bold"))
+			sumv.add_child(UI.lbl("⚠ Not a Provision client. This purchase will be flagged, and recovered from your wages.", UI.SMALL, UI.CORAL, "bold"))
+		else:
+			var cut := G.pay_cfg("commission", 10) + left
+			if left < 0:
+				sumv.add_child(W.kv("Your pay if rated 4★+", "−" + UI.money(-cut) if cut < 0 else UI.money(cut), UI.CORAL, "bold"))
+			else:
+				sumv.add_child(W.kv("Your pay if rated 4★+", UI.money(cut), UI.GREEN, "bold"))
 	for prob in G.checkout_problems(rid):
 		sumv.add_child(UI.lbl("⚠ " + prob, UI.SMALL, UI.CORAL, "bold"))
 	var sp := UI.panel(UI.PANEL, 16, 20, UI.LINE, 2)

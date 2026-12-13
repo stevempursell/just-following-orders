@@ -12,5 +12,12 @@
     "read_news": 3
   },
   "demo_days": 3,
+  "pay": {
+    "start_debt": 4800,
+    "onboarding": 1950,
+    "commission": 10,
+    "referral_fee": 20,
+    "desk_fee": 40
+  },
   "notes": "All costs are in in-game minutes. Repeating an action you've already done (same search, same listing) is free."
 }

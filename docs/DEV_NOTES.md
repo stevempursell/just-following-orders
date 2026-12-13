@@ -45,6 +45,15 @@ Reported: scrolling felt weird. Causes found:
 
 Fix: `DragScroll` (scripts/ui/drag_scroll.gd), used by `UI.scroll`. It listens on its descendants' gui_input, drags with mouse or touch past a 10 px deadzone, cancels the button press via NOTIFICATION_SCROLL_BEGIN, flings, uses a fixed smoothed 120 px wheel step, and `restore()` re-applies a saved position after layout so rebuilt pages don't flash at the top. Checked in Chromium (desktop mouse + emulated touch) on the web export.
 
+## 0.1.3: reviews after delivery, pay and debt, lateral answers
+
+From Steve's playtest: reviews came before deliveries, the incentive to save money was missing, and items/reviews were too on-the-nose.
+
+- **Ratings wait for the parcel.** Client feedback, star ratings, referrals and pay all happen when the last order for a case is delivered (`_send_feedback`). The daily Performance Review now scores spend and compliance on what you ordered today, and satisfaction/on-time only on ratings that arrived today. Undelivered cases show "In transit · arrives Fri". With no ratings, satisfaction scores 50% and on-time is assumed. When the demo ends, every parcel already shipped is delivered (epilogue), so the recap shows each case's real rating and the final balance. Expired cases still get referred.
+- **Pay and debt** (`balance.json: pay`). You start owing $4,800 (onboarding $1,950 + the balance "transferred from Desk 4", i.e. 0416's). Each rated case pays $10 commission plus all unspent budget if rated 4★+. Under 4★ the savings are retained and a $20 referral fee is charged; going over budget deducts the overage; purchases for Gerald are recovered from wages. Desk 4 costs $40 a day. Shown in the top bar (OWED), case file, checkout ("Your pay if rated 4★+"), Office, the review's pay statement, and the end recap. A good 3-day run pays down roughly $700. Old saves get a wallet on load.
+- **Lateral answers.** The cheapest 5★ answer is now the sideways one, and the obvious item is worse or pricier: Gary gets the 7 ft GIGADUCK pool float (stares Dale down; the privacy screens fail because Dale buys a stepladder), Adaeze gets an adult T-Rex costume so she does the roaring, Mrs. Voss gets swimmer's nose clips for Gerald, Bram gets motion-sensing desk lamps (the "Workplace Utilization Sensor" is labeled as such), the morale gift is a puppy visit. New case c012 "The Snooze" (Tue 10:45): Desmond sleeps through alarms; the answer is a fitness band whose coach wakes him at 4 AM. Requests and notes now describe the problem with a hint, not the product. Reviews that named the use case were rewritten; some now carry the clue that the obvious item fails (the stepladder review).
+- Story text that assumed a delivery before it could happen was fixed (Okafor's clipboard email, Bram's context lines).
+
 ## Known issues / not done
 
 - No iOS export.

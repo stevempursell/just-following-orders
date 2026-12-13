@@ -100,6 +100,8 @@ func _build_case(cid: String) -> Control:
 	var fv := UI.vbox(10)
 	fv.add_child(UI.lbl("CASE FILE", UI.TINY, UI.INK2, "black"))
 	fv.add_child(W.kv("Budget", UI.money(float(c.budget)) + " incl. shipping", UI.INK, "bold"))
+	if not c.get("unauthorized", false):
+		fv.add_child(W.kv("Your pay", "%s + unspent budget if rated 4★+" % UI.money(G.pay_cfg("commission", 10)), UI.GREEN, "bold"))
 	fv.add_child(W.kv("Deadline", Cal.fmt_abs(G.case_deadline(cid)), UI.INK, "bold"))
 	if c.has("not_before"):
 		fv.add_child(W.kv("Not before", Cal.fmt_abs(Cal.abs_time(int(c.not_before.day), int(c.not_before.minute))), UI.CORAL, "bold"))

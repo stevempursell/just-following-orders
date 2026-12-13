@@ -20,6 +20,24 @@ func _build_root() -> Control:
 	v.add_child(tp)
 	if G.is_working():
 		v.add_child(UI.btn("Clock out early", _confirm_clockout, "dark"))
+	# Pay
+	v.add_child(section("Pay and balance"))
+	var pp := UI.panel(UI.PANEL, 16, 20, UI.LINE, 2)
+	var pv := UI.vbox(8)
+	pv.add_child(UI.lbl("Owed to Provision: " + UI.money(G.debt()), UI.H2, UI.INK, "black"))
+	pv.add_child(UI.lbl("You earn %s per case plus every dollar of budget you don't spend, paid when the client rates the delivery 4★ or better. Below 4★, the savings are retained and a %s referral fee applies. Desk 4 costs %s a day." % [UI.money(G.pay_cfg("commission", 10)), UI.money(G.pay_cfg("referral_fee", 20)), UI.money(G.pay_cfg("desk_fee", 40))], UI.SMALL, UI.INK2))
+	var ledger: Array = G.state.wallet.ledger
+	for i in range(ledger.size() - 1, maxi(-1, ledger.size() - 9), -1):
+		var e: Dictionary = ledger[i]
+		var h := UI.hbox(10)
+		var l := UI.lbl(String(e.label), UI.TINY, UI.INK)
+		l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		h.add_child(l)
+		var amt := float(e.amount)
+		h.add_child(UI.lbl(("+" if amt >= 0 else "−") + UI.money(absf(amt)), UI.TINY, UI.TEAL if amt >= 0 else UI.CORAL, "mono_bold", false))
+		pv.add_child(h)
+	pp.add_child(pv)
+	v.add_child(pp)
 	# Reviews
 	if not G.state.evals.is_empty():
 		v.add_child(section("Performance reviews"))

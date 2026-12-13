@@ -134,7 +134,16 @@ func test_every_case_is_solvable_on_time() -> void:
 func test_search_finds_answers() -> void:
 	var cases := [
 		["everythingnow", "yellow privacy screen", "en_screen_yellow"],
+		["everythingnow", "yellow", "en_duck"],
 		["everythingnow", "dinosaur", "en_plush_stego"],
+		["everythingnow", "dinosaur", "en_dino_costume"],
+		["everythingnow", "nose", "en_nose_clip"],
+		["everythingnow", "desk lamp", "en_desk_lamps"],
+		["everythingnow", "motion sensor", "en_desk_lamps"],
+		["everythingnow", "puppy", "en_puppy_visit"],
+		["everythingnow", "alarm clock", "en_coach_band"],
+		["everythingnow", "alarm clock", "en_alarm_loud"],
+		["bargain", "alarm clock", "bb_runaway_clock"],
 		["everythingnow", "chest freezer", "en_frostking_pro"],
 		["everythingnow", "dry ice", "en_dryice"],
 		["everythingnow", "reading glasses", "en_readers_cateye"],
@@ -169,11 +178,11 @@ func test_search_costs_time_once() -> void:
 
 func test_evaluate_scores() -> void:
 	var c: Dictionary = Data.cases.c001
-	var good := [{"items": [{"pid": "en_screen_yellow", "qty": 1}], "total": 32.99, "deliver_at": Cal.abs_time(3, 1200)}]
+	var good := [{"items": [{"pid": "en_duck", "qty": 1}], "total": 22.99, "deliver_at": Cal.abs_time(3, 1200)}]
 	var r := Evaluator.evaluate(c, good, Data.products)
 	eq(r.stars, 5, "right product on time = 5")
 	ok(not r.over_budget, "within budget")
-	var late := [{"items": [{"pid": "en_screen_yellow", "qty": 1}], "total": 32.99, "deliver_at": Cal.abs_time(7, 1200)}]
+	var late := [{"items": [{"pid": "en_duck", "qty": 1}], "total": 22.99, "deliver_at": Cal.abs_time(7, 1200)}]
 	r = Evaluator.evaluate(c, late, Data.products)
 	eq(r.stars, 4, "1 business day late = -1")
 	ok(r.late, "flagged late")
@@ -211,7 +220,7 @@ func test_company_score() -> void:
 
 func test_checkout_flow() -> void:
 	G.read_case("c002")
-	G.cart_add("en_plush_stego")
+	G.cart_add("en_dino_costume")
 	var opts := G.checkout_options("everythingnow")
 	ok(opts.size() >= 2, "has shipping options")
 	var r := G.checkout("everythingnow", "c002", "en_exp")
@@ -222,7 +231,7 @@ func test_checkout_flow() -> void:
 	ok(G.state.flags.get("c002.ontime"), "on time")
 	var o: Dictionary = r.order
 	eq(Cal.day_of(o.deliver_at), 2, "express arrives Wednesday")
-	ok(absf(o.total - (24.99 + 9.99)) < 0.01, "total includes shipping")
+	ok(absf(o.total - (26.99 + 9.99)) < 0.01, "total includes shipping")
 
 func test_moq_enforced() -> void:
 	G.cart_set_qty("isd_dryice", 0)
@@ -323,3 +332,72 @@ func test_text_fill() -> void:
 	ok(t.find("padlock") >= 0, "gerald text reflects hasp purchase")
 	G.state.flags.clear()
 	ok(G.fill("{gerald_found}").find("Continuity") >= 0, "fallback text")
+
+# ------------------------------------------------------------------ reviews wait for delivery, pay
+
+func test_reviews_wait_for_delivery() -> void:
+	G.read_case("c002")
+	G.cart_add("en_dino_costume")
+	var r := G.checkout("everythingnow", "c002", "en_exp")
+	ok(r.ok, "ordered costume")
+	var debt0 := G.debt()
+	G.clock_out()
+	var ev: Dictionary = G.state.evals[-1]
+	var row: Dictionary = ev.rows.filter(func(x): return x.cid == "c002")[0]
+	eq(row.stars, -1, "Monday review shows no rating for an undelivered order")
+	ok(int(row.due) >= 0, "row shows when it arrives")
+	ok(not ("c002" in ev.referred), "not referred before delivery")
+	eq(int(ev.metrics.rated), 0, "no ratings on Monday")
+	ok(not G.state.inbox.any(func(e): return e.id == "fb_c002"), "no client feedback before delivery")
+	eq(ev.pay.lines.size(), 1, "only the desk fee posts on Monday")
+	ok(absf(G.debt() - (debt0 + 40.0)) < 0.01, "desk fee added to debt")
+	G.next_day()
+	G.clock_out()
+	G.next_day()
+	eq(G.state.day, 2, "Wednesday")
+	G.spend(Cal.DAY_END - Cal.DAY_START, "wait")
+	var ev2: Dictionary = G.state.evals[-1]
+	var row2: Array = ev2.rows.filter(func(x): return x.cid == "c002")
+	ok(row2.is_empty() or int(row2[0].stars) == -1, "express lands Wednesday evening, after the shift: not rated yet")
+	var debt_before := G.debt()
+	G.state.minute = 1200
+	G.process_events()
+	ok(G.state.inbox.any(func(e): return e.id == "fb_c002"), "feedback arrives on delivery")
+	ok(G.state.flags.get("c002.delivered", false), "delivered flag")
+	var paid := 10.0 + (60.0 - 26.99 - 9.99)
+	ok(absf((debt_before - G.debt()) - paid) < 0.01, "commission + unspent budget paid on delivery (%.2f)" % (debt_before - G.debt()))
+
+func test_pay_rules() -> void:
+	var c: Dictionary = Data.cases.c001
+	var good: Array = G.case_pay(c, 22.99, 5, 10, 20)
+	ok(absf(good.reduce(func(a, l): return a + float(l[1]), 0.0) - (10.0 + 45.0 - 22.99)) < 0.01, "5 stars: commission + unspent")
+	var bad: Array = G.case_pay(c, 22.99, 3, 10, 20)
+	ok(absf(bad.reduce(func(a, l): return a + float(l[1]), 0.0) - (10.0 - 20.0)) < 0.01, "3 stars: commission minus referral fee, savings retained")
+	var over: Array = G.case_pay(c, 60.0, 5, 10, 20)
+	ok(absf(over.reduce(func(a, l): return a + float(l[1]), 0.0) - (10.0 - 15.0)) < 0.01, "over budget: overage deducted")
+	var g: Array = G.case_pay(Data.cases.c009, 63.0, 5, 10, 20)
+	ok(absf(g.reduce(func(a, l): return a + float(l[1]), 0.0) + 63.0) < 0.01, "unauthorized spend recovered from wages")
+
+func test_expiry_charges_referral_fee() -> void:
+	var d0 := G.debt()
+	G.state.day = 4
+	G.state.minute = Cal.DAY_START
+	G.process_events()
+	eq(G.case_inst("c002").state, "expired", "birthday expired")
+	ok(G.state.flags.get("c002.referred", false), "expired case referred")
+	ok(G.debt() > d0, "referral fees added to debt")
+
+func test_lateral_answers_beat_obvious() -> void:
+	var pairs := [["c001", "en_duck", "en_screen_yellow"], ["c002", "en_dino_costume", "en_plush_stego"], ["c004", "en_desk_lamps", "en_desksense"],
+		["c011", "en_puppy_visit", "en_snack_crate"], ["c012", "en_coach_band", "en_alarm_loud"]]
+	for pr in pairs:
+		var fits: Dictionary = Data.cases[pr[0]].slots[0].fits
+		eq(int(fits[pr[1]][0]), 5, "%s lateral %s is 5 stars" % pr.slice(0, 2))
+		ok(int(fits[pr[2]][0]) < 5, "%s obvious %s is below 5" % [pr[0], pr[2]])
+		ok(float(Data.product(pr[1]).price) <= float(Data.product(pr[2]).price), "%s lateral is no pricier than the obvious pick" % pr[0])
+
+func test_old_save_migrates_wallet() -> void:
+	var st := G.state.duplicate(true)
+	st.erase("wallet")
+	var fixed := G._fix_types(JSON.parse_string(JSON.stringify(st)))
+	ok(fixed.has("wallet") and float(fixed.wallet.debt) > 0, "old saves get a wallet")

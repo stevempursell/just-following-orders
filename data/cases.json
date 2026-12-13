@@ -3,20 +3,20 @@
     "number": "0417-001", "customer": "gary", "kind": "routine", "title": "The Neighbor",
     "arrive": {"day": 0, "minute": 540},
     "subject": "Fence situation",
-    "message": "Hello,\n\nI need something that will make my neighbor stop looking over the fence. Nothing aggressive. Ideally something large, yellow, and difficult to ignore.\n\nSome background. Dale Fenwick at number 22 has looked over our shared fence every day for eleven years. Every day. While I garden. Like a periscope with a mustache. I have tried waving. He waves back. That's worse.\n\nMy late wife always said yellow was the color of a good mood. I would like to be in one.\n\nNo rush, but by Friday would be nice. Fence is six feet, give or take a squirrel.\n\nGary Plinth\n20 Larch Lane",
+    "message": "Hello,\n\nDale Fenwick at number 22 has looked over our shared fence every day for eleven years. Every day. While I garden. Like a periscope with a mustache. I have tried waving. He waves back. That's worse.\n\nI need it to stop. Nothing aggressive. I'm not starting a war at my age, and I won't build a wall. Margaret hated walls.\n\nMargaret always said yellow was the color of a good mood. Every summer we put the paddling pool out by that fence, and she'd float about in it with her sun hat on, and Dale would pretend not to look. I haven't put the pool out since. I would like to be in a good mood again.\n\nBy Friday would be nice. Fence is six feet, give or take a squirrel.\n\nGary Plinth\n20 Larch Lane",
     "budget": 45, "deadline": {"day": 4, "minute": 1200},
     "ship_to": "20 Larch Lane, Oakhaven",
-    "notes": ["Neighbor looks over a ~6 ft fence", "Nothing aggressive", "Large, yellow, hard to ignore", "Deliver by Fri"],
+    "notes": ["Dale at no. 22 looks over the 6 ft fence every day", "Nothing aggressive. No walls (Margaret hated walls)", "Gary would like to be in a good mood again", "By Friday, $45"],
     "slots": [{
       "id": "main", "label": "Fence solution", "need": 1,
       "fits": {
-        "en_screen_yellow": [5, "It's up. It's yellow. Dale can't see a thing over it. For the first time in eleven years I weeded in peace, and I'm told my mood is 'tolerable.'"],
-        "en_screen_gray": [3, "It works, but it's gray. I asked for yellow. I am a yellow man, now. My wife would have hated this screen."],
-        "en_duck": [3, "Dale looks over the fence MORE now. To look at the duck. Everyone looks at the duck. Children come from other streets. I have become a destination."],
+        "en_duck": [5, "I blew him up and stood him against the fence where the pool used to go. Dale looked over the next morning, same as always, and there was a duck. Eye to eye. Dale lasted four minutes. Today, ninety seconds. The duck has not blinked once. I laughed so hard I had to sit down in the lettuces. Margaret would have loved him. I'm in a very good mood."],
+        "en_screen_yellow": [3, "It's up and it's very yellow. It worked for two days. Then Dale bought a stepladder. Now he looks over the screen instead of the fence, a foot higher, like a man on the deck of a ship. Also it is, if I'm honest, a wall."],
+        "en_screen_gray": [2, "It's a gray wall. I said no walls. Dale bought a stepladder anyway, so now I have a gray wall AND Dale."],
         "en_airdancer": [2, "It is loud. Very loud. Dale filed a noise complaint, which meant he had to look over the fence to do it. I'd call that aggressive."],
         "bb_hedge": [1, "It is six by eight INCHES. It's a coaster. A yellow coaster. I put my tea on it and wept."],
         "pr_trellis": [3, "Gorgeous. Brass. Heirloom sunflowers. They'll be tall enough to block Dale in about seventy days. Dale will still be looking. That's the thing about Dale."],
-        "isd_fence_screen": [4, "It's yellow and he can't see through it. It also says CAUTION every two feet. Gardening in a crime scene is still gardening."]
+        "isd_fence_screen": [2, "It says CAUTION every two feet. Dale got a stepladder, so now he looks over a crime scene at me. Two policemen have stopped to ask if I'm all right. I'm not, particularly."]
       }
     }],
     "late_fb": "Took its time, too. Dale watched the whole wait.",
@@ -28,14 +28,15 @@
     "number": "0417-002", "customer": "okafor", "kind": "priority", "title": "The Birthday",
     "arrive": {"day": 0, "minute": 540},
     "subject": "Tobi is turning FOUR",
-    "message": "Good morning dear,\n\nMy grandson Tobi turns four on Wednesday and he is mad about dinosaurs. Mad. He roars at the postman.\n\nHis mother has asked me, specifically, for nothing that roars. I am asking you, specifically, for something that roars a little. You see the difficulty.\n\nIt MUST be there by Wednesday. The party is Wednesday. I will not be the grandmother whose present arrives on Thursday. My sister Ifeoma did that in 2011 and we still discuss it.\n\nBudget is $60, and I would like change.\n\nWith love,\nAdaeze Okafor",
+    "message": "Good morning dear,\n\nMy grandson Tobi turns four on Wednesday and he is mad about dinosaurs. Mad. He roars at the postman.\n\nHis mother has asked me, specifically, for nothing that roars. I am asking you, specifically, for something that roars a little. You see the difficulty.\n\nIt MUST be there by Wednesday. The party is Wednesday. I will not be the grandmother whose present arrives on Thursday. My sister Ifeoma did that in 2011 and we still discuss it.\n\nI will be at the party myself, in charge of the cake and of keeping his mother calm. I would do anything for that boy. I once wore a paper crown through an entire Christmas.\n\nBudget is $60, and I would like change.\n\nWith love,\nAdaeze Okafor",
     "budget": 60, "deadline": {"day": 2, "minute": 1200},
     "ship_to": "4B Fenner Court, Oakhaven",
-    "notes": ["Gift for a 4-year-old who loves dinosaurs", "Mother: nothing that roars. Grandma: roars 'a little'", "Must arrive by Wednesday (party)", "$60, she'd like change"],
+    "notes": ["Tobi (4) is mad about dinosaurs", "His mother: nothing that roars. Grandma: some roaring", "Grandma will be at the party and would 'do anything'", "Must arrive by Wednesday. $60, she'd like change"],
     "slots": [{
       "id": "main", "label": "Birthday dinosaur", "need": 1,
       "fits": {
-        "en_plush_stego": [5, "A roar with a VOLUME DIAL. His mother turned it down, Tobi turned it up, and everyone felt they had won. This is diplomacy. You should work for the UN."],
+        "en_dino_costume": [5, "The present arrived and it did not roar, just as his mother asked. Then I put it on. I roared. Not a little. Tobi screamed with joy, his mother could not object to a grandmother, and I chased six four-year-olds round the garden until the cake. I am told I am 'the best dinosaur.' Ifeoma has seen the photographs. I have won."],
+        "en_plush_stego": [4, "A roar with a volume dial. His mother set it to Whisper. Tobi set it to Loud. They have not spoken since. A good present. A little ordinary, if I'm honest, and I am."],
         "en_rex_roarmax": [4, "Tobi adores him. He has named him Mr. Postman. His mother does not adore him. The volume knob, I am told, is decorative."],
         "en_dig_kit": [3, "Tobi enjoyed the digging. The box says ages 6 and up, and the carpet says it too. No roaring, which his mother appreciated more than he did."],
         "bb_robo_dino": [2, "It came with two hundred and twelve tiny screws and a sticker that says AGES 8+. Tobi is four. I am seventy-three. We built a third of a dinosaur."],
@@ -50,13 +51,14 @@
     "number": "0417-003", "customer": "voss", "kind": "routine", "title": "The Smell",
     "arrive": {"day": 0, "minute": 615},
     "subject": "Odor",
-    "message": "My husband says the house smells like something died.\n\nI need something that can eliminate a smell without asking questions.\n\nGerald is very sensitive. To smells, I mean.\n\nWednesday at the latest. Budget $120.\n\nR. Voss\n9 Orchard Bend",
+    "message": "My husband says the house smells like something died.\n\nI need something that can eliminate a smell without asking questions.\n\nGerald is very sensitive. To smells, I mean. It's his nose, really. If it weren't for Gerald's nose there would be no problem at all.\n\nWednesday at the latest. Budget $120.\n\nR. Voss\n9 Orchard Bend",
     "budget": 120, "deadline": {"day": 2, "minute": 1200},
     "ship_to": "9 Orchard Bend, Oakhaven",
-    "notes": ["Eliminate (not mask) a strong household odor", "'Without asking questions'", "Husband Gerald is 'sensitive'", "By Wednesday, $120"],
+    "notes": ["Husband Gerald says the house smells like something died", "'Without asking questions'", "The problem is 'really' Gerald's nose", "By Wednesday, $120"],
     "slots": [{
       "id": "main", "label": "Odor solution", "need": 1,
       "fits": {
+        "en_nose_clip": [5, "Perfect. Gerald wears one day and night now and cannot smell a thing. He sounds like a duck when he talks, so he has mostly stopped talking. No questions asked. None I could make out, anyway."],
         "isd_ozone": [5, "Perfect. No questions asked. The smell is gone. Gerald has had a headache since it arrived, but he has stopped mentioning the smell, which was the goal."],
         "en_enzyme": [4, "It works. Gerald says the basement smells of lemons now. He wants to know why I was cleaning the basement. He asks a lot of questions for a sensitive man."],
         "en_charcoal": [3, "Slow. Gerald still smells it, apparently. Gerald smells everything."],
@@ -72,14 +74,15 @@
     "number": "0417-004", "customer": "kettering", "kind": "priority", "title": "The Manager",
     "arrive": {"day": 0, "minute": 660},
     "subject": "URGENT: accountability tech",
-    "message": "Hi team,\n\nFind me a device that can tell whether employees are actually working. Must be discreet. Do NOT purchase anything that records audio. Legal was very specific. Legal is a guy named Doug, but he was very specific.\n\nWe're six people in an open-plan office. Mostly desks. One beanbag that I regret.\n\nNeed it by Thursday, before our quarterly vibes check. Budget $300.\n\nMove fast,\nBram\nFounder & CEO, Kettering Dynamics",
+    "message": "Hi team,\n\nFind me a device that can tell whether employees are actually working. Must be discreet. Do NOT purchase anything that records audio. Legal was very specific. Legal is a guy named Doug, but he was very specific.\n\nWe're six people in an open-plan office. Mostly desks. One beanbag that I regret. I can see every desk from my office door, which doesn't help: from behind, everyone looks busy.\n\nAlso Doug wants the electric bill down. Doug is also finance.\n\nNeed it by Thursday, before our quarterly vibes check. Budget $300.\n\nMove fast,\nBram\nFounder & CEO, Kettering Dynamics",
     "budget": 300, "deadline": {"day": 3, "minute": 1200},
     "ship_to": "Kettering Dynamics, Unit 3, Mill Yard",
-    "notes": ["Detect whether 6 desks are occupied/working", "Discreet", "NO audio recording (Legal)", "By Thursday, $300"],
+    "notes": ["Know whether the 6 desks are actually working", "Discreet", "NO audio recording (Legal)", "Bram can see every desk from his door", "By Thursday, $300"],
     "slots": [{
       "id": "main", "label": "Monitoring device", "need": 1,
       "fits": {
-        "en_desksense": [5, "I now know exactly when Priya goes to lunch. 11:58. Every day. Fascinating woman. No audio, Doug checked twice, Doug smiled. I didn't know Doug could do that."],
+        "en_desk_lamps": [5, "Six lamps. If a desk goes dark, nobody's moved there in ten minutes, and I can see every one from my door. Priya's went out at 11:58 and came back at 12:41. No audio, Doug checked twice. Doug has put it in the newsletter as 'an energy initiative.' The team THANKED me. For the lamps. I nearly cried."],
+        "en_desksense": [4, "Accurate. PIR only, Doug approved. Not discreet: it says WORKPLACE UTILIZATION SENSOR on the underside in letters you can read from the floor, which is where Priya was when she found one."],
         "isd_timeclock": [4, "Works great. Not discreet. It beeps. They call it The Snitch. Someone put googly eyes on it, which I'm choosing to read as engagement."],
         "pr_hourglass": [2, "This is a sand timer. A beautiful one. I flip it and watch it, which means I am not working, which I suppose proves something."],
         "en_workleaf": [1, "THE PLANT HAS A MICROPHONE. It's in the specs. Page one. Doug is furious. Doug has never been furious. The plant heard all of it."],
@@ -166,7 +169,7 @@
     "message": "Dear,\n\nWhile I have you. I need reading glasses, strength +2.00, that do not make me look like an owl.\n\nMy friend Comfort says my current pair makes me look like an owl. Comfort has never been right about anything in sixty years, but I am not taking chances.\n\nNo hurry. By Friday. $30 is plenty for glasses, whatever these young people charge.\n\nAdaeze",
     "budget": 30, "deadline": {"day": 4, "minute": 1200},
     "ship_to": "4B Fenner Court, Oakhaven",
-    "notes": ["Reading glasses, exactly +2.00", "NOT owl-like (avoid big round frames)", "By Friday, $30"],
+    "notes": ["Reading glasses, exactly +2.00", "Must not make her look like an owl (per Comfort)", "By Friday, $30"],
     "slots": [{
       "id": "main", "label": "Reading glasses", "need": 1,
       "fits": {
@@ -242,14 +245,15 @@
     "number": "0417-011", "customer": "kettering", "kind": "routine", "title": "The Morale Problem",
     "arrive": {"day": 2, "minute": 555},
     "subject": "morale (urgent-ish)",
-    "message": "Hi again,\n\n{kettering_context}\n\nI need a team gift for 6 people. Something that says 'we value you' without saying 'we are watching you.' Under $15 a head, so $90 total, shipping included, because finance is also Doug.\n\nBy Monday. That's when the 'committee' meets.\n\nBram",
+    "message": "Hi again,\n\n{kettering_context}\n\nI need a team gift for 6 people. The only time anyone smiles in here is when Priya shows us pictures of her sister's dog, which is a lot of pictures. Something that says 'we value you' without saying 'we are watching you.' Under $15 a head, so $90 total, shipping included, because finance is also Doug.\n\nBy Monday. That's when the 'committee' meets.\n\nBram",
     "budget": 90, "deadline": {"day": 7, "minute": 1200},
     "ship_to": "Kettering Dynamics, Unit 3, Mill Yard",
-    "notes": ["Team gift for 6 people", "Says 'we value you', not 'we're watching'", "$90 total incl. shipping", "By Monday"],
+    "notes": ["Something for a team of 6", "Must say 'we value you', not 'we're watching'", "They only smile at Priya's dog pictures", "$90 total incl. shipping, by Monday"],
     "slots": [{
       "id": "main", "label": "Team gift", "need": 1,
       "fits": {
-        "en_snack_crate": [5, "Snacks. The universal language of not unionizing. Priya ate eleven of them and said 'okay, fine.'"],
+        "en_puppy_visit": [5, "Four puppies, one hour. Nobody worked. Nobody wanted to unionize either: it turns out you cannot hold a grievance with a beagle asleep on your lap. Priya cried. The committee has voted to dissolve itself and 'just have more puppies.' Doug held the small one the whole time and asked if she could be expensed."],
+        "en_snack_crate": [4, "Snacks. The universal language of 'please don't unionize.' Gone by noon. The committee met anyway. With snacks."],
         "pr_notebooks": [4, "They love them. Priya wrote HELP on the first page of hers. As a joke, presumably. Presumably."],
         "en_mugs": [3, "'World's Okayest Employee.' Half of them laughed. Half of them took it personally. Doug took it personally."],
         "bb_trophies": [2, "The trophies say #1 EMPOLYEE. All six of them. So now everyone is number one and nobody can spell."],
@@ -258,6 +262,27 @@
     }],
     "late_fb": "It came after the committee met. The committee has minutes now.",
     "expire_fb": "Nothing came. The committee has a logo now.",
+    "actions": ["decline"]
+  },
+  "c012": {
+    "number": "0417-012", "customer": "pike", "kind": "routine", "title": "The Snooze",
+    "arrive": {"day": 1, "minute": 645},
+    "subject": "Waking up (help)",
+    "message": "Hi,\n\nI need to wake up on time. I have been late to work nine times this month. My supervisor, Linda, says ten is a round number and she likes round numbers.\n\nI have tried alarms. I own three. I sleep through all of them. I once slept through a smoke alarm AND the fire brigade, who were very nice about it. My phone alarm I switch off without waking up. Apparently I do it with my elbow.\n\nI need something that won't let me go back to sleep. Something that doesn't care about my feelings at all.\n\nBy Thursday night, please, before the Friday shift. Budget's $40. (My doctor also says I need to walk more. One crisis at a time.)\n\nDesmond Pike\nFlat 3, 40 Canal Street",
+    "budget": 40, "deadline": {"day": 3, "minute": 1200},
+    "ship_to": "Flat 3, 40 Canal Street, Oakhaven",
+    "notes": ["Desmond must wake up on time (late 9 times)", "Sleeps through alarms, even loud ones", "Needs something that 'doesn't care about my feelings'", "By Thursday night, $40"],
+    "slots": [{
+      "id": "main", "label": "Wake-up solution", "need": 1,
+      "fits": {
+        "en_coach_band": [5, "Coach MAX woke me at 4:00 AM. Buzzing. Then talking. 'DESMOND. THE STEPS WILL NOT TAKE THEMSELVES.' I lay very still. He knew. He always knows. I have walked eleven thousand steps before breakfast every day since. I got to work at 6:15 this morning. The building was locked. I did laps of the car park. Linda says she's never seen anything like it. Neither have I. Please don't cancel the subscription. I don't think I'm allowed to."],
+        "en_alarm_loud": [3, "It is extremely loud. I slept through it. Mrs. Adebayo upstairs did not. She is now up at six every day, and she comes down and bangs on my door until I answer, which does work, but she says I owe her and she says it a lot."],
+        "bb_runaway_clock": [2, "It rolls off the nightstand so you have to chase it. It rolled under the bed. It's still under there. It rings every morning. I have learned to sleep to it, like the sea."],
+        "pr_dawn_lamp": [2, "It wakes you gently, with a simulated sunrise. I have slept through about four thousand real sunrises. I slept through this one too. Also it cost a great deal more than forty dollars."]
+      }
+    }],
+    "late_fb": "It came after the Friday shift. Linda got her round number.",
+    "expire_fb": "Nothing came. I was late on Friday. Linda was very calm about it, which was the worst part.",
     "actions": ["decline"]
   }
 }
