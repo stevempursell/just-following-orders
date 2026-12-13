@@ -17,37 +17,19 @@ func _ready() -> void:
 	var v := UI.vbox(16)
 	var m := UI.margin(v, 48, 130, 48, 70)
 	m.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	# Let taps on empty space reach the conveyor art (hidden FPS toggle).
+	m.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	v.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(m)
-	# Top row: studio line + build version (kept at the top: the bottom of the
-	# screen can sit under Safari's toolbar or the home indicator on iPhone).
-	var top := UI.hbox(10)
-	var studio := UI.lbl("PROVISION SERVICES PRESENTS", UI.TINY, UI.INK2, "mono")
-	studio.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	studio.autowrap_mode = TextServer.AUTOWRAP_OFF
-	top.add_child(studio)
-	v.add_child(top)
+	v.add_child(UI.lbl("PROVISION SERVICES PRESENTS", UI.TINY, UI.INK2, "mono"))
 	var t1 := UI.lbl("JUST\nFOLLOWING\nORDERS", 92, UI.INK, "display")
 	t1.add_theme_constant_override("line_spacing", -18)
 	v.add_child(t1)
 	v.add_child(UI.lbl("A purchasing simulation about doing your job very, very well.", UI.BODY, UI.INK2, "medium"))
 	v.add_child(UI.spacer(0, true))
 	menu = UI.vbox(14)
+	menu.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	v.add_child(menu)
-	var ver := UI.lbl("v" + str(ProjectSettings.get_setting("application/config/version", "?")), UI.TINY, UI.INK2, "mono")
-	ver.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	ver.custom_minimum_size = Vector2(90, 44)  # easy to tap five times
-	ver.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	ver.mouse_filter = Control.MOUSE_FILTER_STOP
-	var taps := [0, 0]  # count, last tap ms
-	ver.gui_input.connect(func(e: InputEvent):
-		if e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT:
-			var now := Time.get_ticks_msec()
-			taps[0] = taps[0] + 1 if now - taps[1] < 600 else 1
-			taps[1] = now
-			if taps[0] >= 5:
-				taps[0] = 0
-				Fps.toggle())
-	top.add_child(ver)
 	_build_menu()
 	Sfx.play_music("music_title")
 
