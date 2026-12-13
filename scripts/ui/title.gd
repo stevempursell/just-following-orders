@@ -21,7 +21,17 @@ func _ready() -> void:
 	m.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	v.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(m)
-	v.add_child(UI.lbl("PROVISION SERVICES PRESENTS", UI.TINY, UI.INK2, "mono"))
+	# Studio line + build version, always on screen (the parcel stamp scrolls away).
+	var top := UI.hbox(10)
+	var studio := UI.lbl("PROVISION SERVICES PRESENTS", UI.TINY, UI.INK2, "mono")
+	studio.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	studio.autowrap_mode = TextServer.AUTOWRAP_OFF
+	top.add_child(studio)
+	var ver := UI.lbl("v" + str(ProjectSettings.get_setting("application/config/version", "?")), UI.TINY, UI.INK2, "mono")
+	ver.autowrap_mode = TextServer.AUTOWRAP_OFF
+	top.add_child(ver)
+	top.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	v.add_child(top)
 	var t1 := UI.lbl("JUST\nFOLLOWING\nORDERS", 92, UI.INK, "display")
 	t1.add_theme_constant_override("line_spacing", -18)
 	v.add_child(t1)
