@@ -347,12 +347,10 @@ static func money(v: float) -> String:
 	out = ws + out
 	return ("-$" if neg else "$") + out + ".%02d" % cents
 
-static func scroll(content: Control) -> ScrollContainer:
-	var sc := ScrollContainer.new()
-	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+static func scroll(content: Control) -> DragScroll:
+	var sc := DragScroll.new()
 	sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	sc.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	sc.scroll_deadzone = 12
 	sc.add_child(content)
 	content.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	return sc
