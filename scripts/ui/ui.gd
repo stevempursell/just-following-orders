@@ -16,8 +16,8 @@ const GREEN := Color("#3C9D5D")
 const NIGHT := Color("#161C2C")
 
 const BODY := 26
-const SMALL := 21
-const TINY := 18
+const SMALL := 23
+const TINY := 20
 const H2 := 31
 const H1 := 40
 

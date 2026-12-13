@@ -75,6 +75,9 @@ func _run() -> void:
 	await shot("office")
 	G.spend(200, "test")
 	await shot("interrupt")
+	desk._interrupt_queue.clear()
+	for c in desk.overlay.get_children():
+		c.queue_free()
 	G.clock_out()
 	await get_tree().create_timer(1.5).timeout
 	await shot("eval")

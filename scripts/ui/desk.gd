@@ -23,6 +23,7 @@ var content: Control
 var overlay: Control
 var toast_box: VBoxContainer
 var time_chip: PanelContainer
+var _last_chip: Control
 var modal_open := false
 var pending_eval := false
 var _interrupt_queue: Array = []
@@ -244,14 +245,18 @@ func _on_time_spent(mins: int, reason: String) -> void:
 	_update_chrome()
 	if mins <= 0:
 		return
+	if is_instance_valid(_last_chip):
+		_last_chip.queue_free()
 	var chip := UI.chip("+%d min · %s" % [mins, reason], UI.MUSTARD, UI.NIGHT, UI.TINY)
+	_last_chip = chip
 	add_child(chip)
 	chip.modulate.a = 0.0
 	await get_tree().process_frame
 	if not is_instance_valid(chip):
 		return
 	var cp := clock_lbl.get_global_rect()
-	chip.position = Vector2(cp.position.x - chip.size.x - 14, cp.position.y + (cp.size.y - chip.size.y) / 2.0 - 10)
+	# Sits just under the top bar, right-aligned with the clock, so it never covers the date.
+	chip.position = Vector2(cp.end.x - chip.size.x, cp.end.y + 8)
 	var tw := create_tween()
 	tw.tween_property(chip, "position:y", chip.position.y + 10, 0.25).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	tw.parallel().tween_property(chip, "modulate:a", 1.0, 0.15)
@@ -366,10 +371,10 @@ func _show_interrupt() -> void:
 		body.add_child(UI.btn(it.get("button", "OK"), func():
 			close_modal(layer)
 			_interrupt_queue.pop_front()
-			if pending_eval:
-				_show_pending_eval()
-			else:
-				_show_interrupt(), "dark"))
+			if not _interrupt_queue.is_empty():
+				_show_interrupt()
+			elif pending_eval:
+				_show_pending_eval(), "dark"))
 		v.add_child(UI.margin(body, 26))
 		p.add_child(v)
 		return p, 0.65)
