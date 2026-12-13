@@ -54,6 +54,14 @@ From Steve's playtest: reviews came before deliveries, the incentive to save mon
 - **Lateral answers.** The cheapest 5★ answer is now the sideways one, and the obvious item is worse or pricier: Gary gets the 7 ft GIGADUCK pool float (stares Dale down; the privacy screens fail because Dale buys a stepladder), Adaeze gets an adult T-Rex costume so she does the roaring, Mrs. Voss gets swimmer's nose clips for Gerald, Bram gets motion-sensing desk lamps (the "Workplace Utilization Sensor" is labeled as such), the morale gift is a puppy visit. New case c012 "The Snooze" (Tue 10:45): Desmond sleeps through alarms; the answer is a fitness band whose coach wakes him at 4 AM. Requests and notes now describe the problem with a hint, not the product. Reviews that named the use case were rewritten; some now carry the clue that the obvious item fails (the stepladder review).
 - Story text that assumed a delivery before it could happen was fixed (Okafor's clipboard email, Bram's context lines).
 
+## 0.1.4: iOS scroll feel
+
+Steve, on iPhone Safari via itch: scrolling still didn't feel native. Changes:
+- DragScroll physics matched to UIScrollView: 1:1 tracking, deceleration 0.998/ms, flick speed from the last 100 ms of motion (the old 80 ms cut-off dropped flicks when frames ran slow), rubber-band overscroll (iOS formula, 0.55) and a critically damped spring back, a touch on a moving list catches it without tapping.
+- Web: devicePixelRatio capped at 2 in the HTML head. A 3x iPhone was rendering 1350x2640 every frame; now 900x1760.
+- Hidden FPS readout: tap the title-screen version 5 times.
+- Not tested on a real iPhone (no device here); Chromium mobile emulation only. A "!is_inside_tree()" engine error during intro navigation in the web build predates this change (seen on 0.1.3 too).
+
 ## Known issues / not done
 
 - No iOS export.

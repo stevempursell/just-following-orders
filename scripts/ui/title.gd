@@ -28,6 +28,16 @@ func _ready() -> void:
 	v.add_child(menu)
 	var ver := UI.lbl("v" + str(ProjectSettings.get_setting("application/config/version", "?")), UI.TINY, UI.INK2, "mono")
 	ver.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	ver.mouse_filter = Control.MOUSE_FILTER_STOP
+	var taps := [0, 0]  # count, last tap ms
+	ver.gui_input.connect(func(e: InputEvent):
+		if e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT:
+			var now := Time.get_ticks_msec()
+			taps[0] = taps[0] + 1 if now - taps[1] < 600 else 1
+			taps[1] = now
+			if taps[0] >= 5:
+				taps[0] = 0
+				Fps.toggle())
 	v.add_child(ver)
 	_build_menu()
 	Sfx.play_music("music_title")
