@@ -161,3 +161,64 @@ func run() -> void:
 	desk.apps.browser.back()
 	await frames(2)
 	ok(absf(sc().get_v_scroll_bar().value - want) < 1, "back restores list position (got %d)" % sc().get_v_scroll_bar().value)
+
+	# 7. Rubber band: dragging past the top stretches with resistance, then springs back.
+	s = sc()
+	await frames(6)  # let Back's restore finish
+	s.get_v_scroll_bar().value = 0
+	await frames(6)
+	b = a_button(s)
+	var content: Control = s.get_child(0)
+	var y0 := content.position.y
+	p = b.get_global_rect().get_center()
+	press(p, true)
+	await move(p, p + Vector2(0, 300), 10)
+	var pulled := content.position.y - y0
+	ok(pulled > 40 and pulled < 300, "pulling down at the top stretches less than the finger (%d of 300)" % pulled)
+	ok(s.get_v_scroll_bar().value == 0, "value stays at 0 while overscrolled")
+	await get_tree().create_timer(0.15).timeout  # finger rests: no flick
+	press(p + Vector2(0, 300), false)
+	await get_tree().create_timer(1.0).timeout
+	ok(absf(content.position.y - y0) < 1.0 and not s.is_moving(), "springs back to the top (offset %.1f)" % (content.position.y - y0))
+
+	# 8. A fast flick toward the bottom overshoots, then settles exactly at the end.
+	s.get_v_scroll_bar().value = s.max_scroll() - 150
+	await frames(6)
+	b = a_button(s)
+	p = b.get_global_rect().get_center()
+	press(p, true)
+	await move(p, p + Vector2(0, -250), 4)
+	press(p + Vector2(0, -250), false)
+	var max_over := 0.0
+	for i in 90:
+		await get_tree().process_frame
+		max_over = maxf(max_over, s._over)
+	ok(max_over > 2.0, "flick past the end bounces (max overshoot %.1f)" % max_over)
+	await get_tree().create_timer(1.0).timeout
+	ok(absf(s.get_v_scroll_bar().value - s.max_scroll()) < 1.0 and absf(s._over) < 0.01 and not s.is_moving(), "bounce settles at the end")
+
+	# 9. Touching a moving list stops it and does not click.
+	s.get_v_scroll_bar().value = 0
+	await frames(6)
+	b = a_button(s)
+	p = b.get_global_rect().get_center()
+	press(p, true)
+	await move(p, p + Vector2(0, -200), 4)
+	press(p + Vector2(0, -200), false)
+	await frames(3)
+	ok(s.is_moving(), "list is flinging")
+	var target := a_button(s)
+	clicks = [0]
+	if target:
+		target.pressed.connect(func(): clicks[0] += 1)
+		var tp := target.get_global_rect().get_center()
+		press(tp, true)
+		await frames(2)
+		press(tp, false)
+		await frames(2)
+		var v1 := s.get_v_scroll_bar().value
+		await frames(10)
+		ok(clicks[0] == 0, "tap on a flinging list doesn't click")
+		ok(absf(s.get_v_scroll_bar().value - v1) < 1.0, "tap stops the fling")
+	else:
+		ok(false, "found a button during fling")

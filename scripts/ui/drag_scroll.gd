@@ -1,9 +1,12 @@
 class_name DragScroll
 extends ScrollContainer
-## Vertical scroller that behaves like a phone list on every platform:
+## Vertical scroller tuned to feel like an iOS list on every platform:
 ## - drag anywhere (mouse or touch), including starting on a button; a drag
 ##   past the deadzone cancels the button press instead of clicking it
-## - fling momentum after a drag
+## - content tracks the finger 1:1, flicks carry iOS-rate momentum
+##   (UIScrollView "normal" deceleration, 0.998 per ms)
+## - rubber-band overscroll at both ends, with a damped spring back
+## - touching a moving list stops it without clicking what's under the finger
 ## - mouse wheel / trackpad scroll in fixed, smoothed steps (Godot's built-in
 ##   step is 1/8 page per unit of wheel factor, and browsers report a wheel
 ##   notch as factor ~3, so one notch jumped ~40% of the page)
@@ -16,19 +19,26 @@ extends ScrollContainer
 const DEADZONE := 10.0          ## viewport px before a press becomes a drag
 const WHEEL_NOTCH := 120.0      ## viewport px per mouse-wheel notch
 const WHEEL_UNIT := 40.0        ## px per unit of wheel factor (trackpads)
-const FRICTION := 4.0           ## fling decay per second (exponential)
-const MIN_FLING := 60.0         ## px/s below which a fling stops
-const MAX_FLING := 6000.0
+const DECEL := 2.0              ## fling decay per second: ln(1/0.998) * 1000
+const MIN_SPEED := 20.0         ## px/s below which a fling stops
+const MAX_FLING := 9000.0
+const VELOCITY_WINDOW := 0.1    ## s of recent finger motion used for flick speed
+const STALE_RELEASE := 0.1      ## finger resting this long before lift = no flick
+const RUBBER := 0.55            ## iOS rubber-band constant
+const SPRING := 260.0           ## spring stiffness for bounce-back (1/s^2)
 const WHEEL_EASE := 18.0        ## how fast wheel scrolling catches up (1/s)
 
 var _pressing := false
 var _dragging := false
+var _caught := false            ## press stopped a moving list: never a tap
 var _press_y := 0.0
-var _press_value := 0.0
+var _press_pos := 0.0           ## unclamped position when the drag began
 var _samples: Array = []        ## [[time_s, y], ...] recent pointer positions
+var _pos := 0.0                 ## unclamped scroll position during physics
+var _over := 0.0                ## visual overscroll (px, + = past the bottom)
 var _velocity := 0.0            ## px/s, positive = content moves up (value grows)
 var _wheel_target := -1.0       ## < 0 when no wheel animation is running
-var _animating := false        ## wheel or fling motion in progress
+var _animating := false         ## wheel, fling or bounce in progress
 var _pending := -1              ## restore() target waiting for layout
 var _pending_frames := 0
 
@@ -89,6 +99,31 @@ func _set_value(v: float) -> bool:
 	b.value = clampf(v, 0.0, max_scroll())
 	return not is_equal_approx(b.value, before)
 
+## Visual position: clamped scroll value plus the rubber-band offset.
+func _visual() -> float:
+	return _bar().value + _over
+
+func _set_over(o: float) -> void:
+	if not is_equal_approx(o, _over):
+		_over = o
+		queue_sort()  # content offset is applied after the container sorts
+
+## iOS rubber band: x px of finger travel past the end shows this much.
+func _rubber(x: float) -> float:
+	var d := maxf(size.y, 1.0)
+	return signf(x) * (1.0 - 1.0 / (absf(x) * RUBBER / d + 1.0)) * d
+
+## Shows an unclamped drag position: in range scrolls, past the ends stretches.
+func _show_drag(p: float) -> void:
+	var m := max_scroll()
+	_set_value(p)
+	if p < 0.0:
+		_set_over(_rubber(p))
+	elif p > m:
+		_set_over(_rubber(p - m))
+	else:
+		_set_over(0.0)
+
 ## The event's position is local to the control that received it.
 func _local_y(ev: InputEventMouse, from: Control) -> float:
 	var g := from.get_global_transform_with_canvas() * ev.position
@@ -119,48 +154,69 @@ func _begin_press(y: float) -> void:
 		return
 	_pressing = true
 	_dragging = false
+	# Touching a list that is still flinging or bouncing catches it, like iOS:
+	# it stops where it is and the touch doesn't count as a tap.
+	_caught = _animating and _wheel_target < 0.0 and (absf(_velocity) > 150.0 or absf(_over) > 1.0)
 	_velocity = 0.0
 	_wheel_target = -1.0
-	_press_y = y
-	_press_value = _bar().value
-	_samples = [[_now(), _press_y]]
+	_animating = false
 	_pending = -1  # the user took over
-	_animating = false  # a touch stops a fling
+	set_process(false)
+	_press_y = y
+	_press_pos = _unrubber_pos()
+	_samples = [[_now(), y]]
+	if _caught:
+		# Deferred: the button under the finger handles this press after us.
+		propagate_notification.call_deferred(NOTIFICATION_SCROLL_BEGIN)
+
+## Unclamped position matching what is on screen (inverts the rubber band).
+func _unrubber_pos() -> float:
+	var v := _bar().value
+	if absf(_over) < 0.01:
+		return v
+	var d := maxf(size.y, 1.0)
+	var o := clampf(absf(_over), 0.0, d * 0.99)
+	var x := (1.0 / (1.0 - o / d) - 1.0) * d / RUBBER
+	return v + signf(_over) * x
 
 func _on_drag(y: float) -> void:
 	if not _dragging:
-		if absf(y - _press_y) < DEADZONE or max_scroll() <= 0.0:
+		if absf(y - _press_y) < DEADZONE and not _caught:
+			return
+		if max_scroll() <= 0.0 and absf(_over) < 0.01:
 			return
 		_dragging = true
 		_press_y = y  # start moving from here so the content doesn't jump
-		_press_value = _bar().value
+		_press_pos = _unrubber_pos()
 		# Cancels any button press under the finger (BaseButton listens for this).
 		propagate_notification(NOTIFICATION_SCROLL_BEGIN)
 		scroll_started.emit()
-	_set_value(_press_value - (y - _press_y))
+	_show_drag(_press_pos - (y - _press_y))
 	var t := _now()
 	_samples.append([t, y])
-	while _samples.size() > 2 and t - _samples[0][0] > 0.1:
+	while _samples.size() > 2 and t - _samples[0][0] > VELOCITY_WINDOW:
 		_samples.pop_front()
 	get_viewport().set_input_as_handled()
 
 func _end_press() -> void:
 	_pressing = false
-	if not _dragging:
-		return
+	var was_dragging := _dragging
 	_dragging = false
 	_velocity = 0.0
-	if _samples.size() >= 2:
+	if was_dragging and _samples.size() >= 2:
 		var a: Array = _samples[0]
 		var b: Array = _samples[-1]
 		var dt: float = b[0] - a[0]
-		# Only fling if the finger was still moving when it lifted.
-		if dt > 0.005 and _now() - b[0] < 0.08:
+		# Only flick if the finger was still moving when it lifted.
+		if dt > 0.004 and _now() - b[0] < STALE_RELEASE:
 			_velocity = clampf(-(b[1] - a[1]) / dt, -MAX_FLING, MAX_FLING)
-	if absf(_velocity) >= MIN_FLING:
+	_caught = false
+	if absf(_velocity) >= MIN_SPEED or absf(_over) > 0.5:
+		_pos = _visual()
 		_animating = true
 		set_process(true)
-	else:
+	elif was_dragging:
+		_set_over(0.0)
 		_finish_scroll()
 
 func _on_wheel(mb: InputEventMouseButton) -> void:
@@ -177,6 +233,7 @@ func _on_wheel(mb: InputEventMouseButton) -> void:
 	if is_equal_approx(target, _bar().value) and _wheel_target < 0.0:
 		return  # at the end: let an outer scroller have it
 	_velocity = 0.0
+	_set_over(0.0)
 	_pending = -1
 	_wheel_target = target
 	_animating = true
@@ -193,16 +250,38 @@ func _process(delta: float) -> void:
 			nv = _wheel_target
 			_wheel_target = -1.0
 		_set_value(nv)
-	elif absf(_velocity) >= MIN_FLING:
-		if not _set_value(_bar().value + _velocity * delta):
-			_velocity = 0.0  # hit an end
-		_velocity *= exp(-FRICTION * delta)
-	if _wheel_target < 0.0 and absf(_velocity) < MIN_FLING and _pending < 0:
-		_velocity = 0.0
+	elif _animating:
+		_step_physics(minf(delta, 0.05))
+	if _wheel_target < 0.0 and not _animating and _pending < 0:
 		set_process(false)
-		if _animating:
-			_animating = false
-			_finish_scroll()
+
+## Fling with exponential decay inside the range; past an end, a critically
+## damped spring pulls back (so a fast flick overshoots a little and settles).
+func _step_physics(dt: float) -> void:
+	var m := max_scroll()
+	var steps := maxi(1, ceili(dt / 0.008))  # small steps keep the spring stable
+	var h := dt / steps
+	for i in steps:
+		var edge := 0.0 if _pos < 0.0 else (m if _pos > m else _pos)
+		var o := _pos - edge
+		if absf(o) > 0.0001:
+			var damping := 2.0 * sqrt(SPRING)
+			_velocity += (-SPRING * o - damping * _velocity) * h
+		else:
+			_velocity *= exp(-DECEL * h)
+		_pos += _velocity * h
+	var edge2 := 0.0 if _pos < 0.0 else (m if _pos > m else _pos)
+	var over := _pos - edge2
+	if absf(over) > 0.0001 and absf(over) < 0.5 and absf(_velocity) < MIN_SPEED * 2.0:
+		_pos = edge2
+		over = 0.0
+		_velocity = 0.0
+	_set_value(_pos)
+	_set_over(over)
+	if absf(over) < 0.0001 and absf(_velocity) < MIN_SPEED:
+		_velocity = 0.0
+		_animating = false
+		_finish_scroll()
 
 func _finish_scroll() -> void:
 	scroll_ended.emit()
@@ -223,8 +302,13 @@ func restore(pos: int) -> void:
 	set_process(true)
 
 func _notification(what: int) -> void:
-	if what == NOTIFICATION_SORT_CHILDREN and _pending >= 0:
-		_apply_pending.call_deferred()
+	if what == NOTIFICATION_SORT_CHILDREN:
+		if absf(_over) > 0.0001:
+			for c in get_children():
+				if c is Control and not (c is ScrollBar) and (c as Control).visible:
+					(c as Control).position.y -= _over
+		if _pending >= 0:
+			_apply_pending.call_deferred()
 
 func _apply_pending() -> void:
 	if _pending >= 0 and is_inside_tree():
