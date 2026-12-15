@@ -44,6 +44,34 @@ static func status_chip(state: String) -> PanelContainer:
 		"reported": return UI.chip("FORWARDED", UI.with_alpha(UI.INK2, 0.15), UI.INK2)
 	return UI.chip(state.to_upper(), UI.LINE, UI.INK)
 
+## Case chip that tells "still on the way" apart from "landed and rated".
+static func case_chip(cid: String) -> PanelContainer:
+	match G.case_phase(cid):
+		"awaiting":
+			var d := G.case_delivery(cid)
+			var t := "AWAITING DELIVERY"
+			if int(d.total) > 1:
+				t += " · %d/%d IN" % [d.delivered, d.total]
+			return UI.chip(t, UI.with_alpha(UI.MUSTARD, 0.35), UI.INK)
+		"delivered":
+			return UI.chip("DELIVERED", UI.GREEN)
+	return status_chip(String(G.case_inst(cid).get("state", "")))
+
+## Chip for one order's shipping status.
+static func order_chip(o: Dictionary) -> PanelContainer:
+	match String(o.status):
+		"delivered": return UI.chip("DELIVERED", UI.GREEN)
+		"shipped": return UI.chip("IN TRANSIT", Color("#2F8FCE"))
+	return UI.chip("PROCESSING", UI.with_alpha(UI.INK, 0.12), UI.INK)
+
+## When an order lands (or landed), in the shortest honest form.
+static func order_when(o: Dictionary) -> String:
+	if o.status == "delivered":
+		return "Delivered " + Cal.fmt_abs(int(o.deliver_at))
+	if o.earliest == o.latest:
+		return "Arrives " + Cal.fmt_abs(int(o.deliver_at))
+	return "Window %s – %s" % [Cal.fmt_day(Cal.day_of(int(o.earliest))), Cal.fmt_day(Cal.day_of(int(o.latest)))]
+
 ## The compact "working on" strip shown in Browser and Cart.
 static func case_strip(cid: String, on_tap: Callable) -> Control:
 	var c := G.case_def(cid)

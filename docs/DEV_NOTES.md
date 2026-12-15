@@ -82,3 +82,12 @@ From a player-side review of every case (solvability, discoverability, difficult
 - Music loops are ~23 s and repeat noticeably.
 - Gameplay balance has been tuned against a bot, not people. A slow first-time reader may run out of day on Wednesday; the day still ends cleanly and unfinished cases carry over or expire.
 - Touch input was tested via mouse emulation in Chromium, not on a physical phone.
+
+## 0.1.8: pending vs delivered clarity
+Steve (playtest of 0.1.7) liked the difficulty but couldn't tell which orders were still pending and which were done. Clarity fix only; no new information is revealed.
+- Cases list groups: Needs action / Awaiting delivery / Delivered / Closed. An ordered case shows AWAITING DELIVERY (with "n/m IN" when it has several orders) until every order lands, then DELIVERED with the client's rating (the same rating that just arrived by mail).
+- Awaiting cards show the next promised arrival (fixed time or window); never the hidden actual delivery time inside a window.
+- Case file: order rows carry their own status chip; section header says how many are still awaiting; a line notes rating and pay land once every order is delivered.
+- Orders app: "Pending delivery" (soonest promised arrival first) and "Delivered" (newest first, muted card) sections; status chip on the order detail page.
+- A "Delivered: <case>" toast fires when an order lands during the shift.
+- Helpers in game.gd: case_phase(), case_delivery(), pending_orders(). Tests: test_case_phase_tracks_delivery.

@@ -414,3 +414,30 @@ func test_old_save_migrates_wallet() -> void:
 	st.erase("wallet")
 	var fixed := G._fix_types(JSON.parse_string(JSON.stringify(st)))
 	ok(fixed.has("wallet") and float(fixed.wallet.debt) > 0, "old saves get a wallet")
+
+func test_case_phase_tracks_delivery() -> void:
+	G.read_case("c002")
+	eq(G.case_phase("c002"), "open", "read case is open")
+	G.cart_add("en_dino_costume")
+	var r := G.checkout("everythingnow", "c002", "en_exp")
+	ok(r.ok, "ordered")
+	eq(G.case_phase("c002"), "awaiting", "ordered but not delivered = awaiting")
+	var d := G.case_delivery("c002")
+	eq(int(d.total), 1, "one order")
+	eq(int(d.delivered), 0, "none delivered")
+	eq(String(d.next.get("id", "")), String(r.order.id), "next arrival is that order")
+	eq(G.pending_orders().size(), 1, "one pending order")
+	G.state.day = 2
+	G.state.minute = 1200
+	G.state.phase = "work"
+	var toasts: Array = []
+	var cb := func(kind, title, _t): toasts.append([kind, title])
+	G.notify.connect(cb)
+	G.process_events()
+	G.notify.disconnect(cb)
+	eq(G.case_phase("c002"), "delivered", "delivered once every order lands")
+	eq(int(G.case_delivery("c002").delivered), 1, "delivery counted")
+	ok(G.case_delivery("c002").next.is_empty(), "nothing still on the way")
+	eq(G.pending_orders().size(), 0, "no pending orders")
+	ok(toasts.any(func(x): return x[0] == "order" and String(x[1]).begins_with("Delivered")), "delivery toast fired during the shift")
+	eq(G.case_phase("nope"), "", "unknown case has no phase")

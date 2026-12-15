@@ -8,33 +8,37 @@ func _build_list() -> Control:
 	var v := UI.vbox(12)
 	if G.state.orders.is_empty():
 		return empty_state("No orders yet", "Orders you place appear here with delivery tracking.")
-	var orders: Array = G.state.orders.duplicate()
-	orders.reverse()
-	for o in orders:
+	var pending: Array = G.pending_orders()
+	pending.sort_custom(func(a, b): return int(a.earliest) < int(b.earliest) if a.earliest != b.earliest else int(a.latest) < int(b.latest))
+	var done: Array = G.state.orders.filter(func(o): return o.status == "delivered")
+	done.sort_custom(func(a, b): return int(a.deliver_at) > int(b.deliver_at))
+	v.add_child(section("Pending delivery · %d" % pending.size()))
+	if pending.is_empty():
+		v.add_child(UI.lbl("Nothing in transit.", UI.SMALL, UI.INK2, "medium"))
+	for o in pending:
 		v.add_child(_row(o))
+	if not done.is_empty():
+		v.add_child(section("Delivered · %d" % done.size()))
+		for o in done:
+			v.add_child(_row(o))
 	return v
 
-func _status_chip(o: Dictionary) -> PanelContainer:
-	match String(o.status):
-		"delivered": return UI.chip("DELIVERED", UI.GREEN)
-		"shipped": return UI.chip("IN TRANSIT", Color("#2F8FCE"))
-	return UI.chip("PROCESSING", UI.with_alpha(UI.INK, 0.12), UI.INK)
-
 func _row(o: Dictionary) -> Control:
+	var delivered: bool = o.status == "delivered"
 	var v := UI.vbox(6)
 	var top := UI.hbox(8)
 	top.add_child(UI.lbl(o.id, UI.SMALL, UI.INK2, "mono", false))
 	top.add_child(UI.lbl(Data.retailers[o.retailer].name, UI.SMALL, UI.INK, "bold", false))
 	top.add_child(UI.spacer())
-	top.add_child(_status_chip(o))
+	top.add_child(W.order_chip(o))
 	v.add_child(top)
 	var names: Array = o.items.map(func(it): return "%d × %s" % [it.qty, Data.product(it.pid).name])
 	v.add_child(UI.lbl("\n".join(PackedStringArray(names)), UI.SMALL, UI.INK, "medium"))
 	var c := G.case_def(o.case)
 	v.add_child(UI.lbl("%s  ·  to %s" % [c.title, o.ship_to], UI.TINY, UI.INK2))
-	var when := ("Delivered " if o.status == "delivered" else "Expected ") + (Cal.fmt_abs(int(o.deliver_at)) if (o.status == "delivered" or o.earliest == o.latest) else "%s – %s" % [Cal.fmt_day(Cal.day_of(int(o.earliest))), Cal.fmt_day(Cal.day_of(int(o.latest)))])
-	v.add_child(UI.lbl(when, UI.SMALL, UI.INK, "bold"))
-	return UI.tappable(v, func(): open_order(o.id), UI.PANEL, UI.LINE, 16, 18)
+	v.add_child(UI.lbl(W.order_when(o), UI.SMALL, UI.GREEN if delivered else UI.INK, "bold"))
+	var card := UI.tappable(v, func(): open_order(o.id), Color("#F4F1EA") if delivered else UI.PANEL, UI.LINE, 16, 18)
+	return card
 
 func open_order(oid: String) -> void:
 	stack.resize(1)
@@ -44,7 +48,11 @@ func _build_order(oid: String) -> Control:
 	var o := G.get_order(oid)
 	var c := G.case_def(o.case)
 	var v := UI.vbox(16)
-	v.add_child(UI.lbl(Data.retailers[o.retailer].name, UI.H2, UI.INK, "black"))
+	var hd := UI.hbox(12)
+	hd.add_child(UI.lbl(Data.retailers[o.retailer].name, UI.H2, UI.INK, "black", false))
+	hd.add_child(UI.spacer())
+	hd.add_child(W.order_chip(o))
+	v.add_child(hd)
 	for it in o.items:
 		var p := Data.product(it.pid)
 		var h := UI.hbox(14)
