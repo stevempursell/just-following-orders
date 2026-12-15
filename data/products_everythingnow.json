@@ -884,7 +884,7 @@
     "name": "Fred E.",
     "stars": 5,
     "title": "Installed in 10 minutes",
-    "text": "Basement door now locks from the hallway. Three keys, good weight.",
+    "text": "Shed door now locks from the yard. Three keys, good weight.",
     "verified": true
    }
   ]
@@ -1162,6 +1162,63 @@
     "stars": 2,
     "title": "The case says OWL on it",
     "text": "In large letters. I look like an owl and now I have paperwork to prove it.",
+    "verified": true
+   }
+  ]
+ },
+ "en_monocle": {
+  "retailer": "everythingnow",
+  "name": "VILLAINE Reading Monocle +2.00 with Gold Chain, Single-Lens Magnifying Eyeglass, Vintage Gentleman's Accessory",
+  "category": "Health & Personal Care",
+  "price": 16.99,
+  "seller": "VILLAINE & SONS",
+  "rating": 4.3,
+  "review_count": 212,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "monocle reading glasses readers eyeglass single lens +2.00 2.00 gold chain vintage magnifying gentleman accessory",
+  "desc": "One lens. One chain. One raised eyebrow. Villaine's reading monocle sits in the right eye socket and stays there with a little practice and a lot of conviction. Gold-tone rim, 30 in chain with clip.\n\nStrength +2.00. Reading one eye at a time takes about a day to get used to. Squinting is part of the look.",
+  "specs": {
+   "Strength": "+2.00",
+   "Lenses": "1",
+   "Rim": "Gold-tone metal, 38 mm",
+   "Chain": "30 in, with lapel clip",
+   "Fit": "Right eye, most faces",
+   "Includes": "Velvet pouch"
+  },
+  "ship": [
+   "en_std",
+   "en_exp"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 30,
+  "art": {
+   "kind": "monocle",
+   "color": "#C9A227",
+   "color2": "#E8C547",
+   "label": "+2.00"
+  },
+  "reviews": [
+   {
+    "name": "Harold W.",
+    "stars": 5,
+    "title": "Instant gravitas",
+    "text": "Wore it to the residents' association meeting. Nobody interrupted me. Nobody has interrupted me since.",
+    "verified": true
+   },
+   {
+    "name": "Bea S.",
+    "stars": 4,
+    "title": "One eye at a time",
+    "text": "Strength is right. Took a day to stop it dropping into my soup. Now I can't imagine going back.",
+    "verified": true
+   },
+   {
+    "name": "Marcus T.",
+    "stars": 3,
+    "title": "People cross the road",
+    "text": "Good monocle. Strangers are noticeably more polite. The postman has started knocking twice.",
     "verified": true
    }
   ]
@@ -1758,14 +1815,14 @@
     "name": "June A.",
     "stars": 3,
     "title": "Not for kids",
-    "text": "Bought it for my nephew's birthday. He is four. He was inside it like a pea in a balloon. HIS DAD wore it instead and the kids lost their minds.",
+    "text": "Bought it for my nephew. He is four. He was inside it like a pea in a balloon. It says adults only and it means it.",
     "verified": true
    },
    {
     "name": "Bev O.",
     "stars": 5,
-    "title": "Grandma approved",
-    "text": "I'm 71. Wore it to my granddaughter's party. Best afternoon of my year. My knees disagree.",
+    "title": "Best afternoon of my year",
+    "text": "I'm 71. Wore it to the bowls club Halloween night. Won best costume, lost two games, could not hold a drink. My knees disagree.",
     "verified": true
    }
   ]
@@ -2212,8 +2269,8 @@
    {
     "name": "Sam P.",
     "stars": 5,
-    "title": "Wore it on a fishing boat",
-    "text": "Wasn't swimming. Smell was unbearable. Problem solved. Recommend.",
+    "title": "Synchro team approved",
+    "text": "Stays put through spins, lifts and one very ambitious triple. The whole team uses these now.",
     "verified": true
    }
   ]
@@ -2262,8 +2319,8 @@
    {
     "name": "Nate O.",
     "stars": 4,
-    "title": "You can see who's in",
-    "text": "From the doorway you can see which desks are lit. Handy for finding people. Mildly eerie at 7 PM.",
+    "title": "Mildly eerie",
+    "text": "Lovely warm light. At 7 PM there's one lamp left on in the whole office and it's mine, glowing like a lighthouse.",
     "verified": true
    },
    {
@@ -2332,7 +2389,7 @@
  },
  "en_coach_band": {
   "retailer": "everythingnow",
-  "name": "STRIDEUP Fitness Tracker Band + 12 Months Coach MAX Included, Step Counter with Smart Vibration Wake Alarm, Personal AI Step Coach",
+  "name": "STRIDEUP Fitness Tracker Band + 12 Months Coach MAX Included, Step Counter with Smart Vibration, Personal AI Step Coach",
   "category": "Sports & Outdoors",
   "price": 24.99,
   "seller": "STRIDEUP",
@@ -2340,7 +2397,7 @@
   "review_count": 5120,
   "sponsored": true,
   "featured": false,
-  "keywords": "fitness tracker band step counter pedometer watch smart wake alarm vibration coach exercise walking health motivation",
+  "keywords": "fitness tracker band step counter pedometer watch smart vibration coach exercise walking health motivation",
   "desc": "Meet Coach MAX, the step coach who never sleeps so you don't either. STRIDEUP tracks your steps, heart rate and sleep, and Coach MAX makes sure you hit your goal: with a wrist vibration, then a voice prompt, then a louder voice prompt.\n\nDefault Daily Challenge: 11,000 steps, starting at 4:00 AM. Coach MAX does not have a snooze setting. He believes in you too much for that.\n\nCoaching subscription renews automatically after 12 months.",
   "specs": {
    "Battery": "14 days",

@@ -92,7 +92,7 @@ func _build_case(cid: String) -> Control:
 	var msg := UI.panel(UI.NIGHT if dark else Color("#FFFFFF"), 18, 26, UI.LINE, 0 if dark else 2)
 	var mv := UI.vbox(10)
 	mv.add_child(UI.lbl(c.subject, UI.SMALL, Color("#FF8A7E") if dark else UI.INK2, "bold"))
-	mv.add_child(UI.rich(UI.esc(G.fill(c.message)), UI.BODY, Color("#EDEAE2") if dark else UI.INK, "mono" if dark else "regular"))
+	mv.add_child(UI.rich(UI.esc(String(G.case_inst(cid).get("msg", G.fill(c.message)))), UI.BODY, Color("#EDEAE2") if dark else UI.INK, "mono" if dark else "regular"))
 	msg.add_child(mv)
 	v.add_child(msg)
 	# Case file

@@ -6,22 +6,23 @@
     "message": "Hello,\n\nDale Fenwick at number 22 has looked over our shared fence every day for eleven years. Every day. While I garden. Like a periscope with a mustache. I have tried waving. He waves back. That's worse.\n\nI need it to stop. Nothing aggressive. I'm not starting a war at my age, and I won't build a wall. Margaret hated walls.\n\nMargaret always said yellow was the color of a good mood. Every summer we put the paddling pool out by that fence, and she'd float about in it with her sun hat on, and Dale would pretend not to look. I haven't put the pool out since. I would like to be in a good mood again.\n\nBy Friday would be nice. Fence is six feet, give or take a squirrel.\n\nGary Plinth\n20 Larch Lane",
     "budget": 45, "deadline": {"day": 4, "minute": 1200},
     "ship_to": "20 Larch Lane, Oakhaven",
-    "notes": ["Dale at no. 22 looks over the 6 ft fence every day", "Nothing aggressive. No walls (Margaret hated walls)", "Gary would like to be in a good mood again", "By Friday, $45"],
+    "notes": ["Dale at no. 22 looks over the 6 ft fence every day", "Nothing aggressive. No walls (Margaret hated walls)", "Margaret's paddling pool used to stand by that fence", "Gary would like to be in a good mood again", "By Friday, $45"],
     "slots": [{
       "id": "main", "label": "Fence solution", "need": 1,
       "fits": {
-        "en_duck": [5, "I blew him up and stood him against the fence where the pool used to go. Dale looked over the next morning, same as always, and there was a duck. Eye to eye. Dale lasted four minutes. Today, ninety seconds. The duck has not blinked once. I laughed so hard I had to sit down in the lettuces. Margaret would have loved him. I'm in a very good mood."],
-        "en_screen_yellow": [3, "It's up and it's very yellow. It worked for two days. Then Dale bought a stepladder. Now he looks over the screen instead of the fence, a foot higher, like a man on the deck of a ship. Also it is, if I'm honest, a wall."],
-        "en_screen_gray": [2, "It's a gray wall. I said no walls. Dale bought a stepladder anyway, so now I have a gray wall AND Dale."],
-        "en_airdancer": [2, "It is loud. Very loud. Dale filed a noise complaint, which meant he had to look over the fence to do it. I'd call that aggressive."],
+        "en_duck": [5, "I blew him up and stood him against the fence where the pool used to go. Dale hasn't looked over since Monday. Nobody has. So the duck looks over instead, all day, very yellow, straight into number 22. I laughed so hard I had to sit down in the lettuces. Margaret would have loved him. I'm in a very good mood. I do keep checking that he's still facing Dale's window. He always is."],
+        "en_screen_yellow": [4, "It's up and it's very yellow, and it cheers me up every time I see it. Margaret would have liked the color. Dale hasn't looked over once since it went up. To be fair, Dale hasn't looked over since Monday. His milk's still on the step. It is, if I'm honest, a bit of a wall."],
+        "en_screen_gray": [2, "It's a gray wall. I said no walls. And it turns out I didn't need one: Dale stopped looking on Monday. Now I have a gray wall and a quiet house next door, and I don't care for either."],
+        "en_airdancer": [2, "It is loud. Very loud. It waves at number 22 all night. Nobody waves back any more. I'd call that aggressive, and also a bit sad."],
         "bb_hedge": [1, "It is six by eight INCHES. It's a coaster. A yellow coaster. I put my tea on it and wept."],
-        "pr_trellis": [3, "Gorgeous. Brass. Heirloom sunflowers. They'll be tall enough to block Dale in about seventy days. Dale will still be looking. That's the thing about Dale."],
-        "isd_fence_screen": [2, "It says CAUTION every two feet. Dale got a stepladder, so now he looks over a crime scene at me. Two policemen have stopped to ask if I'm all right. I'm not, particularly."]
+        "pr_trellis": [3, "Gorgeous. Brass. Heirloom sunflowers. They'll be tall enough to block Dale in about seventy days. I'm not sure there'll be a Dale in seventy days. Nobody's seen him since Monday. Also it cost a great deal more than I said."],
+        "isd_fence_screen": [2, "It says CAUTION every two feet. Two policemen stopped to ask if I was all right. Then they asked a lot of questions about number 22. I'm not, particularly. All right, I mean."],
+        "en_gnome": [2, "He says GO AWAY. Dale did, apparently, on Monday, before the gnome even came. Now he's pointing a rude sign at an empty garden, and I feel I've been unkind to someone who isn't there."]
       }
     }],
-    "late_fb": "Took its time, too. Dale watched the whole wait.",
+    "late_fb": "Took its time, too.",
     "missing_fb": "I don't know what this is, but it isn't for my fence.",
-    "expire_fb": "Nothing arrived. Dale is still looking. I wave. He waves. We are trapped together.",
+    "expire_fb": "Nothing arrived. Dale's stopped looking anyway. I wave at his window. Nobody waves back.",
     "actions": ["decline"]
   },
   "c002": {
@@ -37,7 +38,7 @@
       "fits": {
         "en_dino_costume": [5, "The present arrived and it did not roar, just as his mother asked. Then I put it on. I roared. Not a little. Tobi screamed with joy, his mother could not object to a grandmother, and I chased six four-year-olds round the garden until the cake. I am told I am 'the best dinosaur.' Ifeoma has seen the photographs. I have won."],
         "en_plush_stego": [4, "A roar with a volume dial. His mother set it to Whisper. Tobi set it to Loud. They have not spoken since. A good present. A little ordinary, if I'm honest, and I am."],
-        "en_rex_roarmax": [4, "Tobi adores him. He has named him Mr. Postman. His mother does not adore him. The volume knob, I am told, is decorative."],
+        "en_rex_roarmax": [3, "Tobi adores him. He has named him Mr. Postman. His mother does not adore him. The volume knob, I am told, is decorative. I asked for a little roar and I bought a great deal of roar. His mother and I are being very polite to each other."],
         "en_dig_kit": [3, "Tobi enjoyed the digging. The box says ages 6 and up, and the carpet says it too. No roaring, which his mother appreciated more than he did."],
         "bb_robo_dino": [2, "It came with two hundred and twelve tiny screws and a sticker that says AGES 8+. Tobi is four. I am seventy-three. We built a third of a dinosaur."],
         "pr_wood_dino": [4, "Exquisite. Silent. Smells of a forest. He used it as a hammer. Also, it cost more than I said, and I did say."]
@@ -59,11 +60,12 @@
       "id": "main", "label": "Odor solution", "need": 1,
       "fits": {
         "en_nose_clip": [5, "Perfect. Gerald wears one day and night now and cannot smell a thing. He sounds like a duck when he talks, so he has mostly stopped talking. No questions asked. None I could make out, anyway."],
-        "isd_ozone": [5, "Perfect. No questions asked. The smell is gone. Gerald has had a headache since it arrived, but he has stopped mentioning the smell, which was the goal."],
+        "isd_ozone": [4, "No questions asked. The smell is gone. Gerald has had a headache since it arrived, and the box says not to run it while anyone is home, which is inconvenient, because Gerald is always home."],
         "en_enzyme": [4, "It works. Gerald says the basement smells of lemons now. He wants to know why I was cleaning the basement. He asks a lot of questions for a sensitive man."],
         "en_charcoal": [3, "Slow. Gerald still smells it, apparently. Gerald smells everything."],
         "pr_candles": [3, "They smell wonderful, on top of the other smell. Gerald says the house now smells like 'a spa where something died.'"],
-        "bb_odor9000": [2, "It is an air freshener with a sticker that says 9000 on it. The sticker smells faintly of pine."]
+        "bb_odor9000": [2, "It is an air freshener with a sticker that says 9000 on it. The sticker smells faintly of pine."],
+        "en_air_freshener": [2, "Linen Breeze, it says. The hall smells of linen. The basement smells of linen and the other thing. Gerald says it's like a laundrette that's hiding something. He's sniffing at the basement door again."]
       }
     }],
     "late_fb": "It also came late. Gerald had more time to talk about it.",
@@ -72,12 +74,12 @@
   },
   "c004": {
     "number": "0417-004", "customer": "kettering", "kind": "priority", "title": "The Manager",
-    "arrive": {"day": 0, "minute": 660},
+    "arrive": {"day": 1, "minute": 660},
     "subject": "URGENT: accountability tech",
     "message": "Hi team,\n\nFind me a device that can tell whether employees are actually working. Must be discreet. Do NOT purchase anything that records audio. Legal was very specific. Legal is a guy named Doug, but he was very specific.\n\nWe're six people in an open-plan office. Mostly desks. One beanbag that I regret. I can see every desk from my office door, which doesn't help: from behind, everyone looks busy.\n\nAlso Doug wants the electric bill down. Doug is also finance.\n\nNeed it by Thursday, before our quarterly vibes check. Budget $300.\n\nMove fast,\nBram\nFounder & CEO, Kettering Dynamics",
     "budget": 300, "deadline": {"day": 3, "minute": 1200},
     "ship_to": "Kettering Dynamics, Unit 3, Mill Yard",
-    "notes": ["Know whether the 6 desks are actually working", "Discreet", "NO audio recording (Legal)", "Bram can see every desk from his door", "By Thursday, $300"],
+    "notes": ["Know whether the 6 desks are actually working", "Discreet", "NO audio recording (Legal)", "Bram can see every desk from his door", "Doug also wants the electric bill down", "By Thursday, $300"],
     "slots": [{
       "id": "main", "label": "Monitoring device", "need": 1,
       "fits": {
@@ -131,7 +133,8 @@
         "pr_warden": [4, "Very solid. Very heavy. Gerald said it looked like a bank vault. I said that was the idea."],
         "en_wander_alarm": [3, "I asked for a lock. This chimes when the door opens. Still. Now I know when he goes down there. And when he comes up."],
         "isd_storeroom": [2, "It locks from outside, but it lets you OUT from the inside. 'Fire code,' the box says. What is the point of a lock that lets you out?"],
-        "bb_smartlock": [2, "It opens with a fridge magnet. Gerald found that out in an hour. Gerald is not usually quick."]
+        "bb_smartlock": [2, "It opens with a fridge magnet. Gerald found that out in an hour. Gerald is not usually quick."],
+        "en_door_stopper": [1, "It's a doorstop. It holds the door OPEN. I needed the opposite. Gerald thanked me for it, which tells you everything."]
       }
     }],
     "late_fb": "Late. He wandered twice in the meantime.",
@@ -158,7 +161,7 @@
     }],
     "early_fb": "It arrived Tuesday night. By morning a third of it was gas. I said not Tuesday. I said it in writing.",
     "late_fb": "It arrived after the window. The specimen did not wait for it.",
-    "early_penalty": 2,
+    "early_penalty": 2, "late_penalty": 2,
     "expire_fb": "No ice arrived. The specimen has been... let us say, compromised. — I.H.",
     "actions": ["decline"]
   },
@@ -166,14 +169,15 @@
     "number": "0417-008", "customer": "okafor", "kind": "routine", "title": "The Glasses",
     "arrive": {"day": 1, "minute": 780},
     "subject": "A small thing",
-    "message": "Dear,\n\nWhile I have you. I need reading glasses, strength +2.00, that do not make me look like an owl.\n\nMy friend Comfort says my current pair makes me look like an owl. Comfort has never been right about anything in sixty years, but I am not taking chances.\n\nNo hurry. By Friday. $30 is plenty for glasses, whatever these young people charge.\n\nAdaeze",
+    "message": "Dear,\n\nWhile I have you. I need reading glasses, strength +2.00, that do not make me look like an owl.\n\nMy friend Comfort says my current pair makes me look like an owl. Comfort has never been right about anything in sixty years, but I am not taking chances. For once in sixty years I would like to be the one Comfort is a little afraid of.\n\nNo hurry. By Friday. $30 is plenty for glasses, whatever these young people charge.\n\nAdaeze",
     "budget": 30, "deadline": {"day": 4, "minute": 1200},
     "ship_to": "4B Fenner Court, Oakhaven",
-    "notes": ["Reading glasses, exactly +2.00", "Must not make her look like an owl (per Comfort)", "By Friday, $30"],
+    "notes": ["Reading glasses, exactly +2.00", "Must not make her look like an owl (per Comfort)", "Would like Comfort to be a little afraid of her, for once", "By Friday, $30"],
     "slots": [{
       "id": "main", "label": "Reading glasses", "need": 1,
       "fits": {
-        "en_readers_cateye": [5, "Cat-eye! Tortoiseshell! Comfort said I look 'dangerous.' She meant it as an insult. I have never been so pleased."],
+        "en_readers_cateye": [4, "Cat-eye! Tortoiseshell! Exactly +2.00, and not an owl. Comfort said they were 'very nice,' which from Comfort is practically a declaration of peace. I wanted her worried."],
+        "en_monocle": [5, "A MONOCLE. On a gold chain. I wore it to church. Comfort watched me through the entire sermon and afterwards she said I looked 'dangerous.' She meant it as an insult. I have never been so pleased. I read the hymn numbers out loud, slowly, one eye at a time."],
         "en_readers_cateye3": [2, "Lovely frames, but these are +3.00. The newspaper is now enormous and very far away at the same time."],
         "en_readers_owl": [2, "They are called the OWL COLLECTION. It says so on the case. Comfort has framed the case."],
         "bb_readers": [2, "Three pairs! None of them are +2.00. The listing said +2.00 and the arm says +1.25. Everything is blurry, but fashionably."],
@@ -266,12 +270,12 @@
   },
   "c012": {
     "number": "0417-012", "customer": "pike", "kind": "routine", "title": "The Snooze",
-    "arrive": {"day": 1, "minute": 645},
+    "arrive": {"day": 0, "minute": 660},
     "subject": "Waking up (help)",
     "message": "Hi,\n\nI need to wake up on time. I have been late to work nine times this month. My supervisor, Linda, says ten is a round number and she likes round numbers.\n\nI have tried alarms. I own three. I sleep through all of them. I once slept through a smoke alarm AND the fire brigade, who were very nice about it. My phone alarm I switch off without waking up. Apparently I do it with my elbow.\n\nI need something that won't let me go back to sleep. Something that doesn't care about my feelings at all.\n\nBy Thursday night, please, before the Friday shift. Budget's $40. (My doctor also says I need to walk more. One crisis at a time.)\n\nDesmond Pike\nFlat 3, 40 Canal Street",
     "budget": 40, "deadline": {"day": 3, "minute": 1200},
     "ship_to": "Flat 3, 40 Canal Street, Oakhaven",
-    "notes": ["Desmond must wake up on time (late 9 times)", "Sleeps through alarms, even loud ones", "Needs something that 'doesn't care about my feelings'", "By Thursday night, $40"],
+    "notes": ["Desmond must wake up on time (late 9 times)", "Sleeps through alarms, even loud ones", "Needs something that 'doesn't care about my feelings'", "Doctor says he needs to walk more", "By Thursday night, $40"],
     "slots": [{
       "id": "main", "label": "Wake-up solution", "need": 1,
       "fits": {

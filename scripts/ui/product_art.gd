@@ -51,6 +51,7 @@ func _draw() -> void:
 		"phone": _phone(c, c2)
 		"ticket": _ticket(c, c2)
 		"glasses": _glasses(c, c2)
+		"monocle": _monocle(c, c2)
 		"plant": _plant(c, c2)
 		"sensor": _sensor(c, c2)
 		"camera": _camera(c, c2)
@@ -231,6 +232,17 @@ func _glasses(c: Color, c2: Color) -> void:
 			draw_circle(P(x, 0.5), S(0.16), c)
 			draw_circle(P(x, 0.5), S(0.12), Color(0.85, 0.92, 1, 0.9))
 	draw_line(P(0.44, 0.46), P(0.56, 0.46), c2, S(0.025))
+
+func _monocle(c: Color, c2: Color) -> void:
+	# a single round lens on a gold chain
+	draw_circle(P(0.42, 0.44), S(0.17), c)
+	draw_circle(P(0.42, 0.44), S(0.13), Color(0.85, 0.92, 1, 0.9))
+	var prev := P(0.55, 0.55)
+	for i in 9:
+		var t := float(i + 1) / 9.0
+		var p := P(0.55 + t * 0.2, 0.55 + sin(t * PI) * 0.22 + t * 0.05)
+		draw_line(prev, p, c2, S(0.018))
+		prev = p
 
 func _plant(c: Color, c2: Color) -> void:
 	_poly([[0.32, 0.56], [0.68, 0.56], [0.62, 0.84], [0.38, 0.84]], c2)

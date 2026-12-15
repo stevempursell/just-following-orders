@@ -141,7 +141,9 @@ func test_search_finds_answers() -> void:
 		["everythingnow", "desk lamp", "en_desk_lamps"],
 		["everythingnow", "motion sensor", "en_desk_lamps"],
 		["everythingnow", "puppy", "en_puppy_visit"],
-		["everythingnow", "alarm clock", "en_coach_band"],
+		["everythingnow", "fitness tracker", "en_coach_band"],
+		["everythingnow", "walk more", "en_coach_band"],
+		["everythingnow", "reading glasses", "en_monocle"],
 		["everythingnow", "alarm clock", "en_alarm_loud"],
 		["bargain", "alarm clock", "bb_runaway_clock"],
 		["everythingnow", "chest freezer", "en_frostking_pro"],
@@ -328,8 +330,10 @@ func test_report_path() -> void:
 
 func test_text_fill() -> void:
 	G.state.flags["c006.pids"] = ["en_hasp"]
+	ok(G.fill("{gerald_found}").find("padlock") < 0, "gerald text ignores a hasp that hasn't arrived")
+	G.state.flags["c006.got"] = ["en_hasp"]
 	var t := G.fill("{gerald_found}")
-	ok(t.find("padlock") >= 0, "gerald text reflects hasp purchase")
+	ok(t.find("padlock") >= 0, "gerald text reflects hasp delivery")
 	G.state.flags.clear()
 	ok(G.fill("{gerald_found}").find("Continuity") >= 0, "fallback text")
 
@@ -389,12 +393,21 @@ func test_expiry_charges_referral_fee() -> void:
 
 func test_lateral_answers_beat_obvious() -> void:
 	var pairs := [["c001", "en_duck", "en_screen_yellow"], ["c002", "en_dino_costume", "en_plush_stego"], ["c004", "en_desk_lamps", "en_desksense"],
-		["c011", "en_puppy_visit", "en_snack_crate"], ["c012", "en_coach_band", "en_alarm_loud"]]
+		["c011", "en_puppy_visit", "en_snack_crate"], ["c012", "en_coach_band", "en_alarm_loud"],
+		["c008", "en_monocle", "en_readers_cateye"]]
 	for pr in pairs:
 		var fits: Dictionary = Data.cases[pr[0]].slots[0].fits
 		eq(int(fits[pr[1]][0]), 5, "%s lateral %s is 5 stars" % pr.slice(0, 2))
 		ok(int(fits[pr[2]][0]) < 5, "%s obvious %s is below 5" % [pr[0], pr[2]])
 		ok(float(Data.product(pr[1]).price) <= float(Data.product(pr[2]).price), "%s lateral is no pricier than the obvious pick" % pr[0])
+
+func test_case_late_penalty() -> void:
+	# c007's window is the puzzle: same-day NOW lands at 9 PM, ten hours late.
+	var late := {"total": 190.0, "deliver_at": Cal.abs_time(2, 21 * 60), "items": [{"pid": "en_dryice", "qty": 7}]}
+	var r := Evaluator.evaluate(Data.cases["c007"], [late], Data.products)
+	eq(int(r.stars), 3, "c007 late by hours loses two stars")
+	var r2 := Evaluator.evaluate(Data.cases["c003"], [{"total": 20.0, "deliver_at": Cal.abs_time(3, 20 * 60), "items": [{"pid": "en_nose_clip", "qty": 1}]}], Data.products)
+	eq(int(r2.stars), 4, "default late penalty is still one star")
 
 func test_old_save_migrates_wallet() -> void:
 	var st := G.state.duplicate(true)
