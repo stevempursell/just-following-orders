@@ -1015,5 +1015,84 @@
     "verified": false
    }
   ]
+ },
+ "bb_cashbox": {
+  "retailer": "bargain",
+  "name": "LOCKBOX!! Cash Box With Key METAL!! Honest Money Safe For Stall Shop Fete",
+  "category": "HOME!!",
+  "price": 6.0,
+  "seller": "TOP DEAL WAREHOUSE 88",
+  "rating": 3.6,
+  "review_count": 61,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "cash box lock key money box metal safe stall honesty",
+  "desc": "METAL BOX!! KEY INCLUDE (2 KEY)!! MONEY STAY IN BOX!! VERY SAFE FOR MONEY ONLY!!",
+  "specs": {
+   "Material": "METAL (THIN)",
+   "Keys": "2",
+   "Holds": "MONEY"
+  },
+  "units": 1,
+  "moq": 1,
+  "stock": 40,
+  "art": {
+   "kind": "lock",
+   "color": "#4A6FA5",
+   "color2": "#1F2A44",
+   "label": "$"
+  },
+  "reviews": [
+   {
+    "name": "Bev T.",
+    "stars": 3,
+    "title": "Money safe",
+    "text": "The money is safe. Nobody stole the money. That was never the problem.",
+    "verified": true
+   }
+  ]
+ },
+ "bb_glow_eyes": {
+  "retailer": "bargain",
+  "name": "GLOW EYES!! 200PC Glow In The Dark Wiggle Eye Sticker NIGHT FUN Craft!!",
+  "category": "CRAFT!!",
+  "price": 4.0,
+  "seller": "GLOWMAX GLOBAL",
+  "rating": 3.9,
+  "review_count": 88,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "glow in the dark googly eyes wiggle eye sticker craft night",
+  "desc": "EYES THAT GLOW!! CHARGE IN SUN, GLOW ALL NIGHT!! 200 PIECE!! NO BATTERY!!",
+  "specs": {
+   "Count": "200",
+   "Glow": "ALL NIGHT (6 HOUR)",
+   "Battery": "NO"
+  },
+  "units": 200,
+  "moq": 1,
+  "stock": 60,
+  "art": {
+   "kind": "eyes",
+   "color": "#D8FF6A",
+   "color2": "#1C3B12",
+   "label": "200"
+  },
+  "reviews": [
+   {
+    "name": "Nadia L.",
+    "stars": 5,
+    "title": "Unsettling",
+    "text": "Stuck some on the garden shed. Opened the curtains at 2 AM and nearly called the police on my own shed.",
+    "verified": true
+   },
+   {
+    "name": "Pete W.",
+    "stars": 3,
+    "title": "Took 2 weeks",
+    "text": "Arrived in two weeks. Glows fine.",
+    "verified": true
+   }
+  ]
  }
 }

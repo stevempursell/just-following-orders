@@ -10,6 +10,7 @@ const THEMES := {
 	"properly": {"bg": Color("#F6F1EA"), "fg": Color("#1B1B1B"), "font": "serif", "page": Color("#F6F1EA"), "price": Color("#1B1B1B"), "card": Color("#FFFDF9"), "ink": Color("#1B1B1B"), "logo": "properly."},
 	"bargain": {"bg": Color("#E8261C"), "fg": Color("#FFF200"), "font": "bargain", "page": Color("#FFF4C2"), "price": Color("#E8261C"), "card": Color("#FFFFFF"), "ink": Color("#2A1400"), "logo": "BARGAIN BASEMENT", "hsize": 26},
 	"industrial": {"bg": Color("#2B2F33"), "fg": Color("#F2B705"), "font": "mono_bold", "page": Color("#ECEEF0"), "price": Color("#1A1D20"), "card": Color("#FFFFFF"), "ink": Color("#1A1D20"), "logo": "ISD // INDUSTRIAL SOLUTIONS DIRECT", "hsize": 19},
+	"whaat": {"bg": Color("#2A0F4A"), "fg": Color("#FFD400"), "font": "bargain", "page": Color("#F4EEFB"), "price": Color("#5B2B8C"), "card": Color("#FFFFFF"), "ink": Color("#1A0B2E"), "logo": "WHAAT?", "hsize": 30},
 	"ledger": {"bg": Color("#222222"), "fg": Color("#F3EEE3"), "font": "serif", "page": Color("#F3EEE3"), "logo": "The Oakhaven Ledger"},
 }
 
@@ -46,6 +47,7 @@ func _build_home() -> Control:
 	for rid in Data.retailer_order:
 		grid.add_child(_tile(rid))
 	v.add_child(grid)
+	v.add_child(_whaat_tile())
 	v.add_child(_ledger_tile())
 	return _wrap(v)
 
@@ -404,6 +406,136 @@ func _build_compare() -> Control:
 	return _wrap(v)
 
 # ----------------------------------------------------------- news
+
+# ----------------------------------------------------------- WHAAT?
+
+const WH_BG := Color("#2A0F4A")
+const WH_FG := Color("#FFD400")
+const WH_PINK := Color("#FF3D7F")
+
+func _whaat_tile() -> Control:
+	var v := UI.vbox(6)
+	var top := UI.hbox(10)
+	top.add_child(UI.lbl("WHAAT?", UI.H2, WH_FG, "bargain", false))
+	top.add_child(UI.spacer())
+	top.add_child(UI.chip("NOT APPROVED", WH_PINK, Color.WHITE, UI.TINY))
+	v.add_child(top)
+	var live := ""
+	for d in G.deals_on(int(G.state.day)):
+		if d.kind == "lightning" and G.deal_status(d) == "live":
+			live = "⚡ LIGHTNING DEAL NOW · ends " + Cal.fmt_clock(int(d.end))
+	v.add_child(UI.lbl(live if live != "" else "One deal a day. Personal card. Ships to Locker 4.", UI.TINY, Color(1, 1, 1, 0.85) if live == "" else WH_FG, "bold" if live != "" else "medium"))
+	v.add_child(UI.lbl("Locker 4: %d of %d slots used" % [G.locker_used(), int(G.locker_cfg().get("slots", 3))], UI.TINY, Color(1, 1, 1, 0.6), "medium"))
+	return UI.tappable(v, open_whaat, WH_BG, Color.TRANSPARENT, 18, 22)
+
+func open_whaat() -> void:
+	G.browse_deals()
+	stack.resize(1)
+	push({"title": "WHAAT?", "theme": store_theme("whaat"), "noscroll": true, "build": _build_whaat})
+
+func _build_whaat() -> Control:
+	var v := UI.vbox(16)
+	var warn := UI.panel(Color("#FFE9F1"), 14, 16, WH_PINK, 2)
+	warn.add_child(UI.lbl("WHAAT? is not a Provision approved vendor. Purchases go on your own card (added to what you owe) and can't be charged to a case. Everything ships overnight to Locker 4: arrives 9:00 AM next business day. Send it to a client from the case file; the case pays nothing.", UI.TINY, Color("#7A1238"), "medium"))
+	v.add_child(warn)
+	v.add_child(_locker_strip())
+	var day := int(G.state.day)
+	var shown := false
+	for d in G.deals_on(day):
+		v.add_child(_deal_card(d))
+		shown = true
+	if not shown:
+		v.add_child(UI.lbl("No deals today. That's a deal in itself.", UI.BODY, UI.INK2))
+	v.add_child(UI.lbl("No refunds. No questions. WHAAT?", UI.TINY, UI.INK2, "bold"))
+	var page := _wrap(v)
+	var bgp := PanelContainer.new()
+	bgp.add_theme_stylebox_override("panel", UI.box(THEMES.whaat.page))
+	bgp.add_child(page)
+	return bgp
+
+func _locker_strip() -> Control:
+	var p := UI.panel(Color("#2B2F33"), 14, 16)
+	var vv := UI.vbox(6)
+	var slots := int(G.locker_cfg().get("slots", 3))
+	vv.add_child(UI.lbl("LOCKER 4 · %d OF %d SLOTS · label still says 0416" % [G.locker_used(), slots], UI.TINY, Color("#F2B705"), "mono_bold"))
+	var any := false
+	for e in G.state.locker:
+		if not (e.status in ["transit", "in"]):
+			continue
+		any = true
+		var nm := String(Data.product(e.pid).name).get_slice(" (", 0)
+		var when := "in the locker" if e.status == "in" else "arrives " + Cal.fmt_abs(int(e.arrive_at))
+		vv.add_child(UI.lbl("•  %s · %s" % [nm, when], UI.TINY, Color(1, 1, 1, 0.85)))
+	if not any:
+		vv.add_child(UI.lbl("Empty. It smells faintly of someone else's lunch.", UI.TINY, Color(1, 1, 1, 0.6)))
+	p.add_child(vv)
+	return p
+
+func _deal_card(d: Dictionary) -> Control:
+	var st := G.deal_status(d)
+	var lightning: bool = d.kind == "lightning"
+	var p := Data.product(d.pid)
+	var v := UI.vbox(10)
+	var top := UI.hbox(10)
+	top.add_child(UI.chip("⚡ LIGHTNING DEAL" if lightning else "TODAY'S WHAAT?", WH_PINK if lightning else WH_BG, WH_FG if not lightning else Color.WHITE))
+	top.add_child(UI.spacer())
+	var when := ""
+	match st:
+		"upcoming": when = "starts " + Cal.fmt_clock(int(d.start))
+		"live": when = "ends " + Cal.fmt_clock(int(d.end))
+		"ended": when = "ended"
+		"bought": when = "bought"
+	top.add_child(UI.lbl(when, UI.TINY, UI.CORAL if st == "live" and lightning else UI.INK2, "bold", false))
+	v.add_child(top)
+	if lightning and st == "upcoming":
+		v.add_child(UI.lbl("???", UI.H1, THEMES.whaat.ink, "bargain"))
+		v.add_child(UI.lbl("Lightning deals last 45 minutes. We don't say what it is until it starts. That's the lightning.", UI.SMALL, UI.INK2))
+		return _card_wrap(v)
+	var h := UI.hbox(16)
+	h.add_child(ProductArt.new().setup(p, Vector2(170, 170)))
+	var tv := UI.vbox(6)
+	tv.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	tv.add_child(UI.lbl(p.name, UI.SMALL, THEMES.whaat.ink, "bold"))
+	var pr := UI.hbox(10)
+	pr.add_child(UI.lbl(UI.money(float(d.price)), UI.H1, THEMES.whaat.price, "bargain", false))
+	if float(d.was) > float(d.price):
+		pr.add_child(UI.lbl("was " + UI.money(float(d.was)), UI.TINY, UI.INK2, "medium", false))
+	tv.add_child(pr)
+	if lightning and st == "live":
+		var claimed := clampi(30 + int(60.0 * float(G.now() - Cal.abs_time(int(d.day), int(d.start))) / maxf(1.0, float(int(d.end) - int(d.start)))), 30, 97)
+		tv.add_child(UI.lbl("%d%% claimed" % claimed, UI.TINY, UI.CORAL, "bold"))
+	h.add_child(tv)
+	v.add_child(h)
+	v.add_child(UI.lbl(String(p.desc), UI.SMALL, UI.INK))
+	for k in p.get("specs", {}):
+		v.add_child(W.kv(k, String(p.specs[k])))
+	match st:
+		"live":
+			if G.locker_free() <= 0:
+				v.add_child(UI.lbl("Locker 4 is full. Send something to a client first.", UI.SMALL, UI.CORAL, "bold"))
+			else:
+				v.add_child(UI.btn("Buy it. WHAAT?", func(): _confirm_deal(d), "custom", UI.BODY, [WH_BG, WH_FG]))
+		"bought":
+			v.add_child(UI.lbl("Yours. On your card. Bound for Locker 4.", UI.SMALL, UI.GREEN, "bold"))
+		"ended":
+			v.add_child(UI.lbl("Gone. Like everything.", UI.SMALL, UI.INK2, "bold"))
+	return _card_wrap(v)
+
+func _card_wrap(v: Control) -> Control:
+	var p := UI.panel(Color("#FFFFFF"), 18, 20, UI.LINE, 2)
+	p.add_child(v)
+	return p
+
+func _confirm_deal(d: Dictionary) -> void:
+	var p := Data.product(d.pid)
+	var q := Shipping.quote(Data.ship_option("whaat", "wh_locker"), G.now(), "wh")
+	desk.confirm("Buy it?", "%s\n\n%s on your own card, added to what you owe Provision. Arrives in Locker 4 %s. Takes 1 of %d locker slots until you send it out.\n\nTakes %d minutes." % [String(p.name).get_slice(" (", 0), UI.money(float(d.price)), Cal.fmt_abs(q.actual), int(G.locker_cfg().get("slots", 3)), Data.cost("buy_deal")], "Buy", func():
+		var r := G.buy_deal(d.id)
+		if r.ok:
+			Sfx.play("cash")
+			desk.toast("order", "Bought on WHAAT?", "Arrives in Locker 4 " + Cal.fmt_abs(int(r.entry.arrive_at)))
+		else:
+			desk.toast("error", "Couldn't buy", r.error))
 
 func open_ledger() -> void:
 	stack.resize(1)

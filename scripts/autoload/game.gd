@@ -53,6 +53,7 @@ func new_game() -> void:
 		"pending_interrupts": [],
 		"intro_seen": false,
 		"wallet": new_wallet(),
+		"locker": [], # WHAAT? purchases: {lid, pid, deal, price, bought_at, arrive_at, status, cid}
 	}
 	process_events()
 	_save_if()
@@ -127,6 +128,11 @@ func _fix_types(d: Dictionary) -> Dictionary:
 		it.qty = int(it.qty)
 	for cid in d.cases:
 		d.cases[cid].t = int(d.cases[cid].t)
+	if not d.has("locker"):
+		d["locker"] = [] # saves from before Locker 4
+	for e in d.locker:
+		for k in ["bought_at", "arrive_at"]:
+			e[k] = int(e[k])
 	return d
 
 func load_settings() -> void:
@@ -238,6 +244,7 @@ func process_events() -> void:
 			interrupt.emit(it)
 	# Deliveries
 	_process_deliveries(t)
+	_process_locker(t)
 	# Expiry of unfulfilled cases past their deadline
 	for cid in state.cases:
 		var ci: Dictionary = state.cases[cid]
@@ -868,6 +875,161 @@ func pick_ending() -> Dictionary:
 		if Cond.check(e.get("if"), state.flags):
 			return e
 	return Data.story.endings[-1]
+
+# ---------------------------------------------------------------- WHAAT? and Locker 4
+## WHAAT? sells one daily deal and one lightning deal per day. It isn't an
+## approved vendor, so deals go on your own card (added to what you owe) and
+## ship overnight to Locker 4. From the locker you can send an item to any open
+## case; it costs the case nothing, so the whole budget is yours at 4★+.
+
+func locker_cfg() -> Dictionary:
+	return Data.deals.get("locker", {})
+
+func deals_on(day: int) -> Array:
+	return Data.deals.get("deals", []).filter(func(d): return int(d.day) == day)
+
+func deal(id: String) -> Dictionary:
+	for d in Data.deals.get("deals", []):
+		if d.id == id:
+			return d
+	return {}
+
+func deal_bought(id: String) -> bool:
+	return state.locker.any(func(e): return e.deal == id)
+
+## upcoming | live | ended | bought
+func deal_status(d: Dictionary) -> String:
+	if deal_bought(d.id):
+		return "bought"
+	var t := now()
+	if t < Cal.abs_time(int(d.day), int(d.start)):
+		return "upcoming"
+	if t >= Cal.abs_time(int(d.day), int(d.end)):
+		return "ended"
+	return "live"
+
+## Items taking a locker slot: on the way, or sitting in it.
+func locker_used() -> int:
+	return state.locker.filter(func(e): return e.status in ["transit", "in"]).size()
+
+func locker_free() -> int:
+	return int(locker_cfg().get("slots", 3)) - locker_used()
+
+func locker_items() -> Array:
+	return state.locker.filter(func(e): return e.status == "in")
+
+func locker_entry(lid: String) -> Dictionary:
+	for e in state.locker:
+		if e.lid == lid:
+			return e
+	return {}
+
+## First visit to WHAAT? each day costs a little time.
+func browse_deals() -> void:
+	_cost_once("search", "whaat|%d" % int(state.day), "browse_deals", "Browsed WHAAT?")
+
+func buy_deal(id: String) -> Dictionary:
+	var d := deal(id)
+	if d.is_empty():
+		return {"ok": false, "error": "That deal doesn't exist."}
+	if not is_working():
+		return {"ok": false, "error": "Your shift is over."}
+	match deal_status(d):
+		"bought": return {"ok": false, "error": "You already bought this."}
+		"upcoming": return {"ok": false, "error": "This deal hasn't started."}
+		"ended": return {"ok": false, "error": "This deal has ended."}
+	if locker_free() <= 0:
+		return {"ok": false, "error": "Locker 4 is full. Send something out first."}
+	spend(Data.cost("buy_deal"), "Bought a WHAAT? deal")
+	var t := now()
+	var p := Data.product(d.pid)
+	var q := Shipping.quote(Data.ship_option("whaat", "wh_locker"), t, "wh")
+	var e := {"lid": "L%d" % (state.locker.size() + 1), "pid": d.pid, "deal": d.id, "price": float(d.price),
+		"bought_at": t, "arrive_at": q.actual, "status": "transit", "cid": ""}
+	state.locker.append(e)
+	_post("WHAAT? on your card: " + String(p.get("name", d.pid)).get_slice(" (", 0), -float(d.price), t, "", "personal")
+	_set_flag("deal." + d.id, true)
+	_set_flag("locker.has." + d.pid, true)
+	_save_if()
+	changed.emit()
+	return {"ok": true, "entry": e}
+
+func _process_locker(t: int) -> void:
+	for e in state.locker:
+		if e.status == "transit" and int(e.arrive_at) <= t:
+			e.status = "in"
+			if Cal.day_of(int(e.arrive_at)) == int(state.day) and is_working():
+				notify.emit("order", "In Locker 4", String(Data.product(e.pid).get("name", e.pid)).get_slice(" (", 0))
+	# Lightning deals announce themselves.
+	for d in deals_on(int(state.day)):
+		var key: String = "deal_" + String(d.id)
+		if state.fired.has(key) or d.kind != "lightning":
+			continue
+		if t >= Cal.abs_time(int(d.day), int(d.start)):
+			state.fired[key] = true
+			if t < Cal.abs_time(int(d.day), int(d.end)) and is_working():
+				notify.emit("deal", "WHAAT? LIGHTNING DEAL", "%s · %s · ends %s" % [String(Data.product(d.pid).name).get_slice(" (", 0), UI.money(float(d.price)), Cal.fmt_clock(int(d.end))])
+	# Facilities clears the locker: anything delivered before the sweep day goes.
+	var sw: Dictionary = locker_cfg().get("sweep", {})
+	if sw.is_empty() or state.fired.has("locker_sweep"):
+		return
+	var st := Cal.abs_time(int(sw.day), int(sw.minute))
+	if t < st:
+		return
+	state.fired["locker_sweep"] = true
+	var gone: Array = []
+	for e in state.locker:
+		if e.status == "in" and Cal.day_of(int(e.arrive_at)) < int(sw.day):
+			e.status = "swept"
+			gone.append(String(Data.product(e.pid).name).get_slice(" (", 0))
+	var body := "Locker 4 was cleared at %s as scheduled.\n\n" % Cal.fmt_clock(int(sw.minute))
+	if gone.is_empty():
+		body += "Nothing in it had been there since before today. Everything delivered today has been noted.\n\nFacilities"
+	else:
+		body += "Disposed of:\n" + "\n".join(PackedStringArray(gone.map(func(n): return "  • " + n))) + "\n\nPolicy 7. No refunds are possible, as the items were not Provision property. Neither, technically, is the locker.\n\nFacilities"
+	_set_flag("locker.swept", gone.size())
+	add_mail("facilities", "Locker 4 cleared", body, "company", st, "locker_sweep")
+
+## Send a locker item to a case's client by Provision van. The case pays nothing.
+func send_from_locker(lid: String, cid: String) -> Dictionary:
+	var e := locker_entry(lid)
+	if e.is_empty() or e.status != "in":
+		return {"ok": false, "error": "That isn't in Locker 4."}
+	if not is_working():
+		return {"ok": false, "error": "Your shift is over."}
+	var ci := case_inst(cid)
+	if ci.is_empty() or not (ci.state in ["new", "open", "ordered"]):
+		return {"ok": false, "error": "Choose an open case to send this to."}
+	if minutes_left() < Data.cost("locker_send"):
+		return {"ok": false, "error": "Not enough time left today to pack it up."}
+	spend(Data.cost("locker_send"), "Packed a parcel from Locker 4")
+	var t := now()
+	state.order_seq += 1
+	var mins := int(locker_cfg().get("handoff_minutes", 120))
+	var order := {
+		"id": "PV-%d" % state.order_seq, "retailer": "locker", "case": cid,
+		"items": [{"pid": e.pid, "qty": 1, "price": 0.0}],
+		"ship": "lk_van", "ship_name": Data.ship_option("locker", "lk_van").get("name", "Provision van"), "ship_cost": 0.0, "subtotal": 0.0, "total": 0.0,
+		"placed_at": t, "earliest": t + mins, "latest": t + mins, "deliver_at": t + mins,
+		"status": "processing", "ship_to": case_def(cid).get("ship_to", ""),
+	}
+	state.orders.append(order)
+	e.status = "used"
+	e.cid = cid
+	ci.orders.append(order.id)
+	ci.state = "ordered"
+	_set_flag(cid + ".state", "ordered")
+	var pids: Array = state.flags.get(cid + ".pids", [])
+	if not (e.pid in pids):
+		pids.append(e.pid)
+	_set_flag(cid + ".pids", pids)
+	_set_flag(cid + ".from_locker", true)
+	_log("ordered", cid)
+	reevaluate(cid)
+	process_events()
+	_save_if()
+	changed.emit()
+	return {"ok": true, "order": order}
 
 # ---------------------------------------------------------------- inbox helpers
 

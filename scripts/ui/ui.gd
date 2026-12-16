@@ -361,6 +361,7 @@ static func kind_badge(kind: String) -> PanelContainer:
 		"special": return chip("SPECIAL", Color("#7A5CC2"))
 		"continuity": return chip("CONTINUITY", NIGHT, Color("#FF6B5E"))
 		"unverified": return chip("UNVERIFIED", Color("#8A8F98"))
+		"standing": return chip("STANDING ORDER", Color("#8C6D3A"))
 	return chip("ROUTINE", Color(TEAL, 0.15), TEAL_DARK)
 
 static func with_alpha(c: Color, a: float) -> Color:

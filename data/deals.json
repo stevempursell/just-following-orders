@@ -1,0 +1,73 @@
+{
+ "locker": {
+  "slots": 3,
+  "name": "Locker 4",
+  "handoff_minutes": 120,
+  "sweep": {
+   "day": 2,
+   "minute": 840
+  }
+ },
+ "deals": [
+  {
+   "id": "d0_daily",
+   "kind": "daily",
+   "pid": "wh_googly_bulk",
+   "day": 0,
+   "start": 540,
+   "end": 1020,
+   "price": 14.0,
+   "was": 189.0
+  },
+  {
+   "id": "d0_flash",
+   "kind": "lightning",
+   "pid": "wh_glow_eyes",
+   "day": 0,
+   "start": 810,
+   "end": 855,
+   "price": 3.0,
+   "was": 40.0
+  },
+  {
+   "id": "d1_daily",
+   "kind": "daily",
+   "pid": "wh_mattress_bags",
+   "day": 1,
+   "start": 540,
+   "end": 1020,
+   "price": 6.0,
+   "was": 65.0
+  },
+  {
+   "id": "d1_flash",
+   "kind": "lightning",
+   "pid": "wh_fog",
+   "day": 1,
+   "start": 705,
+   "end": 750,
+   "price": 11.0,
+   "was": 89.0
+  },
+  {
+   "id": "d2_daily",
+   "kind": "daily",
+   "pid": "wh_regret",
+   "day": 2,
+   "start": 540,
+   "end": 1020,
+   "price": 5.0,
+   "was": 5.0
+  },
+  {
+   "id": "d2_flash",
+   "kind": "lightning",
+   "pid": "wh_scissors",
+   "day": 2,
+   "start": 640,
+   "end": 685,
+   "price": 4.0,
+   "was": 60.0
+  }
+ ]
+}

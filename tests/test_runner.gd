@@ -369,7 +369,11 @@ func test_reviews_wait_for_delivery() -> void:
 	ok(G.state.inbox.any(func(e): return e.id == "fb_c002"), "feedback arrives on delivery")
 	ok(G.state.flags.get("c002.delivered", false), "delivered flag")
 	var paid := 10.0 + (60.0 - 26.99 - 9.99)
-	ok(absf((debt_before - G.debt()) - paid) < 0.01, "commission + unspent budget paid on delivery (%.2f)" % (debt_before - G.debt()))
+	var got := 0.0
+	for e in G.state.wallet.ledger:
+		if e.cid == "c002":
+			got += float(e.amount)
+	ok(absf(got - paid) < 0.01, "commission + unspent budget paid on delivery (%.2f)" % got)
 
 func test_pay_rules() -> void:
 	var c: Dictionary = Data.cases.c001
@@ -441,3 +445,143 @@ func test_case_phase_tracks_delivery() -> void:
 	eq(G.pending_orders().size(), 0, "no pending orders")
 	ok(toasts.any(func(x): return x[0] == "order" and String(x[1]).begins_with("Delivered")), "delivery toast fired during the shift")
 	eq(G.case_phase("nope"), "", "unknown case has no phase")
+
+# ------------------------------------------------------------------ WHAAT? and Locker 4
+
+func _wait_to(minute: int) -> void:
+	if int(G.state.minute) < minute:
+		G.spend(minute - int(G.state.minute), "wait")
+
+func test_whaat_deal_to_locker_to_case() -> void:
+	var d := G.deal("d0_daily")
+	eq(G.deal_status(d), "live", "daily deal live at 9 AM")
+	eq(G.deal_status(G.deal("d0_flash")), "upcoming", "lightning deal not started")
+	ok(not G.buy_deal("d0_flash").ok, "can't buy an upcoming lightning deal")
+	var debt0 := G.debt()
+	var r := G.buy_deal("d0_daily")
+	ok(r.ok, "bought daily deal")
+	ok(absf(G.debt() - debt0 - 14.0) < 0.01, "deal goes on your card (debt +$14)")
+	eq(G.locker_used(), 1, "one slot taken while in transit")
+	ok(not G.buy_deal("d0_daily").ok, "can't buy the same deal twice")
+	eq(Cal.day_of(int(r.entry.arrive_at)), 1, "arrives Tuesday")
+	eq(Cal.minute_of(int(r.entry.arrive_at)), 540, "at 9:00 AM")
+	_wait_to(820)
+	eq(G.deal_status(G.deal("d0_flash")), "live", "lightning live at 1:40 PM")
+	ok(G.buy_deal("d0_flash").ok, "bought lightning deal")
+	_wait_to(860)
+	eq(G.deal_status(G.deal("d1_flash")), "upcoming", "tomorrow's lightning is not today's")
+	G.clock_out()
+	G.next_day()
+	eq(G.locker_items().size(), 2, "both deals in the locker Tuesday morning")
+	_wait_to(600)
+	ok(G.state.cases.has("c014"), "Agnes's second order arrived")
+	var glow: Dictionary = G.locker_items().filter(func(e): return e.pid == "wh_glow_eyes")[0]
+	var debt1 := G.debt()
+	var s := G.send_from_locker(glow.lid, "c014")
+	ok(s.ok, "sent glow eyes to Agnes")
+	eq(float(s.order.total), 0.0, "case pays nothing")
+	eq(G.case_inst("c014").state, "ordered", "case is ordered")
+	eq(G.locker_used(), 1, "slot freed")
+	eq(int(G.state.cases.c014.result.stars), 5, "glow eyes are the 5-star night answer")
+	ok(not G.send_from_locker(glow.lid, "c013").ok, "can't send the same item twice")
+	_wait_to(int(G.state.minute) + 125)
+	eq(G.case_phase("c014"), "delivered", "van delivered in about two hours")
+	var got := 0.0
+	for e in G.state.wallet.ledger:
+		if e.cid == "c014":
+			got += float(e.amount)
+	ok(absf(got - 40.0) < 0.01, "commission + the whole $30 budget (got %.2f)" % got)
+	ok(G.debt() < debt1, "debt went down")
+
+func test_locker_capacity() -> void:
+	ok(G.buy_deal("d0_daily").ok, "slot 1")
+	_wait_to(820)
+	ok(G.buy_deal("d0_flash").ok, "slot 2")
+	G.clock_out()
+	G.next_day()
+	ok(G.buy_deal("d1_daily").ok, "slot 3")
+	_wait_to(710)
+	var r := G.buy_deal("d1_flash")
+	ok(not r.ok, "fourth deal refused while the locker is full")
+	var e: Dictionary = G.locker_items()[0]
+	G.read_case("c013")
+	ok(G.send_from_locker(e.lid, "c013").ok, "send one out")
+	ok(G.buy_deal("d1_flash").ok, "now there's room")
+
+func test_locker_sweep() -> void:
+	ok(G.buy_deal("d0_daily").ok, "googly bag (arrives Tue)")
+	G.clock_out()
+	G.next_day()
+	_wait_to(710)
+	ok(G.buy_deal("d1_flash").ok, "fog machine (arrives Wed)")
+	G.clock_out()
+	G.next_day()
+	eq(G.locker_items().size(), 2, "both in the locker Wednesday morning")
+	_wait_to(845)
+	var left: Array = G.locker_items().map(func(e): return e.pid)
+	eq(left, ["wh_fog"], "Facilities cleared the bag that sat there since Tuesday")
+	ok(G.state.inbox.any(func(m): return m.id == "locker_sweep"), "Facilities wrote about it")
+	eq(G.locker_used(), 1, "swept items free their slot")
+
+func test_deals_are_future_answers() -> void:
+	# Every non-decoy deal is a 5-star answer for a case that arrives later,
+	# delivered from the locker in time.
+	var useful := 0
+	var decoys := 0
+	for d in Data.deals.deals:
+		var future := false
+		var arrive: int = Shipping.quote(Data.ship_option("whaat", "wh_locker"), Cal.abs_time(int(d.day), int(d.end) - 1), "t").actual
+		for cid in Data.cases:
+			var c: Dictionary = Data.cases[cid]
+			for slot in c.slots:
+				if int(slot.fits.get(d.pid, [0])[0]) == 5 and float(Data.product(d.pid).units) >= float(slot.get("need", 1)):
+					var case_t := Cal.abs_time(int(c.arrive.day), int(c.arrive.minute))
+					if int(c.arrive.day) > int(d.day):
+						future = true
+					ok(maxi(arrive, case_t) + 120 <= G.case_deadline(cid), "%s can reach %s in time from the locker" % [d.id, cid])
+					useful += 1
+		if not future:
+			decoys += 1
+	ok(useful >= 4, "at least four deal uses (%d)" % useful)
+	eq(decoys, 2, "two decoy deals (Wednesday's), the rest answer a later case")
+	# The deal is the only on-time 5-star for the goat and the viewing.
+	for cid in ["c015", "c016"]:
+		var c: Dictionary = Data.cases[cid]
+		var slot: Dictionary = c.slots[0]
+		for pid in slot.fits:
+			var p := Data.product(pid)
+			if p.retailer == "whaat" or int(slot.fits[pid][0]) < 5:
+				continue
+			var best_ok := false
+			var arrive := Cal.abs_time(int(c.arrive.day), int(c.arrive.minute)) + 15
+			for sid in Data.ship_options_for(pid):
+				var q := Shipping.quote(Data.ship_option(p.retailer, sid), arrive, "t", float(p.price))
+				var qty := ceili(float(slot.get("need", 1)) / float(p.get("units", 1)))
+				if q.available and q.latest <= G.case_deadline(cid) and float(p.price) * qty + q.price <= float(c.budget):
+					best_ok = true
+			ok(not best_ok, "%s: retail %s can't be a 5-star on time and on budget" % [cid, pid])
+
+func test_whaat_not_in_vendor_search() -> void:
+	for rid in Data.retailer_order:
+		for p in Search.run("googly eyes fog machine mattress bag", Data.products_of(rid), rid):
+			ok(p.retailer != "whaat", "WHAAT? stock never appears at %s" % rid)
+	var finds := [["everythingnow", "googly eyes", "en_googly"], ["everythingnow", "fog machine", "en_fog_machine"],
+		["industrial", "stain primer", "isd_primer"], ["everythingnow", "fly mask", "en_fly_mask"],
+		["everythingnow", "fake camera", "en_dummy_cam"], ["everythingnow", "solar light", "en_floodlight"],
+		["bargain", "glow eyes", "bb_glow_eyes"], ["industrial", "googly eyes", "isd_googly_bulk"]]
+	for row in finds:
+		var ids: Array = Search.run(row[1], Data.products_of(row[0]), row[0]).map(func(p): return p.id)
+		ok(row[2] in ids, "search '%s' on %s finds %s (got %s)" % [row[1], row[0], row[2], str(ids.slice(0, 6))])
+
+func test_locker_save_roundtrip() -> void:
+	G.buy_deal("d0_daily")
+	G.save()
+	G.state = {}
+	ok(G.load_game(), "loads")
+	eq(G.state.locker.size(), 1, "locker kept")
+	ok(G.state.locker[0].arrive_at is int, "times restored as ints")
+	var d: Dictionary = G.state.duplicate(true)
+	d.erase("locker")
+	var fixed := G._fix_types(JSON.parse_string(JSON.stringify(d)))
+	ok(fixed.has("locker"), "old saves get an empty locker")
+	G.delete_save()

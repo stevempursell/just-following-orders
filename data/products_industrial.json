@@ -767,5 +767,92 @@
     "verified": true
    }
   ]
+ },
+ "isd_googly_bulk": {
+  "retailer": "industrial",
+  "name": "ADHESIVE CRAFT EYES, BULK CARTON, 50 LB (APPROX. 60,000 PCS), ASSORTED",
+  "category": "Packaging & Craft",
+  "price": 189.0,
+  "seller": "Industrial Solutions Direct",
+  "rating": 4.0,
+  "review_count": 3,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "googly eyes craft eyes bulk carton adhesive wiggle",
+  "desc": "Bulk adhesive craft eyes for manufacturers and schools. 50 lb carton. Freight only.",
+  "specs": {
+   "Weight": "50 lb",
+   "Count": "Approx. 60,000",
+   "Part no.": "ACE-50-AST"
+  },
+  "ship": [
+   "isd_ltl"
+  ],
+  "units": 60000,
+  "moq": 1,
+  "stock": 4,
+  "art": {
+   "kind": "eyes",
+   "color": "#FFFFFF",
+   "color2": "#111111",
+   "label": "50LB"
+  },
+  "reviews": [
+   {
+    "name": "Procurement, Fernhill Primary",
+    "stars": 4,
+    "title": "A lot",
+    "text": "It is a lot of eyes. Plan storage.",
+    "verified": true
+   }
+  ]
+ },
+ "isd_primer": {
+  "retailer": "industrial",
+  "name": "STAIN-BLOCKING PRIMER, SHELLAC BASE, WHITE, 5 GAL PAIL",
+  "category": "Paint & Coatings",
+  "price": 58.0,
+  "seller": "Industrial Solutions Direct",
+  "rating": 4.6,
+  "review_count": 210,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "primer stain blocking stain blocker shellac paint white ceiling water stain cover 5 gallon",
+  "desc": "Seals water, smoke and tannin stains so they don't bleed through topcoats. Dries in 45 min. Recoat in 1 hr.",
+  "specs": {
+   "Volume": "5 gal",
+   "Base": "Shellac",
+   "Dry": "45 min",
+   "Part no.": "SBP-5W"
+  },
+  "ship": [
+   "isd_ltl",
+   "isd_will"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 30,
+  "art": {
+   "kind": "jug",
+   "color": "#F4F4F4",
+   "color2": "#2B2F33",
+   "label": "PRIMER"
+  },
+  "reviews": [
+   {
+    "name": "Facilities, Oakhaven Baths",
+    "stars": 5,
+    "title": "Blocks most things",
+    "text": "Covers most stains first coat. Some stains, it just slows down.",
+    "verified": true
+   },
+   {
+    "name": "D. Harrow, decorator",
+    "stars": 4,
+    "title": "Two coats",
+    "text": "Two coats for anything dark. Ventilate.",
+    "verified": true
+   }
+  ]
  }
 }

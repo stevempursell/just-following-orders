@@ -11,5 +11,9 @@
   "pal":      {"name": "PAL", "role": "Provision Assistant Liaison", "color": "#5B6B82", "addr": ""},
   "people":   {"name": "People & Culture", "role": "Provision Services", "color": "#E2574C", "addr": ""},
   "ledger":   {"name": "The Oakhaven Ledger", "role": "Local news", "color": "#333333", "addr": ""},
-  "0416":     {"name": "Associate 0416", "role": "Reassigned", "color": "#6B4F3A", "addr": ""}
+  "0416":     {"name": "Associate 0416", "role": "Reassigned", "color": "#6B4F3A", "addr": ""},
+  "agnes": {"name": "Agnes Thrupp", "role": "Standing order. Eggs, an honesty jar, one goat.", "color": "#8C6D3A", "addr": "Thrupp's Stall, Hollow Lane, Oakhaven"},
+  "ashby": {"name": "Corinne Ashby", "role": "Estate agent, Ashby & Vale", "color": "#B0476B", "addr": "7 Mill Row, Oakhaven"},
+  "whaat": {"name": "WHAAT?", "role": "Daily deals. Not an approved vendor.", "color": "#5B2B8C", "addr": ""},
+  "facilities": {"name": "Facilities", "role": "Provision Services", "color": "#6B7280", "addr": ""}
 }

@@ -140,6 +140,9 @@ func _build_case(cid: String) -> Control:
 		if pend > 0:
 			v.add_child(UI.lbl("Rating and pay land once every order on this case is delivered.", UI.SMALL, UI.INK2, "medium"))
 		v.add_child(UI.lbl("Spent %s of %s  ·  %s" % [UI.money(spent), UI.money(float(c.budget)), ("%s left" % UI.money(left)) if left >= 0 else ("%s OVER BUDGET" % UI.money(-left))], UI.SMALL, UI.CORAL if left < 0 else UI.INK2, "bold"))
+	# Locker 4: WHAAT? stock you can send without charging the case
+	if ci.state in ["new", "open", "ordered"] and G.locker_used() > 0:
+		v.add_child(_locker_section(cid))
 	# Actions
 	if ci.state in ["new", "open", "ordered"]:
 		var shop_label := "Shop for this case" if ci.state != "ordered" else "Add another item"
@@ -159,6 +162,42 @@ func _build_case(cid: String) -> Control:
 	if ci.state in ["declined", "expired", "reported"]:
 		v.add_child(UI.lbl("This case is closed.", UI.SMALL, UI.INK2, "medium"))
 	return v
+
+func _locker_section(cid: String) -> Control:
+	var p := UI.panel(Color("#2B2F33"), 18, 20)
+	var vv := UI.vbox(12)
+	vv.add_child(UI.lbl("LOCKER 4 · OFF THE BOOKS", UI.TINY, Color("#F2B705"), "mono_bold"))
+	vv.add_child(UI.lbl("Send something you already bought. Provision van, about 2 hours. The case pays nothing, so the whole budget is yours if it's rated 4★+.", UI.TINY, Color(1, 1, 1, 0.75)))
+	for e in G.state.locker:
+		if not (e.status in ["transit", "in"]):
+			continue
+		var pr := Data.product(e.pid)
+		var h := UI.hbox(14)
+		h.add_child(ProductArt.new().setup(pr, Vector2(96, 96)))
+		var tv := UI.vbox(4)
+		tv.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		tv.add_child(UI.lbl(String(pr.name).get_slice(" (", 0), UI.SMALL, Color.WHITE, "bold"))
+		if e.status == "in":
+			var b := UI.btn("Send to " + Data.customer(G.case_def(cid).customer).name.get_slice(" ", 0), func(): _confirm_locker(e.lid, cid), "custom", UI.SMALL, [Color("#F2B705"), Color("#1A1D20")])
+			tv.add_child(b)
+		else:
+			tv.add_child(UI.lbl("Arrives " + Cal.fmt_abs(int(e.arrive_at)), UI.TINY, Color(1, 1, 1, 0.6), "medium"))
+		h.add_child(tv)
+		vv.add_child(h)
+	p.add_child(vv)
+	return p
+
+func _confirm_locker(lid: String, cid: String) -> void:
+	var e := G.locker_entry(lid)
+	var c := G.case_def(cid)
+	var mins := int(G.locker_cfg().get("handoff_minutes", 120))
+	desk.confirm("Send from Locker 4?", "%s goes to %s by Provision van, arriving about %s. Nothing is charged to the case.\n\nTakes %d minutes to pack." % [String(Data.product(e.pid).name).get_slice(" (", 0), Data.customer(c.customer).name, Cal.fmt_abs(G.now() + Data.cost("locker_send") + mins), Data.cost("locker_send")], "Send it", func():
+		var r := G.send_from_locker(lid, cid)
+		if r.ok:
+			Sfx.play("stamp")
+			desk.toast("order", "Sent from Locker 4", "Arrives " + Cal.fmt_abs(int(r.order.deliver_at)))
+		else:
+			desk.toast("error", "Couldn't send", r.error))
 
 func _order_summary(cid: String, o: Dictionary) -> Control:
 	var c := G.case_def(cid)

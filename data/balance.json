@@ -9,7 +9,10 @@
     "checkout": 8,
     "decline": 3,
     "report": 4,
-    "read_news": 3
+    "read_news": 3,
+    "browse_deals": 3,
+    "buy_deal": 2,
+    "locker_send": 6
   },
   "demo_days": 3,
   "pay": {

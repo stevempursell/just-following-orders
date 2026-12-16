@@ -55,5 +55,55 @@
       "isd_will": {"name": "Will-Call Courier (90 min)", "type": "courier", "open": 480, "close": 960, "minutes": 90, "price": 25}
     },
     "policy": "Specialty Freight cutoff 12:00 PM. Will-Call desk closes 4:00 PM. MOQ enforced at checkout."
+  },
+  "whaat": {
+    "name": "WHAAT?",
+    "tagline": "One deal a day. No refunds. No questions. WHAAT?",
+    "style": "whaat",
+    "colors": {
+      "bg": "#2A0F4A",
+      "primary": "#FFD400",
+      "ink": "#1A0B2E",
+      "accent": "#FF3D7F"
+    },
+    "about": "Not a Provision approved vendor. Personal purchases only.",
+    "default_ship": [
+      "wh_locker"
+    ],
+    "ship": {
+      "wh_locker": {
+        "name": "WHAAT? Overnight (to Locker 4)",
+        "type": "biz",
+        "days": 1,
+        "cutoff": 1440,
+        "arrive_by": 540,
+        "price": 0
+      }
+    },
+    "policy": "Ships overnight to your saved address. Arrives 9:00 AM next business day. All sales final."
+  },
+  "locker": {
+    "name": "Locker 4",
+    "tagline": "Off the books.",
+    "style": "locker",
+    "colors": {
+      "bg": "#3A3F45",
+      "primary": "#F2B705",
+      "ink": "#1A1D20",
+      "accent": "#F2B705"
+    },
+    "about": "Locker 4, Desk row. Label reads 0416.",
+    "default_ship": [
+      "lk_van"
+    ],
+    "ship": {
+      "lk_van": {
+        "name": "Provision van, from Locker 4",
+        "type": "instant",
+        "minutes": 120,
+        "price": 0
+      }
+    },
+    "policy": "The van leaves when it leaves. About two hours."
   }
 }

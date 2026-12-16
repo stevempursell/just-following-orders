@@ -76,6 +76,9 @@ func _draw() -> void:
 		"lamp": _lamp(c, c2)
 		"paw": _paw(c, c2)
 		"clip": _clip(c, c2)
+		"eyes": _eyes(c, c2)
+		"fog": _fog(c, c2)
+		"mask": _mask(c, c2)
 		_: _box(c, c2)
 	var label := String(art.get("label", ""))
 	if label != "":
@@ -109,6 +112,9 @@ func _backdrop() -> void:
 			while y < size.y:
 				draw_line(Vector2(0, y), Vector2(size.x, y), Color(0, 0, 0, 0.05), 1.0)
 				y += step
+		"whaat":
+			draw_rect(r, Color("#2A0F4A"))
+			draw_rect(Rect2(0, size.y * 0.76, size.x, size.y * 0.24), Color("#3B1766"))
 		_:
 			draw_rect(r, Color("#FFFFFF"))
 
@@ -407,3 +413,39 @@ func _clip(c: Color, c2: Color) -> void:
 		_ellipse(P(cx - 0.07, 0.56), S(0.03), S(0.05), c)
 		_ellipse(P(cx + 0.07, 0.56), S(0.03), S(0.05), c)
 	_rrect(R(0.2, 0.7, 0.6, 0.1), Color(c, 0.35), S(0.03))
+
+func _googly(center: Vector2, rad: float, c: Color, c2: Color, look: Vector2) -> void:
+	draw_circle(center, rad, c)
+	draw_arc(center, rad, 0, TAU, 24, Color(0, 0, 0, 0.25), maxf(1.0, rad * 0.08))
+	draw_circle(center + look * rad * 0.38, rad * 0.5, c2)
+
+func _eyes(c: Color, c2: Color) -> void:
+	# a heap of googly eyes, all looking at you (or nearly)
+	var spots := [[0.3, 0.62, 0.11, Vector2(0.4, 0.2)], [0.52, 0.66, 0.13, Vector2(-0.2, 0.3)], [0.72, 0.6, 0.1, Vector2(0.1, -0.3)],
+		[0.4, 0.44, 0.09, Vector2(0.5, 0.0)], [0.62, 0.42, 0.12, Vector2(-0.4, -0.1)], [0.24, 0.42, 0.06, Vector2(0.0, 0.5)],
+		[0.8, 0.4, 0.06, Vector2(-0.5, 0.2)], [0.5, 0.26, 0.07, Vector2(0.2, 0.4)]]
+	for sp in spots:
+		_googly(P(sp[0], sp[1]), S(sp[2]), c, c2, sp[3])
+
+func _fog(c: Color, c2: Color) -> void:
+	# a squat fog machine breathing out a cloud
+	_rrect(R(0.16, 0.58, 0.4, 0.24), c, S(0.03))
+	draw_rect(R(0.56, 0.64, 0.08, 0.08), c.lightened(0.2))
+	draw_circle(P(0.24, 0.66), S(0.025), Color("#E2574C"))
+	for i in 6:
+		var t := float(i) / 5.0
+		_ellipse(P(0.68 + t * 0.12, 0.62 - t * 0.3), S(0.07 + t * 0.06), S(0.05 + t * 0.04), Color(c2, 0.85 - t * 0.35))
+
+func _mask(c: Color, c2: Color) -> void:
+	# a mesh face mask with ears
+	_poly([[0.3, 0.3], [0.36, 0.12], [0.42, 0.3]], c2)
+	_poly([[0.58, 0.3], [0.64, 0.12], [0.7, 0.3]], c2)
+	_ellipse(P(0.5, 0.52), S(0.24), S(0.27), c)
+	for i in 9:
+		var y := 0.3 + i * 0.05
+		draw_line(P(0.28, y), P(0.72, y), Color(c2, 0.4), 1.5)
+	for i in 9:
+		var x := 0.3 + i * 0.05
+		draw_line(P(x, 0.26), P(x, 0.78), Color(c2, 0.3), 1.5)
+	_rrect(R(0.3, 0.74, 0.4, 0.05), c2, S(0.02))
+
