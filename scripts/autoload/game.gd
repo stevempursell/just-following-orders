@@ -292,6 +292,8 @@ func _process_deliveries(t: int) -> void:
 				if not (it.pid in got):
 					got.append(it.pid)
 			_set_flag(cid + ".got", got)
+			if Cal.day_of(int(o.deliver_at)) == int(state.day) and is_working():
+				notify.emit("order", "Delivered: " + String(case_def(cid).get("title", cid)), "%s · %s" % [o.id, o.ship_to])
 			var all_done := true
 			for oid in state.cases[cid].orders:
 				var oo := get_order(oid)
@@ -665,6 +667,38 @@ func get_order(oid: String) -> Dictionary:
 
 func case_orders(cid: String) -> Array:
 	return case_inst(cid).get("orders", []).map(func(oid): return get_order(oid))
+
+## Where an ordered case stands: "awaiting" while any of its orders is still
+## on the way, "delivered" once every order has landed (that is also when the
+## client rates it). Other case states pass through unchanged.
+func case_phase(cid: String) -> String:
+	var ci := case_inst(cid)
+	if ci.is_empty():
+		return ""
+	if ci.state != "ordered":
+		return String(ci.state)
+	for o in case_orders(cid):
+		if o.status != "delivered":
+			return "awaiting"
+	return "delivered"
+
+## {"total", "delivered", "next"}: order counts for a case and the undelivered
+## order with the earliest promised arrival ({} if none). Uses the promised
+## window, never the hidden actual delivery time.
+func case_delivery(cid: String) -> Dictionary:
+	var total := 0
+	var done := 0
+	var nxt: Dictionary = {}
+	for o in case_orders(cid):
+		total += 1
+		if o.status == "delivered":
+			done += 1
+		elif nxt.is_empty() or int(o.earliest) < int(nxt.earliest):
+			nxt = o
+	return {"total": total, "delivered": done, "next": nxt}
+
+func pending_orders() -> Array:
+	return state.orders.filter(func(o): return o.status != "delivered")
 
 ## Projected evaluation: computed from what's been ordered and when it will land.
 func reevaluate(cid: String) -> Dictionary:

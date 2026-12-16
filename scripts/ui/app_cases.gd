@@ -13,15 +13,13 @@ func _build_list() -> Control:
 		tv.add_child(UI.lbl("Open a case and read what the client actually needs. Then tap Shop for this case to search the vendors. Every action costs time; the clock is top right.", UI.SMALL, UI.TEAL_DARK))
 		tip.add_child(tv)
 		v.add_child(tip)
-	var groups := {"Needs action": [], "Ordered": [], "Closed": []}
+	var groups := {"Needs action": [], "Awaiting delivery": [], "Delivered": [], "Closed": []}
 	for cid in G.all_cases_sorted():
-		var st: String = G.case_inst(cid).state
-		if st in ["new", "open"]:
-			groups["Needs action"].append(cid)
-		elif st == "ordered":
-			groups["Ordered"].append(cid)
-		else:
-			groups["Closed"].append(cid)
+		match G.case_phase(cid):
+			"new", "open": groups["Needs action"].append(cid)
+			"awaiting": groups["Awaiting delivery"].append(cid)
+			"delivered": groups["Delivered"].append(cid)
+			_: groups["Closed"].append(cid)
 	if G.state.cases.is_empty():
 		return empty_state("No cases", "New requests will appear here.")
 	for g in groups:
@@ -43,7 +41,7 @@ func _card(cid: String) -> Control:
 	top.add_child(UI.kind_badge(c.kind))
 	top.add_child(UI.lbl("#" + c.number, UI.TINY, sub, "mono", false))
 	top.add_child(UI.spacer())
-	top.add_child(W.status_chip(ci.state))
+	top.add_child(W.case_chip(cid))
 	v.add_child(top)
 	var h := UI.hbox(14)
 	h.add_child(W.avatar(c.customer, 56))
@@ -56,7 +54,16 @@ func _card(cid: String) -> Control:
 	bottom.add_child(UI.lbl("Budget " + UI.money(float(c.budget)), UI.SMALL, fg, "bold", false))
 	var dl := G.case_deadline(cid)
 	var urgent: bool = ci.state in ["new", "open"] and dl - G.now() < 24 * 60
-	bottom.add_child(UI.lbl(W.due_text(cid), UI.SMALL, UI.CORAL if urgent else sub, "bold" if urgent else "medium", false))
+	match G.case_phase(cid):
+		"awaiting":
+			var nx: Dictionary = G.case_delivery(cid).next
+			bottom.add_child(UI.lbl(W.order_when(nx), UI.SMALL, fg, "bold", false))
+		"delivered":
+			var stars := int(G.state.flags.get(cid + ".rated", 0))
+			if stars > 0:
+				bottom.add_child(UI.lbl("Rated " + "★".repeat(stars) + "☆".repeat(5 - stars), UI.SMALL, UI.MUSTARD if not dark else Color("#F2C94C"), "bold", false))
+		_:
+			bottom.add_child(UI.lbl(W.due_text(cid), UI.SMALL, UI.CORAL if urgent else sub, "bold" if urgent else "medium", false))
 	v.add_child(bottom)
 	var bg := UI.NIGHT if dark else UI.PANEL
 	if c.kind == "unverified":
@@ -81,7 +88,7 @@ func _build_case(cid: String) -> Control:
 	var hv := UI.vbox(4)
 	var tr := UI.hbox(10)
 	tr.add_child(UI.kind_badge(c.kind))
-	tr.add_child(W.status_chip(ci.state))
+	tr.add_child(W.case_chip(cid))
 	hv.add_child(tr)
 	hv.add_child(UI.lbl(c.title, UI.H1, UI.INK, "black"))
 	hv.add_child(UI.lbl(cust.name + " · " + cust.get("role", ""), UI.SMALL, UI.INK2))
@@ -117,12 +124,21 @@ func _build_case(cid: String) -> Control:
 	# Orders charged to this case
 	var orders := G.case_orders(cid)
 	if not orders.is_empty():
-		v.add_child(section("Orders on this case"))
+		var dd := G.case_delivery(cid)
+		var pend := int(dd.total) - int(dd.delivered)
+		var head_t := "Orders on this case"
+		if pend > 0:
+			head_t += " · %d awaiting delivery" % pend
+		else:
+			head_t += " · all delivered"
+		v.add_child(section(head_t))
 		var spent := 0.0
 		for o in orders:
 			spent += float(o.total)
 			v.add_child(_order_summary(cid, o))
 		var left := float(c.budget) - spent
+		if pend > 0:
+			v.add_child(UI.lbl("Rating and pay land once every order on this case is delivered.", UI.SMALL, UI.INK2, "medium"))
 		v.add_child(UI.lbl("Spent %s of %s  ·  %s" % [UI.money(spent), UI.money(float(c.budget)), ("%s left" % UI.money(left)) if left >= 0 else ("%s OVER BUDGET" % UI.money(-left))], UI.SMALL, UI.CORAL if left < 0 else UI.INK2, "bold"))
 	# Actions
 	if ci.state in ["new", "open", "ordered"]:
@@ -151,11 +167,12 @@ func _order_summary(cid: String, o: Dictionary) -> Control:
 	top.add_child(UI.lbl(o.id, UI.SMALL, UI.INK2, "mono", false))
 	top.add_child(UI.lbl(Data.retailers[o.retailer].name, UI.SMALL, UI.INK, "bold", false))
 	top.add_child(UI.spacer())
-	top.add_child(UI.lbl(UI.money(float(o.total)), UI.SMALL, UI.INK, "bold", false))
+	top.add_child(W.order_chip(o))
 	vv.add_child(top)
 	for it in o.items:
 		vv.add_child(UI.lbl("%d × %s" % [it.qty, Data.product(it.pid).name], UI.SMALL, UI.INK))
-	var eta := "Delivered " + Cal.fmt_abs(int(o.deliver_at)) if o.status == "delivered" else "Arrives " + Cal.fmt_abs(int(o.deliver_at)) if o.earliest == o.latest else "Window %s – %s" % [Cal.fmt_day(Cal.day_of(int(o.earliest))), Cal.fmt_day(Cal.day_of(int(o.latest)))]
+	vv.add_child(UI.lbl(UI.money(float(o.total)), UI.SMALL, UI.INK2, "bold", false))
+	var eta := W.order_when(o)
 	var late := int(o.latest) > G.case_deadline(cid)
 	var early := c.has("not_before") and int(o.earliest) < Cal.abs_time(int(c.not_before.day), int(c.not_before.minute))
 	var col := UI.CORAL if late or early else UI.GREEN

@@ -4,7 +4,7 @@ config_version=5
 [application]
 
 config/name="Just Following Orders"
-config/version="0.1.7"
+config/version="0.1.8"
 config/description="A purchasing-agent simulation about doing your job very, very well."
 run/main_scene="res://scenes/title.tscn"
 config/features=PackedStringArray("4.5", "GL Compatibility")
