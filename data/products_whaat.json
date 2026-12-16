@@ -316,5 +316,170 @@
   "sponsored": false,
   "featured": false,
   "reviews": []
+ },
+ "wh_bud_sloth": {
+  "name": "DESK BUDDIES Series 1: Stapler Sloth (1 of 5)",
+  "category": "Collectibles",
+  "price": 9.0,
+  "was": 36.0,
+  "seller": "WHAAT?",
+  "rating": 5.0,
+  "review_count": 300,
+  "keywords": "desk buddies figure collectible",
+  "units": 1,
+  "moq": 1,
+  "stock": 1,
+  "desc": "A 3-inch vinyl desk figure. Desk Buddies Series 1 has five figures, and each one only drops once, in a WHAAT? Lightning Deal. Collect all five for the full desk.",
+  "specs": {
+   "Height": "3 in",
+   "Series": "1 of 1",
+   "Figure": "1 of 5",
+   "Rarity": "Common"
+  },
+  "art": {
+   "kind": "figure",
+   "color": "#9C7A4B",
+   "color2": "#FFFFFF",
+   "label": "1/5"
+  },
+  "ship": [
+   "wh_locker"
+  ],
+  "sponsored": false,
+  "featured": false,
+  "reviews": [],
+  "collectible": "desk_buddies"
+ },
+ "wh_bud_owl": {
+  "name": "DESK BUDDIES Series 1: Inbox Owl (2 of 5)",
+  "category": "Collectibles",
+  "price": 9.0,
+  "was": 36.0,
+  "seller": "WHAAT?",
+  "rating": 5.0,
+  "review_count": 341,
+  "keywords": "desk buddies figure collectible",
+  "units": 1,
+  "moq": 1,
+  "stock": 1,
+  "desc": "A 3-inch vinyl desk figure. Desk Buddies Series 1 has five figures, and each one only drops once, in a WHAAT? Lightning Deal. Collect all five for the full desk.",
+  "specs": {
+   "Height": "3 in",
+   "Series": "1 of 1",
+   "Figure": "2 of 5",
+   "Rarity": "Common"
+  },
+  "art": {
+   "kind": "figure",
+   "color": "#6B4F3A",
+   "color2": "#FFFFFF",
+   "label": "2/5"
+  },
+  "ship": [
+   "wh_locker"
+  ],
+  "sponsored": false,
+  "featured": false,
+  "reviews": [],
+  "collectible": "desk_buddies"
+ },
+ "wh_bud_duck": {
+  "name": "DESK BUDDIES Series 1: Deadline Duck (3 of 5)",
+  "category": "Collectibles",
+  "price": 10.0,
+  "was": 40.0,
+  "seller": "WHAAT?",
+  "rating": 5.0,
+  "review_count": 382,
+  "keywords": "desk buddies figure collectible",
+  "units": 1,
+  "moq": 1,
+  "stock": 1,
+  "desc": "A 3-inch vinyl desk figure. Desk Buddies Series 1 has five figures, and each one only drops once, in a WHAAT? Lightning Deal. Collect all five for the full desk.",
+  "specs": {
+   "Height": "3 in",
+   "Series": "1 of 1",
+   "Figure": "3 of 5",
+   "Rarity": "Common"
+  },
+  "art": {
+   "kind": "figure",
+   "color": "#F7D23E",
+   "color2": "#FFFFFF",
+   "label": "3/5"
+  },
+  "ship": [
+   "wh_locker"
+  ],
+  "sponsored": false,
+  "featured": false,
+  "reviews": [],
+  "collectible": "desk_buddies"
+ },
+ "wh_bud_mole": {
+  "name": "DESK BUDDIES Series 1: Memo Mole (4 of 5)",
+  "category": "Collectibles",
+  "price": 11.0,
+  "was": 44.0,
+  "seller": "WHAAT?",
+  "rating": 5.0,
+  "review_count": 423,
+  "keywords": "desk buddies figure collectible",
+  "units": 1,
+  "moq": 1,
+  "stock": 1,
+  "desc": "A 3-inch vinyl desk figure. Desk Buddies Series 1 has five figures, and each one only drops once, in a WHAAT? Lightning Deal. Collect all five for the full desk.",
+  "specs": {
+   "Height": "3 in",
+   "Series": "1 of 1",
+   "Figure": "4 of 5",
+   "Rarity": "Common"
+  },
+  "art": {
+   "kind": "figure",
+   "color": "#4A4A4A",
+   "color2": "#FFFFFF",
+   "label": "4/5"
+  },
+  "ship": [
+   "wh_locker"
+  ],
+  "sponsored": false,
+  "featured": false,
+  "reviews": [],
+  "collectible": "desk_buddies"
+ },
+ "wh_bud_cat": {
+  "name": "DESK BUDDIES Series 1: Continuity Cat (Chase Figure) (5 of 5)",
+  "category": "Collectibles",
+  "price": 24.0,
+  "was": 96.0,
+  "seller": "WHAAT?",
+  "rating": 5.0,
+  "review_count": 464,
+  "keywords": "desk buddies figure collectible",
+  "units": 1,
+  "moq": 1,
+  "stock": 1,
+  "desc": "The chase figure. Dark blue, no mouth, holding a tiny clipboard. Only one drop, ever. Completes Desk Buddies Series 1.",
+  "specs": {
+   "Height": "3 in",
+   "Series": "1 of 1",
+   "Figure": "5 of 5",
+   "Rarity": "Chase"
+  },
+  "art": {
+   "kind": "figure",
+   "color": "#1F2A44",
+   "color2": "#FFFFFF",
+   "label": "5/5"
+  },
+  "ship": [
+   "wh_locker"
+  ],
+  "sponsored": false,
+  "featured": false,
+  "reviews": [],
+  "collectible": "desk_buddies"
  }
 }

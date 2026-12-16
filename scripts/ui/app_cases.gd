@@ -191,7 +191,7 @@ func _confirm_locker(lid: String, cid: String) -> void:
 	var e := G.locker_entry(lid)
 	var c := G.case_def(cid)
 	var mins := int(G.locker_cfg().get("handoff_minutes", 120))
-	desk.confirm("Send from Locker 4?", "%s goes to %s by Provision van, arriving about %s. Nothing is charged to the case.\n\nTakes %d minutes to pack." % [String(Data.product(e.pid).name).get_slice(" (", 0), Data.customer(c.customer).name, Cal.fmt_abs(G.now() + Data.cost("locker_send") + mins), Data.cost("locker_send")], "Send it", func():
+	desk.confirm("Send from Locker 4?", "%s goes to %s by Provision van, arriving about %s. Nothing is charged to the case.\n\nTakes %d minutes to pack." % [String(Data.product(e.pid).name).get_slice(" (", 0), Data.customer(c.customer).name, Cal.fmt_abs(G.now() + G.action_cost("locker_send") + mins), G.action_cost("locker_send")], "Send it", func():
 		var r := G.send_from_locker(lid, cid)
 		if r.ok:
 			Sfx.play("stamp")

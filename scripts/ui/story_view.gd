@@ -223,6 +223,7 @@ func _build_recap() -> void:
 	var w: Dictionary = G.state.wallet
 	var moved := float(w.start_debt) - float(w.debt)
 	v.add_child(UI.lbl("YOU STILL OWE PROVISION " + UI.money(float(w.debt)), UI.SMALL, UI.MUSTARD, "black"))
+	v.add_child(UI.lbl("Unspent PAY: %s  ·  Things at Desk 4: %d" % [UI.money(G.cash()), G.desk_items().size()], UI.SMALL, Color(1, 1, 1, 0.65)))
 	var paid := ("By the time the last parcel landed, you'd paid down %s." % UI.money(moved)) if moved >= 0 else ("By the time the last parcel landed, your balance had grown by %s." % UI.money(-moved))
 	v.add_child(UI.lbl(paid, UI.SMALL, Color(1, 1, 1, 0.65)))
 	p.add_child(v)

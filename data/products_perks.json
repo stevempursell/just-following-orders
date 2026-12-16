@@ -1,0 +1,664 @@
+{
+ "pk_monitor": {
+  "name": "PanelPro 22 Second Monitor",
+  "category": "Gear",
+  "price": 160.0,
+  "seller": "Provision Associate Store",
+  "rating": 0,
+  "review_count": 0,
+  "keywords": "",
+  "units": 1,
+  "moq": 1,
+  "stock": 1,
+  "desc": "A second screen for Desk 4. Listings and comparisons side by side, no tab-flipping. Certified for ProvisionOS 4.1.",
+  "specs": {
+   "Size": "22 in",
+   "Certified": "ProvisionOS 4.1",
+   "Mount": "Desk stand"
+  },
+  "art": {
+   "kind": "monitor",
+   "color": "#1F2A44",
+   "color2": "#7FB2E5",
+   "label": ""
+  },
+  "ship": [
+   "pk_desk"
+  ],
+  "sponsored": false,
+  "featured": false,
+  "reviews": [],
+  "perk": {
+   "kind": "gear",
+   "release_day": 0,
+   "obsolete_day": 3,
+   "effects": {
+    "inspect": -2,
+    "compare": -4
+   },
+   "obsolete_effects": {},
+   "interrupt_mult": 1.0,
+   "instant": false,
+   "tag": "Listings −2 min, compare −4 min"
+  },
+  "retailer": "perks"
+ },
+ "pk_monitor2": {
+  "name": "PanelPro 27 UltraWide (ProvisionOS 4.2 Certified)",
+  "category": "Gear",
+  "price": 240.0,
+  "seller": "Provision Associate Store",
+  "rating": 0,
+  "review_count": 0,
+  "keywords": "",
+  "units": 1,
+  "moq": 1,
+  "stock": 1,
+  "desc": "The new one. Wider. Certified for ProvisionOS 4.2, which is the one that's coming. Replaces the PanelPro 22, which it would prefer you didn't mention.",
+  "specs": {
+   "Size": "27 in ultrawide",
+   "Certified": "ProvisionOS 4.2",
+   "Mount": "Desk arm"
+  },
+  "art": {
+   "kind": "monitor",
+   "color": "#111111",
+   "color2": "#9FE0C8",
+   "label": "4.2"
+  },
+  "ship": [
+   "pk_desk"
+  ],
+  "sponsored": false,
+  "featured": false,
+  "reviews": [],
+  "perk": {
+   "kind": "gear",
+   "release_day": 3,
+   "obsolete_day": -1,
+   "effects": {
+    "inspect": -3,
+    "compare": -6,
+    "reviews": -2
+   },
+   "obsolete_effects": {},
+   "interrupt_mult": 1.0,
+   "instant": false,
+   "tag": "Listings −3, compare −6, reviews −2 min"
+  },
+  "retailer": "perks"
+ },
+ "pk_turbo5": {
+  "name": "TurboTel Turbo 5G Plan (Weekly)",
+  "category": "Gear",
+  "price": 45.0,
+  "seller": "Provision Associate Store",
+  "rating": 0,
+  "review_count": 0,
+  "keywords": "",
+  "units": 1,
+  "moq": 1,
+  "stock": 1,
+  "desc": "Faster searches on your company tablet. Billed weekly to your balance. Turbo 5G is TurboTel's fastest plan.",
+  "specs": {
+   "Speed": "Fastest available",
+   "Billing": "Weekly",
+   "Network": "Turbo 5G"
+  },
+  "art": {
+   "kind": "phone",
+   "color": "#FF6A13",
+   "color2": "#FFFFFF",
+   "label": "5G"
+  },
+  "ship": [
+   "pk_desk"
+  ],
+  "sponsored": false,
+  "featured": false,
+  "reviews": [],
+  "perk": {
+   "kind": "gear",
+   "release_day": 0,
+   "obsolete_day": 2,
+   "effects": {
+    "search": -4
+   },
+   "obsolete_effects": {
+    "search": 2
+   },
+   "interrupt_mult": 1.0,
+   "instant": false,
+   "tag": "Searches −4 min"
+  },
+  "retailer": "perks"
+ },
+ "pk_turbo6": {
+  "name": "TurboTel Turbo 6G Plan (Weekly)",
+  "category": "Gear",
+  "price": 70.0,
+  "seller": "Provision Associate Store",
+  "rating": 0,
+  "review_count": 0,
+  "keywords": "",
+  "units": 1,
+  "moq": 1,
+  "stock": 1,
+  "desc": "Turbo 6G is TurboTel's fastest plan. To make room for it, Turbo 5G has been optimized.",
+  "specs": {
+   "Speed": "Fastest available",
+   "Billing": "Weekly",
+   "Network": "Turbo 6G"
+  },
+  "art": {
+   "kind": "phone",
+   "color": "#E2574C",
+   "color2": "#FFFFFF",
+   "label": "6G"
+  },
+  "ship": [
+   "pk_desk"
+  ],
+  "sponsored": false,
+  "featured": false,
+  "reviews": [],
+  "perk": {
+   "kind": "gear",
+   "release_day": 2,
+   "obsolete_day": -1,
+   "effects": {
+    "search": -5
+   },
+   "obsolete_effects": {},
+   "interrupt_mult": 1.0,
+   "instant": false,
+   "tag": "Searches −5 min"
+  },
+  "retailer": "perks"
+ },
+ "pk_headset": {
+  "name": "HushPro Noise-Cancelling Headset",
+  "category": "Gear",
+  "price": 110.0,
+  "seller": "Provision Associate Store",
+  "rating": 0,
+  "review_count": 0,
+  "keywords": "",
+  "units": 1,
+  "moq": 1,
+  "stock": 1,
+  "desc": "Active noise cancelling for open-plan offices. You'll still be called to wellness moments and drills; you'll just get through them faster.",
+  "specs": {
+   "Cancelling": "Active",
+   "Battery": "30 hr",
+   "Microphone": "Yes (always on)"
+  },
+  "art": {
+   "kind": "earmuff",
+   "color": "#2B2F33",
+   "color2": "#3BA7A0",
+   "label": ""
+  },
+  "ship": [
+   "pk_desk"
+  ],
+  "sponsored": false,
+  "featured": false,
+  "reviews": [],
+  "perk": {
+   "kind": "gear",
+   "release_day": 0,
+   "obsolete_day": -1,
+   "effects": {},
+   "obsolete_effects": {},
+   "interrupt_mult": 0.5,
+   "instant": false,
+   "tag": "Interruptions take half as long"
+  },
+  "retailer": "perks"
+ },
+ "pk_chair": {
+  "name": "Ergonomic Task Chair (Doesn't Lean)",
+  "category": "Gear",
+  "price": 220.0,
+  "seller": "Provision Associate Store",
+  "rating": 0,
+  "review_count": 0,
+  "keywords": "",
+  "units": 1,
+  "moq": 1,
+  "stock": 1,
+  "desc": "Lumbar support, adjustable everything, and it doesn't lean left. Reading is easier when you're not slowly sliding toward Desk 5.",
+  "specs": {
+   "Lumbar": "Adjustable",
+   "Lean": "None",
+   "Old chair": "Retained by Facilities"
+  },
+  "art": {
+   "kind": "chair",
+   "color": "#2F3A4C",
+   "color2": "#5B6B82",
+   "label": ""
+  },
+  "ship": [
+   "pk_desk"
+  ],
+  "sponsored": false,
+  "featured": false,
+  "reviews": [],
+  "perk": {
+   "kind": "gear",
+   "release_day": 0,
+   "obsolete_day": -1,
+   "effects": {
+    "read_case": -3,
+    "read_news": -2,
+    "decline": -2
+   },
+   "obsolete_effects": {},
+   "interrupt_mult": 1.0,
+   "instant": false,
+   "tag": "Reading cases −3 min, news −2 min"
+  },
+  "retailer": "perks"
+ },
+ "pk_labeler": {
+  "name": "LabelPro Label Maker",
+  "category": "Gear",
+  "price": 35.0,
+  "seller": "Provision Associate Store",
+  "rating": 0,
+  "review_count": 0,
+  "keywords": "",
+  "units": 1,
+  "moq": 1,
+  "stock": 1,
+  "desc": "Prints neat labels. Packing a locker parcel is twice as fast when you don't have to write the address in marker.",
+  "specs": {
+   "Tape": "12 mm",
+   "Font": "One",
+   "Labels": "Lots"
+  },
+  "art": {
+   "kind": "device",
+   "color": "#F2B705",
+   "color2": "#1A1D20",
+   "label": "ABC"
+  },
+  "ship": [
+   "pk_desk"
+  ],
+  "sponsored": false,
+  "featured": false,
+  "reviews": [],
+  "perk": {
+   "kind": "gear",
+   "release_day": 1,
+   "obsolete_day": -1,
+   "effects": {
+    "locker_send": -4,
+    "buy_deal": -1
+   },
+   "obsolete_effects": {},
+   "interrupt_mult": 1.0,
+   "instant": false,
+   "tag": "Locker sends −4 min"
+  },
+  "retailer": "perks"
+ },
+ "pk_speedread": {
+  "name": "SkimSmart Speed-Reading Course (instant access)",
+  "category": "Gear",
+  "price": 55.0,
+  "seller": "Provision Associate Store",
+  "rating": 0,
+  "review_count": 0,
+  "keywords": "",
+  "units": 1,
+  "moq": 1,
+  "stock": 1,
+  "desc": "Read reviews three times as fast. Retain about a third as much. Instant access, on your tablet, right now.",
+  "specs": {
+   "Format": "Video",
+   "Access": "Instant",
+   "Retention": "Some"
+  },
+  "art": {
+   "kind": "device",
+   "color": "#1C6FD1",
+   "color2": "#FFFFFF",
+   "label": "SKIM"
+  },
+  "ship": [
+   "pk_desk"
+  ],
+  "sponsored": false,
+  "featured": false,
+  "reviews": [],
+  "perk": {
+   "kind": "gear",
+   "release_day": 1,
+   "obsolete_day": -1,
+   "effects": {
+    "reviews": -3
+   },
+   "obsolete_effects": {},
+   "interrupt_mult": 1.0,
+   "instant": true,
+   "tag": "Reviews −3 min"
+  },
+  "retailer": "perks"
+ },
+ "pk_plant": {
+  "name": "Desk Succulent in a Tiny Pot",
+  "category": "Desk décor",
+  "price": 18.0,
+  "seller": "Provision Associate Store",
+  "rating": 0,
+  "review_count": 0,
+  "keywords": "",
+  "units": 1,
+  "moq": 1,
+  "stock": 1,
+  "desc": "A small succulent. Hard to kill, if you don't think about it too much.",
+  "specs": {
+   "Effect on your work": "None"
+  },
+  "art": {
+   "kind": "plant",
+   "color": "#3B8F5A",
+   "color2": "#C98B5A",
+   "label": ""
+  },
+  "ship": [
+   "pk_desk"
+  ],
+  "sponsored": false,
+  "featured": false,
+  "reviews": [],
+  "perk": {
+   "kind": "vanity",
+   "release_day": 0,
+   "obsolete_day": -1,
+   "effects": {},
+   "obsolete_effects": {},
+   "interrupt_mult": 1.0,
+   "instant": false,
+   "tag": "Looks nice"
+  },
+  "retailer": "perks"
+ },
+ "pk_poster": {
+  "name": "HANG IN THERE Motivational Poster (Cat)",
+  "category": "Desk décor",
+  "price": 15.0,
+  "seller": "Provision Associate Store",
+  "rating": 0,
+  "review_count": 0,
+  "keywords": "",
+  "units": 1,
+  "moq": 1,
+  "stock": 1,
+  "desc": "A kitten hanging from a branch. HANG IN THERE. The kitten's expression has been described as 'knowing.'",
+  "specs": {
+   "Effect on your work": "None"
+  },
+  "art": {
+   "kind": "poster",
+   "color": "#F3EEE3",
+   "color2": "#E9B949",
+   "label": ""
+  },
+  "ship": [
+   "pk_desk"
+  ],
+  "sponsored": false,
+  "featured": false,
+  "reviews": [],
+  "perk": {
+   "kind": "vanity",
+   "release_day": 0,
+   "obsolete_day": -1,
+   "effects": {},
+   "obsolete_effects": {},
+   "interrupt_mult": 1.0,
+   "instant": false,
+   "tag": "Looks nice"
+  },
+  "retailer": "perks"
+ },
+ "pk_frame": {
+  "name": "Photo Frame (Includes Stock Photo of a Family)",
+  "category": "Desk décor",
+  "price": 12.0,
+  "seller": "Provision Associate Store",
+  "rating": 0,
+  "review_count": 0,
+  "keywords": "",
+  "units": 1,
+  "moq": 1,
+  "stock": 1,
+  "desc": "A silver frame with a sample photo of a smiling family you've never met. Most people keep the photo in. It makes the desk look loved.",
+  "specs": {
+   "Effect on your work": "None"
+  },
+  "art": {
+   "kind": "frame",
+   "color": "#C0C0C0",
+   "color2": "#E2A27E",
+   "label": ""
+  },
+  "ship": [
+   "pk_desk"
+  ],
+  "sponsored": false,
+  "featured": false,
+  "reviews": [],
+  "perk": {
+   "kind": "vanity",
+   "release_day": 0,
+   "obsolete_day": -1,
+   "effects": {},
+   "obsolete_effects": {},
+   "interrupt_mult": 1.0,
+   "instant": false,
+   "tag": "Looks nice"
+  },
+  "retailer": "perks"
+ },
+ "pk_zen": {
+  "name": "Mini Zen Garden with Rake",
+  "category": "Desk décor",
+  "price": 28.0,
+  "seller": "Provision Associate Store",
+  "rating": 0,
+  "review_count": 0,
+  "keywords": "",
+  "units": 1,
+  "moq": 1,
+  "stock": 1,
+  "desc": "Sand, three stones and a tiny rake. Rake the sand. Feel nothing in particular.",
+  "specs": {
+   "Effect on your work": "None"
+  },
+  "art": {
+   "kind": "zen",
+   "color": "#E9DCC9",
+   "color2": "#6B6B6B",
+   "label": ""
+  },
+  "ship": [
+   "pk_desk"
+  ],
+  "sponsored": false,
+  "featured": false,
+  "reviews": [],
+  "perk": {
+   "kind": "vanity",
+   "release_day": 0,
+   "obsolete_day": -1,
+   "effects": {},
+   "obsolete_effects": {},
+   "interrupt_mult": 1.0,
+   "instant": false,
+   "tag": "Looks nice"
+  },
+  "retailer": "perks"
+ },
+ "pk_nameplate": {
+  "name": "Engraved Brass Nameplate: ASSOCIATE 0417",
+  "category": "Desk décor",
+  "price": 40.0,
+  "seller": "Provision Associate Store",
+  "rating": 0,
+  "review_count": 0,
+  "keywords": "",
+  "units": 1,
+  "moq": 1,
+  "stock": 1,
+  "desc": "Solid brass, engraved with your associate number. Very permanent. Engraving takes overnight.",
+  "specs": {
+   "Effect on your work": "None"
+  },
+  "art": {
+   "kind": "nameplate",
+   "color": "#C9A227",
+   "color2": "#3A2E12",
+   "label": ""
+  },
+  "ship": [
+   "pk_desk"
+  ],
+  "sponsored": false,
+  "featured": false,
+  "reviews": [],
+  "perk": {
+   "kind": "vanity",
+   "release_day": 0,
+   "obsolete_day": -1,
+   "effects": {},
+   "obsolete_effects": {},
+   "interrupt_mult": 1.0,
+   "instant": false,
+   "tag": "Looks nice"
+  },
+  "retailer": "perks"
+ },
+ "pk_rgb": {
+  "name": "RGB Mechanical Keyboard (Rainbow Wave)",
+  "category": "Desk décor",
+  "price": 95.0,
+  "seller": "Provision Associate Store",
+  "rating": 0,
+  "review_count": 0,
+  "keywords": "",
+  "units": 1,
+  "moq": 1,
+  "stock": 1,
+  "desc": "Clicky switches, 16.8 million colors, and a rainbow that ripples when you type. +0% productivity. +100% rainbow.",
+  "specs": {
+   "Effect on your work": "None"
+  },
+  "art": {
+   "kind": "keyboard",
+   "color": "#151515",
+   "color2": "#FF3D7F",
+   "label": ""
+  },
+  "ship": [
+   "pk_desk"
+  ],
+  "sponsored": false,
+  "featured": false,
+  "reviews": [],
+  "perk": {
+   "kind": "vanity",
+   "release_day": 0,
+   "obsolete_day": -1,
+   "effects": {},
+   "obsolete_effects": {},
+   "interrupt_mult": 1.0,
+   "instant": false,
+   "tag": "Looks nice"
+  },
+  "retailer": "perks"
+ },
+ "pk_mug": {
+  "name": "WORLD'S OKAYEST ASSOCIATE Mug",
+  "category": "Desk décor",
+  "price": 16.0,
+  "seller": "Provision Associate Store",
+  "rating": 0,
+  "review_count": 0,
+  "keywords": "",
+  "units": 1,
+  "moq": 1,
+  "stock": 1,
+  "desc": "Ceramic. Dishwasher safe. Accurate.",
+  "specs": {
+   "Effect on your work": "None"
+  },
+  "art": {
+   "kind": "mug",
+   "color": "#FFFFFF",
+   "color2": "#E2574C",
+   "label": ""
+  },
+  "ship": [
+   "pk_desk"
+  ],
+  "sponsored": false,
+  "featured": false,
+  "reviews": [],
+  "perk": {
+   "kind": "vanity",
+   "release_day": 0,
+   "obsolete_day": -1,
+   "effects": {},
+   "obsolete_effects": {},
+   "interrupt_mult": 1.0,
+   "instant": false,
+   "tag": "Looks nice"
+  },
+  "retailer": "perks"
+ },
+ "pk_saltlamp": {
+  "name": "Himalayan Salt Lamp",
+  "category": "Desk décor",
+  "price": 32.0,
+  "seller": "Provision Associate Store",
+  "rating": 0,
+  "review_count": 0,
+  "keywords": "",
+  "units": 1,
+  "moq": 1,
+  "stock": 1,
+  "desc": "A glowing pink rock. Reportedly purifies the air. Reportedly.",
+  "specs": {
+   "Effect on your work": "None"
+  },
+  "art": {
+   "kind": "lamp",
+   "color": "#F2A07B",
+   "color2": "#FFD9C2",
+   "label": ""
+  },
+  "ship": [
+   "pk_desk"
+  ],
+  "sponsored": false,
+  "featured": false,
+  "reviews": [],
+  "perk": {
+   "kind": "vanity",
+   "release_day": 0,
+   "obsolete_day": -1,
+   "effects": {},
+   "obsolete_effects": {},
+   "interrupt_mult": 1.0,
+   "instant": false,
+   "tag": "Looks nice"
+  },
+  "retailer": "perks"
+ }
+}

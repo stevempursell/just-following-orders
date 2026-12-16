@@ -437,6 +437,130 @@
    "kind": "customer",
    "subject": "Standing order",
    "body": "Standing order.\n\nNothing this week.\n\nThe clipboard man hasn't been back. Gertrude stood at the stall all day, by the jar, and folk stopped and paid and said good morning to her, and nodded at the front window.\n\nI'm told you're new. You've done all right.\n\nA. Thrupp"
+  },
+  {
+   "id": "p_statement",
+   "day": 0,
+   "minute": 545,
+   "from": "payroll",
+   "kind": "company",
+   "subject": "Your Associate Credit statement",
+   "body": "Associate 0417,\n\nYour opening balance is $4,800.00.\n\nHow it works:\n- Your commission and unspent budget are paid into your PAY when a client rates a delivery 4★ or better.\n- Your PAY is yours. You can pay it toward your balance from the Office, or spend it at the Provision Associate Store.\n- Interest of 1% is added to your balance every night, weekends included.\n- A minimum payment of $150.00 toward your balance is due every Friday by 12:00 PM.\n\nMissed minimum payments incur a late fee, a 50% garnishment of your earnings, and a review of your Associate Credit tier. Facilities may also review your desk.\n\nWe're here to help you succeed. Mostly by keeping track.\n\nPayroll & Associate Credit"
+  },
+  {
+   "id": "p_reminder",
+   "day": 3,
+   "minute": 600,
+   "if": [
+    [
+     "wallet.paid_week",
+     "<",
+     150
+    ]
+   ],
+   "from": "payroll",
+   "kind": "company",
+   "subject": "Reminder: minimum payment due Friday 12:00 PM",
+   "body": "Associate 0417,\n\nThis is a courtesy reminder that your minimum payment of $150.00 is due tomorrow, Friday, by 12:00 PM.\n\nYou can pay from the Office. It takes two minutes. Not paying takes no time at all, at first.\n\nPayroll & Associate Credit"
+  },
+  {
+   "id": "p_pal_os",
+   "day": 3,
+   "minute": 540,
+   "from": "pal",
+   "kind": "system",
+   "subject": "ProvisionOS 4.2 is here",
+   "body": "Hello 0417. ProvisionOS 4.2 installed overnight.\n\nWhat's new:\n- Improved stability.\n- The PanelPro 22 is no longer supported. If you own one, it will continue to display things. It will no longer help.\n- The PanelPro 27 UltraWide is now available in the Associate Store. It is certified.\n\nPAL"
+  },
+  {
+   "id": "p_turbo",
+   "day": 0,
+   "minute": 0,
+   "trigger": "gear.obsolete.pk_turbo5",
+   "from": "turbotel",
+   "kind": "company",
+   "subject": "Your plan has been optimized",
+   "body": "Hi!\n\nGreat news: Turbo 6G is here, and it's our fastest plan ever.\n\nTo make room for it, your Turbo 5G plan has been optimized. Searches may take a little longer than they did before you had Turbo 5G. Your weekly charge is unchanged.\n\nUpgrade to Turbo 6G any time in the Associate Store.\n\nTurboTel. Faster, eventually."
+  },
+  {
+   "id": "p_monitor_obs",
+   "day": 0,
+   "minute": 0,
+   "trigger": "gear.obsolete.pk_monitor",
+   "from": "0412",
+   "kind": "note",
+   "subject": "your monitor",
+   "body": "Saw the 4.2 email. Bad luck with the PanelPro 22.\n\nMine went obsolete in March. I kept it. It's a shelf now. Good shelf.\n\n— 0412, Desk 3"
+  },
+  {
+   "id": "p_rgb",
+   "day": 0,
+   "minute": 0,
+   "trigger": "desk.has.pk_rgb",
+   "from": "0412",
+   "kind": "note",
+   "subject": "(no subject)",
+   "body": "Your keyboard is doing a rainbow. I can see it from Desk 3. Delia can see it from her office. Annex B can probably see it.\n\nI like it. Don't tell anyone I said that.\n\n— 0412"
+  },
+  {
+   "id": "p_chair",
+   "day": 0,
+   "minute": 0,
+   "trigger": "desk.has.pk_chair",
+   "from": "facilities",
+   "kind": "company",
+   "subject": "Chair, Desk 4",
+   "body": "Associate,\n\nWe note that a new chair has been installed at Desk 4.\n\nThe previous chair has been retained. It is not to be thrown away. It was adjusted for someone, and they may want it back.\n\nFacilities"
+  },
+  {
+   "id": "p_nameplate",
+   "day": 0,
+   "minute": 0,
+   "trigger": "desk.has.pk_nameplate",
+   "from": "delia",
+   "kind": "company",
+   "subject": "The nameplate!",
+   "body": "0417, I love the nameplate. Brass! So permanent.\n\nFacilities keeps a drawer of them, you know. Every number since we opened. They're very good at getting them off.\n\nD."
+  },
+  {
+   "id": "p_decor",
+   "day": 0,
+   "minute": 0,
+   "trigger": "desk.vanity3",
+   "from": "people",
+   "kind": "company",
+   "subject": "Desk personalization guidelines",
+   "body": "A gentle reminder that personal items are permitted at Provision desks, provided they are discreet, inoffensive, and could be removed by Facilities in under a minute.\n\nMost can.\n\nPeople & Culture"
+  },
+  {
+   "id": "p_monitor",
+   "day": 0,
+   "minute": 0,
+   "trigger": "desk.has.pk_monitor2",
+   "from": "0412",
+   "kind": "note",
+   "subject": "nice",
+   "body": "The UltraWide. Nice. You can see two listings and the back of Delia's head at the same time.\n\nI give it till spring.\n\n— 0412"
+  },
+  {
+   "id": "p_set",
+   "day": 0,
+   "minute": 0,
+   "trigger": "desk.set_complete",
+   "from": "delia",
+   "kind": "company",
+   "subject": "Desk of the Week!",
+   "body": "0417!\n\nThe whole Desk Buddies set, lined up along your monitor. Even the Continuity Cat! Do you know how hard those are to get?\n\nI've nominated Desk 4 for Desk of the Week. There's no prize. There's a photo. The photo goes on the wall by Annex B, next to the others.\n\nD."
+  },
+  {
+   "id": "p_paid",
+   "day": 0,
+   "minute": 0,
+   "trigger": "credit.paid_min",
+   "from": "payroll",
+   "kind": "company",
+   "subject": "Payment received",
+   "body": "Associate 0417,\n\nThank you. Your minimum payment for this week has been received.\n\nYour Associate Credit tier remains STANDARD. Interest continues to accrue nightly. We'll be in touch next Friday, and every Friday.\n\nPayroll & Associate Credit"
   }
  ],
  "news": [

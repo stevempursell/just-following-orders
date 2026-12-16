@@ -90,6 +90,14 @@ func _draw() -> void:
 		"sign": _sign(c, c2)
 		"sprinkler": _sprinkler(c, c2)
 		"pads": _pads(c, c2)
+		"monitor": _monitor(c, c2)
+		"chair": _chair(c, c2)
+		"poster": _poster(c, c2)
+		"frame": _frame(c, c2)
+		"zen": _zen(c, c2)
+		"nameplate": _nameplate(c, c2)
+		"keyboard": _keyboard(c, c2)
+		"figure": _figure(c, c2)
 		_: _box(c, c2)
 	var label := String(art.get("label", ""))
 	if label != "":
@@ -123,6 +131,11 @@ func _backdrop() -> void:
 			while y < size.y:
 				draw_line(Vector2(0, y), Vector2(size.x, y), Color(0, 0, 0, 0.05), 1.0)
 				y += step
+		"perks":
+			draw_rect(r, Color("#E9E4D8"))
+			draw_rect(Rect2(0, size.y * 0.74, size.x, size.y * 0.26), Color("#D8CFBD"))
+		"none":
+			pass
 		"whaat":
 			draw_rect(r, Color("#2A0F4A"))
 			draw_rect(Rect2(0, size.y * 0.76, size.x, size.y * 0.24), Color("#3B1766"))
@@ -552,3 +565,68 @@ func _pads(c: Color, c2: Color) -> void:
 		for j in 2:
 			draw_circle(P(0.32 + i * 0.18, 0.5 + j * 0.18), S(0.07), c)
 			draw_circle(P(0.32 + i * 0.18, 0.5 + j * 0.18), S(0.07) * 0.6, c2)
+
+func _monitor(c: Color, c2: Color) -> void:
+	_rrect(R(0.14, 0.2, 0.72, 0.46), c, S(0.03))
+	draw_rect(R(0.18, 0.24, 0.64, 0.38), c2)
+	draw_line(P(0.22, 0.3), P(0.5, 0.3), Color(1, 1, 1, 0.5), 3)
+	draw_line(P(0.22, 0.38), P(0.66, 0.38), Color(1, 1, 1, 0.35), 3)
+	draw_rect(R(0.46, 0.66, 0.08, 0.12), c.lightened(0.15))
+	_rrect(R(0.34, 0.78, 0.32, 0.05), c.lightened(0.15), S(0.02))
+
+func _chair(c: Color, c2: Color) -> void:
+	_rrect(R(0.32, 0.14, 0.36, 0.36), c, S(0.06))
+	_rrect(R(0.28, 0.5, 0.44, 0.1), c2, S(0.04))
+	draw_rect(R(0.48, 0.6, 0.04, 0.16), Color("#555555"))
+	for dx in [-0.18, -0.06, 0.06, 0.18]:
+		draw_line(P(0.5, 0.76), P(0.5 + dx, 0.84), Color("#555555"), 4)
+		draw_circle(P(0.5 + dx, 0.85), S(0.02), Color("#333333"))
+
+func _poster(c: Color, c2: Color) -> void:
+	draw_rect(R(0.22, 0.12, 0.56, 0.72), c)
+	draw_line(P(0.3, 0.26), P(0.7, 0.26), Color("#6B4F3A"), 4)
+	draw_circle(P(0.5, 0.42), S(0.08), c2)
+	draw_line(P(0.46, 0.34), P(0.46, 0.27), c2, 4)
+	draw_line(P(0.54, 0.34), P(0.54, 0.27), c2, 4)
+	draw_circle(P(0.47, 0.41), S(0.012), Color("#111111"))
+	draw_circle(P(0.53, 0.41), S(0.012), Color("#111111"))
+	draw_rect(R(0.3, 0.66, 0.4, 0.04), Color("#222222"))
+	draw_rect(R(0.34, 0.73, 0.32, 0.03), Color("#222222"))
+
+func _frame(c: Color, c2: Color) -> void:
+	_rrect(R(0.24, 0.2, 0.52, 0.6), c, S(0.02))
+	draw_rect(R(0.29, 0.25, 0.42, 0.5), Color("#BFD8EE"))
+	for i in 3:
+		var x := 0.38 + i * 0.12
+		draw_circle(P(x, 0.46), S(0.045), c2)
+		draw_rect(R(x - 0.05, 0.51, 0.1, 0.2), Color(c2, 0.8).darkened(0.2))
+
+func _zen(c: Color, c2: Color) -> void:
+	_rrect(R(0.14, 0.5, 0.72, 0.3), Color("#6B4F3A"), S(0.02))
+	draw_rect(R(0.18, 0.53, 0.64, 0.24), c)
+	for i in 4:
+		draw_line(P(0.2, 0.57 + i * 0.05), P(0.8, 0.57 + i * 0.05), c.darkened(0.12), 2)
+	draw_circle(P(0.36, 0.63), S(0.05), c2)
+	draw_circle(P(0.64, 0.68), S(0.04), c2.lightened(0.2))
+	draw_line(P(0.7, 0.3), P(0.58, 0.58), Color("#8C6D3A"), 4)
+
+func _nameplate(c: Color, c2: Color) -> void:
+	_poly([[0.14, 0.7], [0.86, 0.7], [0.8, 0.46], [0.2, 0.46]], c)
+	draw_rect(R(0.14, 0.7, 0.72, 0.06), c.darkened(0.3))
+	draw_rect(R(0.3, 0.55, 0.4, 0.05), c2)
+
+func _keyboard(c: Color, c2: Color) -> void:
+	_poly([[0.1, 0.72], [0.9, 0.72], [0.82, 0.46], [0.18, 0.46]], c)
+	var cols := [Color("#FF3D7F"), Color("#FFB347"), Color("#F7D23E"), Color("#3BA7A0"), Color("#2F8FCE"), Color("#8B5CC2")]
+	for row in 3:
+		for k in 10:
+			var x := 0.2 + k * 0.062 - row * 0.02
+			draw_rect(R(x, 0.5 + row * 0.07, 0.048, 0.05), cols[(k + row) % cols.size()])
+
+func _figure(c: Color, c2: Color) -> void:
+	_ellipse(P(0.5, 0.8), S(0.16), S(0.04), Color(0, 0, 0, 0.2))
+	_ellipse(P(0.5, 0.62), S(0.14), S(0.18), c)
+	draw_circle(P(0.5, 0.36), S(0.16), c)
+	_googly(P(0.44, 0.34), S(0.045), c2, Color("#111111"), Vector2(0.2, 0.3))
+	_googly(P(0.56, 0.34), S(0.045), c2, Color("#111111"), Vector2(-0.2, 0.3))
+	draw_line(P(0.46, 0.44), P(0.54, 0.44), Color(0, 0, 0, 0.4), 2)

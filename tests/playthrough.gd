@@ -114,6 +114,25 @@ func send(pid: String, cid: String) -> void:
 	_close_overlays()
 	log_("locker %s -> %s stars %s" % [pid, cid, str(G.state.flags.get(cid + ".stars"))])
 
+## Buy something for Desk 4 from the Associate Store page.
+func treat(pid: String) -> void:
+	desk.go("browser")
+	desk.apps.browser.open_perks()
+	await _frames(1)
+	var r: Dictionary = G.buy_store(pid)
+	check(r.ok, "bought %s (%s)" % [pid, r.get("error", "")])
+	_close_overlays()
+	log_("Desk 4: bought %s; pay %.2f owed %.2f" % [pid, G.cash(), G.debt()])
+
+func pay_minimum(must: bool = true) -> void:
+	var need := G.pay_cfg("min_payment", 150) - float(G.state.wallet.paid_week)
+	if need > 0.0 and G.cash() > 0.0:
+		var r: Dictionary = G.pay_debt(minf(need, G.cash()))
+		check(r.ok, "paid toward balance (%s)" % r.get("error", ""))
+	log_("paid this week %.2f; pay %.2f owed %.2f" % [float(G.state.wallet.paid_week), G.cash(), G.debt()])
+	if must:
+		check(float(G.state.wallet.paid_week) >= G.pay_cfg("min_payment", 150) - 0.01, "minimum covered before Friday noon")
+
 func end_day(tag: String) -> void:
 	log_("clock out; minutes left %d" % G.minutes_left())
 	G.clock_out()
@@ -150,6 +169,11 @@ func _play() -> void:
 		wait_until(13 * 60 + 35)
 		await deal("d0_flash")
 		await buy("c013", "everythingnow", "googly eyes", ["en_googly"], "en_std")
+		wait_until(15 * 60 + 12)
+		await deal("dc0")
+	if slop:
+		await treat("pk_rgb")
+		await treat("pk_monitor")
 	await shot("mon_cases")
 	await end_day("mon")
 	check(G.state.day == 1, "Tuesday")
@@ -160,8 +184,13 @@ func _play() -> void:
 	wait_until(9 * 60 + 35)
 	await buy("c007", "industrial", "dry ice", ["isd_dryice"], "isd_spec", {"isd_dryice": 30})
 	if esc:
-		await deal("d1_daily")
+		# Locker 4 is full (googly bag, glow eyes, sloth): clear two slots before buying.
+		check(G.locker_free() == 0, "locker full on Tuesday morning")
 		await send("wh_glow_eyes", "c014")
+		var bud: Array = G.locker_items().filter(func(e): return e.pid == "wh_bud_sloth")
+		check(not bud.is_empty() and G.display_collectible(bud[0].lid).ok, "sloth on the desk")
+		await deal("d1_daily")
+		await treat("pk_labeler")
 	wait_until(10 * 60 + 20)
 	if esc:
 		await buy("c003", "everythingnow", "nose clip", ["en_nose_clip"], "en_exp")
@@ -197,6 +226,8 @@ func _play() -> void:
 	await end_day("wed")
 	# ---------------- Thursday
 	await shot("thu_daystart")
+	if not slop:
+		pay_minimum(false)
 	wait_until(9 * 60 + 15)
 	if esc:
 		await send("wh_dummy", "c018")
@@ -234,6 +265,8 @@ func _play() -> void:
 	# ---------------- Friday
 	await shot("fri_daystart")
 	check(G.state.day == 4, "Friday")
+	if not slop:
+		pay_minimum()
 	wait_until(9 * 60 + 15)
 	var cc := "c019" if G.state.cases.has("c019") else "c022"
 	check(G.state.cases.has("c019") == (route in ["escape", "sloppy"]), "the right Friday requisition")
@@ -259,6 +292,13 @@ func _play() -> void:
 		await buy("c011", "everythingnow", "snack", ["en_snack_crate"], "en_exp")
 	else:
 		await buy("c011", "everythingnow", "puppy", ["en_puppy_visit"], "en_visit")
+	if slop:
+		check(G.state.flags.get("credit.restricted", false), "sloppy missed the minimum payment")
+		check(G.desk_items().all(func(e): return e.pid != "pk_rgb"), "Facilities took the keyboard")
+	else:
+		check(not G.state.flags.get("credit.restricted", false), "minimum paid")
+	desk.go("office")
+	await shot("fri_office")
 	await end_day("fri")
 	check(G.state.phase == "ending", "week over")
 	log_("OUTCOME " + String(G.state.ending.id))

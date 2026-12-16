@@ -196,6 +196,7 @@ func _pay_panel(pay: Dictionary) -> Control:
 	nh.add_child(UI.lbl(("+" if net >= 0 else "−") + UI.money(absf(net)), UI.SMALL, UI.TEAL if net >= 0 else UI.CORAL, "mono_bold", false))
 	v.add_child(nh)
 	v.add_child(UI.lbl("Balance owed to Provision: " + UI.money(float(pay.get("debt", 0.0))), UI.BODY, UI.INK, "black"))
+	v.add_child(UI.lbl("Your PAY: %s. Interest of 1%% is added to the balance overnight." % UI.money(G.cash()), UI.SMALL, UI.INK2))
 	v.add_child(UI.lbl("Pay posts when a client rates a delivered case: $%d commission, plus the unspent budget if they rate it 4★ or better." % int(G.pay_cfg("commission", 10)), UI.TINY, UI.INK2))
 	p.add_child(v)
 	return p

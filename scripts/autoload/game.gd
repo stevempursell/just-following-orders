@@ -54,7 +54,9 @@ func new_game() -> void:
 		"intro_seen": false,
 		"wallet": new_wallet(),
 		"locker": [], # WHAAT? purchases: {lid, pid, deal, price, bought_at, arrive_at, status, cid}
+		"desk": [], # Desk 4: {iid, pid, bought_at, arrive_at, status: transit|desk|confiscated}
 	}
+	state.flags["wallet.paid_week"] = 0
 	process_events()
 	_save_if()
 	changed.emit()
@@ -102,7 +104,7 @@ func delete_save() -> void:
 func new_wallet() -> Dictionary:
 	var pay: Dictionary = Data.balance.get("pay", {})
 	var debt := float(pay.get("start_debt", 4800))
-	return {"debt": debt, "start_debt": debt, "ledger": [
+	return {"debt": debt, "start_debt": debt, "cash": 0.0, "paid_week": 0.0, "ledger": [
 		{"t": Cal.abs_time(0, Cal.DAY_START), "label": "Onboarding advance (training, headset, chair)", "amount": -float(pay.get("onboarding", 1950)), "cid": "", "kind": "opening"},
 		{"t": Cal.abs_time(0, Cal.DAY_START), "label": "Balance transferred from Desk 4 (Associate 0416)", "amount": -(debt - float(pay.get("onboarding", 1950))), "cid": "", "kind": "opening"},
 	]}
@@ -130,6 +132,14 @@ func _fix_types(d: Dictionary) -> Dictionary:
 		d.cases[cid].t = int(d.cases[cid].t)
 	if not d.has("locker"):
 		d["locker"] = [] # saves from before Locker 4
+	if not d.has("desk"):
+		d["desk"] = [] # saves from before Desk 4 items
+	if not d.wallet.has("cash"):
+		d.wallet["cash"] = 0.0
+		d.wallet["paid_week"] = 0.0
+	for e in d.desk:
+		for k in ["bought_at", "arrive_at"]:
+			e[k] = int(e[k])
 	for e in d.locker:
 		for k in ["bought_at", "arrive_at"]:
 			e[k] = int(e[k])
@@ -181,7 +191,7 @@ func _cost_once(kind: String, key: String, action: String, reason: String) -> in
 	if seen.has(key):
 		return 0
 	seen[key] = true
-	var c := Data.cost(action)
+	var c := action_cost(action)
 	spend(c, reason)
 	return c
 
@@ -192,6 +202,8 @@ func process_events() -> void:
 	var flags: Dictionary = state.flags
 	# Deliveries first, so text written at arrival sees what has landed.
 	_process_deliveries(t)
+	_process_desk(t)
+	_process_credit(t)
 	# Cases arriving
 	for cid in Data.cases:
 		if state.cases.has(cid):
@@ -240,7 +252,7 @@ func process_events() -> void:
 			continue
 		if int(state.minute) >= int(it.minute) and is_working():
 			state.fired[it.id] = true
-			state.minute = mini(int(state.minute) + int(it.cost), Cal.DAY_END)
+			state.minute = mini(int(state.minute) + interrupt_cost(it), Cal.DAY_END)
 			interrupt.emit(it)
 	# Deliveries
 	_process_deliveries(t)
@@ -337,12 +349,22 @@ func pay_cfg(key: String, def: float) -> float:
 func debt() -> float:
 	return float(state.get("wallet", {}).get("debt", 0.0))
 
+func cash() -> float:
+	return float(state.get("wallet", {}).get("cash", 0.0))
+
 func _post(label: String, amount: float, t: int, cid: String = "", kind: String = "") -> void:
 	if is_zero_approx(amount):
 		return
 	var w: Dictionary = state.wallet
 	w.ledger.append({"t": t, "label": label, "amount": amount, "cid": cid, "kind": kind})
-	w.debt = float(w.debt) - amount
+	# Case pay lands in your PAY; fees, interest and anything on your card go on the balance.
+	if kind == "case" or kind == "garnish":
+		w.cash = float(w.get("cash", 0.0)) + amount
+		if float(w.cash) < 0.0:
+			w.debt = float(w.debt) - float(w.cash)
+			w.cash = 0.0
+	else:
+		w.debt = float(w.debt) - amount
 
 ## What this case would pay you, given what's been spent and the rating.
 ## Used both for settlement and for the checkout preview.
@@ -369,6 +391,11 @@ func _settle_pay(cid: String, res: Dictionary, t: int) -> void:
 	for l in lines:
 		_post("%s: %s" % [c.title, l[0]], float(l[1]), t, cid, "case")
 		net += float(l[1])
+	if net > 0.0 and state.flags.get("credit.garnish", false):
+		var g := snappedf(net * pay_cfg("garnish", 0.5), 0.01)
+		_post("Garnished from pay (missed minimum payment)", -g, t, cid, "garnish")
+		_post("Garnishment applied to your balance", g, t, cid, "payment")
+		net -= g
 	if Cal.day_of(t) == int(state.day) and is_working():
 		notify.emit("pay", ("Pay +" if net >= 0 else "Pay −") + UI.money(absf(net)), c.title + " · client rated it")
 
@@ -413,7 +440,7 @@ func read_case(cid: String) -> void:
 		if ci.state == "new":
 			ci.state = "open"
 			_set_flag(cid + ".state", "open")
-		spend(Data.cost("read_case"), "Read case")
+		spend(action_cost("read_case"), "Read case")
 		changed.emit()
 
 func decline_case(cid: String) -> void:
@@ -428,7 +455,7 @@ func decline_case(cid: String) -> void:
 		_set_flag(cid + ".stars", 5) # someone else does it
 	else:
 		_set_flag(cid + ".stars", 1)
-	spend(Data.cost("decline"), "Declined case")
+	spend(action_cost("decline"), "Declined case")
 	process_events()
 	_save_if()
 	changed.emit()
@@ -441,7 +468,7 @@ func report_case(cid: String) -> void:
 	_set_flag(cid + ".state", "reported")
 	_set_flag(cid + ".reported", true)
 	_log("reported", cid)
-	spend(Data.cost("report"), "Forwarded to management")
+	spend(action_cost("report"), "Forwarded to management")
 	process_events()
 	_save_if()
 	changed.emit()
@@ -611,10 +638,10 @@ func checkout(retailer_id: String, cid: String, ship_id: String) -> Dictionary:
 		return {"ok": false, "error": "Choose an open case to charge this to."}
 	if not (ship_id in checkout_options(retailer_id).map(func(q): return q.id)):
 		return {"ok": false, "error": "That shipping method isn't available for these items."}
-	if minutes_left() < Data.cost("checkout"):
+	if minutes_left() < action_cost("checkout"):
 		return {"ok": false, "error": "Not enough time left today to complete checkout."}
 	# Checkout takes time; the order timestamp is when you finish.
-	spend(Data.cost("checkout"), "Checkout")
+	spend(action_cost("checkout"), "Checkout")
 	var t := now()
 	var physical := _physical(items)
 	var digital: Array = items.filter(func(it): return is_digital(it.pid))
@@ -854,9 +881,18 @@ func next_day() -> void:
 		return
 	# Overnight: process everything up to the next morning.
 	var refs: Array = state.evals[-1].referred
+	var old_day := int(state.day)
 	state.day = int(state.day) + 1
 	while not Cal.is_business_day(state.day):
 		state.day += 1
+	_charge_interest(int(state.day) - old_day)
+	if int(state.day) / 7 != old_day / 7:
+		state.wallet["paid_week"] = 0.0
+		_set_flag("wallet.paid_week", 0)
+	for e in state.desk:
+		var pk := perk(e.pid)
+		if int(pk.get("obsolete_day", -1)) >= 0 and old_day < int(pk.obsolete_day) and int(state.day) >= int(pk.obsolete_day) and e.status == "desk":
+			_set_flag("gear.obsolete." + String(e.pid), true)
 	state.minute = Cal.DAY_START
 	state.phase = "work"
 	if not refs.is_empty():
@@ -938,9 +974,11 @@ func buy_deal(id: String) -> Dictionary:
 		"bought": return {"ok": false, "error": "You already bought this."}
 		"upcoming": return {"ok": false, "error": "This deal hasn't started."}
 		"ended": return {"ok": false, "error": "This deal has ended."}
+	if d.kind != "daily" and state.flags.get("credit.restricted", false):
+		return {"ok": false, "error": "Card declined. Your Associate Credit tier is RESTRICTED: no lightning deals."}
 	if locker_free() <= 0:
 		return {"ok": false, "error": "Locker 4 is full. Send something out first."}
-	spend(Data.cost("buy_deal"), "Bought a WHAAT? deal")
+	spend(action_cost("buy_deal"), "Bought a WHAAT? deal")
 	var t := now()
 	var p := Data.product(d.pid)
 	var q := Shipping.quote(Data.ship_option("whaat", "wh_locker"), t, "wh")
@@ -963,12 +1001,12 @@ func _process_locker(t: int) -> void:
 	# Lightning deals announce themselves.
 	for d in deals_on(int(state.day)):
 		var key: String = "deal_" + String(d.id)
-		if state.fired.has(key) or d.kind != "lightning":
+		if state.fired.has(key) or d.kind == "daily":
 			continue
 		if t >= Cal.abs_time(int(d.day), int(d.start)):
 			state.fired[key] = true
 			if t < Cal.abs_time(int(d.day), int(d.end)) and is_working():
-				notify.emit("deal", "WHAAT? LIGHTNING DEAL", "%s · %s · ends %s" % [String(Data.product(d.pid).name).get_slice(" (", 0), UI.money(float(d.price)), Cal.fmt_clock(int(d.end))])
+				notify.emit("deal", "WHAAT? COLLECTOR DROP" if d.kind == "collectible" else "WHAAT? LIGHTNING DEAL", "%s · %s · ends %s" % [String(Data.product(d.pid).name).get_slice(" (", 0), UI.money(float(d.price)), Cal.fmt_clock(int(d.end))])
 	# Facilities clears the locker: anything delivered before a sweep day goes.
 	for sw in locker_sweeps():
 		_run_sweep(sw, t)
@@ -1025,9 +1063,9 @@ func send_from_locker(lid: String, cid: String) -> Dictionary:
 	var ci := case_inst(cid)
 	if ci.is_empty() or not (ci.state in ["new", "open", "ordered"]):
 		return {"ok": false, "error": "Choose an open case to send this to."}
-	if minutes_left() < Data.cost("locker_send"):
+	if minutes_left() < action_cost("locker_send"):
 		return {"ok": false, "error": "Not enough time left today to pack it up."}
-	spend(Data.cost("locker_send"), "Packed a parcel from Locker 4")
+	spend(action_cost("locker_send"), "Packed a parcel from Locker 4")
 	var t := now()
 	state.order_seq += 1
 	var mins := int(locker_cfg().get("handoff_minutes", 120))
@@ -1081,7 +1119,189 @@ func mark_read(idx: int) -> void:
 func read_news(idx: int) -> void:
 	if idx >= 0 and idx < state.news.size() and not state.news[idx].read:
 		state.news[idx].read = true
-		spend(Data.cost("read_news"), "Read the news")
+		spend(action_cost("read_news"), "Read the news")
 
 func unread_news() -> int:
 	return state.news.filter(func(n): return not n.read).size()
+
+# ---------------------------------------------------------------- Desk 4, pay and credit
+## Your PAY can go toward your balance or into things for Desk 4. Gear makes
+## actions faster until a newer version makes it obsolete; décor does nothing
+## but look nice. The balance gains interest every night and wants a minimum
+## payment every Friday by noon.
+
+func perk(pid: String) -> Dictionary:
+	return Data.product(pid).get("perk", {})
+
+func desk_items() -> Array:
+	return state.get("desk", []).filter(func(e): return e.status == "desk")
+
+func owns(pid: String) -> bool:
+	return state.get("desk", []).any(func(e): return e.pid == pid and e.status in ["transit", "desk"])
+
+func gear_active(e: Dictionary) -> bool:
+	var pk := perk(e.pid)
+	return e.status == "desk" and pk.get("kind", "") == "gear" and (int(pk.get("obsolete_day", -1)) < 0 or int(state.day) < int(pk.obsolete_day))
+
+func gear_obsolete(e: Dictionary) -> bool:
+	var pk := perk(e.pid)
+	return e.status == "desk" and int(pk.get("obsolete_day", -1)) >= 0 and int(state.day) >= int(pk.obsolete_day)
+
+## Minutes an action takes at Desk 4 today, after gear (never below 1).
+func action_cost(action: String) -> int:
+	var base := Data.cost(action)
+	if base <= 0 or state.is_empty():
+		return base
+	var c := base
+	for e in state.get("desk", []):
+		if e.status != "desk":
+			continue
+		var pk := perk(e.pid)
+		if gear_active(e):
+			c += int(pk.get("effects", {}).get(action, 0))
+		elif gear_obsolete(e):
+			c += int(pk.get("obsolete_effects", {}).get(action, 0))
+	return maxi(1, c)
+
+func interrupt_cost(it: Dictionary) -> int:
+	var m := 1.0
+	for e in desk_items():
+		if gear_active(e):
+			m *= float(perk(e.pid).get("interrupt_mult", 1.0))
+	return maxi(1, int(round(float(it.cost) * m)))
+
+func store_items() -> Array:
+	var out: Array = []
+	for pid in Data.products:
+		var p: Dictionary = Data.products[pid]
+		if p.retailer == "perks" and int(p.perk.get("release_day", 0)) <= int(state.day):
+			out.append(p)
+	out.sort_custom(func(a, b): return [a.perk.kind != "gear", -float(a.price)] < [b.perk.kind != "gear", -float(b.price)])
+	return out
+
+## How a store purchase would be paid: from PAY first, the rest on the balance.
+func store_split(price: float) -> Dictionary:
+	var from_pay := minf(cash(), price)
+	return {"pay": from_pay, "card": price - from_pay}
+
+func buy_store(pid: String) -> Dictionary:
+	var p := Data.product(pid)
+	if p.is_empty() or p.get("retailer", "") != "perks":
+		return {"ok": false, "error": "That isn't in the Associate Store."}
+	if not is_working():
+		return {"ok": false, "error": "Your shift is over."}
+	if int(p.perk.get("release_day", 0)) > int(state.day):
+		return {"ok": false, "error": "Not out yet."}
+	if owns(pid):
+		return {"ok": false, "error": "You already have one."}
+	spend(action_cost("store_buy"), "Bought something for Desk 4")
+	var t := now()
+	var split := store_split(float(p.price))
+	var short := String(p.name).get_slice(" (", 0)
+	if split.pay > 0.0:
+		_post("Associate Store: " + short, -split.pay, t, "", "garnish")
+	if split.card > 0.0:
+		_post("Associate Store on your balance: " + short, -split.card, t, "", "personal")
+	var at: int = t if p.perk.get("instant", false) else int(Shipping.quote(Data.ship_option("perks", "pk_desk"), t, "pk").actual)
+	var e := {"iid": "D%d" % (state.desk.size() + 1), "pid": pid, "bought_at": t, "arrive_at": at, "status": "transit"}
+	state.desk.append(e)
+	_process_desk(t)
+	_save_if()
+	changed.emit()
+	return {"ok": true, "entry": e, "split": split}
+
+## Pay some of your PAY toward the balance.
+func pay_debt(amount: float) -> Dictionary:
+	amount = snappedf(minf(amount, minf(cash(), debt())), 0.01)
+	if amount <= 0.0:
+		return {"ok": false, "error": "Nothing to pay with." if cash() <= 0.0 else "Nothing owed."}
+	if not is_working():
+		return {"ok": false, "error": "Payroll is closed after five."}
+	spend(action_cost("pay_debt"), "Paid toward your balance")
+	var w: Dictionary = state.wallet
+	w.ledger.append({"t": now(), "label": "Payment toward your balance", "amount": amount, "cid": "", "kind": "payment"})
+	w.cash = float(w.cash) - amount
+	w.debt = float(w.debt) - amount
+	w.paid_week = float(w.get("paid_week", 0.0)) + amount
+	_set_flag("wallet.paid_week", float(w.paid_week))
+	_save_if()
+	changed.emit()
+	return {"ok": true, "amount": amount}
+
+## Put a collectible from Locker 4 on the desk (frees the locker slot).
+func display_collectible(lid: String) -> Dictionary:
+	var e := locker_entry(lid)
+	if e.is_empty() or e.status != "in":
+		return {"ok": false, "error": "That isn't in Locker 4."}
+	if not Data.product(e.pid).has("collectible"):
+		return {"ok": false, "error": "That's for a client."}
+	if not is_working():
+		return {"ok": false, "error": "Your shift is over."}
+	spend(action_cost("display"), "Put a Desk Buddy on Desk 4")
+	e.status = "desk"
+	state.desk.append({"iid": "D%d" % (state.desk.size() + 1), "pid": e.pid, "bought_at": int(e.bought_at), "arrive_at": now(), "status": "transit"})
+	_process_desk(now())
+	_save_if()
+	changed.emit()
+	return {"ok": true}
+
+func set_progress(set_id: String) -> Array:
+	var pids: Array = Data.deals.get("sets", {}).get(set_id, {}).get("pids", [])
+	return pids.filter(func(pid): return desk_items().any(func(e): return e.pid == pid))
+
+func _process_desk(t: int) -> void:
+	for e in state.get("desk", []):
+		if e.status == "transit" and int(e.arrive_at) <= t:
+			e.status = "desk"
+			_set_flag("desk.has." + String(e.pid), true)
+			if Cal.day_of(int(e.arrive_at)) == int(state.day) and is_working() and not Data.product(e.pid).has("collectible"):
+				notify.emit("order", "At Desk 4", String(Data.product(e.pid).get("name", e.pid)).get_slice(" (", 0))
+	var vanity := desk_items().filter(func(e): return perk(e.pid).get("kind", "") == "vanity" or Data.product(e.pid).has("collectible")).size()
+	if vanity >= 3:
+		_set_flag("desk.vanity3", true)
+	for sid in Data.deals.get("sets", {}):
+		if set_progress(sid).size() == Data.deals.sets[sid].pids.size():
+			_set_flag("desk.set_complete", true)
+
+func _charge_interest(nights: int) -> void:
+	var rate := pay_cfg("interest_nightly", 0.0)
+	if rate <= 0.0 or nights <= 0 or debt() <= 0.0:
+		return
+	var amt := snappedf(debt() * (pow(1.0 + rate, nights) - 1.0), 0.01)
+	_post("Interest (%d night%s at %s%%)" % [nights, "" if nights == 1 else "s", str(rate * 100.0)], -amt, Cal.abs_time(int(state.day), 0), "", "interest")
+
+## Friday noon: has this week's minimum payment been made?
+func _process_credit(t: int) -> void:
+	var due: Dictionary = Data.balance.get("pay", {}).get("min_due", {})
+	if due.is_empty():
+		return
+	var week := int(state.day) / 7
+	var key := "min_payment_w%d" % week
+	if state.fired.has(key):
+		return
+	var dt := Cal.abs_time(week * 7 + int(due.day), int(due.minute))
+	if t < dt:
+		return
+	state.fired[key] = true
+	var need := pay_cfg("min_payment", 150)
+	if float(state.wallet.get("paid_week", 0.0)) + 0.005 >= need:
+		_set_flag("credit.paid_min", true)
+		return
+	_set_flag("credit.missed", int(state.flags.get("credit.missed", 0)) + 1)
+	_set_flag("credit.restricted", true)
+	_set_flag("credit.garnish", true)
+	var fee := pay_cfg("late_fee", 50)
+	_post("Late fee: minimum payment missed", -fee, dt, "", "fee")
+	# Facilities reviews the desk: the priciest piece of décor goes.
+	var decor := desk_items().filter(func(e): return perk(e.pid).get("kind", "") == "vanity" or Data.product(e.pid).has("collectible"))
+	decor.sort_custom(func(a, b): return float(Data.product(a.pid).price) > float(Data.product(b.pid).price))
+	var taken := ""
+	if not decor.is_empty():
+		decor[0].status = "confiscated"
+		taken = String(Data.product(decor[0].pid).name).get_slice(" (", 0)
+		_set_flag("desk.confiscated", taken)
+	var body := "Associate 0417,\n\nYour minimum payment of %s was due at %s today. We received %s.\n\nThe following has been applied:\n  • Late fee: %s, added to your balance\n  • Garnishment: %d%% of your earnings now go straight to your balance\n  • Associate Credit tier: RESTRICTED. Your card will be declined for lightning deals and collector drops.\n" % [UI.money(need), Cal.fmt_clock(int(due.minute)), UI.money(float(state.wallet.get("paid_week", 0.0))), UI.money(fee), int(pay_cfg("garnish", 0.5) * 100)]
+	if taken != "":
+		body += "  • Facilities has removed non-compliant décor from Desk 4: %s. It is being held. Ask about it and it will be held longer.\n" % taken
+	body += "\nWe're here to help you succeed.\n\nPayroll & Associate Credit"
+	add_mail("payroll", "Minimum payment missed", body, "company", dt, key)

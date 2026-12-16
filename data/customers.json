@@ -112,5 +112,23 @@
   "role": "Flat 4, 40 Canal Street. Light sleeper.",
   "color": "#A0522D",
   "addr": "Flat 4, 40 Canal Street, Oakhaven"
+ },
+ "payroll": {
+  "name": "Payroll & Associate Credit",
+  "role": "Provision Services",
+  "color": "#2E7D32",
+  "addr": ""
+ },
+ "0412": {
+  "name": "Associate 0412",
+  "role": "Desk 3. Longest-serving associate.",
+  "color": "#7A6A55",
+  "addr": ""
+ },
+ "turbotel": {
+  "name": "TurboTel",
+  "role": "Your mobile carrier",
+  "color": "#FF6A13",
+  "addr": ""
  }
 }

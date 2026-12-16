@@ -118,6 +118,68 @@
    "end": 685,
    "price": 4.0,
    "was": 60.0
+  },
+  {
+   "id": "dc0",
+   "kind": "collectible",
+   "pid": "wh_bud_sloth",
+   "day": 0,
+   "start": 910,
+   "end": 940,
+   "price": 9.0,
+   "was": 36.0
+  },
+  {
+   "id": "dc1",
+   "kind": "collectible",
+   "pid": "wh_bud_owl",
+   "day": 1,
+   "start": 930,
+   "end": 960,
+   "price": 9.0,
+   "was": 36.0
+  },
+  {
+   "id": "dc2",
+   "kind": "collectible",
+   "pid": "wh_bud_duck",
+   "day": 2,
+   "start": 590,
+   "end": 620,
+   "price": 10.0,
+   "was": 40.0
+  },
+  {
+   "id": "dc3",
+   "kind": "collectible",
+   "pid": "wh_bud_mole",
+   "day": 3,
+   "start": 680,
+   "end": 710,
+   "price": 11.0,
+   "was": 44.0
+  },
+  {
+   "id": "dc3b",
+   "kind": "collectible",
+   "pid": "wh_bud_cat",
+   "day": 3,
+   "start": 940,
+   "end": 970,
+   "price": 24.0,
+   "was": 96.0
   }
- ]
+ ],
+ "sets": {
+  "desk_buddies": {
+   "name": "Desk Buddies Series 1",
+   "pids": [
+    "wh_bud_sloth",
+    "wh_bud_owl",
+    "wh_bud_duck",
+    "wh_bud_mole",
+    "wh_bud_cat"
+   ]
+  }
+ }
 }

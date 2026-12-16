@@ -516,7 +516,8 @@ func test_whaat_deal_to_locker_to_case() -> void:
 		if e.cid == "c014":
 			got += float(e.amount)
 	ok(absf(got - 40.0) < 0.01, "commission + the whole $30 budget (got %.2f)" % got)
-	ok(G.debt() < debt1, "debt went down")
+	ok(G.cash() >= 40.0 - 0.01, "pay lands in your PAY, not on the balance")
+	ok(absf(G.debt() - debt1) < 0.01, "balance unchanged until you pay it")
 
 func test_locker_capacity() -> void:
 	ok(G.buy_deal("d0_daily").ok, "slot 1")
@@ -554,6 +555,8 @@ func test_deals_are_future_answers() -> void:
 	var useful := 0
 	var decoys := 0
 	for d in Data.deals.deals:
+		if d.kind == "collectible":
+			continue
 		var future := false
 		var arrive: int = Shipping.quote(Data.ship_option("whaat", "wh_locker"), Cal.abs_time(int(d.day), int(d.end) - 1), "t").actual
 		for cid in Data.cases:
@@ -656,3 +659,118 @@ func test_five_day_week() -> void:
 		ok(per_day[d] <= 5, "day %d has %d cases" % [d, per_day[d]])
 	ok(Data.cases.c004.arrive.day < Data.cases.c011.arrive.day, "c004 before c011")
 	eq(int(Data.cases.c001.arrive.day), 0, "c001 stays Monday")
+
+# ------------------------------------------------------------------ Desk 4, pay and credit
+
+func _earn(amount: float) -> void:
+	G._post("Test pay", amount, G.now(), "", "case")
+
+func test_interest_is_nightly() -> void:
+	var d0 := G.debt()
+	G.clock_out()
+	G.next_day()
+	ok(absf(G.debt() - (d0 + 40.0) * 1.01) < 0.02, "1% interest overnight on the balance (incl. the desk fee)")
+	for i in 3:
+		G.clock_out()
+		G.next_day()
+	var before := G.debt()
+	G.clock_out()
+	G.next_day() # Fri -> Mon: three nights
+	ok(G.state.phase == "ending" or G.debt() > before, "weekend interest or week over")
+
+func test_pay_debt_moves_pay_to_balance() -> void:
+	_earn(200.0)
+	eq(G.cash(), 200.0, "earned into PAY")
+	var d0 := G.debt()
+	var r := G.pay_debt(150.0)
+	ok(r.ok, "paid")
+	ok(absf(G.debt() - (d0 - 150.0)) < 0.01, "balance down 150")
+	ok(absf(G.cash() - 50.0) < 0.01, "PAY down 150")
+	eq(float(G.state.flags.get("wallet.paid_week")), 150.0, "counts toward this week's minimum")
+	ok(not G.pay_debt(500.0).ok or absf(G.cash()) < 0.01, "can't pay more than you have")
+
+func test_store_buy_splits_pay_and_card() -> void:
+	_earn(100.0)
+	var d0 := G.debt()
+	var r := G.buy_store("pk_monitor")
+	ok(r.ok, "bought a monitor")
+	ok(absf(G.cash()) < 0.01, "PAY used first")
+	ok(absf(G.debt() - (d0 + 60.0)) < 0.01, "the rest went on the balance")
+	ok(not G.buy_store("pk_monitor").ok, "can't buy two")
+	ok(not G.buy_store("pk_monitor2").ok, "the UltraWide isn't out on Monday")
+	eq(G.action_cost("compare"), 8, "not on the desk until tomorrow")
+	G.clock_out()
+	G.next_day()
+	eq(G.action_cost("compare"), 4, "second monitor: compare -4")
+	eq(G.action_cost("inspect"), 3, "listings -2")
+	G.clock_out(); G.next_day()
+	G.clock_out(); G.next_day()
+	eq(G.state.day, 3, "Thursday")
+	eq(G.action_cost("compare"), 8, "obsolete on Thursday: no help")
+	ok(G.state.inbox.any(func(m): return m.id == "p_monitor_obs"), "0412 notices")
+	ok(G.store_items().any(func(p): return p.id == "pk_monitor2"), "UltraWide is out")
+
+func test_phone_plan_throttled() -> void:
+	_earn(100.0)
+	ok(G.buy_store("pk_turbo5").ok, "5G")
+	G.clock_out(); G.next_day()
+	eq(G.action_cost("search"), 8, "5G: search 12 -> 8")
+	G.clock_out(); G.next_day()
+	eq(G.action_cost("search"), 14, "Wednesday: 5G 'optimized', slower than without it")
+	ok(G.state.inbox.any(func(m): return m.id == "p_turbo"), "carrier email")
+
+func test_headset_halves_interrupts() -> void:
+	_earn(200.0)
+	ok(G.buy_store("pk_headset").ok, "headset")
+	G.clock_out(); G.next_day()
+	eq(G.interrupt_cost({"cost": 20}), 10, "drill takes half as long")
+
+func test_instant_gear() -> void:
+	_earn(100.0)
+	G.clock_out(); G.next_day()
+	ok(G.buy_store("pk_speedread").ok, "speed reading")
+	eq(G.action_cost("reviews"), 4, "digital course works right away")
+
+func test_collectibles_and_set() -> void:
+	eq(G.deal_status(G.deal("dc0")), "upcoming", "drop not live at 9")
+	_wait_to(915)
+	ok(G.buy_deal("dc0").ok, "sloth")
+	G.clock_out(); G.next_day()
+	var e: Dictionary = G.locker_items()[0]
+	ok(G.display_collectible(e.lid).ok, "on the desk")
+	eq(G.locker_used(), 0, "locker slot freed")
+	eq(G.set_progress("desk_buddies").size(), 1, "1 of 5")
+	for pid in ["wh_bud_owl", "wh_bud_duck", "wh_bud_mole", "wh_bud_cat"]:
+		G.state.desk.append({"iid": "x" + pid, "pid": pid, "bought_at": 0, "arrive_at": 0, "status": "transit"})
+	G.process_events()
+	ok(G.state.flags.get("desk.set_complete", false), "set complete")
+	ok(G.state.inbox.any(func(m): return m.id == "p_set"), "Desk of the Week")
+
+func test_missed_minimum_payment() -> void:
+	_earn(300.0)
+	ok(G.buy_store("pk_rgb").ok, "keyboard")
+	ok(G.buy_store("pk_plant").ok, "plant")
+	for i in 4:
+		G.clock_out(); G.next_day()
+	eq(G.state.day, 4, "Friday")
+	ok(G.state.inbox.any(func(m): return m.id == "p_reminder"), "Thursday reminder came")
+	var d0 := G.debt()
+	_wait_to(725)
+	ok(G.state.flags.get("credit.restricted", false), "credit restricted")
+	ok(G.debt() >= d0 + 50.0 - 0.01, "late fee")
+	eq(G.desk_items().filter(func(e): return e.pid == "pk_rgb").size(), 0, "Facilities took the keyboard")
+	eq(G.desk_items().filter(func(e): return e.pid == "pk_plant").size(), 1, "the plant stays")
+	ok(not G.buy_deal("d4_flash").ok, "lightning deals declined")
+	var c0 := G.cash()
+	G._settle_pay("c013", {"spend": 0.0, "stars": 5}, G.now())
+	ok(absf(G.cash() - c0 - 17.5) < 0.01, "half of $35 garnished (got %.2f)" % (G.cash() - c0))
+
+func test_minimum_paid() -> void:
+	_earn(200.0)
+	ok(G.pay_debt(150.0).ok, "paid on Monday")
+	for i in 4:
+		G.clock_out(); G.next_day()
+	_wait_to(725)
+	ok(not G.state.flags.get("credit.restricted", false), "standing")
+	ok(G.state.inbox.any(func(m): return m.id == "p_paid"), "thank-you note")
+	ok(not G.state.inbox.any(func(m): return m.id == "p_reminder"), "no reminder when already paid")
