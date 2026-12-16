@@ -1,26 +1,37 @@
 {
-  "time_costs": {
-    "read_case": 5,
-    "search": 12,
-    "browse_category": 10,
-    "inspect": 5,
-    "reviews": 7,
-    "compare": 8,
-    "checkout": 8,
-    "decline": 3,
-    "report": 4,
-    "read_news": 3,
-    "browse_deals": 3,
-    "buy_deal": 2,
-    "locker_send": 6
+ "time_costs": {
+  "read_case": 5,
+  "search": 12,
+  "browse_category": 10,
+  "inspect": 5,
+  "reviews": 7,
+  "compare": 8,
+  "checkout": 8,
+  "decline": 3,
+  "report": 4,
+  "read_news": 3,
+  "browse_deals": 3,
+  "buy_deal": 2,
+  "locker_send": 6,
+  "pay_debt": 2,
+  "store_buy": 3,
+  "display": 2
+ },
+ "demo_days": 5,
+ "pay": {
+  "start_debt": 4800,
+  "onboarding": 1950,
+  "commission": 10,
+  "referral_fee": 20,
+  "desk_fee": 40,
+  "interest_nightly": 0.01,
+  "min_payment": 150,
+  "min_due": {
+   "day": 4,
+   "minute": 720
   },
-  "demo_days": 3,
-  "pay": {
-    "start_debt": 4800,
-    "onboarding": 1950,
-    "commission": 10,
-    "referral_fee": 20,
-    "desk_fee": 40
-  },
-  "notes": "All costs are in in-game minutes. Repeating an action you've already done (same search, same listing) is free."
+  "late_fee": 50,
+  "garnish": 0.5
+ },
+ "notes": "All costs are in in-game minutes. Repeating an action you've already done (same search, same listing) is free."
 }

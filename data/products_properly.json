@@ -962,5 +962,52 @@
     "verified": true
    }
   ]
+ },
+ "pr_mannequin": {
+  "sponsored": false,
+  "featured": false,
+  "moq": 1,
+  "stock": 40,
+  "units": 1,
+  "name": "The Valet: Full-Figure Tailoring Mannequin, Male, Linen over Beech",
+  "category": "Objects",
+  "price": 145.0,
+  "seller": "Properly Atelier",
+  "rating": 4.9,
+  "review_count": 31,
+  "keywords": "mannequin tailor dummy figure",
+  "ship": [
+   "pr_std",
+   "pr_over"
+  ],
+  "desc": "A full-size tailoring mannequin, linen over a beech frame, with jointed arms. For the considered wardrobe. Presence included.",
+  "specs": {
+   "Height": "6 ft 1 in",
+   "Frame": "Beech",
+   "Cover": "Natural linen",
+   "Arms": "Jointed"
+  },
+  "art": {
+   "kind": "cutout",
+   "color": "#E8DCC8",
+   "color2": "#7A6A55",
+   "label": ""
+  },
+  "reviews": [
+   {
+    "name": "A. Ferrars",
+    "stars": 5,
+    "title": "A presence",
+    "text": "Guests always assume someone else is in the room.",
+    "verified": true
+   },
+   {
+    "name": "J. Holt",
+    "stars": 5,
+    "title": "Superb",
+    "text": "Stands like a butler. I've started saying good morning to it.",
+    "verified": true
+   }
+  ]
  }
 }

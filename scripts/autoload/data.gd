@@ -23,7 +23,7 @@ func reload() -> void:
 	deals = _load("res://data/deals.json")
 	products.clear()
 	# WHAAT? isn't an approved vendor: its stock loads but never shows in vendor search.
-	for r in retailer_order + ["whaat"]:
+	for r in retailer_order + ["whaat", "perks"]:
 		var p := _load("res://data/products_%s.json" % r)
 		for id in p:
 			var prod: Dictionary = p[id]

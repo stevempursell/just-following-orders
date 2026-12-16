@@ -25,7 +25,30 @@ func _build_root() -> Control:
 	var pp := UI.panel(UI.PANEL, 16, 20, UI.LINE, 2)
 	var pv := UI.vbox(8)
 	pv.add_child(UI.lbl("Owed to Provision: " + UI.money(G.debt()), UI.H2, UI.INK, "black"))
-	pv.add_child(UI.lbl("You earn %s per case plus every dollar of budget you don't spend, paid when the client rates the delivery 4★ or better. Below 4★, the savings are retained and a %s referral fee applies. Desk 4 costs %s a day." % [UI.money(G.pay_cfg("commission", 10)), UI.money(G.pay_cfg("referral_fee", 20)), UI.money(G.pay_cfg("desk_fee", 40))], UI.SMALL, UI.INK2))
+	pv.add_child(UI.lbl("Your PAY: " + UI.money(G.cash()), UI.H2, UI.TEAL, "black"))
+	var need := G.pay_cfg("min_payment", 150)
+	var paid := float(G.state.wallet.get("paid_week", 0.0))
+	var due_txt := "Minimum payment this week: %s by Friday 12:00 PM. Paid so far: %s." % [UI.money(need), UI.money(paid)]
+	if G.state.flags.get("credit.restricted", false):
+		due_txt += " Associate Credit: RESTRICTED (no lightning deals; %d%% of earnings garnished)." % int(G.pay_cfg("garnish", 0.5) * 100)
+	pv.add_child(UI.lbl(due_txt, UI.SMALL, UI.CORAL if paid < need else UI.GREEN, "bold"))
+	if G.is_working() and G.cash() > 0.0 and G.debt() > 0.0:
+		var ph := UI.hbox(10)
+		for amt in [50.0, need, G.cash()]:
+			if amt > G.cash() + 0.005 and amt != G.cash():
+				continue
+			var label := ("Pay all " + UI.money(amt)) if is_equal_approx(amt, G.cash()) else ("Pay " + UI.money(amt))
+			var b := UI.btn(label, func():
+				var r := G.pay_debt(amt)
+				if r.ok:
+					Sfx.play("cash")
+					desk.toast("pay", "Paid " + UI.money(float(r.amount)), "Owed now " + UI.money(G.debt()))
+				else:
+					desk.toast("error", "Couldn't pay", r.error), "secondary", UI.SMALL)
+			ph.add_child(b)
+		pv.add_child(ph)
+		pv.add_child(UI.lbl("Paying takes %d minutes." % G.action_cost("pay_debt"), UI.TINY, UI.INK2))
+	pv.add_child(UI.lbl("You earn %s per case plus every dollar of budget you don't spend, paid into your PAY when the client rates the delivery 4★ or better. Below 4★, the savings are retained and a %s referral fee applies. Desk 4 costs %s a day, and the balance gains %s%% interest every night." % [UI.money(G.pay_cfg("commission", 10)), UI.money(G.pay_cfg("referral_fee", 20)), UI.money(G.pay_cfg("desk_fee", 40)), str(G.pay_cfg("interest_nightly", 0.01) * 100.0)], UI.SMALL, UI.INK2))
 	var ledger: Array = G.state.wallet.ledger
 	for i in range(ledger.size() - 1, maxi(-1, ledger.size() - 9), -1):
 		var e: Dictionary = ledger[i]
@@ -38,6 +61,33 @@ func _build_root() -> Control:
 		pv.add_child(h)
 	pp.add_child(pv)
 	v.add_child(pp)
+	# Desk 4
+	v.add_child(section("Desk 4"))
+	var dp := UI.panel(UI.PANEL, 16, 12, UI.LINE, 2)
+	var dv := UI.vbox(8)
+	dv.add_child(Cubicle.new().setup(G.desk_items()))
+	for e in G.state.desk:
+		var p := Data.product(e.pid)
+		var st := ""
+		match String(e.status):
+			"transit": st = "arrives " + Cal.fmt_abs(int(e.arrive_at))
+			"confiscated": st = "held by Facilities"
+			_:
+				if G.gear_obsolete(e):
+					st = "obsolete"
+				elif G.gear_active(e):
+					st = String(p.perk.get("tag", "working"))
+				else:
+					st = "on the desk"
+		dv.add_child(UI.lbl("•  %s · %s" % [String(p.name).get_slice(" (", 0), st], UI.TINY, UI.CORAL if st in ["obsolete", "held by Facilities"] else UI.INK))
+	for sid in Data.deals.get("sets", {}):
+		var have := G.set_progress(sid).size()
+		if have > 0 or G.state.locker.any(func(e): return Data.product(e.pid).has("collectible")):
+			dv.add_child(UI.lbl("%s: %d of %d on the desk" % [Data.deals.sets[sid].name, have, Data.deals.sets[sid].pids.size()], UI.TINY, UI.INK2, "bold"))
+	if G.state.desk.is_empty():
+		dv.add_child(UI.lbl("Nothing of yours yet. The Associate Store is in the browser.", UI.TINY, UI.INK2))
+	dp.add_child(dv)
+	v.add_child(dp)
 	# Locker 4
 	v.add_child(section("Locker 4"))
 	var lp := UI.panel(Color("#2B2F33"), 16, 20)
@@ -46,13 +96,19 @@ func _build_root() -> Control:
 	var listed := false
 	for e in G.state.locker:
 		var nm := String(Data.product(e.pid).name).get_slice(" (", 0)
-		var st: String = {"transit": "arrives " + Cal.fmt_abs(int(e.arrive_at)), "in": "in the locker", "used": "sent to " + String(G.case_def(String(e.cid)).get("title", "")), "swept": "cleared by Facilities"}.get(e.status, "")
+		var st: String = {"transit": "arrives " + Cal.fmt_abs(int(e.arrive_at)), "in": "in the locker", "used": "sent to " + String(G.case_def(String(e.cid)).get("title", "")), "swept": "cleared by Facilities", "desk": "on Desk 4"}.get(e.status, "")
 		lv.add_child(UI.lbl("•  %s · %s" % [nm, st], UI.TINY, Color(1, 1, 1, 0.85 if e.status in ["transit", "in"] else 0.5)))
+		if e.status == "in" and Data.product(e.pid).has("collectible") and G.is_working():
+			var lid: String = e.lid
+			lv.add_child(UI.btn("Put it on Desk 4  (%d min)" % G.action_cost("display"), func():
+				var r := G.display_collectible(lid)
+				if not r.ok:
+					desk.toast("error", "Couldn't", r.error), "custom", UI.TINY, [Color("#F2B705"), Color("#2B2F33")]))
 		listed = true
 	if not listed:
 		lv.add_child(UI.lbl("Empty. WHAAT? deals ship here.", UI.TINY, Color(1, 1, 1, 0.6)))
-	var sw: Dictionary = G.locker_cfg().get("sweep", {})
-	if not sw.is_empty() and G.state.fired.has("d1_facilities") and not G.state.fired.has("locker_sweep"):
+	var sw: Dictionary = G.next_sweep()
+	if not sw.is_empty():
 		lv.add_child(UI.lbl("Facilities clears it %s." % Cal.fmt_abs(Cal.abs_time(int(sw.day), int(sw.minute))), UI.TINY, UI.CORAL, "bold"))
 	lp.add_child(lv)
 	v.add_child(lp)

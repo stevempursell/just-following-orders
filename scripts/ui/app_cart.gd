@@ -129,7 +129,7 @@ func _build_checkout(rid: String) -> Control:
 	var sp := UI.panel(UI.PANEL, 16, 20, UI.LINE, 2)
 	sp.add_child(sumv)
 	v.add_child(sp)
-	var place := UI.btn("Place order  (%d min)" % Data.cost("checkout"), func(): _place(rid), "primary")
+	var place := UI.btn("Place order  (%d min)" % G.action_cost("checkout"), func(): _place(rid), "primary")
 	place.disabled = co_case == "" or co_ship == "" or not G.checkout_problems(rid).is_empty()
 	v.add_child(place)
 	return v

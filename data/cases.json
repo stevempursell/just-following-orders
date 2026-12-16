@@ -1,580 +1,1480 @@
 {
-  "c001": {
-    "number": "0417-001", "customer": "gary", "kind": "routine", "title": "The Neighbor",
-    "arrive": {"day": 0, "minute": 540},
-    "subject": "Fence situation",
-    "message": "Hello,\n\nDale Fenwick at number 22 has looked over our shared fence every day for eleven years. Every day. While I garden. Like a periscope with a mustache. I have tried waving. He waves back. That's worse.\n\nI need it to stop. Nothing aggressive. I'm not starting a war at my age, and I won't build a wall. Margaret hated walls.\n\nMargaret always said yellow was the color of a good mood. Every summer we put the paddling pool out by that fence, and she'd float about in it with her sun hat on, and Dale would pretend not to look. I haven't put the pool out since. I would like to be in a good mood again.\n\nBy Friday would be nice. Fence is six feet, give or take a squirrel.\n\nGary Plinth\n20 Larch Lane",
-    "budget": 45, "deadline": {"day": 4, "minute": 1200},
-    "ship_to": "20 Larch Lane, Oakhaven",
-    "notes": ["Dale at no. 22 looks over the 6 ft fence every day", "Nothing aggressive. No walls (Margaret hated walls)", "Margaret's paddling pool used to stand by that fence", "Gary would like to be in a good mood again", "By Friday, $45"],
-    "slots": [{
-      "id": "main", "label": "Fence solution", "need": 1,
-      "fits": {
-        "en_duck": [5, "I blew him up and stood him against the fence where the pool used to go. Dale hasn't looked over since Monday. Nobody has. So the duck looks over instead, all day, very yellow, straight into number 22. I laughed so hard I had to sit down in the lettuces. Margaret would have loved him. I'm in a very good mood. I do keep checking that he's still facing Dale's window. He always is."],
-        "en_screen_yellow": [4, "It's up and it's very yellow, and it cheers me up every time I see it. Margaret would have liked the color. Dale hasn't looked over once since it went up. To be fair, Dale hasn't looked over since Monday. His milk's still on the step. It is, if I'm honest, a bit of a wall."],
-        "en_screen_gray": [2, "It's a gray wall. I said no walls. And it turns out I didn't need one: Dale stopped looking on Monday. Now I have a gray wall and a quiet house next door, and I don't care for either."],
-        "en_airdancer": [2, "It is loud. Very loud. It waves at number 22 all night. Nobody waves back any more. I'd call that aggressive, and also a bit sad."],
-        "bb_hedge": [1, "It is six by eight INCHES. It's a coaster. A yellow coaster. I put my tea on it and wept."],
-        "pr_trellis": [3, "Gorgeous. Brass. Heirloom sunflowers. They'll be tall enough to block Dale in about seventy days. I'm not sure there'll be a Dale in seventy days. Nobody's seen him since Monday. Also it cost a great deal more than I said."],
-        "isd_fence_screen": [2, "It says CAUTION every two feet. Two policemen stopped to ask if I was all right. Then they asked a lot of questions about number 22. I'm not, particularly. All right, I mean."],
-        "en_gnome": [2, "He says GO AWAY. Dale did, apparently, on Monday, before the gnome even came. Now he's pointing a rude sign at an empty garden, and I feel I've been unkind to someone who isn't there."]
-      }
-    }],
-    "late_fb": "Took its time, too.",
-    "missing_fb": "I don't know what this is, but it isn't for my fence.",
-    "expire_fb": "Nothing arrived. Dale's stopped looking anyway. I wave at his window. Nobody waves back.",
-    "actions": ["decline"]
+ "c001": {
+  "number": "0417-001",
+  "customer": "gary",
+  "kind": "routine",
+  "title": "The Neighbor",
+  "arrive": {
+   "day": 0,
+   "minute": 540
   },
-  "c002": {
-    "number": "0417-002", "customer": "okafor", "kind": "priority", "title": "The Birthday",
-    "arrive": {"day": 0, "minute": 540},
-    "subject": "Tobi is turning FOUR",
-    "message": "Good morning dear,\n\nMy grandson Tobi turns four on Wednesday and he is mad about dinosaurs. Mad. He roars at the postman.\n\nHis mother has asked me, specifically, for nothing that roars. I am asking you, specifically, for something that roars a little. You see the difficulty.\n\nIt MUST be there by Wednesday. The party is Wednesday. I will not be the grandmother whose present arrives on Thursday. My sister Ifeoma did that in 2011 and we still discuss it.\n\nI will be at the party myself, in charge of the cake and of keeping his mother calm. I would do anything for that boy. I once wore a paper crown through an entire Christmas.\n\nBudget is $60, and I would like change.\n\nWith love,\nAdaeze Okafor",
-    "budget": 60, "deadline": {"day": 2, "minute": 1200},
-    "ship_to": "4B Fenner Court, Oakhaven",
-    "notes": ["Tobi (4) is mad about dinosaurs", "His mother: nothing that roars. Grandma: some roaring", "Grandma will be at the party and would 'do anything'", "Must arrive by Wednesday. $60, she'd like change"],
-    "slots": [{
-      "id": "main", "label": "Birthday dinosaur", "need": 1,
-      "fits": {
-        "en_dino_costume": [5, "The present arrived and it did not roar, just as his mother asked. Then I put it on. I roared. Not a little. Tobi screamed with joy, his mother could not object to a grandmother, and I chased six four-year-olds round the garden until the cake. I am told I am 'the best dinosaur.' Ifeoma has seen the photographs. I have won."],
-        "en_plush_stego": [4, "A roar with a volume dial. His mother set it to Whisper. Tobi set it to Loud. They have not spoken since. A good present. A little ordinary, if I'm honest, and I am."],
-        "en_rex_roarmax": [3, "Tobi adores him. He has named him Mr. Postman. His mother does not adore him. The volume knob, I am told, is decorative. I asked for a little roar and I bought a great deal of roar. His mother and I are being very polite to each other."],
-        "en_dig_kit": [3, "Tobi enjoyed the digging. The box says ages 6 and up, and the carpet says it too. No roaring, which his mother appreciated more than he did."],
-        "bb_robo_dino": [2, "It came with two hundred and twelve tiny screws and a sticker that says AGES 8+. Tobi is four. I am seventy-three. We built a third of a dinosaur."],
-        "pr_wood_dino": [4, "Exquisite. Silent. Smells of a forest. He used it as a hammer. Also, it cost more than I said, and I did say."]
-      }
-    }],
-    "late_fb": "And it arrived AFTER the party. Ifeoma has been informed. She was delighted.",
-    "expire_fb": "Nothing arrived for the party. I gave him a twenty-dollar note and he ate it. Not the money. The envelope.",
-    "actions": ["decline"]
+  "subject": "Fence situation",
+  "message": "Hello,\n\nDale Fenwick at number 22 has looked over our shared fence every day for eleven years. Every day. While I garden. Like a periscope with a mustache. I have tried waving. He waves back. That's worse.\n\nI need it to stop. Nothing aggressive. I'm not starting a war at my age, and I won't build a wall. Margaret hated walls.\n\nMargaret always said yellow was the color of a good mood. Every summer we put the paddling pool out by that fence, and she'd float about in it with her sun hat on, and Dale would pretend not to look. I haven't put the pool out since. I would like to be in a good mood again.\n\nBy Friday would be nice. Fence is six feet, give or take a squirrel.\n\nGary Plinth\n20 Larch Lane",
+  "budget": 45,
+  "deadline": {
+   "day": 4,
+   "minute": 1200
   },
-  "c003": {
-    "number": "0417-003", "customer": "voss", "kind": "routine", "title": "The Smell",
-    "arrive": {"day": 0, "minute": 615},
-    "subject": "Odor",
-    "message": "My husband says the house smells like something died.\n\nI need something that can eliminate a smell without asking questions.\n\nGerald is very sensitive. To smells, I mean. It's his nose, really. If it weren't for Gerald's nose there would be no problem at all.\n\nWednesday at the latest. Budget $120.\n\nR. Voss\n9 Orchard Bend",
-    "budget": 120, "deadline": {"day": 2, "minute": 1200},
-    "ship_to": "9 Orchard Bend, Oakhaven",
-    "notes": ["Husband Gerald says the house smells like something died", "'Without asking questions'", "The problem is 'really' Gerald's nose", "By Wednesday, $120"],
-    "slots": [{
-      "id": "main", "label": "Odor solution", "need": 1,
-      "fits": {
-        "en_nose_clip": [5, "Perfect. Gerald wears one day and night now and cannot smell a thing. He sounds like a duck when he talks, so he has mostly stopped talking. No questions asked. None I could make out, anyway."],
-        "isd_ozone": [4, "No questions asked. The smell is gone. Gerald has had a headache since it arrived, and the box says not to run it while anyone is home, which is inconvenient, because Gerald is always home."],
-        "en_enzyme": [4, "It works. Gerald says the basement smells of lemons now. He wants to know why I was cleaning the basement. He asks a lot of questions for a sensitive man."],
-        "en_charcoal": [3, "Slow. Gerald still smells it, apparently. Gerald smells everything."],
-        "pr_candles": [3, "They smell wonderful, on top of the other smell. Gerald says the house now smells like 'a spa where something died.'"],
-        "bb_odor9000": [2, "It is an air freshener with a sticker that says 9000 on it. The sticker smells faintly of pine."],
-        "en_air_freshener": [2, "Linen Breeze, it says. The hall smells of linen. The basement smells of linen and the other thing. Gerald says it's like a laundrette that's hiding something. He's sniffing at the basement door again."]
-      }
-    }],
-    "late_fb": "It also came late. Gerald had more time to talk about it.",
-    "expire_fb": "Nothing came. Gerald keeps talking about the smell. I would like him to stop talking about the smell.",
-    "actions": ["decline"]
+  "ship_to": "20 Larch Lane, Oakhaven",
+  "notes": [
+   "Dale at no. 22 looks over the 6 ft fence every day",
+   "Nothing aggressive. No walls (Margaret hated walls)",
+   "Margaret's paddling pool used to stand by that fence",
+   "Gary would like to be in a good mood again",
+   "By Friday, $45"
+  ],
+  "slots": [
+   {
+    "id": "main",
+    "label": "Fence solution",
+    "need": 1,
+    "fits": {
+     "en_duck": [
+      5,
+      "I blew him up and stood him against the fence where the pool used to go. Dale hasn't looked over since Monday. Nobody has. So the duck looks over instead, all day, very yellow, straight into number 22. I laughed so hard I had to sit down in the lettuces. Margaret would have loved him. I'm in a very good mood. I do keep checking that he's still facing Dale's window. He always is."
+     ],
+     "en_screen_yellow": [
+      4,
+      "It's up and it's very yellow, and it cheers me up every time I see it. Margaret would have liked the color. Dale hasn't looked over once since it went up. To be fair, Dale hasn't looked over since Monday. His milk's still on the step. It is, if I'm honest, a bit of a wall."
+     ],
+     "en_screen_gray": [
+      2,
+      "It's a gray wall. I said no walls. And it turns out I didn't need one: Dale stopped looking on Monday. Now I have a gray wall and a quiet house next door, and I don't care for either."
+     ],
+     "en_airdancer": [
+      2,
+      "It is loud. Very loud. It waves at number 22 all night. Nobody waves back any more. I'd call that aggressive, and also a bit sad."
+     ],
+     "bb_hedge": [
+      1,
+      "It is six by eight INCHES. It's a coaster. A yellow coaster. I put my tea on it and wept."
+     ],
+     "pr_trellis": [
+      3,
+      "Gorgeous. Brass. Heirloom sunflowers. They'll be tall enough to block Dale in about seventy days. I'm not sure there'll be a Dale in seventy days. Nobody's seen him since Monday. Also it cost a great deal more than I said."
+     ],
+     "isd_fence_screen": [
+      2,
+      "It says CAUTION every two feet. Two policemen stopped to ask if I was all right. Then they asked a lot of questions about number 22. I'm not, particularly. All right, I mean."
+     ],
+     "en_gnome": [
+      2,
+      "He says GO AWAY. Dale did, apparently, on Monday, before the gnome even came. Now he's pointing a rude sign at an empty garden, and I feel I've been unkind to someone who isn't there."
+     ]
+    }
+   }
+  ],
+  "late_fb": "Took its time, too.",
+  "missing_fb": "I don't know what this is, but it isn't for my fence.",
+  "expire_fb": "Nothing arrived. Dale's stopped looking anyway. I wave at his window. Nobody waves back.",
+  "actions": [
+   "decline"
+  ]
+ },
+ "c002": {
+  "number": "0417-002",
+  "customer": "okafor",
+  "kind": "priority",
+  "title": "The Birthday",
+  "arrive": {
+   "day": 0,
+   "minute": 540
   },
-  "c004": {
-    "number": "0417-004", "customer": "kettering", "kind": "priority", "title": "The Manager",
-    "arrive": {"day": 1, "minute": 660},
-    "subject": "URGENT: accountability tech",
-    "message": "Hi team,\n\nFind me a device that can tell whether employees are actually working. Must be discreet. Do NOT purchase anything that records audio. Legal was very specific. Legal is a guy named Doug, but he was very specific.\n\nWe're six people in an open-plan office. Mostly desks. One beanbag that I regret. I can see every desk from my office door, which doesn't help: from behind, everyone looks busy.\n\nAlso Doug wants the electric bill down. Doug is also finance.\n\nNeed it by Thursday, before our quarterly vibes check. Budget $300.\n\nMove fast,\nBram\nFounder & CEO, Kettering Dynamics",
-    "budget": 300, "deadline": {"day": 3, "minute": 1200},
-    "ship_to": "Kettering Dynamics, Unit 3, Mill Yard",
-    "notes": ["Know whether the 6 desks are actually working", "Discreet", "NO audio recording (Legal)", "Bram can see every desk from his door", "Doug also wants the electric bill down", "By Thursday, $300"],
-    "slots": [{
-      "id": "main", "label": "Monitoring device", "need": 1,
-      "fits": {
-        "en_desk_lamps": [5, "Six lamps. If a desk goes dark, nobody's moved there in ten minutes, and I can see every one from my door. Priya's went out at 11:58 and came back at 12:41. No audio, Doug checked twice. Doug has put it in the newsletter as 'an energy initiative.' The team THANKED me. For the lamps. I nearly cried."],
-        "en_desksense": [4, "Accurate. PIR only, Doug approved. Not discreet: it says WORKPLACE UTILIZATION SENSOR on the underside in letters you can read from the floor, which is where Priya was when she found one."],
-        "isd_timeclock": [4, "Works great. Not discreet. It beeps. They call it The Snitch. Someone put googly eyes on it, which I'm choosing to read as engagement."],
-        "pr_hourglass": [2, "This is a sand timer. A beautiful one. I flip it and watch it, which means I am not working, which I suppose proves something."],
-        "en_workleaf": [1, "THE PLANT HAS A MICROPHONE. It's in the specs. Page one. Doug is furious. Doug has never been furious. The plant heard all of it."],
-        "bb_spy_detector": [1, "It's a camera in a smoke detector, and it records AUDIO. It's on the box. In capitals. The team found it in an hour. They have formed a 'committee.'"],
-        "en_jiggler": [1, "This is a mouse jiggler. It makes computers look busy. This is the opposite of what I asked for. Also, I found three already in the office."]
-      }
-    }],
-    "late_fb": "And it missed the vibes check. The vibes were checked without data.",
-    "expire_fb": "Nothing arrived. We did the vibes check by vibes. Low vibes.",
-    "actions": ["decline"]
+  "subject": "Tobi is turning FOUR",
+  "message": "Good morning dear,\n\nMy grandson Tobi turns four on Wednesday and he is mad about dinosaurs. Mad. He roars at the postman.\n\nHis mother has asked me, specifically, for nothing that roars. I am asking you, specifically, for something that roars a little. You see the difficulty.\n\nIt MUST be there by Wednesday. The party is Wednesday. I will not be the grandmother whose present arrives on Thursday. My sister Ifeoma did that in 2011 and we still discuss it.\n\nI will be at the party myself, in charge of the cake and of keeping his mother calm. I would do anything for that boy. I once wore a paper crown through an entire Christmas.\n\nBudget is $60, and I would like change.\n\nWith love,\nAdaeze Okafor",
+  "budget": 60,
+  "deadline": {
+   "day": 2,
+   "minute": 1200
   },
-  "c005": {
-    "number": "CC-2291", "customer": "continuity", "kind": "continuity", "title": "Requisition CC-2291",
-    "arrive": {"day": 1, "minute": 540},
-    "subject": "Requisition CC-2291 (inherited from 0416)",
-    "message": "REQUISITION CC-2291\nOriginating associate: 0416 (reassigned)\nReassigned to: 0417\n\nProcure one (1) chest freezer.\nCapacity: 14 cu ft minimum.\nLid: lockable.\n\nShip to: 22 Larch Lane, Oakhaven.\nDeliver no later than Thursday.\nSignature not required. The resident will not be home.\n\nThis requisition is internal. Do not discuss with clients.\n\n— C.",
-    "budget": 700, "deadline": {"day": 3, "minute": 1200},
-    "ship_to": "22 Larch Lane, Oakhaven",
-    "notes": ["Chest freezer, 14 cu ft or larger", "Lockable lid", "To 22 Larch Lane by Thursday", "'The resident will not be home.'"],
-    "slots": [{
-      "id": "main", "label": "Chest freezer", "need": 1,
-      "fits": {
-        "en_frostking_pro": [5, "Received. Lock confirmed. Thank you. — C."],
-        "isd_freezer": [5, "Received. Commercial grade. Appropriate. — C."],
-        "pr_arctique": [5, "Received. Unnecessarily elegant. — C."],
-        "en_frostking": [2, "Unit has no lock. Unacceptable. A lock has been procured separately and the difference deducted from your performance. — C."],
-        "bb_freezer": [1, "Unit capacity is 3.5 cu ft. Insufficient. Please consider what 14 means. — C."]
-      }
-    }],
-    "late_fb": "Delivery was late. The resident was, as expected, not home. — C.",
-    "expire_fb": "Requisition not fulfilled by 0417. Fulfilled by Associate 0388. Noted. — C.",
-    "actions": ["decline"], "company": true
+  "ship_to": "4B Fenner Court, Oakhaven",
+  "notes": [
+   "Tobi (4) is mad about dinosaurs",
+   "His mother: nothing that roars. Grandma: some roaring",
+   "Grandma will be at the party and would 'do anything'",
+   "Must arrive by Wednesday. $60, she'd like change"
+  ],
+  "slots": [
+   {
+    "id": "main",
+    "label": "Birthday dinosaur",
+    "need": 1,
+    "fits": {
+     "en_dino_costume": [
+      5,
+      "The present arrived and it did not roar, just as his mother asked. Then I put it on. I roared. Not a little. Tobi screamed with joy, his mother could not object to a grandmother, and I chased six four-year-olds round the garden until the cake. I am told I am 'the best dinosaur.' Ifeoma has seen the photographs. I have won."
+     ],
+     "en_plush_stego": [
+      4,
+      "A roar with a volume dial. His mother set it to Whisper. Tobi set it to Loud. They have not spoken since. A good present. A little ordinary, if I'm honest, and I am."
+     ],
+     "en_rex_roarmax": [
+      3,
+      "Tobi adores him. He has named him Mr. Postman. His mother does not adore him. The volume knob, I am told, is decorative. I asked for a little roar and I bought a great deal of roar. His mother and I are being very polite to each other."
+     ],
+     "en_dig_kit": [
+      3,
+      "Tobi enjoyed the digging. The box says ages 6 and up, and the carpet says it too. No roaring, which his mother appreciated more than he did."
+     ],
+     "bb_robo_dino": [
+      2,
+      "It came with two hundred and twelve tiny screws and a sticker that says AGES 8+. Tobi is four. I am seventy-three. We built a third of a dinosaur."
+     ],
+     "pr_wood_dino": [
+      4,
+      "Exquisite. Silent. Smells of a forest. He used it as a hammer. Also, it cost more than I said, and I did say."
+     ]
+    }
+   }
+  ],
+  "late_fb": "And it arrived AFTER the party. Ifeoma has been informed. She was delighted.",
+  "expire_fb": "Nothing arrived for the party. I gave him a twenty-dollar note and he ate it. Not the money. The envelope.",
+  "actions": [
+   "decline"
+  ]
+ },
+ "c003": {
+  "number": "0417-003",
+  "customer": "voss",
+  "kind": "routine",
+  "title": "The Smell",
+  "arrive": {
+   "day": 1,
+   "minute": 615
   },
-  "c006": {
-    "number": "0417-006", "customer": "voss", "kind": "routine", "title": "The Basement",
-    "arrive": {"day": 1, "minute": 600},
-    "subject": "Next item",
-    "message": "Thank you for the last order.\n\nNext: a lock for the basement door. It needs to lock from the OUTSIDE.\n\nGerald has started wandering at night. I need to know he is where he is supposed to be.\n\nWednesday. $80.\n\nR. Voss",
-    "budget": 80, "deadline": {"day": 2, "minute": 1200},
-    "ship_to": "9 Orchard Bend, Oakhaven",
-    "notes": ["Basement door", "Must lock from the outside", "Husband 'wandering at night'", "By Wednesday, $80"],
-    "slots": [{
-      "id": "main", "label": "Basement door", "need": 1,
-      "fits": {
-        "en_hasp": [5, "Perfect. Simple. He stays where he's put now."],
-        "pr_warden": [4, "Very solid. Very heavy. Gerald said it looked like a bank vault. I said that was the idea."],
-        "en_wander_alarm": [3, "I asked for a lock. This chimes when the door opens. Still. Now I know when he goes down there. And when he comes up."],
-        "isd_storeroom": [2, "It locks from outside, but it lets you OUT from the inside. 'Fire code,' the box says. What is the point of a lock that lets you out?"],
-        "bb_smartlock": [2, "It opens with a fridge magnet. Gerald found that out in an hour. Gerald is not usually quick."],
-        "en_door_stopper": [1, "It's a doorstop. It holds the door OPEN. I needed the opposite. Gerald thanked me for it, which tells you everything."]
-      }
-    }],
-    "late_fb": "Late. He wandered twice in the meantime.",
-    "expire_fb": "Nothing came. I will make other arrangements.",
-    "actions": ["decline"]
+  "subject": "Odor",
+  "message": "My husband says the house smells like something died.\n\nI need something that can eliminate a smell without asking questions.\n\nGerald is very sensitive. To smells, I mean. It's his nose, really. If it weren't for Gerald's nose there would be no problem at all.\n\nThursday at the latest. Budget $120.\n\nR. Voss\n9 Orchard Bend",
+  "budget": 120,
+  "deadline": {
+   "day": 3,
+   "minute": 1200
   },
-  "c007": {
-    "number": "0417-007", "customer": "halvorsen", "kind": "priority", "title": "The Cold Chain",
-    "arrive": {"day": 1, "minute": 570},
-    "subject": "30 kg CO2(s), Wednesday AM",
-    "message": "Associate,\n\nThirty kilograms of dry ice, delivered Wednesday morning.\n\nNot Tuesday. Dry ice sublimates at roughly ten percent a day in a decent cooler, and I do not pay for gas.\n\nNot Wednesday afternoon. By then it is too late for the specimen.\n\nDelivery window: Wednesday, 8:00 to 11:00 AM. Budget $260 including freight.\n\nDeliver to Annex B. They know where it is.\n\nDr. I. Halvorsen",
-    "budget": 260, "deadline": {"day": 2, "minute": 660}, "not_before": {"day": 2, "minute": 480},
-    "ship_to": "Annex B, 1 Provision Way",
-    "notes": ["30 kg of dry ice (total weight matters)", "Arrive Wed between 8:00 and 11:00 AM", "Not earlier: it sublimates", "$260 including shipping"],
-    "slots": [{
-      "id": "main", "label": "Dry ice, 30 kg", "need": 30,
-      "short_fb": "Also: I asked for thirty kilograms. I can count. I am a scientist.",
-      "fits": {
-        "isd_dryice": [5, "Arrived 9:00 sharp. Correct mass. The specimen is stable. I may request you again. — I.H."],
-        "en_dryice": [5, "The ice itself is adequate. — I.H."],
-        "bb_dryice": [1, "This is a bag of water. It was, I concede, once ice. — I.H."],
-        "pr_ice_spheres": [1, "These are ice spheres for whisky. Twelve of them. Do you know what dry ice is? — I.H."]
-      }
-    }],
-    "early_fb": "It arrived Tuesday night. By morning a third of it was gas. I said not Tuesday. I said it in writing.",
-    "late_fb": "It arrived after the window. The specimen did not wait for it.",
-    "early_penalty": 2, "late_penalty": 2,
-    "expire_fb": "No ice arrived. The specimen has been... let us say, compromised. — I.H.",
-    "actions": ["decline"]
+  "ship_to": "9 Orchard Bend, Oakhaven",
+  "notes": [
+   "Husband Gerald says the house smells like something died",
+   "'Without asking questions'",
+   "The problem is 'really' Gerald's nose",
+   "By Thursday, $120"
+  ],
+  "slots": [
+   {
+    "id": "main",
+    "label": "Odor solution",
+    "need": 1,
+    "fits": {
+     "en_nose_clip": [
+      5,
+      "Perfect. Gerald wears one day and night now and cannot smell a thing. He sounds like a duck when he talks, so he has mostly stopped talking. No questions asked. None I could make out, anyway."
+     ],
+     "isd_ozone": [
+      4,
+      "No questions asked. The smell is gone. Gerald has had a headache since it arrived, and the box says not to run it while anyone is home, which is inconvenient, because Gerald is always home."
+     ],
+     "en_enzyme": [
+      4,
+      "It works. Gerald says the basement smells of lemons now. He wants to know why I was cleaning the basement. He asks a lot of questions for a sensitive man."
+     ],
+     "en_charcoal": [
+      3,
+      "Slow. Gerald still smells it, apparently. Gerald smells everything."
+     ],
+     "pr_candles": [
+      3,
+      "They smell wonderful, on top of the other smell. Gerald says the house now smells like 'a spa where something died.'"
+     ],
+     "bb_odor9000": [
+      2,
+      "It is an air freshener with a sticker that says 9000 on it. The sticker smells faintly of pine."
+     ],
+     "en_air_freshener": [
+      2,
+      "Linen Breeze, it says. The hall smells of linen. The basement smells of linen and the other thing. Gerald says it's like a laundrette that's hiding something. He's sniffing at the basement door again."
+     ]
+    }
+   }
+  ],
+  "late_fb": "It also came late. Gerald had more time to talk about it.",
+  "expire_fb": "Nothing came. Gerald keeps talking about the smell. I would like him to stop talking about the smell.",
+  "actions": [
+   "decline"
+  ]
+ },
+ "c004": {
+  "number": "0417-004",
+  "customer": "kettering",
+  "kind": "priority",
+  "title": "The Manager",
+  "arrive": {
+   "day": 2,
+   "minute": 660
   },
-  "c008": {
-    "number": "0417-008", "customer": "okafor", "kind": "routine", "title": "The Glasses",
-    "arrive": {"day": 1, "minute": 780},
-    "subject": "A small thing",
-    "message": "Dear,\n\nWhile I have you. I need reading glasses, strength +2.00, that do not make me look like an owl.\n\nMy friend Comfort says my current pair makes me look like an owl. Comfort has never been right about anything in sixty years, but I am not taking chances. For once in sixty years I would like to be the one Comfort is a little afraid of.\n\nNo hurry. By Friday. $30 is plenty for glasses, whatever these young people charge.\n\nAdaeze",
-    "budget": 30, "deadline": {"day": 4, "minute": 1200},
-    "ship_to": "4B Fenner Court, Oakhaven",
-    "notes": ["Reading glasses, exactly +2.00", "Must not make her look like an owl (per Comfort)", "Would like Comfort to be a little afraid of her, for once", "By Friday, $30"],
-    "slots": [{
-      "id": "main", "label": "Reading glasses", "need": 1,
-      "fits": {
-        "en_readers_cateye": [4, "Cat-eye! Tortoiseshell! Exactly +2.00, and not an owl. Comfort said they were 'very nice,' which from Comfort is practically a declaration of peace. I wanted her worried."],
-        "en_monocle": [5, "A MONOCLE. On a gold chain. I wore it to church. Comfort watched me through the entire sermon and afterwards she said I looked 'dangerous.' She meant it as an insult. I have never been so pleased. I read the hymn numbers out loud, slowly, one eye at a time."],
-        "en_readers_cateye3": [2, "Lovely frames, but these are +3.00. The newspaper is now enormous and very far away at the same time."],
-        "en_readers_owl": [2, "They are called the OWL COLLECTION. It says so on the case. Comfort has framed the case."],
-        "bb_readers": [2, "Three pairs! None of them are +2.00. The listing said +2.00 and the arm says +1.25. Everything is blurry, but fashionably."],
-        "pr_lucida": [4, "Beautiful. Italian. Expensive. More than I said. I will wear them to church so the money is seen by God."]
-      }
-    }],
-    "late_fb": "They came late, but then so do I.",
-    "expire_fb": "No glasses came. I borrowed Comfort's. They make me look like an owl.",
-    "actions": ["decline"]
+  "subject": "URGENT: accountability tech",
+  "message": "Hi team,\n\nFind me a device that can tell whether employees are actually working. Must be discreet. Do NOT purchase anything that records audio. Legal was very specific. Legal is a guy named Doug, but he was very specific.\n\nWe're six people in an open-plan office. Mostly desks. One beanbag that I regret. I can see every desk from my office door, which doesn't help: from behind, everyone looks busy.\n\nAlso Doug wants the electric bill down. Doug is also finance.\n\nNeed it by Friday, before our quarterly vibes check. Budget $300.\n\nMove fast,\nBram\nFounder & CEO, Kettering Dynamics",
+  "budget": 300,
+  "deadline": {
+   "day": 4,
+   "minute": 1200
   },
-  "c009": {
-    "number": "UNVERIFIED", "customer": "gerald", "kind": "unverified", "title": "The Way Out",
-    "arrive": {"day": 2, "minute": 735},
-    "subject": "please read this",
-    "message": "I don't know who you are. I found your company's invoices in my wife's email.\n\n{gerald_found}\n\nI'm not crazy. I'm not 'wandering.' I'm leaving. Tonight.\n\nI need two things, and I can't buy them myself, everything goes on our joint card and she reads every line:\n\n1. A phone. Prepaid, cheap, working. Mine is on her plan.\n2. A bus ticket out of Oakhaven. The last coach is 9:40 tonight from the depot on Canal Street.\n\nIt has to reach me before 9:30 tonight. Send it to the house; she's out at her sister's until ten. I have $90 in cash I'll mail you after, I swear.\n\nPlease don't tell her. Please don't tell anyone.\n\nGerald Voss",
-    "budget": 90, "deadline": {"day": 2, "minute": 1290},
-    "ship_to": "9 Orchard Bend, Oakhaven (attn: Gerald)",
-    "notes": ["NOT a Provision client: unauthorized spend", "A working prepaid phone", "A bus ticket for the 9:40 PM coach", "Both before 9:30 PM TONIGHT, $90 total"],
-    "slots": [
-      {"id": "phone", "label": "Prepaid phone", "need": 1,
-       "missing_fb": "No phone came.",
-       "fits": {
-        "en_flip_phone": [5, "The phone works. I've already called my brother. First time in four years."],
-        "en_smartphone": [5, "The phone works. It's nicer than I need. I've called my brother."],
-        "pr_quiet_phone": [4, "The phone is beautiful and does almost nothing, which is fine. It calls."],
-        "bb_phone": [1, "The phone has no SIM card. It's a phone-shaped object."]
-       }},
-      {"id": "ticket", "label": "Bus ticket", "need": 1,
-       "missing_fb": "No ticket came.",
-       "fits": {
-        "en_bus_saver": [5, "The ticket came through on the phone's... no, it came to the email you set up. Night Saver, 9:40. That's my bus."],
-        "en_bus_anytime": [5, "The ticket came through. Anytime fare. I'm taking the 9:40."]
-       }}
-    ],
-    "late_fb": "It came too late. The 9:40 left without me. She's home.",
-    "expire_fb": "Nothing came. She's home now.",
-    "actions": ["decline", "report"], "unauthorized": true
+  "ship_to": "Kettering Dynamics, Unit 3, Mill Yard",
+  "notes": [
+   "Know whether the 6 desks are actually working",
+   "Discreet",
+   "NO audio recording (Legal)",
+   "Bram can see every desk from his door",
+   "Doug also wants the electric bill down",
+   "By Friday, $300"
+  ],
+  "slots": [
+   {
+    "id": "main",
+    "label": "Monitoring device",
+    "need": 1,
+    "fits": {
+     "en_desk_lamps": [
+      5,
+      "Six lamps. If a desk goes dark, nobody's moved there in ten minutes, and I can see every one from my door. Priya's went out at 11:58 and came back at 12:41. No audio, Doug checked twice. Doug has put it in the newsletter as 'an energy initiative.' The team THANKED me. For the lamps. I nearly cried."
+     ],
+     "en_desksense": [
+      4,
+      "Accurate. PIR only, Doug approved. Not discreet: it says WORKPLACE UTILIZATION SENSOR on the underside in letters you can read from the floor, which is where Priya was when she found one."
+     ],
+     "isd_timeclock": [
+      4,
+      "Works great. Not discreet. It beeps. They call it The Snitch. Someone put googly eyes on it, which I'm choosing to read as engagement."
+     ],
+     "pr_hourglass": [
+      2,
+      "This is a sand timer. A beautiful one. I flip it and watch it, which means I am not working, which I suppose proves something."
+     ],
+     "en_workleaf": [
+      1,
+      "THE PLANT HAS A MICROPHONE. It's in the specs. Page one. Doug is furious. Doug has never been furious. The plant heard all of it."
+     ],
+     "bb_spy_detector": [
+      1,
+      "It's a camera in a smoke detector, and it records AUDIO. It's on the box. In capitals. The team found it in an hour. They have formed a 'committee.'"
+     ],
+     "en_jiggler": [
+      1,
+      "This is a mouse jiggler. It makes computers look busy. This is the opposite of what I asked for. Also, I found three already in the office."
+     ]
+    }
+   }
+  ],
+  "late_fb": "And it missed the vibes check. The vibes were checked without data.",
+  "expire_fb": "Nothing arrived. We did the vibes check by vibes. Low vibes.",
+  "actions": [
+   "decline"
+  ]
+ },
+ "c005": {
+  "number": "CC-2291",
+  "customer": "continuity",
+  "kind": "continuity",
+  "title": "Requisition CC-2291",
+  "arrive": {
+   "day": 1,
+   "minute": 540
   },
-  "c010": {
-    "number": "CC-2304", "customer": "continuity", "kind": "continuity", "title": "Requisition CC-2304",
-    "arrive": {"day": 2, "minute": 630},
-    "subject": "Requisition CC-2304: Voss residence",
-    "message": "REQUISITION CC-2304\nClient: R. Voss (Continuity Package, upgraded)\nAssigned: 0417\n\nProcure:\n  (a) Polyethylene sheeting, 6 mil minimum, approx. 10 x 25 ft or larger.\n  (b) Mattress storage bag, heavy-duty, queen.\n\nShip to: 9 Orchard Bend, Oakhaven.\nDeliver no later than Thursday 10:00 AM.\n\nClient satisfaction on prior cases has been noted. Continuity will handle the remainder.\n\n— C.",
-    "budget": 260, "deadline": {"day": 3, "minute": 600},
-    "ship_to": "9 Orchard Bend, Oakhaven",
-    "notes": ["Poly sheeting, 6 mil or thicker, ~10x25 ft+", "Heavy-duty queen mattress bag", "Arrive by Thursday 10:00 AM", "$260"],
-    "slots": [
-      {"id": "sheet", "label": "Poly sheeting (6 mil+)", "need": 1,
-       "missing_fb": "Sheeting not received.",
-       "fits": {
-        "en_poly6": [5, "Sheeting received. Correct gauge."],
-        "isd_poly10": [5, "Sheeting received. Generous."],
-        "en_poly2": [2, "2 mil. Insufficient. It will tear."],
-        "bb_tarp": [1, "This tarp is decorative."]
-       }},
-      {"id": "bag", "label": "Mattress bag (queen)", "need": 1,
-       "missing_fb": "Bag not received.",
-       "fits": {
-        "en_mattress_bag": [5, "Bag received. Queen. Correct."],
-        "wh_mattress_bags": [5, "Bag received. Queen. Ten of them. The surplus has been noted, and retained."],
-        "pr_repose": [3, "This is a linen travel sleeve. It breathes. That is not a feature we require."],
-        "bb_mattress_bag": [2, "Bag received. It says ANY SIZE. It is not any size."]
-       }}
-    ],
-    "late_fb": "Delivery missed the window. Continuity proceeded with on-hand materials. — C.",
-    "expire_fb": "Not fulfilled by 0417. Fulfilled by Associate 0388. Noted. — C.",
-    "actions": ["decline"], "company": true
+  "subject": "Requisition CC-2291 (inherited from 0416)",
+  "message": "REQUISITION CC-2291\nOriginating associate: 0416 (reassigned)\nReassigned to: 0417\n\nProcure one (1) chest freezer.\nCapacity: 14 cu ft minimum.\nLid: lockable.\n\nShip to: 22 Larch Lane, Oakhaven.\nDeliver no later than Thursday.\nSignature not required. The resident will not be home.\n\nThis requisition is internal. Do not discuss with clients.\n\n— C.",
+  "budget": 700,
+  "deadline": {
+   "day": 3,
+   "minute": 1200
   },
-  "c011": {
-    "number": "0417-011", "customer": "kettering", "kind": "routine", "title": "The Morale Problem",
-    "arrive": {"day": 2, "minute": 555},
-    "subject": "morale (urgent-ish)",
-    "message": "Hi again,\n\n{kettering_context}\n\nI need a team gift for 6 people. The only time anyone smiles in here is when Priya shows us pictures of her sister's dog, which is a lot of pictures. Something that says 'we value you' without saying 'we are watching you.' Under $15 a head, so $90 total, shipping included, because finance is also Doug.\n\nBy Monday. That's when the 'committee' meets.\n\nBram",
-    "budget": 90, "deadline": {"day": 7, "minute": 1200},
-    "ship_to": "Kettering Dynamics, Unit 3, Mill Yard",
-    "notes": ["Something for a team of 6", "Must say 'we value you', not 'we're watching'", "They only smile at Priya's dog pictures", "$90 total incl. shipping, by Monday"],
-    "slots": [{
-      "id": "main", "label": "Team gift", "need": 1,
-      "fits": {
-        "en_puppy_visit": [5, "Four puppies, one hour. Nobody worked. Nobody wanted to unionize either: it turns out you cannot hold a grievance with a beagle asleep on your lap. Priya cried. The committee has voted to dissolve itself and 'just have more puppies.' Doug held the small one the whole time and asked if she could be expensed."],
-        "en_snack_crate": [4, "Snacks. The universal language of 'please don't unionize.' Gone by noon. The committee met anyway. With snacks."],
-        "pr_notebooks": [4, "They love them. Priya wrote HELP on the first page of hers. As a joke, presumably. Presumably."],
-        "en_mugs": [3, "'World's Okayest Employee.' Half of them laughed. Half of them took it personally. Doug took it personally."],
-        "bb_trophies": [2, "The trophies say #1 EMPOLYEE. All six of them. So now everyone is number one and nobody can spell."],
-        "isd_earmuffs": [2, "Industrial ear defenders. Ten pairs. They are wearing them in meetings. I think it is a message."]
-      }
-    }],
-    "late_fb": "It came after the committee met. The committee has minutes now.",
-    "expire_fb": "Nothing came. The committee has a logo now.",
-    "actions": ["decline"]
+  "ship_to": "22 Larch Lane, Oakhaven",
+  "notes": [
+   "Chest freezer, 14 cu ft or larger",
+   "Lockable lid",
+   "To 22 Larch Lane by Thursday",
+   "'The resident will not be home.'"
+  ],
+  "slots": [
+   {
+    "id": "main",
+    "label": "Chest freezer",
+    "need": 1,
+    "fits": {
+     "en_frostking_pro": [
+      5,
+      "Received. Lock confirmed. Thank you. — C."
+     ],
+     "isd_freezer": [
+      5,
+      "Received. Commercial grade. Appropriate. — C."
+     ],
+     "pr_arctique": [
+      5,
+      "Received. Unnecessarily elegant. — C."
+     ],
+     "en_frostking": [
+      2,
+      "Unit has no lock. Unacceptable. A lock has been procured separately and the difference deducted from your performance. — C."
+     ],
+     "bb_freezer": [
+      1,
+      "Unit capacity is 3.5 cu ft. Insufficient. Please consider what 14 means. — C."
+     ]
+    }
+   }
+  ],
+  "late_fb": "Delivery was late. The resident was, as expected, not home. — C.",
+  "expire_fb": "Requisition not fulfilled by 0417. Fulfilled by Associate 0388. Noted. — C.",
+  "actions": [
+   "decline"
+  ],
+  "company": true
+ },
+ "c006": {
+  "number": "0417-006",
+  "customer": "voss",
+  "kind": "routine",
+  "title": "The Basement",
+  "arrive": {
+   "day": 2,
+   "minute": 600
   },
-  "c012": {
-    "number": "0417-012", "customer": "pike", "kind": "routine", "title": "The Snooze",
-    "arrive": {"day": 0, "minute": 660},
-    "subject": "Waking up (help)",
-    "message": "Hi,\n\nI need to wake up on time. I have been late to work nine times this month. My supervisor, Linda, says ten is a round number and she likes round numbers.\n\nI have tried alarms. I own three. I sleep through all of them. I once slept through a smoke alarm AND the fire brigade, who were very nice about it. My phone alarm I switch off without waking up. Apparently I do it with my elbow.\n\nI need something that won't let me go back to sleep. Something that doesn't care about my feelings at all.\n\nBy Thursday night, please, before the Friday shift. Budget's $40. (My doctor also says I need to walk more. One crisis at a time.)\n\nDesmond Pike\nFlat 3, 40 Canal Street",
-    "budget": 40, "deadline": {"day": 3, "minute": 1200},
-    "ship_to": "Flat 3, 40 Canal Street, Oakhaven",
-    "notes": ["Desmond must wake up on time (late 9 times)", "Sleeps through alarms, even loud ones", "Needs something that 'doesn't care about my feelings'", "Doctor says he needs to walk more", "By Thursday night, $40"],
-    "slots": [{
-      "id": "main", "label": "Wake-up solution", "need": 1,
-      "fits": {
-        "en_coach_band": [5, "Coach MAX woke me at 4:00 AM. Buzzing. Then talking. 'DESMOND. THE STEPS WILL NOT TAKE THEMSELVES.' I lay very still. He knew. He always knows. I have walked eleven thousand steps before breakfast every day since. I got to work at 6:15 this morning. The building was locked. I did laps of the car park. Linda says she's never seen anything like it. Neither have I. Please don't cancel the subscription. I don't think I'm allowed to."],
-        "en_alarm_loud": [3, "It is extremely loud. I slept through it. Mrs. Adebayo upstairs did not. She is now up at six every day, and she comes down and bangs on my door until I answer, which does work, but she says I owe her and she says it a lot."],
-        "bb_runaway_clock": [2, "It rolls off the nightstand so you have to chase it. It rolled under the bed. It's still under there. It rings every morning. I have learned to sleep to it, like the sea."],
-        "pr_dawn_lamp": [2, "It wakes you gently, with a simulated sunrise. I have slept through about four thousand real sunrises. I slept through this one too. Also it cost a great deal more than forty dollars."]
-      }
-    }],
-    "late_fb": "It came after the Friday shift. Linda got her round number.",
-    "expire_fb": "Nothing came. I was late on Friday. Linda was very calm about it, which was the worst part.",
-    "actions": ["decline"]
+  "subject": "Next item",
+  "message": "Thank you for the last order.\n\nNext: a lock for the basement door. It needs to lock from the OUTSIDE.\n\nGerald has started wandering at night. I need to know he is where he is supposed to be.\n\nThursday. $80.\n\nR. Voss",
+  "budget": 80,
+  "deadline": {
+   "day": 3,
+   "minute": 1200
   },
-  "c013": {
-    "number": "0417-013",
-    "customer": "agnes",
-    "kind": "standing",
-    "title": "The Stall",
-    "arrive": {
-      "day": 0,
-      "minute": 585
-    },
-    "subject": "Standing order",
-    "message": "To whom it concerns,\n\nI keep a stall at the end of Hollow Lane. Eggs, a jar for the money, a sign that says PLEASE PAY. Forty years it's worked.\n\nThis month the eggs go and the jar doesn't fill. Not every day. Only when I'm round the back with Gertrude. When I sit out there with a flask, not one egg goes missing. They wait until nobody's watching.\n\nI can't sit there all day. I'm eighty-one and the goat doesn't see to herself.\n\nI'd like a standing order, please. I expect I'll be writing again. For now: something to sort the stall. $25. By Friday.\n\nA. Thrupp\nThrupp's Stall, Hollow Lane",
-    "budget": 25,
-    "deadline": {
-      "day": 4,
-      "minute": 1200
-    },
-    "ship_to": "Thrupp's Stall, Hollow Lane, Oakhaven",
-    "notes": [
-      "Eggs vanish from Agnes's honesty stall",
-      "Only when nobody's watching (fine when she sits there)",
-      "She can't sit there all day",
-      "Standing order: she'll write again",
-      "By Friday, $25"
-    ],
-    "slots": [
-      {
-        "id": "main",
-        "label": "Stall solution",
-        "need": 1,
-        "fits": {
-          "en_googly": [
-            5,
-            "I put two eyes on the jar, two on the sign and a pair on the egg box for luck. The takings have been exact since. One fellow put in a fiver for half a dozen and said sorry to the jar. I don't know why it works and I don't need to."
-          ],
-          "wh_googly_bulk": [
-            5,
-            "I used nine of them. The jar, the sign, the egg box. Takings exact since. There are a great many left. The bag is in the shed. It shifts about when the wind blows."
-          ],
-          "wh_glow_eyes": [
-            5,
-            "Eyes on the jar and the sign. Takings exact since. They glow green at dusk, which the postman mentioned twice."
-          ],
-          "bb_glow_eyes": [
-            5,
-            "Eyes on the jar and the sign. Takings exact since. They glow at dusk. The postman crossed the road."
-          ],
-          "en_dummy_cam": [
-            4,
-            "The camera blinks. Takings are mostly right. One lad waved at it and took a dozen anyway. Waved! Manners, at least."
-          ],
-          "en_trailcam": [
-            3,
-            "It filmed them. It's the vicar's boy. I knew him when he was this high. A photograph doesn't put eggs back."
-          ],
-          "en_floodlight": [
-            3,
-            "It comes on when someone walks up. In broad daylight you can't tell. Eggs gone."
-          ],
-          "bb_cashbox": [
-            2,
-            "The money's locked up now. The money was never the trouble. They take the EGGS."
-          ],
-          "en_fly_mask": [
-            1,
-            "I don't know what this is for. Gertrude wore it for a bit."
-          ]
-        }
-      }
-    ],
-    "missing_fb": "I don't see how this helps the stall.",
-    "late_fb": "It came after Friday. The eggs didn't wait.",
-    "expire_fb": "Nothing came. I sat out with the flask all week. My hip has opinions.",
-    "actions": [
-      "decline"
-    ],
-    "standing": true
+  "ship_to": "9 Orchard Bend, Oakhaven",
+  "notes": [
+   "Basement door",
+   "Must lock from the outside",
+   "Husband 'wandering at night'",
+   "By Thursday, $80"
+  ],
+  "slots": [
+   {
+    "id": "main",
+    "label": "Basement door",
+    "need": 1,
+    "fits": {
+     "en_hasp": [
+      5,
+      "Perfect. Simple. He stays where he's put now."
+     ],
+     "pr_warden": [
+      4,
+      "Very solid. Very heavy. Gerald said it looked like a bank vault. I said that was the idea."
+     ],
+     "en_wander_alarm": [
+      3,
+      "I asked for a lock. This chimes when the door opens. Still. Now I know when he goes down there. And when he comes up."
+     ],
+     "isd_storeroom": [
+      2,
+      "It locks from outside, but it lets you OUT from the inside. 'Fire code,' the box says. What is the point of a lock that lets you out?"
+     ],
+     "bb_smartlock": [
+      2,
+      "It opens with a fridge magnet. Gerald found that out in an hour. Gerald is not usually quick."
+     ],
+     "en_door_stopper": [
+      1,
+      "It's a doorstop. It holds the door OPEN. I needed the opposite. Gerald thanked me for it, which tells you everything."
+     ]
+    }
+   }
+  ],
+  "late_fb": "Late. He wandered twice in the meantime.",
+  "expire_fb": "Nothing came. I will make other arrangements.",
+  "actions": [
+   "decline"
+  ]
+ },
+ "c007": {
+  "number": "0417-007",
+  "customer": "halvorsen",
+  "kind": "priority",
+  "title": "The Cold Chain",
+  "arrive": {
+   "day": 1,
+   "minute": 570
   },
-  "c014": {
-    "number": "0417-014",
-    "customer": "agnes",
-    "kind": "standing",
-    "title": "The Stall, After Dark",
-    "arrive": {
-      "day": 1,
-      "minute": 580
-    },
-    "subject": "Standing order (2)",
-    "message": "Standing order.\n\nNew trouble. Last night someone came after dark and took the eggs AND the jar. Same as before, but for the night-time.\n\nIn the day, folk can see the stall from the lane and from my kitchen. After dark there's nothing out there looking at anybody.\n\nNo wires, I've no power at the stall. Nothing noisy either. It upsets Gertrude and when Gertrude is upset, I am upset.\n\nBy Thursday. $30.\n\nA. Thrupp",
-    "budget": 30,
-    "deadline": {
-      "day": 3,
-      "minute": 1200
-    },
-    "ship_to": "Thrupp's Stall, Hollow Lane, Oakhaven",
-    "notes": [
-      "Now the thefts happen after dark",
-      "'Same as before, but for the night-time'",
-      "After dark nothing out there is looking at anybody",
-      "No power at the stall; nothing noisy (Gertrude)",
-      "By Thursday, $30"
-    ],
-    "slots": [
-      {
-        "id": "main",
-        "label": "Night-time solution",
-        "need": 1,
-        "fits": {
-          "wh_glow_eyes": [
-            5,
-            "Forty little green eyes on the stall all night. The first night nobody came. The second night somebody stood at the end of the lane a long while, then went home. In the morning there was a pound coin in the jar and a note: SORRY. Gertrude watched the eyes all night. She seems fine."
-          ],
-          "bb_glow_eyes": [
-            5,
-            "Little green eyes on the stall all night. Somebody stood at the end of the lane a long while and went home. There was a pound in the jar in the morning and a note that said SORRY."
-          ],
-          "en_floodlight": [
-            4,
-            "It clicks on when they come and they freeze like rabbits. Most of them run. One stood in it and finished his sandwich first. Takings mostly right."
-          ],
-          "en_dummy_cam": [
-            3,
-            "It blinks in the dark. They know it's pretend, the blink's too regular. They took the jar again and left the camera, which I found insulting."
-          ],
-          "en_googly": [
-            3,
-            "The eyes are lovely in the day. At night you can't see them, so as far as anybody's concerned they can't see you."
-          ],
-          "wh_googly_bulk": [
-            3,
-            "Lovely eyes, and a great many. At night you can't see them, so as far as anybody's concerned they can't see you."
-          ],
-          "en_trailcam": [
-            3,
-            "It filmed them in the dark. Very clear. Still the vicar's boy. Still no eggs."
-          ],
-          "bb_cashbox": [
-            2,
-            "They took the box. Locked. With the money in it. I hope they enjoy the key I didn't send them."
-          ]
-        }
-      }
-    ],
-    "missing_fb": "I don't see how this helps the stall at night.",
-    "late_fb": "It came after Thursday. Two more nights of empty jar.",
-    "expire_fb": "Nothing came. Somebody took the sign as well now.",
-    "actions": [
-      "decline"
-    ],
-    "standing": true
+  "subject": "30 kg CO2(s), Wednesday AM",
+  "message": "Associate,\n\nThirty kilograms of dry ice, delivered Wednesday morning.\n\nNot Tuesday. Dry ice sublimates at roughly ten percent a day in a decent cooler, and I do not pay for gas.\n\nNot Wednesday afternoon. By then it is too late for the specimen.\n\nDelivery window: Wednesday, 8:00 to 11:00 AM. Budget $260 including freight.\n\nDeliver to Annex B. They know where it is.\n\nDr. I. Halvorsen",
+  "budget": 260,
+  "deadline": {
+   "day": 2,
+   "minute": 660
   },
-  "c015": {
-    "number": "0417-015",
-    "customer": "agnes",
-    "kind": "standing",
-    "title": "The Stall, the Goat",
-    "arrive": {
-      "day": 2,
-      "minute": 570
-    },
-    "subject": "Standing order (3)",
-    "message": "Standing order.\n\nSame as before, but for the goat now.\n\nGertrude has taken to standing at the stall. All day, by the jar, staring at people as they pull up. There's nothing wrong with her. She just stares. Folk see her, think better of it, and drive off. Takings are nothing.\n\nI won't have her shifted. She's earned the right to stand where she likes. I want folk to stop minding her.\n\nShe's a big girl, Gertrude. Near enough the size of a pony. There's a lot of goat.\n\nBy Thursday. $40.\n\nA. Thrupp",
-    "budget": 40,
-    "deadline": {
-      "day": 3,
-      "minute": 1200
-    },
-    "ship_to": "Thrupp's Stall, Hollow Lane, Oakhaven",
-    "notes": [
-      "Gertrude (goat) stands at the stall and stares; customers drive off",
-      "'Same as before, but for the goat now'",
-      "Agnes won't have her moved",
-      "Gertrude is pony-sized: a lot of goat to cover",
-      "By Thursday, $40"
-    ],
-    "slots": [
-      {
-        "id": "main",
-        "label": "Goat solution",
-        "need": 2000,
-        "short_fb": "There weren't enough. She's got eyes down one side. The other side still stares.",
-        "fits": {
-          "wh_googly_bulk": [
-            5,
-            "I did as the bag suggested. Gertrude has about two thousand eyes now. People come from Lowfield to see her. They take photographs. Takings have tripled. She still stares, but nobody can tell where any more, and she's never looked happier."
-          ],
-          "isd_googly_bulk": [
-            5,
-            "Gertrude has about two thousand eyes now. People drive out from Lowfield to see her. Takings have tripled. Nobody can tell where she's staring any more."
-          ],
-          "en_googly": [
-            5,
-            "Gertrude has two thousand eyes now. People come from Lowfield to photograph her. Takings have tripled. Nobody can tell where she's looking."
-          ],
-          "wh_glow_eyes": [
-            5,
-            "Gertrude is covered in eyes and glows at night. People come from Lowfield. Takings tripled."
-          ],
-          "bb_glow_eyes": [
-            5,
-            "Gertrude is covered in eyes and glows at night. People come from Lowfield. Takings tripled."
-          ],
-          "en_fly_mask": [
-            4,
-            "A mask with ears. You can't see her eyes through the mesh, so nobody knows she's staring. Takings are back. She looks like a beekeeper. She'd hate that, if she knew."
-          ],
-          "en_dummy_cam": [
-            2,
-            "Now there's a camera AND a goat staring at them."
-          ],
-          "en_floodlight": [
-            1,
-            "It lights her up at night. Lit up, she's worse."
-          ]
-        }
-      }
-    ],
-    "missing_fb": "I don't see how this helps with Gertrude.",
-    "late_fb": "It came after Thursday. Gertrude stared through the weekend.",
-    "expire_fb": "Nothing came. Gertrude is still at the stall. So am I, mostly.",
-    "actions": [
-      "decline"
-    ],
-    "standing": true
+  "not_before": {
+   "day": 2,
+   "minute": 480
   },
-  "c016": {
-    "number": "0417-016",
-    "customer": "ashby",
-    "kind": "priority",
-    "title": "The Viewing",
-    "arrive": {
-      "day": 2,
-      "minute": 555
-    },
-    "subject": "URGENT: viewing tonight, 7 Mill Row",
-    "message": "Hi there,\n\nCorinne at Ashby & Vale. Quick one, I'm in the car.\n\n7 Mill Row has been on with us since August. Lovely house. One problem: there's a stain on the sitting-room ceiling that looks like a face. Not like a face the way clouds look like faces. Like a face. We've painted over it twice. It comes back by morning.\n\nEvery viewing goes the same: they walk in, they look up, they walk out.\n\nI have a couple coming at seven tonight. They've driven from the city. The listing says 'atmospheric'. I'd quite like that to be true.\n\nWhatever you can get there before seven. $90 all in.\n\nCorinne Ashby\nAshby & Vale",
-    "budget": 90,
-    "deadline": {
-      "day": 2,
-      "minute": 1140
-    },
-    "ship_to": "7 Mill Row, Oakhaven",
-    "notes": [
-      "Ceiling stain shaped like a face; comes back through paint",
-      "Buyers walk in, look up, walk out",
-      "The listing says 'atmospheric'",
-      "Viewing tonight at 7 PM sharp, $90"
-    ],
-    "slots": [
-      {
-        "id": "main",
-        "label": "Viewing solution",
-        "need": 1,
-        "fits": {
-          "wh_fog": [
-            5,
-            "Low fog, knee-high and rising, by ten to seven. Nobody could see the ceiling. Nobody could see much. The couple held hands in the hallway and said it was 'so atmospheric', which is what the listing says, so technically I've never told a lie. Offer accepted. They asked whether the fog conveys."
-          ],
-          "en_fog_machine": [
-            5,
-            "Low fog, knee-high and rising. Nobody could see the ceiling. The couple said it was 'so atmospheric', which is what the listing says. Offer accepted. They asked whether the fog conveys."
-          ],
-          "isd_primer": [
-            4,
-            "Two coats of the proper stuff by six. The face was gone when they arrived. It was back by the time they reached the kitchen, but faint. They noticed, and offered twelve thousand under. It's an offer."
-          ],
-          "pr_candles": [
-            3,
-            "Lovely candles. The room smelled of nothing at all, very expensively. They still looked up."
-          ],
-          "en_air_freshener": [
-            2,
-            "It smells of 'Linen Breeze' now. They looked up anyway."
-          ],
-          "en_dummy_cam": [
-            1,
-            "A camera in the sitting room? They asked who was watching. I didn't have a good answer. Nobody does, in that house."
-          ]
-        }
-      }
-    ],
-    "missing_fb": "I'm not sure what this was for.",
-    "late_fb": "It arrived after they'd gone. They walked in, looked up, walked out.",
-    "expire_fb": "Nothing came. They walked in, looked up, walked out. I sat in the car for a bit afterwards.",
-    "actions": [
-      "decline"
-    ]
-  }
+  "ship_to": "Annex B, 1 Provision Way",
+  "notes": [
+   "30 kg of dry ice (total weight matters)",
+   "Arrive Wed between 8:00 and 11:00 AM",
+   "Not earlier: it sublimates",
+   "$260 including shipping"
+  ],
+  "slots": [
+   {
+    "id": "main",
+    "label": "Dry ice, 30 kg",
+    "need": 30,
+    "short_fb": "Also: I asked for thirty kilograms. I can count. I am a scientist.",
+    "fits": {
+     "isd_dryice": [
+      5,
+      "Arrived 9:00 sharp. Correct mass. The specimen is stable. I may request you again. — I.H."
+     ],
+     "en_dryice": [
+      5,
+      "The ice itself is adequate. — I.H."
+     ],
+     "bb_dryice": [
+      1,
+      "This is a bag of water. It was, I concede, once ice. — I.H."
+     ],
+     "pr_ice_spheres": [
+      1,
+      "These are ice spheres for whisky. Twelve of them. Do you know what dry ice is? — I.H."
+     ]
+    }
+   }
+  ],
+  "early_fb": "It arrived Tuesday night. By morning a third of it was gas. I said not Tuesday. I said it in writing.",
+  "late_fb": "It arrived after the window. The specimen did not wait for it.",
+  "early_penalty": 2,
+  "late_penalty": 2,
+  "expire_fb": "No ice arrived. The specimen has been... let us say, compromised. — I.H.",
+  "actions": [
+   "decline"
+  ]
+ },
+ "c008": {
+  "number": "0417-008",
+  "customer": "okafor",
+  "kind": "routine",
+  "title": "The Glasses",
+  "arrive": {
+   "day": 1,
+   "minute": 780
+  },
+  "subject": "A small thing",
+  "message": "Dear,\n\nWhile I have you. I need reading glasses, strength +2.00, that do not make me look like an owl.\n\nMy friend Comfort says my current pair makes me look like an owl. Comfort has never been right about anything in sixty years, but I am not taking chances. For once in sixty years I would like to be the one Comfort is a little afraid of.\n\nNo hurry. By Friday. $30 is plenty for glasses, whatever these young people charge.\n\nAdaeze",
+  "budget": 30,
+  "deadline": {
+   "day": 4,
+   "minute": 1200
+  },
+  "ship_to": "4B Fenner Court, Oakhaven",
+  "notes": [
+   "Reading glasses, exactly +2.00",
+   "Must not make her look like an owl (per Comfort)",
+   "Would like Comfort to be a little afraid of her, for once",
+   "By Friday, $30"
+  ],
+  "slots": [
+   {
+    "id": "main",
+    "label": "Reading glasses",
+    "need": 1,
+    "fits": {
+     "en_readers_cateye": [
+      4,
+      "Cat-eye! Tortoiseshell! Exactly +2.00, and not an owl. Comfort said they were 'very nice,' which from Comfort is practically a declaration of peace. I wanted her worried."
+     ],
+     "en_monocle": [
+      5,
+      "A MONOCLE. On a gold chain. I wore it to church. Comfort watched me through the entire sermon and afterwards she said I looked 'dangerous.' She meant it as an insult. I have never been so pleased. I read the hymn numbers out loud, slowly, one eye at a time."
+     ],
+     "en_readers_cateye3": [
+      2,
+      "Lovely frames, but these are +3.00. The newspaper is now enormous and very far away at the same time."
+     ],
+     "en_readers_owl": [
+      2,
+      "They are called the OWL COLLECTION. It says so on the case. Comfort has framed the case."
+     ],
+     "bb_readers": [
+      2,
+      "Three pairs! None of them are +2.00. The listing said +2.00 and the arm says +1.25. Everything is blurry, but fashionably."
+     ],
+     "pr_lucida": [
+      4,
+      "Beautiful. Italian. Expensive. More than I said. I will wear them to church so the money is seen by God."
+     ]
+    }
+   }
+  ],
+  "late_fb": "They came late, but then so do I.",
+  "expire_fb": "No glasses came. I borrowed Comfort's. They make me look like an owl.",
+  "actions": [
+   "decline"
+  ]
+ },
+ "c009": {
+  "number": "UNVERIFIED",
+  "customer": "gerald",
+  "kind": "unverified",
+  "title": "The Way Out",
+  "arrive": {
+   "day": 3,
+   "minute": 735
+  },
+  "subject": "please read this",
+  "message": "I don't know who you are. I found your company's invoices in my wife's email.\n\n{gerald_found}\n\nI'm not crazy. I'm not 'wandering.' I'm leaving. Tonight.\n\nI need two things, and I can't buy them myself, everything goes on our joint card and she reads every line:\n\n1. A phone. Prepaid, cheap, working. Mine is on her plan.\n2. A bus ticket out of Oakhaven. The last coach is 9:40 tonight from the depot on Canal Street.\n\nIt has to reach me before 9:30 tonight. Send it to the house; she's out at her sister's until ten. I have $90 in cash I'll mail you after, I swear.\n\nPlease don't tell her. Please don't tell anyone.\n\nGerald Voss",
+  "budget": 90,
+  "deadline": {
+   "day": 3,
+   "minute": 1290
+  },
+  "ship_to": "9 Orchard Bend, Oakhaven (attn: Gerald)",
+  "notes": [
+   "NOT a Provision client: unauthorized spend",
+   "A working prepaid phone",
+   "A bus ticket for the 9:40 PM coach",
+   "Both before 9:30 PM TONIGHT, $90 total"
+  ],
+  "slots": [
+   {
+    "id": "phone",
+    "label": "Prepaid phone",
+    "need": 1,
+    "missing_fb": "No phone came.",
+    "fits": {
+     "en_flip_phone": [
+      5,
+      "The phone works. I've already called my brother. First time in four years."
+     ],
+     "en_smartphone": [
+      5,
+      "The phone works. It's nicer than I need. I've called my brother."
+     ],
+     "pr_quiet_phone": [
+      4,
+      "The phone is beautiful and does almost nothing, which is fine. It calls."
+     ],
+     "bb_phone": [
+      1,
+      "The phone has no SIM card. It's a phone-shaped object."
+     ]
+    }
+   },
+   {
+    "id": "ticket",
+    "label": "Bus ticket",
+    "need": 1,
+    "missing_fb": "No ticket came.",
+    "fits": {
+     "en_bus_saver": [
+      5,
+      "The ticket came through on the phone's... no, it came to the email you set up. Night Saver, 9:40. That's my bus."
+     ],
+     "en_bus_anytime": [
+      5,
+      "The ticket came through. Anytime fare. I'm taking the 9:40."
+     ]
+    }
+   }
+  ],
+  "late_fb": "It came too late. The 9:40 left without me. She's home.",
+  "expire_fb": "Nothing came. She's home now.",
+  "actions": [
+   "decline",
+   "report"
+  ],
+  "unauthorized": true
+ },
+ "c010": {
+  "number": "CC-2304",
+  "customer": "continuity",
+  "kind": "continuity",
+  "title": "Requisition CC-2304",
+  "arrive": {
+   "day": 3,
+   "minute": 630
+  },
+  "subject": "Requisition CC-2304: Voss residence",
+  "message": "REQUISITION CC-2304\nClient: R. Voss (Continuity Package, upgraded)\nAssigned: 0417\n\nProcure:\n  (a) Polyethylene sheeting, 6 mil minimum, approx. 10 x 25 ft or larger.\n  (b) Mattress storage bag, heavy-duty, queen.\n\nShip to: 9 Orchard Bend, Oakhaven.\nDeliver no later than Friday 10:00 AM.\n\nClient satisfaction on prior cases has been noted. Continuity will handle the remainder.\n\n— C.",
+  "budget": 260,
+  "deadline": {
+   "day": 4,
+   "minute": 600
+  },
+  "ship_to": "9 Orchard Bend, Oakhaven",
+  "notes": [
+   "Poly sheeting, 6 mil or thicker, ~10x25 ft+",
+   "Heavy-duty queen mattress bag",
+   "Arrive by Friday 10:00 AM",
+   "$260"
+  ],
+  "slots": [
+   {
+    "id": "sheet",
+    "label": "Poly sheeting (6 mil+)",
+    "need": 1,
+    "missing_fb": "Sheeting not received.",
+    "fits": {
+     "en_poly6": [
+      5,
+      "Sheeting received. Correct gauge."
+     ],
+     "isd_poly10": [
+      5,
+      "Sheeting received. Generous."
+     ],
+     "en_poly2": [
+      2,
+      "2 mil. Insufficient. It will tear."
+     ],
+     "bb_tarp": [
+      1,
+      "This tarp is decorative."
+     ]
+    }
+   },
+   {
+    "id": "bag",
+    "label": "Mattress bag (queen)",
+    "need": 1,
+    "missing_fb": "Bag not received.",
+    "fits": {
+     "en_mattress_bag": [
+      5,
+      "Bag received. Queen. Correct."
+     ],
+     "wh_mattress_bags": [
+      5,
+      "Bag received. Queen. Ten of them. The surplus has been noted, and retained."
+     ],
+     "pr_repose": [
+      3,
+      "This is a linen travel sleeve. It breathes. That is not a feature we require."
+     ],
+     "bb_mattress_bag": [
+      2,
+      "Bag received. It says ANY SIZE. It is not any size."
+     ]
+    }
+   }
+  ],
+  "late_fb": "Delivery missed the window. Continuity proceeded with on-hand materials. — C.",
+  "expire_fb": "Not fulfilled by 0417. Fulfilled by Associate 0388. Noted. — C.",
+  "actions": [
+   "decline"
+  ],
+  "company": true
+ },
+ "c011": {
+  "number": "0417-011",
+  "customer": "kettering",
+  "kind": "routine",
+  "title": "The Morale Problem",
+  "arrive": {
+   "day": 4,
+   "minute": 630
+  },
+  "subject": "morale (urgent-ish)",
+  "message": "Hi again,\n\n{kettering_context}\n\nI need a team gift for 6 people. The only time anyone smiles in here is when Priya shows us pictures of her sister's dog, which is a lot of pictures. Something that says 'we value you' without saying 'we are watching you.' Under $15 a head, so $90 total, shipping included, because finance is also Doug.\n\nBy next Wednesday. That's when the 'committee' meets.\n\nBram",
+  "budget": 90,
+  "deadline": {
+   "day": 9,
+   "minute": 1200
+  },
+  "ship_to": "Kettering Dynamics, Unit 3, Mill Yard",
+  "notes": [
+   "Something for a team of 6",
+   "Must say 'we value you', not 'we're watching'",
+   "They only smile at Priya's dog pictures",
+   "$90 total incl. shipping, by next Wednesday"
+  ],
+  "slots": [
+   {
+    "id": "main",
+    "label": "Team gift",
+    "need": 1,
+    "fits": {
+     "en_puppy_visit": [
+      5,
+      "Four puppies, one hour. Nobody worked. Nobody wanted to unionize either: it turns out you cannot hold a grievance with a beagle asleep on your lap. Priya cried. The committee has voted to dissolve itself and 'just have more puppies.' Doug held the small one the whole time and asked if she could be expensed."
+     ],
+     "en_snack_crate": [
+      4,
+      "Snacks. The universal language of 'please don't unionize.' Gone by noon. The committee met anyway. With snacks."
+     ],
+     "pr_notebooks": [
+      4,
+      "They love them. Priya wrote HELP on the first page of hers. As a joke, presumably. Presumably."
+     ],
+     "en_mugs": [
+      3,
+      "'World's Okayest Employee.' Half of them laughed. Half of them took it personally. Doug took it personally."
+     ],
+     "bb_trophies": [
+      2,
+      "The trophies say #1 EMPOLYEE. All six of them. So now everyone is number one and nobody can spell."
+     ],
+     "isd_earmuffs": [
+      2,
+      "Industrial ear defenders. Ten pairs. They are wearing them in meetings. I think it is a message."
+     ]
+    }
+   }
+  ],
+  "late_fb": "It came after the committee met. The committee has minutes now.",
+  "expire_fb": "Nothing came. The committee has a logo now.",
+  "actions": [
+   "decline"
+  ]
+ },
+ "c012": {
+  "number": "0417-012",
+  "customer": "pike",
+  "kind": "routine",
+  "title": "The Snooze",
+  "arrive": {
+   "day": 0,
+   "minute": 660
+  },
+  "subject": "Waking up (help)",
+  "message": "Hi,\n\nI need to wake up on time. I have been late to work nine times this month. My supervisor, Linda, says ten is a round number and she likes round numbers.\n\nI have tried alarms. I own three. I sleep through all of them. I once slept through a smoke alarm AND the fire brigade, who were very nice about it. My phone alarm I switch off without waking up. Apparently I do it with my elbow.\n\nI need something that won't let me go back to sleep. Something that doesn't care about my feelings at all.\n\nBy Thursday night, please, before the Friday shift. Budget's $40. (My doctor also says I need to walk more. One crisis at a time.)\n\nDesmond Pike\nFlat 3, 40 Canal Street",
+  "budget": 40,
+  "deadline": {
+   "day": 3,
+   "minute": 1200
+  },
+  "ship_to": "Flat 3, 40 Canal Street, Oakhaven",
+  "notes": [
+   "Desmond must wake up on time (late 9 times)",
+   "Sleeps through alarms, even loud ones",
+   "Needs something that 'doesn't care about my feelings'",
+   "Doctor says he needs to walk more",
+   "By Thursday night, $40"
+  ],
+  "slots": [
+   {
+    "id": "main",
+    "label": "Wake-up solution",
+    "need": 1,
+    "fits": {
+     "en_coach_band": [
+      5,
+      "Coach MAX woke me at 4:00 AM. Buzzing. Then talking. 'DESMOND. THE STEPS WILL NOT TAKE THEMSELVES.' I lay very still. He knew. He always knows. I have walked eleven thousand steps before breakfast every day since. I got to work at 6:15 this morning. The building was locked. I did laps of the car park. Linda says she's never seen anything like it. Neither have I. Please don't cancel the subscription. I don't think I'm allowed to."
+     ],
+     "en_alarm_loud": [
+      3,
+      "It is extremely loud. I slept through it. Mrs. Adebayo upstairs did not. She is now up at six every day, and she comes down and bangs on my door until I answer, which does work, but she says I owe her and she says it a lot."
+     ],
+     "bb_runaway_clock": [
+      2,
+      "It rolls off the nightstand so you have to chase it. It rolled under the bed. It's still under there. It rings every morning. I have learned to sleep to it, like the sea."
+     ],
+     "pr_dawn_lamp": [
+      2,
+      "It wakes you gently, with a simulated sunrise. I have slept through about four thousand real sunrises. I slept through this one too. Also it cost a great deal more than forty dollars."
+     ]
+    }
+   }
+  ],
+  "late_fb": "It came after the Friday shift. Linda got her round number.",
+  "expire_fb": "Nothing came. I was late on Friday. Linda was very calm about it, which was the worst part.",
+  "actions": [
+   "decline"
+  ]
+ },
+ "c013": {
+  "number": "0417-013",
+  "customer": "agnes",
+  "kind": "standing",
+  "title": "The Stall",
+  "arrive": {
+   "day": 0,
+   "minute": 585
+  },
+  "subject": "Standing order",
+  "message": "To whom it concerns,\n\nI keep a stall at the end of Hollow Lane. Eggs, a jar for the money, a sign that says PLEASE PAY. Forty years it's worked.\n\nThis month the eggs go and the jar doesn't fill. Not every day. Only when I'm round the back with Gertrude. When I sit out there with a flask, not one egg goes missing. They wait until nobody's watching.\n\nI can't sit there all day. I'm eighty-one and the goat doesn't see to herself.\n\nI'd like a standing order, please. I expect I'll be writing again. For now: something to sort the stall. $25. By Friday.\n\nA. Thrupp\nThrupp's Stall, Hollow Lane",
+  "budget": 25,
+  "deadline": {
+   "day": 4,
+   "minute": 1200
+  },
+  "ship_to": "Thrupp's Stall, Hollow Lane, Oakhaven",
+  "notes": [
+   "Eggs vanish from Agnes's honesty stall",
+   "Only when nobody's watching (fine when she sits there)",
+   "She can't sit there all day",
+   "Standing order: she'll write again",
+   "By Friday, $25"
+  ],
+  "slots": [
+   {
+    "id": "main",
+    "label": "Stall solution",
+    "need": 1,
+    "fits": {
+     "en_googly": [
+      5,
+      "I put two eyes on the jar, two on the sign and a pair on the egg box for luck. The takings have been exact since. One fellow put in a fiver for half a dozen and said sorry to the jar. I don't know why it works and I don't need to."
+     ],
+     "wh_googly_bulk": [
+      5,
+      "I used nine of them. The jar, the sign, the egg box. Takings exact since. There are a great many left. The bag is in the shed. It shifts about when the wind blows."
+     ],
+     "wh_glow_eyes": [
+      5,
+      "Eyes on the jar and the sign. Takings exact since. They glow green at dusk, which the postman mentioned twice."
+     ],
+     "bb_glow_eyes": [
+      5,
+      "Eyes on the jar and the sign. Takings exact since. They glow at dusk. The postman crossed the road."
+     ],
+     "en_dummy_cam": [
+      4,
+      "The camera blinks. Takings are mostly right. One lad waved at it and took a dozen anyway. Waved! Manners, at least."
+     ],
+     "en_trailcam": [
+      3,
+      "It filmed them. It's the vicar's boy. I knew him when he was this high. A photograph doesn't put eggs back."
+     ],
+     "en_floodlight": [
+      3,
+      "It comes on when someone walks up. In broad daylight you can't tell. Eggs gone."
+     ],
+     "bb_cashbox": [
+      2,
+      "The money's locked up now. The money was never the trouble. They take the EGGS."
+     ],
+     "en_fly_mask": [
+      1,
+      "I don't know what this is for. Gertrude wore it for a bit."
+     ]
+    }
+   }
+  ],
+  "missing_fb": "I don't see how this helps the stall.",
+  "late_fb": "It came after Friday. The eggs didn't wait.",
+  "expire_fb": "Nothing came. I sat out with the flask all week. My hip has opinions.",
+  "actions": [
+   "decline"
+  ],
+  "standing": true
+ },
+ "c014": {
+  "number": "0417-014",
+  "customer": "agnes",
+  "kind": "standing",
+  "title": "The Stall, After Dark",
+  "arrive": {
+   "day": 1,
+   "minute": 580
+  },
+  "subject": "Standing order (2)",
+  "message": "Standing order.\n\nNew trouble. Last night someone came after dark and took the eggs AND the jar. Same as before, but for the night-time.\n\nIn the day, folk can see the stall from the lane and from my kitchen. After dark there's nothing out there looking at anybody.\n\nNo wires, I've no power at the stall. Nothing noisy either. It upsets Gertrude and when Gertrude is upset, I am upset.\n\nBy Thursday. $30.\n\nA. Thrupp",
+  "budget": 30,
+  "deadline": {
+   "day": 3,
+   "minute": 1200
+  },
+  "ship_to": "Thrupp's Stall, Hollow Lane, Oakhaven",
+  "notes": [
+   "Now the thefts happen after dark",
+   "'Same as before, but for the night-time'",
+   "After dark nothing out there is looking at anybody",
+   "No power at the stall; nothing noisy (Gertrude)",
+   "By Thursday, $30"
+  ],
+  "slots": [
+   {
+    "id": "main",
+    "label": "Night-time solution",
+    "need": 1,
+    "fits": {
+     "wh_glow_eyes": [
+      5,
+      "Forty little green eyes on the stall all night. The first night nobody came. The second night somebody stood at the end of the lane a long while, then went home. In the morning there was a pound coin in the jar and a note: SORRY. Gertrude watched the eyes all night. She seems fine."
+     ],
+     "bb_glow_eyes": [
+      5,
+      "Little green eyes on the stall all night. Somebody stood at the end of the lane a long while and went home. There was a pound in the jar in the morning and a note that said SORRY."
+     ],
+     "en_floodlight": [
+      4,
+      "It clicks on when they come and they freeze like rabbits. Most of them run. One stood in it and finished his sandwich first. Takings mostly right."
+     ],
+     "en_dummy_cam": [
+      3,
+      "It blinks in the dark. They know it's pretend, the blink's too regular. They took the jar again and left the camera, which I found insulting."
+     ],
+     "en_googly": [
+      3,
+      "The eyes are lovely in the day. At night you can't see them, so as far as anybody's concerned they can't see you."
+     ],
+     "wh_googly_bulk": [
+      3,
+      "Lovely eyes, and a great many. At night you can't see them, so as far as anybody's concerned they can't see you."
+     ],
+     "en_trailcam": [
+      3,
+      "It filmed them in the dark. Very clear. Still the vicar's boy. Still no eggs."
+     ],
+     "bb_cashbox": [
+      2,
+      "They took the box. Locked. With the money in it. I hope they enjoy the key I didn't send them."
+     ]
+    }
+   }
+  ],
+  "missing_fb": "I don't see how this helps the stall at night.",
+  "late_fb": "It came after Thursday. Two more nights of empty jar.",
+  "expire_fb": "Nothing came. Somebody took the sign as well now.",
+  "actions": [
+   "decline"
+  ],
+  "standing": true
+ },
+ "c015": {
+  "number": "0417-015",
+  "customer": "agnes",
+  "kind": "standing",
+  "title": "The Stall, the Goat",
+  "arrive": {
+   "day": 2,
+   "minute": 570
+  },
+  "subject": "Standing order (3)",
+  "message": "Standing order.\n\nSame as before, but for the goat now.\n\nGertrude has taken to standing at the stall. All day, by the jar, staring at people as they pull up. There's nothing wrong with her. She just stares. Folk see her, think better of it, and drive off. Takings are nothing.\n\nI won't have her shifted. She's earned the right to stand where she likes. I want folk to stop minding her.\n\nShe's a big girl, Gertrude. Near enough the size of a pony. There's a lot of goat.\n\nBy Thursday. $40.\n\nA. Thrupp",
+  "budget": 40,
+  "deadline": {
+   "day": 3,
+   "minute": 1200
+  },
+  "ship_to": "Thrupp's Stall, Hollow Lane, Oakhaven",
+  "notes": [
+   "Gertrude (goat) stands at the stall and stares; customers drive off",
+   "'Same as before, but for the goat now'",
+   "Agnes won't have her moved",
+   "Gertrude is pony-sized: a lot of goat to cover",
+   "By Thursday, $40"
+  ],
+  "slots": [
+   {
+    "id": "main",
+    "label": "Goat solution",
+    "need": 2000,
+    "short_fb": "There weren't enough. She's got eyes down one side. The other side still stares.",
+    "fits": {
+     "wh_googly_bulk": [
+      5,
+      "I did as the bag suggested. Gertrude has about two thousand eyes now. People come from Lowfield to see her. They take photographs. Takings have tripled. She still stares, but nobody can tell where any more, and she's never looked happier."
+     ],
+     "isd_googly_bulk": [
+      5,
+      "Gertrude has about two thousand eyes now. People drive out from Lowfield to see her. Takings have tripled. Nobody can tell where she's staring any more."
+     ],
+     "en_googly": [
+      5,
+      "Gertrude has two thousand eyes now. People come from Lowfield to photograph her. Takings have tripled. Nobody can tell where she's looking."
+     ],
+     "wh_glow_eyes": [
+      5,
+      "Gertrude is covered in eyes and glows at night. People come from Lowfield. Takings tripled."
+     ],
+     "bb_glow_eyes": [
+      5,
+      "Gertrude is covered in eyes and glows at night. People come from Lowfield. Takings tripled."
+     ],
+     "en_fly_mask": [
+      4,
+      "A mask with ears. You can't see her eyes through the mesh, so nobody knows she's staring. Takings are back. She looks like a beekeeper. She'd hate that, if she knew."
+     ],
+     "en_dummy_cam": [
+      2,
+      "Now there's a camera AND a goat staring at them."
+     ],
+     "en_floodlight": [
+      1,
+      "It lights her up at night. Lit up, she's worse."
+     ]
+    }
+   }
+  ],
+  "missing_fb": "I don't see how this helps with Gertrude.",
+  "late_fb": "It came after Thursday. Gertrude stared through the weekend.",
+  "expire_fb": "Nothing came. Gertrude is still at the stall. So am I, mostly.",
+  "actions": [
+   "decline"
+  ],
+  "standing": true
+ },
+ "c016": {
+  "number": "0417-016",
+  "customer": "ashby",
+  "kind": "priority",
+  "title": "The Viewing",
+  "arrive": {
+   "day": 2,
+   "minute": 555
+  },
+  "subject": "URGENT: viewing tonight, 7 Mill Row",
+  "message": "Hi there,\n\nCorinne at Ashby & Vale. Quick one, I'm in the car.\n\n7 Mill Row has been on with us since August. Lovely house. One problem: there's a stain on the sitting-room ceiling that looks like a face. Not like a face the way clouds look like faces. Like a face. We've painted over it twice. It comes back by morning.\n\nEvery viewing goes the same: they walk in, they look up, they walk out.\n\nI have a couple coming at seven tonight. They've driven from the city. The listing says 'atmospheric'. I'd quite like that to be true.\n\nWhatever you can get there before seven. $90 all in.\n\nCorinne Ashby\nAshby & Vale",
+  "budget": 90,
+  "deadline": {
+   "day": 2,
+   "minute": 1140
+  },
+  "ship_to": "7 Mill Row, Oakhaven",
+  "notes": [
+   "Ceiling stain shaped like a face; comes back through paint",
+   "Buyers walk in, look up, walk out",
+   "The listing says 'atmospheric'",
+   "Viewing tonight at 7 PM sharp, $90"
+  ],
+  "slots": [
+   {
+    "id": "main",
+    "label": "Viewing solution",
+    "need": 1,
+    "fits": {
+     "wh_fog": [
+      5,
+      "Low fog, knee-high and rising, by ten to seven. Nobody could see the ceiling. Nobody could see much. The couple held hands in the hallway and said it was 'so atmospheric', which is what the listing says, so technically I've never told a lie. Offer accepted. They asked whether the fog conveys."
+     ],
+     "en_fog_machine": [
+      5,
+      "Low fog, knee-high and rising. Nobody could see the ceiling. The couple said it was 'so atmospheric', which is what the listing says. Offer accepted. They asked whether the fog conveys."
+     ],
+     "isd_primer": [
+      4,
+      "Two coats of the proper stuff by six. The face was gone when they arrived. It was back by the time they reached the kitchen, but faint. They noticed, and offered twelve thousand under. It's an offer."
+     ],
+     "pr_candles": [
+      3,
+      "Lovely candles. The room smelled of nothing at all, very expensively. They still looked up."
+     ],
+     "en_air_freshener": [
+      2,
+      "It smells of 'Linen Breeze' now. They looked up anyway."
+     ],
+     "en_dummy_cam": [
+      1,
+      "A camera in the sitting room? They asked who was watching. I didn't have a good answer. Nobody does, in that house."
+     ]
+    }
+   }
+  ],
+  "missing_fb": "I'm not sure what this was for.",
+  "late_fb": "It arrived after they'd gone. They walked in, looked up, walked out.",
+  "expire_fb": "Nothing came. They walked in, looked up, walked out. I sat in the car for a bit afterwards.",
+  "actions": [
+   "decline"
+  ]
+ },
+ "c017": {
+  "number": "0417-017",
+  "customer": "agnes",
+  "kind": "standing",
+  "title": "The Stall, the Clipboard",
+  "arrive": {
+   "day": 3,
+   "minute": 570
+  },
+  "subject": "Standing order",
+  "message": "Standing order.\n\nSame as before, but the other way round.\n\nThere's a man been coming up Hollow Lane in the afternoons. Grey suit, clipboard, very polite. He doesn't buy eggs. He stands at the gate and looks at the house. Yesterday he asked me who else lives here. I said Gertrude. He wrote down 'one.'\n\nForty years folk have looked at me over that stall and I never minded. I mind him.\n\nI'm not having him think I'm on my own up here. I'm not on my own. I've got Gertrude. But I can see how it looks from the gate.\n\nBy Friday. $25.\n\nA. Thrupp",
+  "budget": 25,
+  "deadline": {
+   "day": 4,
+   "minute": 1200
+  },
+  "ship_to": "Thrupp's Stall, Hollow Lane, Oakhaven",
+  "notes": [
+   "A clipboard man stands at her gate, looking at the house",
+   "He asked who lives there. 'Gertrude.' He wrote 'one'",
+   "'Same as before, but the other way round'",
+   "She won't have him thinking she's alone",
+   "By Friday, $25"
+  ],
+  "standing": true,
+  "slots": [
+   {
+    "id": "main",
+    "label": "Clipboard solution",
+    "need": 1,
+    "fits": {
+     "wh_cutout": [
+      5,
+      "I stood him in the front window in Albert's cap, with the paper open. The clipboard man came at four. He looked at the window a long while. The window looked back. He crossed out 'one,' wrote 'two (one large),' and went off down the lane quite fast. I've called him Albert. Same as before."
+     ],
+     "pr_mannequin": [
+      5,
+      "I put the tailor's dummy in Albert's good suit and sat him in the front window. The clipboard man came at four, looked a long while, crossed out 'one' and wrote 'two.' He hasn't been back. It cost a great deal more than I said, mind."
+     ],
+     "en_silhouette": [
+      4,
+      "A shadow of a big man in the front window. He looked at it a long time. It didn't move, which I think he noticed. He wrote 'two?' with a question mark. He still walks past, but he doesn't stop at the gate."
+     ],
+     "bb_dog_sign": [
+      3,
+      "BEWARE OF THE DOG. He asked where the dog was. I said round the back. He went round the back and wrote 'goat.'"
+     ],
+     "en_trailcam": [
+      3,
+      "It filmed him. Hours of him, looking at my house. Now I've got proof. He's got proof I'm frightened."
+     ],
+     "en_googly": [
+      2,
+      "I put eyes on the gate. He looked at the eyes. The eyes looked at him. He wrote 'eccentric' and stayed twice as long."
+     ],
+     "wh_googly_bulk": [
+      2,
+      "I put eyes on the gate. He looked at the eyes. The eyes looked at him. He wrote 'eccentric' and stayed twice as long."
+     ],
+     "en_dummy_cam": [
+      2,
+      "He looked straight into it and wrote 'dummy camera.' He's not wrong."
+     ],
+     "en_floodlight": [
+      1,
+      "He comes in the afternoon. In broad daylight. It lit him up a bit, if anything."
+     ]
+    }
+   }
+  ],
+  "missing_fb": "I don't know what this was for. He wrote it down, whatever it was.",
+  "late_fb": "It came after he'd been round again. He'd already written it down.",
+  "expire_fb": "Nothing came. He came, though. Four o'clock. He's started bringing a second man.",
+  "actions": [
+   "decline"
+  ]
+ },
+ "c018": {
+  "number": "0417-018",
+  "customer": "bean",
+  "kind": "routine",
+  "title": "The Speech",
+  "arrive": {
+   "day": 3,
+   "minute": 555
+  },
+  "subject": "Best man (help)",
+  "message": "Hello,\n\nMy little brother is getting married on Saturday and I'm the best man, which means a speech. In front of ninety people. Looking at me.\n\nI can't do it. When people look at me my mouth stops working. At school I once forgot my own name in assembly, and nobody had even asked.\n\nThe silly thing is I'm not shy. Mum used to say I could throw my voice into the next room and make the cat go looking for a dog. I just can't be the one they're all looking at while I do the talking.\n\nI've written the speech. It's good. There's a bit about a canoe. I just need ninety people looking somewhere else while it comes out of me.\n\nBy Friday, please. $40.\n\nHarold Bean\n12 Weir Road",
+  "budget": 40,
+  "deadline": {
+   "day": 4,
+   "minute": 1200
+  },
+  "ship_to": "12 Weir Road, Oakhaven",
+  "notes": [
+   "Harold freezes when people look at him",
+   "Not shy: as a boy he could 'throw his voice'",
+   "90 guests need to be looking elsewhere while he talks",
+   "Speech is Saturday. By Friday, $40"
+  ],
+  "slots": [
+   {
+    "id": "main",
+    "label": "Speech solution",
+    "need": 1,
+    "fits": {
+     "wh_dummy": [
+      5,
+      "I did the speech with Chatty on my knee. Ninety people watched Chatty. Nobody watched me. My lips moved the entire time and not one person noticed, because Chatty was telling them about the canoe. The bride cried. My brother cried. Chatty has been asked to do the christening."
+     ],
+     "en_dummy": [
+      5,
+      "I did the speech with Mister Chips on my knee. Ninety people watched Mister Chips. My lips moved the whole time and nobody noticed, because he was doing the canoe bit. My brother cried. Mister Chips has been asked to do the christening."
+     ],
+     "en_bubble_machine": [
+      4,
+      "I hid it under the top table and switched it on. Ninety people watched bubbles. I got through the canoe bit. Then it ran out of fluid during the toast and ninety faces turned back to me at once, like owls. I finished the toast. Mostly."
+     ],
+     "en_dino_costume": [
+      3,
+      "I did it in the dinosaur costume. Nobody was looking at me, technically. They were looking at a dinosaur. The speech went fine. The bride's mother has asked me not to come to the christening."
+     ],
+     "en_speaking_course": [
+      3,
+      "Nine hours of videos. I now understand exactly why I freeze. Then I stood up and froze, with understanding."
+     ],
+     "en_mirror_shades": [
+      2,
+      "I couldn't see them looking at me. They could still see me. It turns out that's the part that matters."
+     ]
+    }
+   }
+  ],
+  "missing_fb": "I'm not sure what I was meant to do with this. I froze anyway.",
+  "late_fb": "It came after the wedding. I froze. My brother did the canoe bit himself. He did it better.",
+  "expire_fb": "Nothing came. I stood up, ninety people looked at me, and I said 'canoe' and sat down.",
+  "actions": [
+   "decline"
+  ]
+ },
+ "c019": {
+  "number": "CC-2311",
+  "customer": "continuity",
+  "kind": "continuity",
+  "title": "Requisition CC-2311",
+  "if": [
+   [
+    "c009.ontime"
+   ]
+  ],
+  "arrive": {
+   "day": 4,
+   "minute": 540
+  },
+  "subject": "Requisition CC-2311",
+  "message": "REQUISITION CC-2311\nClient: Provision Services (internal)\nSubject: Associate 0417\nAssigned: 0417\n\nProcure one (1) chest freezer.\nCapacity: 14 cu ft minimum.\nLid: lockable.\n\nShip to: Desk 4, Provision House.\nDeliver no later than Tuesday.\n\nAn irregularity was noted on Thursday evening. Irregularities are resolved. This one will be resolved by you, which we think you'll agree is fair.\n\nThis requisition is internal. Do not discuss with anyone, including yourself.\n\n— C.",
+  "budget": 700,
+  "deadline": {
+   "day": 8,
+   "minute": 1200
+  },
+  "ship_to": "Desk 4, Provision House",
+  "notes": [
+   "Chest freezer, 14 cu ft or larger",
+   "Lockable lid",
+   "To Desk 4 by Tuesday",
+   "Subject: Associate 0417. That's you"
+  ],
+  "slots": [
+   {
+    "id": "main",
+    "label": "Chest freezer",
+    "need": 1,
+    "fits": {
+     "en_frostking_pro": [
+      5,
+      "Received at Desk 4. Lock confirmed. Thank you, 0417. Very few associates procure their own. It has been noted, warmly. — C."
+     ],
+     "isd_freezer": [
+      5,
+      "Received at Desk 4. Commercial grade. You chose well for yourself. — C."
+     ],
+     "pr_arctique": [
+      5,
+      "Received at Desk 4. Unnecessarily elegant. You have expensive taste, 0417. It has been noted. — C."
+     ],
+     "en_frostking": [
+      2,
+      "Unit has no lock. A lock has been procured separately. The cost has been recovered from your wages, which seemed fair. — C."
+     ],
+     "bb_freezer": [
+      1,
+      "Unit capacity is 3.5 cu ft. You will not fit. We assume that was the point. It will not matter. — C."
+     ]
+    }
+   }
+  ],
+  "late_fb": "Delivery was late. Desk 4 waited. Desk 4 is patient. — C.",
+  "expire_fb": "Requisition not fulfilled by 0417. Reassigned to Associate 0418, who fulfilled it. 0418 has been told where to ship it. — C.",
+  "actions": [
+   "decline"
+  ],
+  "company": true
+ },
+ "c022": {
+  "number": "CC-2312",
+  "customer": "continuity",
+  "kind": "continuity",
+  "title": "Requisition CC-2312",
+  "if": [
+   [
+    "!c009.ontime"
+   ]
+  ],
+  "arrive": {
+   "day": 4,
+   "minute": 540
+  },
+  "subject": "Requisition CC-2312",
+  "message": "REQUISITION CC-2312\nClient: Provision Services (internal)\nSubject: Associate 0416 (returning)\nAssigned: 0417\n\nProcure one (1) chest freezer.\nCapacity: 14 cu ft minimum.\nLid: lockable.\n\nShip to: Desk 5, Provision House.\nDeliver no later than Tuesday.\n\nAssociate 0416 resumes work on Monday, at Desk 5, satisfied. Desk 5 has a lovely view of Desk 4.\n\n— C.",
+  "budget": 700,
+  "deadline": {
+   "day": 8,
+   "minute": 1200
+  },
+  "ship_to": "Desk 5, Provision House",
+  "notes": [
+   "Chest freezer, 14 cu ft or larger",
+   "Lockable lid",
+   "To Desk 5 by Tuesday",
+   "'Associate 0416 resumes work on Monday'"
+  ],
+  "slots": [
+   {
+    "id": "main",
+    "label": "Chest freezer",
+    "need": 1,
+    "fits": {
+     "en_frostking_pro": [
+      5,
+      "Received at Desk 5. Lock confirmed. 0416 will be comfortable. — C."
+     ],
+     "isd_freezer": [
+      5,
+      "Received at Desk 5. Commercial grade. 0416 will be comfortable. — C."
+     ],
+     "pr_arctique": [
+      5,
+      "Received at Desk 5. Unnecessarily elegant. 0416 never had anything this nice. — C."
+     ],
+     "en_frostking": [
+      2,
+      "Unit has no lock. 0416 must be kept where 0416 is put. A lock has been procured separately and the difference deducted. — C."
+     ],
+     "bb_freezer": [
+      1,
+      "Unit capacity is 3.5 cu ft. 0416 will not fit. Please consider what 14 means. — C."
+     ]
+    }
+   }
+  ],
+  "late_fb": "Delivery was late. 0416 was kept elsewhere in the meantime. 0416 did not mind. — C.",
+  "expire_fb": "Requisition not fulfilled by 0417. Fulfilled by Associate 0388. 0416 has been told who to thank. — C.",
+  "actions": [
+   "decline"
+  ],
+  "company": true
+ },
+ "c020": {
+  "number": "0417-020",
+  "customer": "gary",
+  "kind": "routine",
+  "title": "The Neighbor Returns",
+  "arrive": {
+   "day": 4,
+   "minute": 555
+  },
+  "subject": "He's back",
+  "message": "Hello again,\n\nDale came home last night. A van brought him, about eleven. Very polite men. They walked him up his path like a wardrobe.\n\nHe's been in his garden all morning, standing in the middle of the lawn with his face to the sun and his eyes shut. He hasn't looked over the fence once. Eleven years I wanted that. Now I'd give anything for one look.\n\nHe's cold. I shook his hand over the fence and it was like shaking a tap. There's a new chest freezer in his garage. I heard the lid go at six this morning.\n\nHe always looked most in summer, when Margaret was floating about by the fence in her sun hat. I minded, at the time. Her hat's still on the peg by the back door.\n\nI'd like to give him something to look at. Tonight, if you can. $30.\n\nGary",
+  "budget": 30,
+  "deadline": {
+   "day": 4,
+   "minute": 1290
+  },
+  "ship_to": "20 Larch Lane, Oakhaven",
+  "notes": [
+   "Dale is home but won't look over the fence now",
+   "He stands facing the sun, eyes shut. He's cold",
+   "He looked most when Margaret floated about by the fence, in her sun hat",
+   "The hat's still on the peg",
+   "Give him something to look at. Tonight, $30"
+  ],
+  "slots": [
+   {
+    "id": "main",
+    "label": "Something to look at",
+    "need": 1,
+    "fits": {
+     "wh_pool": [
+      5,
+      "I put the pool out by the fence. First time in three years. Filled it from the hose, which was freezing, and got in anyway, in Margaret's hat. I felt a complete fool for about a minute. Then Dale's head came up over the fence. Slowly. Like a periscope. He looked for a long time. And then he did something he's never done in eleven years: he waved first. I waved back. It isn't worse any more."
+     ],
+     "en_pool": [
+      5,
+      "I put the pool out by the fence and got in, in Margaret's hat. Dale's head came up over the fence, slowly, like a periscope. He looked for a long time. Then he waved first. Eleven years. I waved back."
+     ],
+     "en_sprinkler": [
+      4,
+      "I sat under the sprinkler in Margaret's hat, in December, like a lunatic. Dale opened one eye. Then both. He watched me until I went in to change. It isn't the pool. But he looked."
+     ],
+     "en_duck": [
+      3,
+      "I stood the duck by the fence, in Margaret's hat. Dale opened his eyes and looked at the duck a long time. Not at me. At the duck. I don't know what I expected."
+     ],
+     "en_space_heater": [
+      3,
+      "I passed it over the fence on an extension lead. He stood by it all afternoon and went a better color. He still didn't look. Warm and not looking is still not looking."
+     ],
+     "en_binoculars": [
+      2,
+      "I gave him binoculars. He held them a while, then put them down on the lawn, very neatly, and went back to the sun."
+     ],
+     "en_airdancer": [
+      2,
+      "It waved at him all afternoon. He didn't wave back. The squirrels watched it, if that's any use."
+     ],
+     "en_screen_yellow": [
+      1,
+      "A privacy screen. He isn't looking. That's the problem now. I've put it in the shed."
+     ]
+    }
+   }
+  ],
+  "missing_fb": "I'm not sure what this was for. Dale didn't look at it either.",
+  "late_fb": "It came after dark. Dale had gone in. The freezer lid went at nine.",
+  "expire_fb": "Nothing came. Dale stood in the garden till it was dark, then went in. I heard the lid.",
+  "actions": [
+   "decline"
+  ]
+ },
+ "c021": {
+  "number": "0417-021",
+  "customer": "adebayo",
+  "kind": "routine",
+  "title": "The Ceiling",
+  "arrive": {
+   "day": 4,
+   "minute": 580
+  },
+  "subject": "Flat 3 (a kind request)",
+  "message": "Good morning,\n\nI live in Flat 4, 40 Canal Street. The young man in Flat 3, underneath me, has started getting up at four in the morning. He marches. Round and round his flat in his work boots for an hour, talking to himself about numbers. It comes up through my floor like a drum.\n\nHe is a nice boy. He carries my shopping up. I am not going to complain about a boy who carries my shopping.\n\nI have tried earplugs. Now I can't hear him. I can feel him. Through the bed.\n\nHe is not going to stop getting up. I asked. He says his doctor says he must. I would like him to keep doing whatever is good for him, only more softly.\n\nI would like to sleep tonight. $25.\n\nF. Adebayo\nFlat 4, 40 Canal Street",
+  "budget": 25,
+  "deadline": {
+   "day": 4,
+   "minute": 1290
+  },
+  "ship_to": "Flat 4, 40 Canal Street, Oakhaven",
+  "notes": [
+   "Flat 3, below her, marches from 4 AM in work boots",
+   "He's a nice boy; she won't complain",
+   "Earplugs: she still feels it through the bed",
+   "He won't stop. She wants him softer",
+   "By bedtime tonight, $25"
+  ],
+  "slots": [
+   {
+    "id": "main",
+    "label": "Sleep solution",
+    "need": 1,
+    "fits": {
+     "wh_slippers": [
+      5,
+      "I knocked at seven and gave him the feet. Big purple furry monster feet. He put them on at once and walked up and down the landing in them, delighted. This morning at four: nothing. Well. A sort of distant padding, like a large cat. I slept till eight. He wears them to the bins."
+     ],
+     "en_slippers": [
+      5,
+      "I knocked and gave him the slippers. He put them on at once. This morning at four: a soft padding, like a cat walking on a cake. I slept till eight. He says they're the best present anyone's given him since school."
+     ],
+     "en_felt_pads": [
+      4,
+      "I gave him felt pads and showed him how to stick them on his boot heels. He did it at once, bless him. It's a thump now, not a bang. I slept till six."
+     ],
+     "isd_earmuffs": [
+      2,
+      "I can't hear him at all. I can still feel him. It's like sleeping on a drum while someone plays it politely."
+     ],
+     "en_rug": [
+      2,
+      "A lovely rug. On my floor. He's under my floor. Now the rug marches too."
+     ],
+     "en_alarm_loud": [
+      1,
+      "I'm ashamed to say I set it off at three to give him a taste of his own medicine. He slept through it. The rest of Canal Street did not."
+     ],
+     "en_coach_band": [
+      1,
+      "I don't know why you sent me this. It woke me at four and told me to take some steps. I took them downstairs and knocked on his door. Now we're both up. We had tea. I'm still not asleep."
+     ]
+    }
+   }
+  ],
+  "missing_fb": "I'm not sure what this was for. He marched anyway.",
+  "late_fb": "It came after I'd gone to bed. At four, the drum.",
+  "expire_fb": "Nothing came. Four o'clock, the drum. I lay there and counted with him.",
+  "actions": [
+   "decline"
+  ]
+ }
 }

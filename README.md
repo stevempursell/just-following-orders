@@ -2,7 +2,7 @@
 
 A dark-comedy purchasing simulation. You are Associate 0417 at Provision Services, a remote procurement firm. Clients send requests; you shop four online retailers against budgets, deadlines and fine print, and you are graded on it. Some of the requests are not what they seem.
 
-Godot 4.5.1, GDScript, portrait phone layout (720×1280 design, scales to any portrait window). This is a 3-day vertical slice (Mon–Wed) with three endings.
+Godot 4.5.1, GDScript, portrait phone layout (720×1280 design, scales to any portrait window). This is a one-week vertical slice (Mon–Fri) with no story ending: the week closes on a recap and the debt keeps going.
 
 ## Play it
 

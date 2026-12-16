@@ -2807,5 +2807,568 @@
     "verified": true
    }
   ]
+ },
+ "en_dummy": {
+  "sponsored": false,
+  "featured": false,
+  "moq": 1,
+  "stock": 40,
+  "units": 1,
+  "name": "MISTER CHIPS Professional Ventriloquist Figure, Hand-Carved, Moving Mouth & Eyes",
+  "category": "Toys & Games",
+  "price": 38.0,
+  "seller": "Figure Fiends",
+  "rating": 4.6,
+  "review_count": 212,
+  "keywords": "ventriloquist dummy puppet figure professional",
+  "ship": [
+   "en_std",
+   "en_exp"
+  ],
+  "desc": "A professional-grade ventriloquist figure with a moving mouth, side-glancing eyes and a velvet suit. Ships from our workshop in 3-5 days; each one is finished by hand.",
+  "specs": {
+   "Height": "36 in",
+   "Controls": "Mouth, eyes",
+   "Suit": "Velvet, burgundy",
+   "Lead time": "Ships in 3-5 days"
+  },
+  "art": {
+   "kind": "dummy",
+   "color": "#D9A066",
+   "color2": "#7A1F2B",
+   "label": ""
+  },
+  "reviews": [
+   {
+    "name": "Ruth P.",
+    "stars": 5,
+    "title": "Steals the show",
+    "text": "Every eye in the room goes to him. I could be anyone, holding him.",
+    "verified": true
+   },
+   {
+    "name": "Marco T.",
+    "stars": 4,
+    "title": "Slow but worth it",
+    "text": "Took the full five days. Beautiful work. The eyes follow you a bit.",
+    "verified": true
+   }
+  ]
+ },
+ "en_bubble_machine": {
+  "sponsored": false,
+  "featured": false,
+  "moq": 1,
+  "stock": 40,
+  "units": 1,
+  "name": "BUBBLEWAVE Party Bubble Machine, 5,000 Bubbles per Minute, Remote, Includes Fluid",
+  "category": "Party Supplies",
+  "price": 24.99,
+  "seller": "BubbleWave",
+  "rating": 4.3,
+  "review_count": 1880,
+  "keywords": "bubble machine party wedding",
+  "ship": [
+   "en_std",
+   "en_exp",
+   "en_now"
+  ],
+  "desc": "Fills a room with thousands of bubbles a minute. Whisper-quiet motor, wireless remote. Includes 250 ml fluid (about 40 minutes).",
+  "specs": {
+   "Output": "5,000 bubbles/min",
+   "Fluid": "250 ml (approx. 40 min)",
+   "Noise": "Quiet",
+   "Remote": "Yes"
+  },
+  "art": {
+   "kind": "bubbles",
+   "color": "#2F8FCE",
+   "color2": "#CFEFFF",
+   "label": ""
+  },
+  "reviews": [
+   {
+    "name": "Dee M.",
+    "stars": 5,
+    "title": "Everybody watches",
+    "text": "You could set off fireworks next to it and people would still watch the bubbles.",
+    "verified": true
+   },
+   {
+    "name": "Sam O.",
+    "stars": 3,
+    "title": "Runs dry",
+    "text": "Great for about forty minutes. Then it stops very suddenly and everyone turns round. Buy more fluid.",
+    "verified": true
+   }
+  ]
+ },
+ "en_speaking_course": {
+  "sponsored": false,
+  "featured": false,
+  "moq": 1,
+  "stock": 40,
+  "units": 1,
+  "name": "Speak Without Fear: Public Speaking Masterclass (9 hr video course, instant access)",
+  "category": "Digital",
+  "price": 29.0,
+  "seller": "Learnwise",
+  "rating": 4.1,
+  "review_count": 640,
+  "keywords": "public speaking course confidence speech digital",
+  "ship": [
+   "en_digital"
+  ],
+  "desc": "Nine hours of video lessons on understanding and managing stage fright, with worksheets. Instant access.",
+  "specs": {
+   "Length": "9 hours",
+   "Format": "Video + worksheets",
+   "Access": "Instant",
+   "Certificate": "Yes"
+  },
+  "art": {
+   "kind": "device",
+   "color": "#1C6FD1",
+   "color2": "#FFFFFF",
+   "label": "9 HR"
+  },
+  "reviews": [
+   {
+    "name": "Kel A.",
+    "stars": 4,
+    "title": "Very thorough",
+    "text": "I understand my fear in a lot more detail now.",
+    "verified": true
+   },
+   {
+    "name": "Ola B.",
+    "stars": 2,
+    "title": "Theory",
+    "text": "Great course. Then you stand up, and it's still you standing up.",
+    "verified": true
+   }
+  ]
+ },
+ "en_mirror_shades": {
+  "sponsored": false,
+  "featured": false,
+  "moq": 1,
+  "stock": 40,
+  "units": 1,
+  "name": "Mirrored Aviator Sunglasses, Polarized, Gold Frame",
+  "category": "Accessories",
+  "price": 12.99,
+  "seller": "SunDays",
+  "rating": 4.0,
+  "review_count": 3100,
+  "keywords": "sunglasses mirrored aviator",
+  "ship": [
+   "en_std",
+   "en_exp",
+   "en_now"
+  ],
+  "desc": "Classic aviators with fully mirrored lenses. Nobody can see your eyes.",
+  "specs": {
+   "Lens": "Mirrored, polarized",
+   "Frame": "Gold metal",
+   "UV": "400"
+  },
+  "art": {
+   "kind": "glasses",
+   "color": "#C9A227",
+   "color2": "#9FB6C8",
+   "label": ""
+  },
+  "reviews": [
+   {
+    "name": "Jon E.",
+    "stars": 4,
+    "title": "Mysterious",
+    "text": "Nobody can see where I'm looking. They can see the rest of me, unfortunately.",
+    "verified": true
+   },
+   {
+    "name": "Pip R.",
+    "stars": 4,
+    "title": "Cool",
+    "text": "Wore them indoors. People stared.",
+    "verified": true
+   }
+  ]
+ },
+ "en_silhouette": {
+  "sponsored": false,
+  "featured": false,
+  "moq": 1,
+  "stock": 40,
+  "units": 1,
+  "name": "SHADOW SENTRY Life-Size Man Silhouette Window Cling, Reusable",
+  "category": "Home Security",
+  "price": 16.99,
+  "seller": "SafeHome Direct",
+  "rating": 3.9,
+  "review_count": 470,
+  "keywords": "silhouette window decoy security shadow",
+  "ship": [
+   "en_std",
+   "en_exp",
+   "en_now"
+  ],
+  "desc": "A life-size static-cling silhouette of an adult man for windows. From the street it looks like someone's home. Reusable, no adhesive.",
+  "specs": {
+   "Size": "6 ft",
+   "Mount": "Static cling",
+   "Visible": "From the street"
+  },
+  "art": {
+   "kind": "cutout",
+   "color": "#1F1F1F",
+   "color2": "#BFC6CE",
+   "label": ""
+  },
+  "reviews": [
+   {
+    "name": "Bev T.",
+    "stars": 4,
+    "title": "Fools most people",
+    "text": "Looks like someone's in. Until you look for a while and notice he never moves.",
+    "verified": true
+   },
+   {
+    "name": "Ian D.",
+    "stars": 3,
+    "title": "Flat",
+    "text": "It's a sticker. A convincing sticker, from a distance.",
+    "verified": true
+   }
+  ]
+ },
+ "en_pool": {
+  "sponsored": false,
+  "featured": false,
+  "moq": 1,
+  "stock": 40,
+  "units": 1,
+  "name": "SPLASHCO 8 ft Family Paddling Pool, Inflatable, Yellow (Out of Season: Ships from Warehouse)",
+  "category": "Garden & Outdoor",
+  "price": 24.99,
+  "seller": "SplashCo",
+  "rating": 4.4,
+  "review_count": 5200,
+  "keywords": "paddling pool inflatable garden yellow",
+  "ship": [
+   "en_std",
+   "en_exp"
+  ],
+  "desc": "Eight-foot inflatable family pool in sunshine yellow. Foot pump included. Out of season: ships from our regional warehouse.",
+  "specs": {
+   "Diameter": "8 ft",
+   "Depth": "18 in",
+   "Color": "Yellow",
+   "Pump": "Included"
+  },
+  "art": {
+   "kind": "pool",
+   "color": "#F7D23E",
+   "color2": "#6EC6E8",
+   "label": ""
+  },
+  "reviews": [
+   {
+    "name": "Gwen L.",
+    "stars": 5,
+    "title": "Summer in a box",
+    "text": "The neighbours came round the first day. Turns out everybody likes looking at a pool.",
+    "verified": true
+   },
+   {
+    "name": "Tom H.",
+    "stars": 4,
+    "title": "Big",
+    "text": "Bigger than it looks. Takes an hour to fill from the hose.",
+    "verified": true
+   }
+  ]
+ },
+ "en_sprinkler": {
+  "sponsored": false,
+  "featured": false,
+  "moq": 1,
+  "stock": 40,
+  "units": 1,
+  "name": "RAINDANCE Oscillating Garden Sprinkler, 3,600 sq ft",
+  "category": "Garden & Outdoor",
+  "price": 14.99,
+  "seller": "GreenThumb Co",
+  "rating": 4.2,
+  "review_count": 2200,
+  "keywords": "sprinkler garden lawn water",
+  "ship": [
+   "en_std",
+   "en_exp",
+   "en_now"
+  ],
+  "desc": "Sweeping oscillating sprinkler with adjustable range. Connects to any garden hose.",
+  "specs": {
+   "Coverage": "3,600 sq ft",
+   "Pattern": "Oscillating",
+   "Fitting": "Standard hose"
+  },
+  "art": {
+   "kind": "sprinkler",
+   "color": "#2BAF6A",
+   "color2": "#8FD3F4",
+   "label": ""
+  },
+  "reviews": [
+   {
+    "name": "Rita S.",
+    "stars": 5,
+    "title": "Fun",
+    "text": "Bought it for the lawn. The grandkids sat under it all afternoon. So did I, eventually.",
+    "verified": true
+   },
+   {
+    "name": "Neil B.",
+    "stars": 4,
+    "title": "Wide",
+    "text": "Gets the neighbour's side too. He came out to see what was going on.",
+    "verified": true
+   }
+  ]
+ },
+ "en_space_heater": {
+  "sponsored": false,
+  "featured": false,
+  "moq": 1,
+  "stock": 40,
+  "units": 1,
+  "name": "WARMWAY 1500W Outdoor Patio Heater, Tip-Over Shutoff",
+  "category": "Garden & Outdoor",
+  "price": 29.99,
+  "seller": "WarmWay",
+  "rating": 4.1,
+  "review_count": 990,
+  "keywords": "heater patio outdoor warm",
+  "ship": [
+   "en_std",
+   "en_exp",
+   "en_now"
+  ],
+  "desc": "Portable 1500 W radiant heater for patios and gardens. Tip-over shutoff. Needs an outdoor socket.",
+  "specs": {
+   "Power": "1500 W",
+   "Type": "Radiant",
+   "Safety": "Tip-over shutoff"
+  },
+  "art": {
+   "kind": "heater",
+   "color": "#E2574C",
+   "color2": "#FFB347",
+   "label": ""
+  },
+  "reviews": [
+   {
+    "name": "Mo K.",
+    "stars": 4,
+    "title": "Warm",
+    "text": "Warms you up. Doesn't cheer you up. That's a separate product.",
+    "verified": true
+   },
+   {
+    "name": "Ada F.",
+    "stars": 4,
+    "title": "Toasty",
+    "text": "Stood by it for an hour. Felt almost human.",
+    "verified": true
+   }
+  ]
+ },
+ "en_binoculars": {
+  "sponsored": false,
+  "featured": false,
+  "moq": 1,
+  "stock": 40,
+  "units": 1,
+  "name": "FALCONVIEW 10x42 Binoculars, Waterproof, Birdwatching",
+  "category": "Outdoors",
+  "price": 27.99,
+  "seller": "FalconView",
+  "rating": 4.3,
+  "review_count": 3900,
+  "keywords": "binoculars birdwatching 10x42",
+  "ship": [
+   "en_std",
+   "en_exp",
+   "en_now"
+  ],
+  "desc": "Sharp 10x42 binoculars for birdwatching and nature. Waterproof, fog-proof.",
+  "specs": {
+   "Magnification": "10x",
+   "Objective": "42 mm",
+   "Waterproof": "Yes"
+  },
+  "art": {
+   "kind": "binoculars",
+   "color": "#2D3B2D",
+   "color2": "#6B8F6B",
+   "label": ""
+  },
+  "reviews": [
+   {
+    "name": "Hal W.",
+    "stars": 5,
+    "title": "Crisp",
+    "text": "You can see everything. Whether there's anything worth looking at is up to your street.",
+    "verified": true
+   },
+   {
+    "name": "Jo N.",
+    "stars": 4,
+    "title": "Good",
+    "text": "Great for birds. My neighbour borrows them and I don't ask.",
+    "verified": true
+   }
+  ]
+ },
+ "en_slippers": {
+  "sponsored": false,
+  "featured": false,
+  "moq": 1,
+  "stock": 40,
+  "units": 1,
+  "name": "CLOUDSTEP Men's Memory Foam Slippers, Plush Lined, Sizes 7-14",
+  "category": "Clothing & Shoes",
+  "price": 18.99,
+  "seller": "CloudStep",
+  "rating": 4.5,
+  "review_count": 8800,
+  "keywords": "slippers men memory foam house shoes",
+  "ship": [
+   "en_std",
+   "en_exp"
+  ],
+  "desc": "Plush-lined men's slippers with a thick memory foam sole. Ships in 2-4 days.",
+  "specs": {
+   "Sole": "Memory foam",
+   "Lining": "Plush",
+   "Sizes": "7-14"
+  },
+  "art": {
+   "kind": "slippers",
+   "color": "#6B4F3A",
+   "color2": "#E9DCC9",
+   "label": ""
+  },
+  "reviews": [
+   {
+    "name": "Ray D.",
+    "stars": 5,
+    "title": "Silent",
+    "text": "Like walking about on warm bread. I've stopped taking them off.",
+    "verified": true
+   },
+   {
+    "name": "Lee C.",
+    "stars": 4,
+    "title": "Comfy",
+    "text": "So comfortable I forget I'm wearing them. I've been to the shop in them twice.",
+    "verified": true
+   }
+  ]
+ },
+ "en_felt_pads": {
+  "sponsored": false,
+  "featured": false,
+  "moq": 1,
+  "stock": 40,
+  "units": 1,
+  "name": "Self-Adhesive Felt Pads, 200 Pack, Assorted (Furniture Feet, Chair Legs)",
+  "category": "Home Improvement",
+  "price": 6.99,
+  "seller": "FloorGuard",
+  "rating": 4.4,
+  "review_count": 12000,
+  "keywords": "felt pads furniture floor protector",
+  "ship": [
+   "en_std",
+   "en_exp",
+   "en_now"
+  ],
+  "desc": "200 thick self-adhesive felt pads in assorted sizes. Stick them to anything that bangs on a floor.",
+  "specs": {
+   "Count": "200",
+   "Thickness": "5 mm",
+   "Adhesive": "Yes"
+  },
+  "art": {
+   "kind": "pads",
+   "color": "#B8A07E",
+   "color2": "#8C7A5E",
+   "label": "x200"
+  },
+  "reviews": [
+   {
+    "name": "Pam G.",
+    "stars": 5,
+    "title": "Quieter",
+    "text": "Stuck them under every chair. Then my husband's shoes. Then my husband.",
+    "verified": true
+   },
+   {
+    "name": "Bob I.",
+    "stars": 4,
+    "title": "Works",
+    "text": "Takes the bang out of things. Not all of it.",
+    "verified": true
+   }
+  ]
+ },
+ "en_rug": {
+  "sponsored": false,
+  "featured": false,
+  "moq": 1,
+  "stock": 40,
+  "units": 1,
+  "name": "SOFTLOFT Shaggy Area Rug, 5 x 7 ft, Noise-Reducing",
+  "category": "Home & Living",
+  "price": 22.99,
+  "seller": "SoftLoft",
+  "rating": 4.2,
+  "review_count": 2600,
+  "keywords": "rug shaggy area carpet noise",
+  "ship": [
+   "en_std",
+   "en_exp",
+   "en_now"
+  ],
+  "desc": "Deep-pile shag rug that softens footsteps on hard floors. Non-slip backing.",
+  "specs": {
+   "Size": "5 x 7 ft",
+   "Pile": "Deep shag",
+   "Backing": "Non-slip"
+  },
+  "art": {
+   "kind": "rug",
+   "color": "#C2577A",
+   "color2": "#F2C6D4",
+   "label": ""
+  },
+  "reviews": [
+   {
+    "name": "Liv M.",
+    "stars": 5,
+    "title": "So soft",
+    "text": "Our downstairs neighbour says she can't hear us any more. Rugs go on the floor that's making the noise, it turns out.",
+    "verified": true
+   },
+   {
+    "name": "Ken S.",
+    "stars": 3,
+    "title": "Sheds",
+    "text": "Lovely. Sheds everywhere.",
+    "verified": true
+   }
+  ]
  }
 }

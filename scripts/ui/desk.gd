@@ -225,7 +225,7 @@ func _update_chrome() -> void:
 	if G.state.is_empty() or clock_lbl == null:
 		return
 	clock_lbl.text = Cal.fmt_clock(int(G.state.minute))
-	day_lbl.text = Cal.fmt_day_long(G.state.day).to_upper() + "  ·  OWED " + UI.money(G.debt())
+	day_lbl.text = Cal.fmt_day_long(G.state.day).to_upper() + "  ·  OWED " + UI.money(G.debt()) + "  ·  PAY " + UI.money(G.cash())
 	var frac := float(int(G.state.minute) - Cal.DAY_START) / float(Cal.DAY_END - Cal.DAY_START)
 	progress.anchor_right = clampf(frac, 0.0, 1.0)
 	progress.color = UI.CORAL if frac > 0.85 else UI.MUSTARD
