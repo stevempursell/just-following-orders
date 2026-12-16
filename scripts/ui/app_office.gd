@@ -38,6 +38,24 @@ func _build_root() -> Control:
 		pv.add_child(h)
 	pp.add_child(pv)
 	v.add_child(pp)
+	# Locker 4
+	v.add_child(section("Locker 4"))
+	var lp := UI.panel(Color("#2B2F33"), 16, 20)
+	var lv := UI.vbox(6)
+	lv.add_child(UI.lbl("%d of %d slots used · label still says 0416" % [G.locker_used(), int(G.locker_cfg().get("slots", 3))], UI.SMALL, Color("#F2B705"), "mono_bold"))
+	var listed := false
+	for e in G.state.locker:
+		var nm := String(Data.product(e.pid).name).get_slice(" (", 0)
+		var st: String = {"transit": "arrives " + Cal.fmt_abs(int(e.arrive_at)), "in": "in the locker", "used": "sent to " + String(G.case_def(String(e.cid)).get("title", "")), "swept": "cleared by Facilities"}.get(e.status, "")
+		lv.add_child(UI.lbl("•  %s · %s" % [nm, st], UI.TINY, Color(1, 1, 1, 0.85 if e.status in ["transit", "in"] else 0.5)))
+		listed = true
+	if not listed:
+		lv.add_child(UI.lbl("Empty. WHAAT? deals ship here.", UI.TINY, Color(1, 1, 1, 0.6)))
+	var sw: Dictionary = G.locker_cfg().get("sweep", {})
+	if not sw.is_empty() and G.state.fired.has("d1_facilities") and not G.state.fired.has("locker_sweep"):
+		lv.add_child(UI.lbl("Facilities clears it %s." % Cal.fmt_abs(Cal.abs_time(int(sw.day), int(sw.minute))), UI.TINY, UI.CORAL, "bold"))
+	lp.add_child(lv)
+	v.add_child(lp)
 	# Reviews
 	if not G.state.evals.is_empty():
 		v.add_child(section("Performance reviews"))

@@ -2504,5 +2504,308 @@
     "verified": true
    }
   ]
+ },
+ "en_googly": {
+  "retailer": "everythingnow",
+  "sponsored": false,
+  "featured": false,
+  "moq": 1,
+  "stock": 200,
+  "units": 500,
+  "name": "WIGGLY Googly Eyes Self-Adhesive, 500 pcs Assorted Sizes, Craft Wiggle Eyes for DIY Scrapbooking Kids Crafts",
+  "category": "Arts & Crafts",
+  "price": 5.49,
+  "seller": "WIGGLY CRAFT",
+  "rating": 4.6,
+  "review_count": 8830,
+  "keywords": "googly eyes wiggle eyes craft self adhesive sticker diy kids scrapbook assorted",
+  "ship": [
+   "en_std",
+   "en_exp"
+  ],
+  "desc": "Five hundred self-adhesive wiggle eyes in six sizes. Peel, stick, wiggle. Great for crafts, cards, and making ordinary objects feel like they're paying attention.",
+  "specs": {
+   "Count": "500",
+   "Sizes": "6 sizes, 6-25 mm",
+   "Adhesive": "Self-adhesive",
+   "Glow": "No"
+  },
+  "art": {
+   "kind": "eyes",
+   "color": "#FFFFFF",
+   "color2": "#111111",
+   "label": "500"
+  },
+  "reviews": [
+   {
+    "name": "Priya S.",
+    "stars": 5,
+    "title": "Office fridge",
+    "text": "Put two on the office fridge door. Nobody has touched my yoghurt in three weeks. Nobody will say why.",
+    "verified": true
+   },
+   {
+    "name": "Mark D.",
+    "stars": 4,
+    "title": "Stick well",
+    "text": "Strong adhesive, nice wobble. The small ones are fiddly.",
+    "verified": true
+   },
+   {
+    "name": "Joan B.",
+    "stars": 5,
+    "title": "The bin",
+    "text": "Put a pair on the recycling bin. My husband now rinses things before he puts them in. He says it 'feels judged.'",
+    "verified": true
+   }
+  ]
+ },
+ "en_dummy_cam": {
+  "retailer": "everythingnow",
+  "sponsored": false,
+  "featured": false,
+  "moq": 1,
+  "stock": 200,
+  "units": 1,
+  "name": "SECURVIEW Dummy Security Camera 2-Pack, Realistic Fake CCTV with Blinking Red LED, Indoor Outdoor Bullet Cam",
+  "category": "Home Security",
+  "price": 12.99,
+  "seller": "SECURVIEW",
+  "rating": 4.1,
+  "review_count": 2211,
+  "keywords": "fake security camera dummy cctv blinking led realistic decoy surveillance outdoor",
+  "ship": [
+   "en_std",
+   "en_exp"
+  ],
+  "desc": "Looks just like the real thing. Battery-powered red LED blinks every two seconds. No wiring, no recording, no monthly fee.",
+  "specs": {
+   "Pack": "2 cameras",
+   "LED": "Blinks every 2 s",
+   "Power": "2x AA each",
+   "Records": "No"
+  },
+  "art": {
+   "kind": "camera",
+   "color": "#EDEDED",
+   "color2": "#2B2F33",
+   "label": "FAKE"
+  },
+  "reviews": [
+   {
+    "name": "Terry O.",
+    "stars": 4,
+    "title": "Convincing",
+    "text": "From the road it looks real. Up close, it's a plastic tube with a light in.",
+    "verified": true
+   },
+   {
+    "name": "Ann K.",
+    "stars": 3,
+    "title": "The blink",
+    "text": "The blink is so regular that my teenager says it 'looks like it's pretending.' He's not wrong.",
+    "verified": true
+   },
+   {
+    "name": "Rob H.",
+    "stars": 4,
+    "title": "Fine",
+    "text": "Does what it says. It doesn't record, which is what it says.",
+    "verified": true
+   }
+  ]
+ },
+ "en_trailcam": {
+  "retailer": "everythingnow",
+  "sponsored": false,
+  "featured": false,
+  "moq": 1,
+  "stock": 200,
+  "units": 1,
+  "name": "WILDEYE Trail Camera 24MP 1080P, Night Vision Motion Activated Hunting Game Camera, IP66 Waterproof",
+  "category": "Sports & Outdoors",
+  "price": 34.99,
+  "seller": "WILDEYE OUTDOOR",
+  "rating": 4.4,
+  "review_count": 5120,
+  "keywords": "trail camera game camera night vision motion activated hunting wildlife record outdoor",
+  "ship": [
+   "en_std",
+   "en_exp"
+  ],
+  "desc": "Captures 24MP photos and 1080p video the moment something moves. Invisible infrared at night: whatever it is will never know it was filmed.",
+  "specs": {
+   "Photo": "24 MP",
+   "Video": "1080p",
+   "Night": "Invisible IR",
+   "Trigger": "0.2 s"
+  },
+  "art": {
+   "kind": "camera",
+   "color": "#5A6B3A",
+   "color2": "#2B2F1A",
+   "label": "IR"
+  },
+  "reviews": [
+   {
+    "name": "Glen F.",
+    "stars": 5,
+    "title": "Got him",
+    "text": "Got clear footage of the fox. The fox did not care at all.",
+    "verified": true
+   },
+   {
+    "name": "Hal M.",
+    "stars": 4,
+    "title": "Records everything",
+    "text": "Captures everything. Stops nothing. It's a camera.",
+    "verified": true
+   }
+  ]
+ },
+ "en_floodlight": {
+  "retailer": "everythingnow",
+  "sponsored": false,
+  "featured": false,
+  "moq": 1,
+  "stock": 200,
+  "units": 1,
+  "name": "LUMIPATH Solar Motion Sensor Flood Light 1200LM, Wireless Outdoor Security Light, 3 Modes, IP65",
+  "category": "Home Security",
+  "price": 19.99,
+  "seller": "LUMIPATH",
+  "rating": 4.3,
+  "review_count": 12090,
+  "keywords": "solar motion sensor flood light outdoor security light wireless led night",
+  "ship": [
+   "en_std",
+   "en_exp"
+  ],
+  "desc": "Charges by day, floods the area with 1200 lumens when something moves at night. No wiring, no switches. Silent.",
+  "specs": {
+   "Brightness": "1200 lm",
+   "Power": "Solar",
+   "Sensor": "PIR, 26 ft",
+   "Noise": "None"
+  },
+  "art": {
+   "kind": "lamp",
+   "color": "#2B2F33",
+   "color2": "#FFE680",
+   "label": "SOLAR"
+  },
+  "reviews": [
+   {
+    "name": "Moira P.",
+    "stars": 4,
+    "title": "Bright",
+    "text": "Very bright. The cat triggers it every night and stares into it like a prophet.",
+    "verified": true
+   },
+   {
+    "name": "Dev N.",
+    "stars": 4,
+    "title": "Easy",
+    "text": "Two screws. Works the first night.",
+    "verified": true
+   }
+  ]
+ },
+ "en_fly_mask": {
+  "retailer": "everythingnow",
+  "sponsored": false,
+  "featured": false,
+  "moq": 1,
+  "stock": 200,
+  "units": 1,
+  "name": "EQUIFLY Fly Mask with Ears, Fine Mesh UV Protection, Size Pony/Cob",
+  "category": "Pet Supplies",
+  "price": 17.99,
+  "seller": "EQUIFLY",
+  "rating": 4.5,
+  "review_count": 1400,
+  "keywords": "fly mask horse pony cob mesh ears uv livestock face cover equine",
+  "ship": [
+   "en_std",
+   "en_exp",
+   "en_now"
+  ],
+  "desc": "Fine mesh face cover with fitted ears. Keeps flies off; the animal sees out perfectly well, but from outside you can't see its eyes at all.",
+  "specs": {
+   "Size": "Pony/Cob",
+   "Mesh": "Fine, UV-resistant",
+   "Ears": "Yes",
+   "Closure": "Hook and loop"
+  },
+  "art": {
+   "kind": "mask",
+   "color": "#C9C2B2",
+   "color2": "#6E6656",
+   "label": ""
+  },
+  "reviews": [
+   {
+    "name": "Sally R.",
+    "stars": 5,
+    "title": "He looks like a beekeeper",
+    "text": "Our pony looks like a beekeeper now. Visitors love him. Before they found him 'intense.'",
+    "verified": true
+   },
+   {
+    "name": "Owen T.",
+    "stars": 4,
+    "title": "Fits",
+    "text": "Good fit on a cob. Ears are a bit floppy.",
+    "verified": true
+   }
+  ]
+ },
+ "en_fog_machine": {
+  "retailer": "everythingnow",
+  "sponsored": false,
+  "featured": false,
+  "moq": 1,
+  "stock": 200,
+  "units": 1,
+  "name": "VAPORA 400W Fog Machine with Wireless Remote, Halloween Party Smoke Machine, Includes Fluid",
+  "category": "Party Supplies",
+  "price": 89.0,
+  "seller": "VAPORA FX",
+  "rating": 4.2,
+  "review_count": 3310,
+  "keywords": "fog machine smoke machine halloween party haze stage effect 400w remote",
+  "ship": [
+   "en_std",
+   "en_exp"
+  ],
+  "desc": "Fills a room with dense, low fog in minutes. Wireless remote. Includes 250 ml fluid. Perfect for parties, stage shows, and changing the mood of any space.",
+  "specs": {
+   "Power": "400 W",
+   "Coverage": "Approx. 2,000 sq ft",
+   "Heat-up": "4 min",
+   "Fluid": "250 ml included"
+  },
+  "art": {
+   "kind": "fog",
+   "color": "#1A1A1A",
+   "color2": "#E6E9EE",
+   "label": ""
+  },
+  "reviews": [
+   {
+    "name": "Kev B.",
+    "stars": 5,
+    "title": "Mood",
+    "text": "Turned a church hall into a cloud. Nobody could see the stains on the ceiling tiles, which was a bonus.",
+    "verified": true
+   },
+   {
+    "name": "Lou A.",
+    "stars": 4,
+    "title": "Thick",
+    "text": "Very thick fog. Set off our smoke alarm once. Worth it.",
+    "verified": true
+   }
+  ]
  }
 }

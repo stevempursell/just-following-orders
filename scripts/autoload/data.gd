@@ -8,6 +8,7 @@ var cases: Dictionary = {}
 var customers: Dictionary = {}
 var story: Dictionary = {}
 var balance: Dictionary = {}
+var deals: Dictionary = {}
 var retailer_order := ["everythingnow", "properly", "bargain", "industrial"]
 
 func _ready() -> void:
@@ -19,8 +20,10 @@ func reload() -> void:
 	customers = _load("res://data/customers.json")
 	story = _load("res://data/story.json")
 	balance = _load("res://data/balance.json")
+	deals = _load("res://data/deals.json")
 	products.clear()
-	for r in retailer_order:
+	# WHAAT? isn't an approved vendor: its stock loads but never shows in vendor search.
+	for r in retailer_order + ["whaat"]:
 		var p := _load("res://data/products_%s.json" % r)
 		for id in p:
 			var prod: Dictionary = p[id]

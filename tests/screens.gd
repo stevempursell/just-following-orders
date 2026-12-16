@@ -73,6 +73,14 @@ func _run() -> void:
 	await shot("orders")
 	desk.go("office")
 	await shot("office")
+	desk.go("browser")
+	desk.apps.browser.reset()
+	await shot("browser_home")
+	G.buy_deal("d0_daily")
+	G.state.minute = 820
+	G.process_events()
+	desk.apps.browser.open_whaat()
+	await shot("whaat_lightning")
 	G.spend(200, "test")
 	await shot("interrupt")
 	desk._interrupt_queue.clear()
@@ -86,6 +94,24 @@ func _run() -> void:
 	G.state.minute = 13 * 60 + 30
 	G.state.phase = "work"
 	G.process_events()
+	desk._interrupt_queue.clear()
+	for c in desk.overlay.get_children():
+		c.queue_free()
+	desk.modal_open = false
+	desk.go("cases")
+	desk.apps.cases.reset()
+	await shot("cases_wed")
+	desk.open_case("c015")
+	await get_tree().process_frame
+	await get_tree().process_frame
+	var sc: DragScroll = AppView._find_scroll(desk.apps.cases.body)
+	sc.scroll_vertical = 1800
+	await shot("locker_case")
+	desk.go("office")
+	await get_tree().process_frame
+	sc = AppView._find_scroll(desk.apps.office.body)
+	sc.scroll_vertical = 700
+	await shot("office_locker")
 	desk.open_case("c009")
 	await shot("gerald")
 	desk.open_case("c010")

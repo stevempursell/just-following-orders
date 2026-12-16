@@ -88,6 +88,32 @@ func buy(cid: String, rid: String, query: String, pids: Array, ship: String, qty
 	_close_overlays()
 	log_("bought %s for %s via %s -> stars %s ontime %s" % [str(pids), cid, ship, str(G.state.flags.get(cid + ".stars")), str(G.state.flags.get(cid + ".ontime"))])
 
+## Buy a WHAAT? deal the way a player would: open the site, then buy.
+func deal(id: String) -> void:
+	desk.go("browser")
+	desk.apps.browser.open_whaat()
+	await _frames(1)
+	var r: Dictionary = G.buy_deal(id)
+	check(r.ok, "bought deal %s (%s)" % [id, r.get("error", "")])
+	_close_overlays()
+	log_("WHAAT? bought %s; locker %d/3" % [id, G.locker_used()])
+
+## Send a locker item to a case from the case file.
+func send(pid: String, cid: String) -> void:
+	check(G.state.cases.has(cid), "case %s arrived" % cid)
+	desk.open_case(cid)
+	await _frames(1)
+	var items: Array = G.locker_items().filter(func(e): return e.pid == pid)
+	check(not items.is_empty(), "%s is in the locker" % pid)
+	if items.is_empty():
+		return
+	if cid == "c016":
+		await shot("locker_case")
+	var r: Dictionary = G.send_from_locker(items[0].lid, cid)
+	check(r.ok, "sent %s to %s (%s)" % [pid, cid, r.get("error", "")])
+	_close_overlays()
+	log_("locker %s -> %s stars %s" % [pid, cid, str(G.state.flags.get(cid + ".stars"))])
+
 func end_day(tag: String) -> void:
 	log_("clock out; minutes left %d" % G.minutes_left())
 	G.clock_out()
@@ -120,6 +146,13 @@ func _play() -> void:
 		await buy("c012", "everythingnow", "alarm clock", ["en_alarm_loud"], "en_exp")
 	else:
 		await buy("c012", "everythingnow", "fitness tracker", ["en_coach_band"], "en_exp")
+	if route == "escape":
+		# Agnes gets the small pack now; the 50 lb bag is for later.
+		await deal("d0_daily")
+		await shot("whaat")
+		wait_until(13 * 60 + 35)
+		await deal("d0_flash")
+		await buy("c013", "everythingnow", "googly eyes", ["en_googly"], "en_std")
 	await shot("mon_cases")
 	await end_day("mon")
 	check(G.state.day == 1, "Tuesday")
@@ -129,8 +162,14 @@ func _play() -> void:
 	await buy("c005", "everythingnow", "chest freezer lock", ["en_frostking_pro"], "en_exp")
 	wait_until(9 * 60 + 35)
 	await buy("c007", "industrial", "dry ice", ["isd_dryice"], "isd_spec", {"isd_dryice": 30})
+	if route == "escape":
+		await deal("d1_daily")
+		await send("wh_glow_eyes", "c014")
 	wait_until(10 * 60 + 5)
 	await buy("c006", "everythingnow", "dementia door alarm", ["en_wander_alarm"], "en_now")
+	if route == "escape":
+		wait_until(11 * 60 + 50)
+		await deal("d1_flash")
 	wait_until(11 * 60 + 5)
 	if route == "sloppy":
 		await buy("c004", "everythingnow", "occupancy sensor", ["en_desksense"], "en_exp")
@@ -145,13 +184,20 @@ func _play() -> void:
 	# ---------------- Wednesday
 	await shot("wed_daystart")
 	wait_until(9 * 60 + 20)
+	if route == "escape":
+		await send("wh_fog", "c016")
+		wait_until(9 * 60 + 35)
+		await send("wh_googly_bulk", "c015")
 	if route == "sloppy":
 		await buy("c011", "everythingnow", "snack", ["en_snack_crate"], "en_exp")
 	else:
 		await buy("c011", "everythingnow", "puppy", ["en_puppy_visit"], "en_visit")
 	wait_until(10 * 60 + 35)
 	await buy("c010", "everythingnow", "6 mil plastic sheeting", ["en_poly6"], "en_now")
-	await buy("c010", "everythingnow", "mattress bag", ["en_mattress_bag"], "en_now")
+	if route == "escape":
+		await send("wh_mattress_bags", "c010")
+	else:
+		await buy("c010", "everythingnow", "mattress bag", ["en_mattress_bag"], "en_now")
 	wait_until(12 * 60 + 20)
 	check(G.state.cases.has("c009"), "Gerald's case arrived")
 	desk.open_case("c009")
@@ -175,6 +221,10 @@ func _play() -> void:
 	await shot("recap")
 	var expect: String = {"escape": "escape", "sloppy": "escape", "report": "reported", "bystander": "bystander"}[route]
 	check(G.state.ending.id == expect, "ending is %s" % expect)
+	if route == "escape":
+		for cid in ["c013", "c014", "c015", "c016"]:
+			check(int(G.state.flags.get(cid + ".rated", 0)) == 5, "%s rated 5 (got %s)" % [cid, str(G.state.flags.get(cid + ".rated"))])
+		log_("final debt %.2f" % G.debt())
 	# Save/resume check
 	check(G.has_save(), "save exists")
 	var snap := JSON.stringify(G.state)

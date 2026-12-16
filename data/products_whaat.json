@@ -1,0 +1,192 @@
+{
+ "wh_googly_bulk": {
+  "name": "BULK OPTICS: 50 lb Bag of Googly Eyes (Factory Seconds, Some Blink)",
+  "category": "Deals",
+  "price": 14.0,
+  "was": 189.0,
+  "seller": "WHAAT?",
+  "rating": 4.0,
+  "review_count": 12,
+  "keywords": "googly eyes bulk bag",
+  "units": 60000,
+  "moq": 1,
+  "stock": 1,
+  "desc": "Fifty pounds of self-adhesive googly eyes, assorted sizes, from a craft supplier that has asked us not to name them. Roughly sixty thousand eyes. Some of them blink. We don't know why, and the supplier has stopped answering.\n\nWhat would you even do with this? We asked. Nobody here could say. That's why it's $14.",
+  "specs": {
+   "Weight": "50 lb (22.7 kg)",
+   "Count": "Approx. 60,000",
+   "Sizes": "Assorted, 6-40 mm",
+   "Adhesive": "Yes, aggressively"
+  },
+  "art": {
+   "kind": "eyes",
+   "color": "#FFFFFF",
+   "color2": "#111111",
+   "label": "50 LB"
+  },
+  "ship": [
+   "wh_locker"
+  ],
+  "sponsored": false,
+  "featured": false,
+  "reviews": []
+ },
+ "wh_glow_eyes": {
+  "name": "Glow-in-the-Dark Googly Eyes, 1,000 ct (Customer Return: 'Too Much')",
+  "category": "Deals",
+  "price": 3.0,
+  "was": 40.0,
+  "seller": "WHAAT?",
+  "rating": 3.0,
+  "review_count": 4,
+  "keywords": "glow dark googly eyes",
+  "units": 1000,
+  "moq": 1,
+  "stock": 1,
+  "desc": "A thousand wiggly eyes that charge in daylight and glow green all night. Returned by a customer whose note reads, in full, 'too much.'\n\nNo batteries. No wires. No noise. Just eyes, in the dark, for hours.",
+  "specs": {
+   "Count": "1,000",
+   "Glow": "Up to 10 hrs after daylight",
+   "Power": "None needed",
+   "Adhesive": "Yes"
+  },
+  "art": {
+   "kind": "eyes",
+   "color": "#D8FF6A",
+   "color2": "#1C3B12",
+   "label": "GLOW"
+  },
+  "ship": [
+   "wh_locker"
+  ],
+  "sponsored": false,
+  "featured": false,
+  "reviews": []
+ },
+ "wh_mattress_bags": {
+  "name": "Mattress Storage Bags, Queen, Heavy-Duty, 10-Pack (Moving Season Is Over)",
+  "category": "Deals",
+  "price": 6.0,
+  "was": 65.0,
+  "seller": "WHAAT?",
+  "rating": 4.0,
+  "review_count": 31,
+  "keywords": "mattress bag queen storage",
+  "units": 1,
+  "moq": 1,
+  "stock": 1,
+  "desc": "Ten heavy-duty queen mattress bags. Thick, clear, with a zip that seals all the way round. Moving season is over. Nobody is moving. So: $6.\n\nWhy would anyone need ten? Not our business. Literally: we checked, and it is not our business.",
+  "specs": {
+   "Size": "Queen",
+   "Gauge": "4 mil",
+   "Count": "10",
+   "Closure": "Full zip, seals"
+  },
+  "art": {
+   "kind": "bag",
+   "color": "#DDE6EE",
+   "color2": "#7C8FA3",
+   "label": "x10"
+  },
+  "ship": [
+   "wh_locker"
+  ],
+  "sponsored": false,
+  "featured": false,
+  "reviews": []
+ },
+ "wh_fog": {
+  "name": "400W Fog Machine with Remote (Halloween Overstock, Lightly Haunted)",
+  "category": "Deals",
+  "price": 11.0,
+  "was": 89.0,
+  "seller": "WHAAT?",
+  "rating": 4.0,
+  "review_count": 7,
+  "keywords": "fog machine smoke",
+  "units": 1,
+  "moq": 1,
+  "stock": 1,
+  "desc": "A 400-watt fog machine with a wireless remote and a starter bottle of fluid. Fills a large room with low, thick fog in about five minutes. Unsold since October.\n\n'Lightly haunted' is a marketing phrase. Please stop emailing us about the remote.",
+  "specs": {
+   "Power": "400 W",
+   "Coverage": "Approx. 2,000 sq ft",
+   "Fluid": "Starter bottle included",
+   "Remote": "Wireless (mostly)"
+  },
+  "art": {
+   "kind": "fog",
+   "color": "#2B2F33",
+   "color2": "#E6E9EE",
+   "label": ""
+  },
+  "ship": [
+   "wh_locker"
+  ],
+  "sponsored": false,
+  "featured": false,
+  "reviews": []
+ },
+ "wh_regret": {
+  "name": "WHAAT? Box of Regret™ (Contents: Yes)",
+  "category": "Deals",
+  "price": 5.0,
+  "was": 5.0,
+  "seller": "WHAAT?",
+  "rating": 2.0,
+  "review_count": 880,
+  "keywords": "mystery box",
+  "units": 1,
+  "moq": 1,
+  "stock": 1,
+  "desc": "A box. It contains things. We picked them. You will have opinions. All sales final, all contents final, all regret yours.",
+  "specs": {
+   "Contents": "Yes",
+   "Weight": "Some",
+   "Returns": "No"
+  },
+  "art": {
+   "kind": "box",
+   "color": "#5B2B8C",
+   "color2": "#FFD400",
+   "label": "?"
+  },
+  "ship": [
+   "wh_locker"
+  ],
+  "sponsored": false,
+  "featured": false,
+  "reviews": []
+ },
+ "wh_scissors": {
+  "name": "Left-Handed Safety Scissors, 40-Pack (School Closed)",
+  "category": "Deals",
+  "price": 4.0,
+  "was": 60.0,
+  "seller": "WHAAT?",
+  "rating": 3.0,
+  "review_count": 2,
+  "keywords": "scissors left handed",
+  "units": 40,
+  "moq": 1,
+  "stock": 1,
+  "desc": "Forty pairs of blunt-tipped left-handed scissors, from a school that closed before term started. We don't know why it closed. The scissors are fine.",
+  "specs": {
+   "Count": "40",
+   "Handed": "Left",
+   "Tips": "Blunt"
+  },
+  "art": {
+   "kind": "box",
+   "color": "#E8261C",
+   "color2": "#FFFFFF",
+   "label": "x40"
+  },
+  "ship": [
+   "wh_locker"
+  ],
+  "sponsored": false,
+  "featured": false,
+  "reviews": []
+ }
+}

@@ -266,9 +266,9 @@ func _on_time_spent(mins: int, reason: String) -> void:
 	Sfx.play("tap", 0.8)
 
 func toast(kind: String, title: String, text: String) -> void:
-	var colors := {"mail": UI.INK, "case": UI.CORAL, "news": Color("#333333"), "error": UI.CORAL, "order": UI.TEAL, "cart": UI.TEAL, "pay": UI.GREEN}
+	var colors := {"mail": UI.INK, "case": UI.CORAL, "news": Color("#333333"), "error": UI.CORAL, "order": UI.TEAL, "cart": UI.TEAL, "pay": UI.GREEN, "deal": Color("#5B2B8C")}
 	var h := UI.hbox(14)
-	var icon_kind: String = {"mail": "inbox", "case": "cases", "news": "news", "error": "clock", "order": "orders", "cart": "cart", "pay": "office"}.get(kind, "inbox")
+	var icon_kind: String = {"mail": "inbox", "case": "cases", "news": "news", "error": "clock", "order": "orders", "cart": "cart", "pay": "office", "deal": "browser"}.get(kind, "inbox")
 	h.add_child(Icon.make(icon_kind, Color.WHITE, 40))
 	var v := UI.vbox(0)
 	v.add_child(UI.lbl(title, UI.SMALL, Color.WHITE, "bold"))
@@ -276,11 +276,14 @@ func toast(kind: String, title: String, text: String) -> void:
 		var t := text if text.length() < 80 else text.substr(0, 78) + "…"
 		v.add_child(UI.lbl(t, UI.TINY, Color(1, 1, 1, 0.85)))
 	h.add_child(v)
-	var target: String = {"mail": "inbox", "case": "cases", "news": "browser", "order": "orders", "cart": "cart", "pay": "office"}.get(kind, "")
+	var target: String = {"mail": "inbox", "case": "cases", "news": "browser", "order": "orders", "cart": "cart", "pay": "office", "deal": "deal"}.get(kind, "")
 	var card := UI.tappable(h, func():
 		if target == "news":
 			go("browser")
 			apps.browser.open_ledger()
+		elif target == "deal":
+			go("browser")
+			apps.browser.open_whaat()
 		elif target != "":
 			go(target), colors.get(kind, UI.INK), Color.TRANSPARENT, 16, 18)
 	card.modulate.a = 0.0

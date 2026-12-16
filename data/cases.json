@@ -237,6 +237,7 @@
        "missing_fb": "Bag not received.",
        "fits": {
         "en_mattress_bag": [5, "Bag received. Queen. Correct."],
+        "wh_mattress_bags": [5, "Bag received. Queen. Ten of them. The surplus has been noted, and retained."],
         "pr_repose": [3, "This is a linen travel sleeve. It breathes. That is not a feature we require."],
         "bb_mattress_bag": [2, "Bag received. It says ANY SIZE. It is not any size."]
        }}
@@ -288,5 +289,292 @@
     "late_fb": "It came after the Friday shift. Linda got her round number.",
     "expire_fb": "Nothing came. I was late on Friday. Linda was very calm about it, which was the worst part.",
     "actions": ["decline"]
+  },
+  "c013": {
+    "number": "0417-013",
+    "customer": "agnes",
+    "kind": "standing",
+    "title": "The Stall",
+    "arrive": {
+      "day": 0,
+      "minute": 585
+    },
+    "subject": "Standing order",
+    "message": "To whom it concerns,\n\nI keep a stall at the end of Hollow Lane. Eggs, a jar for the money, a sign that says PLEASE PAY. Forty years it's worked.\n\nThis month the eggs go and the jar doesn't fill. Not every day. Only when I'm round the back with Gertrude. When I sit out there with a flask, not one egg goes missing. They wait until nobody's watching.\n\nI can't sit there all day. I'm eighty-one and the goat doesn't see to herself.\n\nI'd like a standing order, please. I expect I'll be writing again. For now: something to sort the stall. $25. By Friday.\n\nA. Thrupp\nThrupp's Stall, Hollow Lane",
+    "budget": 25,
+    "deadline": {
+      "day": 4,
+      "minute": 1200
+    },
+    "ship_to": "Thrupp's Stall, Hollow Lane, Oakhaven",
+    "notes": [
+      "Eggs vanish from Agnes's honesty stall",
+      "Only when nobody's watching (fine when she sits there)",
+      "She can't sit there all day",
+      "Standing order: she'll write again",
+      "By Friday, $25"
+    ],
+    "slots": [
+      {
+        "id": "main",
+        "label": "Stall solution",
+        "need": 1,
+        "fits": {
+          "en_googly": [
+            5,
+            "I put two eyes on the jar, two on the sign and a pair on the egg box for luck. The takings have been exact since. One fellow put in a fiver for half a dozen and said sorry to the jar. I don't know why it works and I don't need to."
+          ],
+          "wh_googly_bulk": [
+            5,
+            "I used nine of them. The jar, the sign, the egg box. Takings exact since. There are a great many left. The bag is in the shed. It shifts about when the wind blows."
+          ],
+          "wh_glow_eyes": [
+            5,
+            "Eyes on the jar and the sign. Takings exact since. They glow green at dusk, which the postman mentioned twice."
+          ],
+          "bb_glow_eyes": [
+            5,
+            "Eyes on the jar and the sign. Takings exact since. They glow at dusk. The postman crossed the road."
+          ],
+          "en_dummy_cam": [
+            4,
+            "The camera blinks. Takings are mostly right. One lad waved at it and took a dozen anyway. Waved! Manners, at least."
+          ],
+          "en_trailcam": [
+            3,
+            "It filmed them. It's the vicar's boy. I knew him when he was this high. A photograph doesn't put eggs back."
+          ],
+          "en_floodlight": [
+            3,
+            "It comes on when someone walks up. In broad daylight you can't tell. Eggs gone."
+          ],
+          "bb_cashbox": [
+            2,
+            "The money's locked up now. The money was never the trouble. They take the EGGS."
+          ],
+          "en_fly_mask": [
+            1,
+            "I don't know what this is for. Gertrude wore it for a bit."
+          ]
+        }
+      }
+    ],
+    "missing_fb": "I don't see how this helps the stall.",
+    "late_fb": "It came after Friday. The eggs didn't wait.",
+    "expire_fb": "Nothing came. I sat out with the flask all week. My hip has opinions.",
+    "actions": [
+      "decline"
+    ],
+    "standing": true
+  },
+  "c014": {
+    "number": "0417-014",
+    "customer": "agnes",
+    "kind": "standing",
+    "title": "The Stall, After Dark",
+    "arrive": {
+      "day": 1,
+      "minute": 580
+    },
+    "subject": "Standing order (2)",
+    "message": "Standing order.\n\nNew trouble. Last night someone came after dark and took the eggs AND the jar. Same as before, but for the night-time.\n\nIn the day, folk can see the stall from the lane and from my kitchen. After dark there's nothing out there looking at anybody.\n\nNo wires, I've no power at the stall. Nothing noisy either. It upsets Gertrude and when Gertrude is upset, I am upset.\n\nBy Thursday. $30.\n\nA. Thrupp",
+    "budget": 30,
+    "deadline": {
+      "day": 3,
+      "minute": 1200
+    },
+    "ship_to": "Thrupp's Stall, Hollow Lane, Oakhaven",
+    "notes": [
+      "Now the thefts happen after dark",
+      "'Same as before, but for the night-time'",
+      "After dark nothing out there is looking at anybody",
+      "No power at the stall; nothing noisy (Gertrude)",
+      "By Thursday, $30"
+    ],
+    "slots": [
+      {
+        "id": "main",
+        "label": "Night-time solution",
+        "need": 1,
+        "fits": {
+          "wh_glow_eyes": [
+            5,
+            "Forty little green eyes on the stall all night. The first night nobody came. The second night somebody stood at the end of the lane a long while, then went home. In the morning there was a pound coin in the jar and a note: SORRY. Gertrude watched the eyes all night. She seems fine."
+          ],
+          "bb_glow_eyes": [
+            5,
+            "Little green eyes on the stall all night. Somebody stood at the end of the lane a long while and went home. There was a pound in the jar in the morning and a note that said SORRY."
+          ],
+          "en_floodlight": [
+            4,
+            "It clicks on when they come and they freeze like rabbits. Most of them run. One stood in it and finished his sandwich first. Takings mostly right."
+          ],
+          "en_dummy_cam": [
+            3,
+            "It blinks in the dark. They know it's pretend, the blink's too regular. They took the jar again and left the camera, which I found insulting."
+          ],
+          "en_googly": [
+            3,
+            "The eyes are lovely in the day. At night you can't see them, so as far as anybody's concerned they can't see you."
+          ],
+          "wh_googly_bulk": [
+            3,
+            "Lovely eyes, and a great many. At night you can't see them, so as far as anybody's concerned they can't see you."
+          ],
+          "en_trailcam": [
+            3,
+            "It filmed them in the dark. Very clear. Still the vicar's boy. Still no eggs."
+          ],
+          "bb_cashbox": [
+            2,
+            "They took the box. Locked. With the money in it. I hope they enjoy the key I didn't send them."
+          ]
+        }
+      }
+    ],
+    "missing_fb": "I don't see how this helps the stall at night.",
+    "late_fb": "It came after Thursday. Two more nights of empty jar.",
+    "expire_fb": "Nothing came. Somebody took the sign as well now.",
+    "actions": [
+      "decline"
+    ],
+    "standing": true
+  },
+  "c015": {
+    "number": "0417-015",
+    "customer": "agnes",
+    "kind": "standing",
+    "title": "The Stall, the Goat",
+    "arrive": {
+      "day": 2,
+      "minute": 570
+    },
+    "subject": "Standing order (3)",
+    "message": "Standing order.\n\nSame as before, but for the goat now.\n\nGertrude has taken to standing at the stall. All day, by the jar, staring at people as they pull up. There's nothing wrong with her. She just stares. Folk see her, think better of it, and drive off. Takings are nothing.\n\nI won't have her shifted. She's earned the right to stand where she likes. I want folk to stop minding her.\n\nShe's a big girl, Gertrude. Near enough the size of a pony. There's a lot of goat.\n\nBy Thursday. $40.\n\nA. Thrupp",
+    "budget": 40,
+    "deadline": {
+      "day": 3,
+      "minute": 1200
+    },
+    "ship_to": "Thrupp's Stall, Hollow Lane, Oakhaven",
+    "notes": [
+      "Gertrude (goat) stands at the stall and stares; customers drive off",
+      "'Same as before, but for the goat now'",
+      "Agnes won't have her moved",
+      "Gertrude is pony-sized: a lot of goat to cover",
+      "By Thursday, $40"
+    ],
+    "slots": [
+      {
+        "id": "main",
+        "label": "Goat solution",
+        "need": 2000,
+        "short_fb": "There weren't enough. She's got eyes down one side. The other side still stares.",
+        "fits": {
+          "wh_googly_bulk": [
+            5,
+            "I did as the bag suggested. Gertrude has about two thousand eyes now. People come from Lowfield to see her. They take photographs. Takings have tripled. She still stares, but nobody can tell where any more, and she's never looked happier."
+          ],
+          "isd_googly_bulk": [
+            5,
+            "Gertrude has about two thousand eyes now. People drive out from Lowfield to see her. Takings have tripled. Nobody can tell where she's staring any more."
+          ],
+          "en_googly": [
+            5,
+            "Gertrude has two thousand eyes now. People come from Lowfield to photograph her. Takings have tripled. Nobody can tell where she's looking."
+          ],
+          "wh_glow_eyes": [
+            5,
+            "Gertrude is covered in eyes and glows at night. People come from Lowfield. Takings tripled."
+          ],
+          "bb_glow_eyes": [
+            5,
+            "Gertrude is covered in eyes and glows at night. People come from Lowfield. Takings tripled."
+          ],
+          "en_fly_mask": [
+            4,
+            "A mask with ears. You can't see her eyes through the mesh, so nobody knows she's staring. Takings are back. She looks like a beekeeper. She'd hate that, if she knew."
+          ],
+          "en_dummy_cam": [
+            2,
+            "Now there's a camera AND a goat staring at them."
+          ],
+          "en_floodlight": [
+            1,
+            "It lights her up at night. Lit up, she's worse."
+          ]
+        }
+      }
+    ],
+    "missing_fb": "I don't see how this helps with Gertrude.",
+    "late_fb": "It came after Thursday. Gertrude stared through the weekend.",
+    "expire_fb": "Nothing came. Gertrude is still at the stall. So am I, mostly.",
+    "actions": [
+      "decline"
+    ],
+    "standing": true
+  },
+  "c016": {
+    "number": "0417-016",
+    "customer": "ashby",
+    "kind": "priority",
+    "title": "The Viewing",
+    "arrive": {
+      "day": 2,
+      "minute": 555
+    },
+    "subject": "URGENT: viewing tonight, 7 Mill Row",
+    "message": "Hi there,\n\nCorinne at Ashby & Vale. Quick one, I'm in the car.\n\n7 Mill Row has been on with us since August. Lovely house. One problem: there's a stain on the sitting-room ceiling that looks like a face. Not like a face the way clouds look like faces. Like a face. We've painted over it twice. It comes back by morning.\n\nEvery viewing goes the same: they walk in, they look up, they walk out.\n\nI have a couple coming at seven tonight. They've driven from the city. The listing says 'atmospheric'. I'd quite like that to be true.\n\nWhatever you can get there before seven. $90 all in.\n\nCorinne Ashby\nAshby & Vale",
+    "budget": 90,
+    "deadline": {
+      "day": 2,
+      "minute": 1140
+    },
+    "ship_to": "7 Mill Row, Oakhaven",
+    "notes": [
+      "Ceiling stain shaped like a face; comes back through paint",
+      "Buyers walk in, look up, walk out",
+      "The listing says 'atmospheric'",
+      "Viewing tonight at 7 PM sharp, $90"
+    ],
+    "slots": [
+      {
+        "id": "main",
+        "label": "Viewing solution",
+        "need": 1,
+        "fits": {
+          "wh_fog": [
+            5,
+            "Low fog, knee-high and rising, by ten to seven. Nobody could see the ceiling. Nobody could see much. The couple held hands in the hallway and said it was 'so atmospheric', which is what the listing says, so technically I've never told a lie. Offer accepted. They asked whether the fog conveys."
+          ],
+          "en_fog_machine": [
+            5,
+            "Low fog, knee-high and rising. Nobody could see the ceiling. The couple said it was 'so atmospheric', which is what the listing says. Offer accepted. They asked whether the fog conveys."
+          ],
+          "isd_primer": [
+            4,
+            "Two coats of the proper stuff by six. The face was gone when they arrived. It was back by the time they reached the kitchen, but faint. They noticed, and offered twelve thousand under. It's an offer."
+          ],
+          "pr_candles": [
+            3,
+            "Lovely candles. The room smelled of nothing at all, very expensively. They still looked up."
+          ],
+          "en_air_freshener": [
+            2,
+            "It smells of 'Linen Breeze' now. They looked up anyway."
+          ],
+          "en_dummy_cam": [
+            1,
+            "A camera in the sitting room? They asked who was watching. I didn't have a good answer. Nobody does, in that house."
+          ]
+        }
+      }
+    ],
+    "missing_fb": "I'm not sure what this was for.",
+    "late_fb": "It arrived after they'd gone. They walked in, looked up, walked out.",
+    "expire_fb": "Nothing came. They walked in, looked up, walked out. I sat in the car for a bit afterwards.",
+    "actions": [
+      "decline"
+    ]
   }
 }
