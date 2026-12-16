@@ -3,10 +3,20 @@
   "slots": 3,
   "name": "Locker 4",
   "handoff_minutes": 120,
-  "sweep": {
-   "day": 2,
-   "minute": 840
-  }
+  "sweeps": [
+   {
+    "id": "locker_sweep",
+    "day": 2,
+    "minute": 840,
+    "announce": "d1_facilities"
+   },
+   {
+    "id": "locker_sweep_2",
+    "day": 4,
+    "minute": 840,
+    "announce": "d3_facilities"
+   }
+  ]
  },
  "deals": [
   {
@@ -52,18 +62,58 @@
   {
    "id": "d2_daily",
    "kind": "daily",
-   "pid": "wh_regret",
+   "pid": "wh_dummy",
    "day": 2,
+   "start": 540,
+   "end": 1020,
+   "price": 9.0,
+   "was": 129.0
+  },
+  {
+   "id": "d2_flash",
+   "kind": "lightning",
+   "pid": "wh_cutout",
+   "day": 2,
+   "start": 640,
+   "end": 685,
+   "price": 4.0,
+   "was": 59.0
+  },
+  {
+   "id": "d3_daily",
+   "kind": "daily",
+   "pid": "wh_slippers",
+   "day": 3,
+   "start": 540,
+   "end": 1020,
+   "price": 3.0,
+   "was": 48.0
+  },
+  {
+   "id": "d3_flash",
+   "kind": "lightning",
+   "pid": "wh_pool",
+   "day": 3,
+   "start": 850,
+   "end": 895,
+   "price": 5.0,
+   "was": 70.0
+  },
+  {
+   "id": "d4_daily",
+   "kind": "daily",
+   "pid": "wh_regret",
+   "day": 4,
    "start": 540,
    "end": 1020,
    "price": 5.0,
    "was": 5.0
   },
   {
-   "id": "d2_flash",
+   "id": "d4_flash",
    "kind": "lightning",
    "pid": "wh_scissors",
-   "day": 2,
+   "day": 4,
    "start": 640,
    "end": 685,
    "price": 4.0,

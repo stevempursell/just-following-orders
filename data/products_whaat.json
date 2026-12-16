@@ -188,5 +188,133 @@
   "sponsored": false,
   "featured": false,
   "reviews": []
+ },
+ "wh_dummy": {
+  "name": "Ventriloquist Dummy, Pre-Owned (Answers to 'Chatty')",
+  "category": "Deals",
+  "price": 9.0,
+  "was": 129.0,
+  "seller": "WHAAT?",
+  "rating": 3.0,
+  "review_count": 9,
+  "keywords": "ventriloquist dummy puppet",
+  "units": 1,
+  "moq": 1,
+  "stock": 1,
+  "desc": "A full-size wooden ventriloquist figure with a working jaw, a tiny tweed jacket and a lever in the back. Pre-owned by a children's entertainer who has retired 'for reasons.'\n\nHe answers to Chatty. He doesn't, obviously. He's wood. But the last owner insisted, and now so do we.",
+  "specs": {
+   "Height": "34 in",
+   "Jaw": "Working (lever)",
+   "Eyes": "Fixed, mostly",
+   "Jacket": "Tweed, small"
+  },
+  "art": {
+   "kind": "dummy",
+   "color": "#C98B5A",
+   "color2": "#5A3B2A",
+   "label": ""
+  },
+  "ship": [
+   "wh_locker"
+  ],
+  "sponsored": false,
+  "featured": false,
+  "reviews": []
+ },
+ "wh_cutout": {
+  "name": "Life-Size Cardboard Cutout: 'Large Man in Cardigan' (Novelty Shop Closing)",
+  "category": "Deals",
+  "price": 4.0,
+  "was": 59.0,
+  "seller": "WHAAT?",
+  "rating": 4.0,
+  "review_count": 6,
+  "keywords": "cardboard cutout life size man",
+  "units": 1,
+  "moq": 1,
+  "stock": 1,
+  "desc": "Six feet four of printed cardboard: a broad, unsmiling man in a cardigan, arms folded. Fold-out stand on the back. The novelty shop that stocked him is closing. Nobody bought him in eleven years, and the owner says he 'made the place feel safer.'\n\nWe don't know who he is. He looks like he'd know who you are.",
+  "specs": {
+   "Height": "6 ft 4 in",
+   "Material": "Rigid card",
+   "Stand": "Fold-out",
+   "Expression": "Folded arms"
+  },
+  "art": {
+   "kind": "cutout",
+   "color": "#4A5568",
+   "color2": "#C9A27E",
+   "label": ""
+  },
+  "ship": [
+   "wh_locker"
+  ],
+  "sponsored": false,
+  "featured": false,
+  "reviews": []
+ },
+ "wh_slippers": {
+  "name": "Giant Fluffy Monster-Feet Slippers, Men's 14 (Returned: 'Too Big')",
+  "category": "Deals",
+  "price": 3.0,
+  "was": 48.0,
+  "seller": "WHAAT?",
+  "rating": 4.0,
+  "review_count": 15,
+  "keywords": "slippers monster feet novelty",
+  "units": 1,
+  "moq": 1,
+  "stock": 1,
+  "desc": "Enormous purple faux-fur slippers shaped like monster feet, with soft rubber claws and two inches of memory foam in the sole. Returned by a customer whose note reads 'too big.' They are men's size 14. They are meant to be too big.\n\nWalk in them and you sound like a large, contented cat.",
+  "specs": {
+   "Size": "Men's 14 (fits most, eventually)",
+   "Sole": "2 in memory foam",
+   "Claws": "Soft rubber",
+   "Color": "Purple"
+  },
+  "art": {
+   "kind": "slippers",
+   "color": "#8B5CC2",
+   "color2": "#F3E9FF",
+   "label": ""
+  },
+  "ship": [
+   "wh_locker"
+  ],
+  "sponsored": false,
+  "featured": false,
+  "reviews": []
+ },
+ "wh_pool": {
+  "name": "8 ft Family Paddling Pool, Ex-Display ('Someone Sat In It')",
+  "category": "Deals",
+  "price": 5.0,
+  "was": 70.0,
+  "seller": "WHAAT?",
+  "rating": 4.0,
+  "review_count": 22,
+  "keywords": "paddling pool inflatable",
+  "units": 1,
+  "moq": 1,
+  "stock": 1,
+  "desc": "An eight-foot inflatable paddling pool in sunshine yellow, from a garden-centre display. Someone sat in it during the summer, which is why it's ex-display. It held.\n\nIt is December. We know. That's why it's $5.",
+  "specs": {
+   "Diameter": "8 ft",
+   "Depth": "18 in",
+   "Color": "Yellow",
+   "Inflation": "Foot pump included"
+  },
+  "art": {
+   "kind": "pool",
+   "color": "#F7D23E",
+   "color2": "#6EC6E8",
+   "label": ""
+  },
+  "ship": [
+   "wh_locker"
+  ],
+  "sponsored": false,
+  "featured": false,
+  "reviews": []
  }
 }

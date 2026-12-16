@@ -160,6 +160,19 @@ func test_search_finds_answers() -> void:
 		["industrial", "ozone", "isd_ozone"],
 		["properly", "freezer", "pr_arctique"],
 		["bargain", "freezer", "bb_freezer"],
+		["everythingnow", "ventriloquist", "en_dummy"],
+		["everythingnow", "bubble machine", "en_bubble_machine"],
+		["everythingnow", "public speaking", "en_speaking_course"],
+		["everythingnow", "window silhouette", "en_silhouette"],
+		["properly", "mannequin", "pr_mannequin"],
+		["bargain", "beware of dog sign", "bb_dog_sign"],
+		["everythingnow", "paddling pool", "en_pool"],
+		["everythingnow", "sprinkler", "en_sprinkler"],
+		["everythingnow", "patio heater", "en_space_heater"],
+		["everythingnow", "binoculars", "en_binoculars"],
+		["everythingnow", "slippers", "en_slippers"],
+		["everythingnow", "felt pads", "en_felt_pads"],
+		["everythingnow", "rug", "en_rug"],
 	]
 	for row in cases:
 		var res := Search.run(row[1], Data.products_of(row[0]), row[0])
@@ -253,9 +266,9 @@ func test_same_day_cutoff_blocks() -> void:
 func test_day_flow_and_events() -> void:
 	ok(G.state.inbox.size() >= 3, "welcome mail delivered")
 	ok(G.state.cases.has("c001") and G.state.cases.has("c002"), "first cases arrived")
-	ok(not G.state.cases.has("c003"), "10:15 case not yet arrived")
+	ok(not G.state.cases.has("c013"), "9:45 case not yet arrived")
 	G.spend(90, "test")
-	ok(G.state.cases.has("c003"), "c003 arrived after time passes")
+	ok(G.state.cases.has("c013"), "c013 arrived after time passes")
 	G.spend(600, "test")
 	eq(G.state.phase, "eval", "day ends at 5 PM")
 	eq(G.state.minute, Cal.DAY_END, "clock clamps to 5 PM")
@@ -268,13 +281,13 @@ func test_day_flow_and_events() -> void:
 	eq(refs.size(), 0, "no referrals yet (nothing expired)")
 
 func test_expiry_and_referral() -> void:
-	G.state.day = 2
+	G.state.day = 4
 	G.state.minute = 1019
 	G.process_events()
 	G.spend(1, "t")
 	eq(G.state.phase, "eval", "eval")
-	G.next_day() # day 2 is last: goes to ending
-	eq(G.state.phase, "ending", "ending after day 3")
+	G.next_day() # Friday is the last day built: goes to the week recap
+	eq(G.state.phase, "ending", "week ends after Friday")
 
 func test_save_load_roundtrip() -> void:
 	G.read_case("c002")
@@ -297,8 +310,8 @@ func test_save_load_roundtrip() -> void:
 	ok(not G.has_save(), "save deleted")
 
 func test_gerald_paths() -> void:
-	# Jump to Wednesday afternoon and help Gerald.
-	G.state.day = 2
+	# Jump to Thursday afternoon and help Gerald.
+	G.state.day = 3
 	G.state.minute = 12 * 60 + 20
 	G.process_events()
 	ok(G.state.cases.has("c009"), "Gerald's request arrives")
@@ -316,17 +329,29 @@ func test_gerald_paths() -> void:
 	ok(G.state.flags.get("c009.ontime"), "Gerald on time")
 	G.clock_out()
 	G.next_day()
-	eq(G.state.ending.id, "escape", "escape ending")
+	eq(G.state.day, 4, "Friday")
+	_wait_to(560)
+	ok(G.state.cases.has("c019") and not G.state.cases.has("c022"), "Continuity's Friday freezer is for Desk 4")
+	ok(G.state.news.any(func(n): return n.id == "n4_voss_escape"), "Ledger: wife reports him missing")
+	G.clock_out()
+	G.next_day()
+	eq(G.state.ending.id, "escape", "escape outcome")
 
 func test_report_path() -> void:
-	G.state.day = 2
+	G.state.day = 3
 	G.state.minute = 12 * 60 + 20
 	G.process_events()
 	G.report_case("c009")
-	ok(G.state.inbox.any(func(e): return e.id == "d2_report_ack"), "Delia acknowledges report")
+	ok(G.state.inbox.any(func(e): return e.id == "d3_report_ack"), "Delia acknowledges report")
 	G.clock_out()
 	G.next_day()
-	eq(G.state.ending.id, "reported", "reported ending")
+	_wait_to(560)
+	ok(G.state.cases.has("c022") and not G.state.cases.has("c019"), "Friday freezer is for 0416 at Desk 5")
+	ok(G.state.news.any(func(n): return n.id == "n4_voss"), "Ledger: Gerald missing")
+	ok(G.state.news.any(func(n): return n.id == "n4_fenwick"), "Dale is back")
+	G.clock_out()
+	G.next_day()
+	eq(G.state.ending.id, "reported", "reported outcome")
 
 func test_text_fill() -> void:
 	G.state.flags["c006.pids"] = ["en_hasp"]
@@ -410,7 +435,7 @@ func test_case_late_penalty() -> void:
 	var late := {"total": 190.0, "deliver_at": Cal.abs_time(2, 21 * 60), "items": [{"pid": "en_dryice", "qty": 7}]}
 	var r := Evaluator.evaluate(Data.cases["c007"], [late], Data.products)
 	eq(int(r.stars), 3, "c007 late by hours loses two stars")
-	var r2 := Evaluator.evaluate(Data.cases["c003"], [{"total": 20.0, "deliver_at": Cal.abs_time(3, 20 * 60), "items": [{"pid": "en_nose_clip", "qty": 1}]}], Data.products)
+	var r2 := Evaluator.evaluate(Data.cases["c003"], [{"total": 20.0, "deliver_at": Cal.abs_time(4, 20 * 60), "items": [{"pid": "en_nose_clip", "qty": 1}]}], Data.products)
 	eq(int(r2.stars), 4, "default late penalty is still one star")
 
 func test_old_save_migrates_wallet() -> void:
@@ -543,9 +568,9 @@ func test_deals_are_future_answers() -> void:
 		if not future:
 			decoys += 1
 	ok(useful >= 4, "at least four deal uses (%d)" % useful)
-	eq(decoys, 2, "two decoy deals (Wednesday's), the rest answer a later case")
-	# The deal is the only on-time 5-star for the goat and the viewing.
-	for cid in ["c015", "c016"]:
+	eq(decoys, 2, "two decoy deals (Friday's, arriving after the week), the rest answer a later case")
+	# The deal is the only on-time, on-budget 5-star for these.
+	for cid in ["c015", "c016", "c017", "c018", "c020", "c021"]:
 		var c: Dictionary = Data.cases[cid]
 		var slot: Dictionary = c.slots[0]
 		for pid in slot.fits:
@@ -585,3 +610,49 @@ func test_locker_save_roundtrip() -> void:
 	var fixed := G._fix_types(JSON.parse_string(JSON.stringify(d)))
 	ok(fixed.has("locker"), "old saves get an empty locker")
 	G.delete_save()
+
+func test_second_locker_sweep() -> void:
+	# Wednesday's deal lands Thursday; if it's still there at Friday 2 PM, it goes.
+	G.clock_out(); G.next_day()
+	G.clock_out(); G.next_day()
+	ok(G.buy_deal("d2_daily").ok, "dummy (arrives Thu)")
+	G.clock_out(); G.next_day()
+	_wait_to(560)
+	ok(G.state.inbox.any(func(m): return m.id == "d3_facilities"), "Facilities announces a second clearance")
+	eq(G.next_sweep().get("id", ""), "locker_sweep_2", "next sweep is Friday's")
+	ok(G.buy_deal("d3_daily").ok, "slippers (arrive Fri)")
+	G.clock_out(); G.next_day()
+	_wait_to(845)
+	var left: Array = G.locker_items().map(func(e): return e.pid)
+	eq(left, ["wh_slippers"], "Friday sweep took Thursday's delivery, kept Friday's")
+	ok(G.state.inbox.any(func(m): return m.id == "locker_sweep_2"), "Facilities wrote again")
+	ok(G.next_sweep().is_empty(), "no more sweeps scheduled")
+
+func test_five_day_week() -> void:
+	eq(int(Data.balance.demo_days), 5, "the week runs Monday to Friday")
+	for d in 4:
+		G.clock_out()
+		G.next_day()
+	eq(G.state.day, 4, "Friday")
+	ok(G.state.phase == "work", "Friday is a working day")
+	_wait_to(600)
+	for cid in ["c020", "c021"]:
+		ok(G.state.cases.has(cid), "%s arrives Friday" % cid)
+	_wait_to(700)
+	ok(G.state.cases.has("c011"), "Bram's gift case arrives Friday, after his device case")
+	ok(G.state.cases.has("c022"), "nobody helped Gerald: the freezer is for Desk 5")
+	G.clock_out()
+	G.next_day()
+	eq(G.state.phase, "ending", "content stops after Friday")
+	eq(G.state.ending.id, "bystander", "nothing done for Gerald")
+	# Days per case: no day carries more than five new cases.
+	var per_day := {}
+	for cid in Data.cases:
+		var c: Dictionary = Data.cases[cid]
+		if c.has("if"):
+			continue
+		per_day[int(c.arrive.day)] = int(per_day.get(int(c.arrive.day), 0)) + 1
+	for d in per_day:
+		ok(per_day[d] <= 5, "day %d has %d cases" % [d, per_day[d]])
+	ok(Data.cases.c004.arrive.day < Data.cases.c011.arrive.day, "c004 before c011")
+	eq(int(Data.cases.c001.arrive.day), 0, "c001 stays Monday")

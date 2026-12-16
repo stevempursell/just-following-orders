@@ -79,6 +79,17 @@ func _draw() -> void:
 		"eyes": _eyes(c, c2)
 		"fog": _fog(c, c2)
 		"mask": _mask(c, c2)
+		"dummy": _dummy(c, c2)
+		"cutout": _cutout(c, c2)
+		"slippers": _slippers(c, c2)
+		"pool": _pool(c, c2)
+		"bubbles": _bubbles(c, c2)
+		"heater": _heater(c, c2)
+		"binoculars": _binoculars(c, c2)
+		"rug": _rug(c, c2)
+		"sign": _sign(c, c2)
+		"sprinkler": _sprinkler(c, c2)
+		"pads": _pads(c, c2)
 		_: _box(c, c2)
 	var label := String(art.get("label", ""))
 	if label != "":
@@ -449,3 +460,95 @@ func _mask(c: Color, c2: Color) -> void:
 		draw_line(P(x, 0.26), P(x, 0.78), Color(c2, 0.3), 1.5)
 	_rrect(R(0.3, 0.74, 0.4, 0.05), c2, S(0.02))
 
+
+func _dummy(c: Color, c2: Color) -> void:
+	# a ventriloquist figure: big head, hinged jaw, small jacket
+	_rrect(R(0.36, 0.52, 0.28, 0.3), c2, S(0.04))
+	_poly([[0.44, 0.52], [0.5, 0.62], [0.56, 0.52]], Color(1, 1, 1, 0.9))
+	draw_circle(P(0.5, 0.34), S(0.17), c)
+	draw_rect(R(0.4, 0.4, 0.2, 0.1), c.darkened(0.12))
+	draw_line(P(0.4, 0.4), P(0.4, 0.5), Color(0, 0, 0, 0.5), 2)
+	draw_line(P(0.6, 0.4), P(0.6, 0.5), Color(0, 0, 0, 0.5), 2)
+	draw_line(P(0.43, 0.43), P(0.57, 0.43), Color("#7A1F2B"), 3)
+	_googly(P(0.44, 0.3), S(0.04), Color.WHITE, Color("#111111"), Vector2(0.6, 0.1))
+	_googly(P(0.56, 0.3), S(0.04), Color.WHITE, Color("#111111"), Vector2(0.6, 0.1))
+	_ellipse(P(0.5, 0.18), S(0.15), S(0.05), c2.darkened(0.2))
+	draw_circle(P(0.38, 0.38), S(0.025), Color("#E2574C", 0.5))
+	draw_circle(P(0.62, 0.38), S(0.025), Color("#E2574C", 0.5))
+
+func _cutout(c: Color, c2: Color) -> void:
+	# a flat, life-size man with folded arms, on a stand
+	draw_circle(P(0.5, 0.22), S(0.09), c2)
+	_poly([[0.34, 0.34], [0.66, 0.34], [0.62, 0.62], [0.38, 0.62]], c)
+	draw_rect(R(0.36, 0.44, 0.28, 0.07), c.lightened(0.15))
+	draw_rect(R(0.4, 0.62, 0.08, 0.22), c.darkened(0.25))
+	draw_rect(R(0.52, 0.62, 0.08, 0.22), c.darkened(0.25))
+	_poly([[0.6, 0.6], [0.76, 0.86], [0.7, 0.86], [0.56, 0.62]], Color(0.55, 0.45, 0.3, 0.7))
+	draw_line(P(0.46, 0.22), P(0.54, 0.22), Color(0, 0, 0, 0.45), 2)
+
+func _slippers(c: Color, c2: Color) -> void:
+	for x in [0.32, 0.64]:
+		_ellipse(P(x, 0.62), S(0.14), S(0.2), c)
+		_ellipse(P(x, 0.7), S(0.09), S(0.1), c2)
+		for i in 3:
+			_poly([[x - 0.08 + i * 0.06, 0.44], [x - 0.05 + i * 0.06, 0.36], [x - 0.02 + i * 0.06, 0.44]], Color.WHITE)
+
+func _pool(c: Color, c2: Color) -> void:
+	_ellipse(P(0.5, 0.64), S(0.36), S(0.16), c)
+	_ellipse(P(0.5, 0.6), S(0.36), S(0.14), c.lightened(0.15))
+	_ellipse(P(0.5, 0.6), S(0.27), S(0.09), c2)
+	_ellipse(P(0.44, 0.58), S(0.08), S(0.02), Color(1, 1, 1, 0.6))
+
+func _bubbles(c: Color, c2: Color) -> void:
+	_rrect(R(0.18, 0.6, 0.34, 0.22), c, S(0.03))
+	draw_circle(P(0.52, 0.68), S(0.06), c.darkened(0.2))
+	var spots := [[0.66, 0.5, 0.06], [0.76, 0.36, 0.08], [0.6, 0.26, 0.05], [0.84, 0.2, 0.05], [0.7, 0.14, 0.04], [0.5, 0.4, 0.04]]
+	for sp in spots:
+		draw_circle(P(sp[0], sp[1]), S(sp[2]), Color(c2, 0.35))
+		draw_arc(P(sp[0], sp[1]), S(sp[2]), 0, TAU, 24, Color(1, 1, 1, 0.9), 2)
+
+func _heater(c: Color, c2: Color) -> void:
+	draw_rect(R(0.47, 0.34, 0.06, 0.48), Color("#555555"))
+	_ellipse(P(0.5, 0.84), S(0.16), S(0.04), Color("#444444"))
+	_poly([[0.3, 0.2], [0.7, 0.2], [0.62, 0.36], [0.38, 0.36]], Color("#666666"))
+	for i in 3:
+		draw_arc(P(0.5, 0.42 + i * 0.07), S(0.12 + i * 0.03), PI * 0.15, PI * 0.85, 16, Color(c2, 0.8 - i * 0.2), 3)
+	draw_rect(R(0.44, 0.36, 0.12, 0.06), c)
+
+func _binoculars(c: Color, c2: Color) -> void:
+	for x in [0.36, 0.64]:
+		_rrect(R(x - 0.11, 0.34, 0.22, 0.4), c, S(0.05))
+		draw_circle(P(x, 0.74), S(0.1), c2)
+		draw_circle(P(x, 0.74), S(0.06), Color("#9FC3E8"))
+	draw_rect(R(0.44, 0.44, 0.12, 0.1), c.darkened(0.2))
+
+func _rug(c: Color, c2: Color) -> void:
+	_poly([[0.14, 0.5], [0.7, 0.42], [0.88, 0.66], [0.3, 0.76]], c)
+	for i in 10:
+		var t := float(i) / 9.0
+		draw_line(P(0.3 + t * 0.58, 0.76 - t * 0.1), P(0.3 + t * 0.58, 0.81 - t * 0.1), c2, 3)
+	_poly([[0.24, 0.53], [0.66, 0.47], [0.78, 0.64], [0.34, 0.7]], Color(c2, 0.5))
+
+func _sign(c: Color, c2: Color) -> void:
+	draw_rect(R(0.47, 0.5, 0.06, 0.34), Color("#7A5C3A"))
+	_rrect(R(0.2, 0.24, 0.6, 0.32), c, S(0.03))
+	_rrect(R(0.24, 0.28, 0.52, 0.24), Color(0, 0, 0, 0), S(0.02))
+	draw_rect(R(0.26, 0.31, 0.48, 0.04), c2)
+	draw_rect(R(0.3, 0.39, 0.4, 0.04), c2)
+	draw_rect(R(0.34, 0.47, 0.32, 0.03), c2)
+
+func _sprinkler(c: Color, c2: Color) -> void:
+	_rrect(R(0.3, 0.72, 0.4, 0.1), c, S(0.03))
+	draw_rect(R(0.36, 0.62, 0.28, 0.1), c.darkened(0.2))
+	for i in 7:
+		var a := PI + PI * (0.1 + 0.8 * float(i) / 6.0)
+		var p0 := P(0.5, 0.62)
+		draw_line(p0, p0 + Vector2(cos(a), sin(a)) * S(0.36), Color(c2, 0.7), 2)
+		draw_circle(p0 + Vector2(cos(a), sin(a)) * S(0.38), S(0.015), c2)
+
+func _pads(c: Color, c2: Color) -> void:
+	_rrect(R(0.2, 0.36, 0.6, 0.46), Color("#F2EEE6"), S(0.03))
+	for i in 3:
+		for j in 2:
+			draw_circle(P(0.32 + i * 0.18, 0.5 + j * 0.18), S(0.07), c)
+			draw_circle(P(0.32 + i * 0.18, 0.5 + j * 0.18), S(0.07) * 0.6, c2)

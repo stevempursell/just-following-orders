@@ -81,7 +81,7 @@ func _save_info() -> String:
 	if not (d is Dictionary):
 		return ""
 	if d.get("phase", "") == "ending":
-		return "Demo complete"
+		return "Week one complete"
 	return "%s · %s" % [Cal.fmt_day_long(int(d.day)), Cal.fmt_clock(int(d.minute))]
 
 func _continue() -> void:

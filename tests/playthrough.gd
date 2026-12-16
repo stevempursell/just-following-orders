@@ -1,5 +1,5 @@
 extends Node
-## Full 3-day playthrough driven through the real UI (desk + apps).
+## Full 5-day playthrough driven through the real UI (desk + apps).
 ## Usage: xvfb-run godot --path . res://tests/playthrough.tscn -- [route]
 ## route: escape (default) | report | bystander | sloppy
 ## Saves screenshots of key screens to /tmp/play/<route>_*.png and prints a log.
@@ -128,25 +128,22 @@ func end_day(tag: String) -> void:
 		_close_overlays()
 
 func _play() -> void:
+	var esc := route == "escape"
+	var slop := route == "sloppy"
 	# ---------------- Monday
-	if route == "sloppy":
+	if slop:
 		await buy("c002", "bargain", "dinosaur", ["bb_robo_dino"], "bb_less", {}, false)
 		await buy("c001", "everythingnow", "yellow privacy screen", ["en_screen_yellow"], "en_std", {}, false)
 	else:
 		await buy("c002", "everythingnow", "dinosaur costume", ["en_dino_costume"], "en_exp")
 		await buy("c001", "everythingnow", "yellow", ["en_duck"], "en_std")
-	wait_until(10 * 60 + 20)
-	if route == "escape":
-		await buy("c003", "everythingnow", "nose clip", ["en_nose_clip"], "en_exp")
-	else:
-		await buy("c003", "everythingnow", "odor eliminator", ["en_enzyme"], "en_exp")
 	wait_until(11 * 60 + 5)
 	_close_overlays()
-	if route == "sloppy":
+	if slop:
 		await buy("c012", "everythingnow", "alarm clock", ["en_alarm_loud"], "en_exp")
 	else:
 		await buy("c012", "everythingnow", "fitness tracker", ["en_coach_band"], "en_exp")
-	if route == "escape":
+	if esc:
 		# Agnes gets the small pack now; the 50 lb bag is for later.
 		await deal("d0_daily")
 		await shot("whaat")
@@ -162,21 +159,19 @@ func _play() -> void:
 	await buy("c005", "everythingnow", "chest freezer lock", ["en_frostking_pro"], "en_exp")
 	wait_until(9 * 60 + 35)
 	await buy("c007", "industrial", "dry ice", ["isd_dryice"], "isd_spec", {"isd_dryice": 30})
-	if route == "escape":
+	if esc:
 		await deal("d1_daily")
 		await send("wh_glow_eyes", "c014")
-	wait_until(10 * 60 + 5)
-	await buy("c006", "everythingnow", "dementia door alarm", ["en_wander_alarm"], "en_now")
-	if route == "escape":
+	wait_until(10 * 60 + 20)
+	if esc:
+		await buy("c003", "everythingnow", "nose clip", ["en_nose_clip"], "en_exp")
+	else:
+		await buy("c003", "everythingnow", "odor eliminator", ["en_enzyme"], "en_exp")
+	if esc:
 		wait_until(11 * 60 + 50)
 		await deal("d1_flash")
-	wait_until(11 * 60 + 5)
-	if route == "sloppy":
-		await buy("c004", "everythingnow", "occupancy sensor", ["en_desksense"], "en_exp")
-	else:
-		await buy("c004", "everythingnow", "desk lamp motion sensor", ["en_desk_lamps"], "en_exp")
 	wait_until(13 * 60 + 5)
-	if route == "sloppy":
+	if slop:
 		await buy("c008", "everythingnow", "cat eye reading glasses", ["en_readers_cateye"], "en_exp")
 	else:
 		await buy("c008", "everythingnow", "monocle", ["en_monocle"], "en_exp")
@@ -184,17 +179,39 @@ func _play() -> void:
 	# ---------------- Wednesday
 	await shot("wed_daystart")
 	wait_until(9 * 60 + 20)
-	if route == "escape":
+	if esc:
 		await send("wh_fog", "c016")
 		wait_until(9 * 60 + 35)
 		await send("wh_googly_bulk", "c015")
-	if route == "sloppy":
-		await buy("c011", "everythingnow", "snack", ["en_snack_crate"], "en_exp")
+		await deal("d2_daily")
+	wait_until(10 * 60 + 5)
+	await buy("c006", "everythingnow", "dementia door alarm", ["en_wander_alarm"], "en_now")
+	if esc:
+		wait_until(10 * 60 + 45)
+		await deal("d2_flash")
+	wait_until(11 * 60 + 5)
+	if slop:
+		await buy("c004", "everythingnow", "occupancy sensor", ["en_desksense"], "en_exp")
 	else:
-		await buy("c011", "everythingnow", "puppy", ["en_puppy_visit"], "en_visit")
+		await buy("c004", "everythingnow", "desk lamp motion sensor", ["en_desk_lamps"], "en_exp")
+	await end_day("wed")
+	# ---------------- Thursday
+	await shot("thu_daystart")
+	wait_until(9 * 60 + 15)
+	if esc:
+		await send("wh_dummy", "c018")
+		wait_until(9 * 60 + 30)
+		await send("wh_cutout", "c017")
+	elif slop:
+		await buy("c018", "everythingnow", "public speaking", ["en_speaking_course"], "en_digital")
+	else:
+		await buy("c018", "everythingnow", "bubble machine", ["en_bubble_machine"], "en_now")
+		await buy("c017", "everythingnow", "window silhouette", ["en_silhouette"], "en_now")
+	if esc:
+		await deal("d3_daily")
 	wait_until(10 * 60 + 35)
 	await buy("c010", "everythingnow", "6 mil plastic sheeting", ["en_poly6"], "en_now")
-	if route == "escape":
+	if esc:
 		await send("wh_mattress_bags", "c010")
 	else:
 		await buy("c010", "everythingnow", "mattress bag", ["en_mattress_bag"], "en_now")
@@ -210,21 +227,50 @@ func _play() -> void:
 			G.report_case("c009")
 		"bystander":
 			pass
-	await end_day("wed")
-	check(G.state.phase == "ending", "ending phase")
-	log_("ENDING " + String(G.state.ending.id))
-	await shot("ending")
-	var sv: Node = desk.overlay.get_child(desk.overlay.get_child_count() - 1)
-	for i in sv._cards.size() - 1:
-		sv._i += 1
-		sv._show_card()
+	if esc:
+		wait_until(14 * 60 + 12)
+		await deal("d3_flash")
+	await end_day("thu")
+	# ---------------- Friday
+	await shot("fri_daystart")
+	check(G.state.day == 4, "Friday")
+	wait_until(9 * 60 + 15)
+	var cc := "c019" if G.state.cases.has("c019") else "c022"
+	check(G.state.cases.has("c019") == (route in ["escape", "sloppy"]), "the right Friday requisition")
+	if slop:
+		await buy(cc, "everythingnow", "chest freezer", ["en_frostking"], "en_exp")
+	else:
+		await buy(cc, "everythingnow", "chest freezer lock", ["en_frostking_pro"], "en_exp")
+	if esc:
+		await send("wh_pool", "c020")
+	elif slop:
+		await buy("c020", "everythingnow", "patio heater", ["en_space_heater"], "en_now")
+	else:
+		await buy("c020", "everythingnow", "sprinkler", ["en_sprinkler"], "en_now")
+	wait_until(9 * 60 + 45)
+	if esc:
+		await send("wh_slippers", "c021")
+	elif slop:
+		await buy("c021", "everythingnow", "rug", ["en_rug"], "en_now")
+	else:
+		await buy("c021", "everythingnow", "felt pads", ["en_felt_pads"], "en_now")
+	wait_until(10 * 60 + 35)
+	if slop:
+		await buy("c011", "everythingnow", "snack", ["en_snack_crate"], "en_exp")
+	else:
+		await buy("c011", "everythingnow", "puppy", ["en_puppy_visit"], "en_visit")
+	await end_day("fri")
+	check(G.state.phase == "ending", "week over")
+	log_("OUTCOME " + String(G.state.ending.id))
 	await shot("recap")
 	var expect: String = {"escape": "escape", "sloppy": "escape", "report": "reported", "bystander": "bystander"}[route]
-	check(G.state.ending.id == expect, "ending is %s" % expect)
-	if route == "escape":
-		for cid in ["c013", "c014", "c015", "c016"]:
+	check(G.state.ending.id == expect, "outcome is %s" % expect)
+	if esc:
+		for cid in ["c013", "c014", "c015", "c016", "c017", "c018", "c020", "c021"]:
 			check(int(G.state.flags.get(cid + ".rated", 0)) == 5, "%s rated 5 (got %s)" % [cid, str(G.state.flags.get(cid + ".rated"))])
-		log_("final debt %.2f" % G.debt())
+	for cid in G.state.cases:
+		log_("  %s %s rated %s" % [cid, String(G.case_inst(cid).state), str(G.state.flags.get(cid + ".rated"))])
+	log_("final debt %.2f" % G.debt())
 	# Save/resume check
 	check(G.has_save(), "save exists")
 	var snap := JSON.stringify(G.state)

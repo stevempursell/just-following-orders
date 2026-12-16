@@ -1094,5 +1094,51 @@
     "verified": true
    }
   ]
+ },
+ "bb_dog_sign": {
+  "sponsored": false,
+  "featured": false,
+  "moq": 1,
+  "stock": 40,
+  "units": 1,
+  "name": "BEWARE OF DOG!!! Metal Sign (Dog Not Included!!)",
+  "category": "Home Security",
+  "price": 3.5,
+  "seller": "SIGNZ4LESS",
+  "rating": 3.4,
+  "review_count": 210,
+  "keywords": "beware dog sign metal warning",
+  "ship": [
+   "bb_slow",
+   "bb_less"
+  ],
+  "desc": "BIG RED SIGN!!! Everyone will think you have a DOG!!! (You do not need a dog!!!)",
+  "specs": {
+   "Size": "8 x 12 in",
+   "Material": "Tin",
+   "Dog": "No"
+  },
+  "art": {
+   "kind": "sign",
+   "color": "#E8261C",
+   "color2": "#FFFFFF",
+   "label": "DOG"
+  },
+  "reviews": [
+   {
+    "name": "gazza77",
+    "stars": 4,
+    "title": "works",
+    "text": "postman wont come in now. postman asked where the dog was.",
+    "verified": true
+   },
+   {
+    "name": "M. L.",
+    "stars": 2,
+    "title": "rusty",
+    "text": "Rusted in a week. Nobody believes in the dog.",
+    "verified": true
+   }
+  ]
  }
 }

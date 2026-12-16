@@ -969,14 +969,39 @@ func _process_locker(t: int) -> void:
 			state.fired[key] = true
 			if t < Cal.abs_time(int(d.day), int(d.end)) and is_working():
 				notify.emit("deal", "WHAAT? LIGHTNING DEAL", "%s · %s · ends %s" % [String(Data.product(d.pid).name).get_slice(" (", 0), UI.money(float(d.price)), Cal.fmt_clock(int(d.end))])
-	# Facilities clears the locker: anything delivered before the sweep day goes.
-	var sw: Dictionary = locker_cfg().get("sweep", {})
-	if sw.is_empty() or state.fired.has("locker_sweep"):
+	# Facilities clears the locker: anything delivered before a sweep day goes.
+	for sw in locker_sweeps():
+		_run_sweep(sw, t)
+
+## Scheduled Facilities clearances of Locker 4, oldest first.
+func locker_sweeps() -> Array:
+	var cfg := locker_cfg()
+	if cfg.has("sweeps"):
+		return cfg.sweeps
+	if cfg.has("sweep"):
+		var one: Dictionary = cfg.sweep.duplicate()
+		one["id"] = "locker_sweep"
+		return [one]
+	return []
+
+## The next clearance that Facilities has announced and not yet done, or {}.
+func next_sweep() -> Dictionary:
+	for sw in locker_sweeps():
+		if state.fired.has(String(sw.id)):
+			continue
+		if sw.has("announce") and not state.fired.has(String(sw.announce)):
+			return {}
+		return sw
+	return {}
+
+func _run_sweep(sw: Dictionary, t: int) -> void:
+	var sid := String(sw.get("id", "locker_sweep"))
+	if state.fired.has(sid):
 		return
 	var st := Cal.abs_time(int(sw.day), int(sw.minute))
 	if t < st:
 		return
-	state.fired["locker_sweep"] = true
+	state.fired[sid] = true
 	var gone: Array = []
 	for e in state.locker:
 		if e.status == "in" and Cal.day_of(int(e.arrive_at)) < int(sw.day):
@@ -987,8 +1012,8 @@ func _process_locker(t: int) -> void:
 		body += "Nothing in it had been there since before today. Everything delivered today has been noted.\n\nFacilities"
 	else:
 		body += "Disposed of:\n" + "\n".join(PackedStringArray(gone.map(func(n): return "  • " + n))) + "\n\nPolicy 7. No refunds are possible, as the items were not Provision property. Neither, technically, is the locker.\n\nFacilities"
-	_set_flag("locker.swept", gone.size())
-	add_mail("facilities", "Locker 4 cleared", body, "company", st, "locker_sweep")
+	_set_flag("locker.swept", int(state.flags.get("locker.swept", 0)) + gone.size())
+	add_mail("facilities", "Locker 4 cleared", body, "company", st, sid)
 
 ## Send a locker item to a case's client by Provision van. The case pays nothing.
 func send_from_locker(lid: String, cid: String) -> Dictionary:

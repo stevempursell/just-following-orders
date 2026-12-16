@@ -1,10 +1,12 @@
 extends Control
-## Full-screen narrative moments: the opening, day cards and the ending.
+## Full-screen narrative moments: the opening, day cards and the end-of-week recap.
 
 const DAY_LINES := [
 	"First day. The coffee machine has a laminated sign: PROVISION PROVIDES. It does not provide coffee.",
 	"The chair at Desk 4 leans slightly left. It was adjusted for someone else, and nobody has adjusted it back.",
 	"Someone has left a pastry on your desk with a sticky note: BIG DAY! — D. The pastry is still warm. Nobody saw who brought it.",
+	"The pastry is gone. The sticky note is still there. Someone has added, underneath, in different handwriting: IT IS.",
+	"Friday. Desk 5 has been cleaned overnight. Nobody sits at Desk 5. The chair has been adjusted.",
 ]
 
 const INTRO := [
@@ -122,10 +124,9 @@ func setup_day_card(d: Node) -> void:
 func setup_ending(d: Node) -> void:
 	desk = d
 	_base(Color("#0E1220"))
-	var e: Dictionary = G.state.get("ending", G.pick_ending())
-	_cards = e.cards.duplicate()
-	_cards.append({"kind": "epilogue", "title": e.title, "body": e.epilogue})
-	_cards.append({"kind": "recap"})
+	# No story ending: the week's consequences land in the mail and the Ledger
+	# during Friday. Here we just recap the week and stop where the content does.
+	_cards = [{"kind": "recap"}]
 	_show_card()
 
 func _show_card() -> void:
@@ -164,7 +165,7 @@ func _show_card() -> void:
 			hv.add_child(UI.lbl(c.title, UI.SMALL, Color(fg, 0.7), font))
 			h.add_child(hv)
 			v.add_child(h)
-			v.add_child(UI.rich(UI.esc(c.body), UI.BODY, fg, font))
+			v.add_child(UI.rich(UI.esc(G.fill(String(c.body))), UI.BODY, fg, font))
 			p.add_child(v)
 			_holder.add_child(p)
 			_fade_in(p)
@@ -186,13 +187,13 @@ func _show_card() -> void:
 		_holder.add_child(nb)
 
 func _build_recap() -> void:
-	var t := UI.lbl("END OF DEMO", UI.H1, Color("#F3EEE3"), "display")
+	var t := UI.lbl("END OF WEEK ONE", UI.H1, Color("#F3EEE3"), "display")
 	_holder.add_child(t)
-	_holder.add_child(UI.lbl("Just Following Orders  ·  Days 1–3", UI.SMALL, Color(1, 1, 1, 0.5), "mono"))
+	_holder.add_child(UI.lbl("Just Following Orders  ·  Week one, Mon–Fri", UI.SMALL, Color(1, 1, 1, 0.5), "mono"))
 	var p := UI.panel(Color(1, 1, 1, 0.06), 16, 24)
 	var v := UI.vbox(10)
 	v.add_child(UI.lbl("WHAT YOU DID", UI.TINY, UI.MUSTARD, "black"))
-	for cid in ["c001", "c002", "c003", "c012", "c006", "c005", "c009", "c010"]:
+	for cid in ["c001", "c020", "c002", "c013", "c017", "c003", "c006", "c005", "c009", "c010", "c019", "c022"]:
 		if not G.state.cases.has(cid):
 			continue
 		var c := G.case_def(cid)
@@ -226,7 +227,7 @@ func _build_recap() -> void:
 	v.add_child(UI.lbl(paid, UI.SMALL, Color(1, 1, 1, 0.65)))
 	p.add_child(v)
 	_holder.add_child(p)
-	var tease := UI.lbl("Thursday: new clients, a fifth vendor, and an invitation to Annex B.\nProvision will see you at 9:00 AM.", UI.SMALL, Color(1, 1, 1, 0.6), "medium")
+	var tease := UI.lbl("Week two isn't written yet. Desk 4 will be here on Monday at 9:00 AM.\nSo will whatever Continuity has planned.", UI.SMALL, Color(1, 1, 1, 0.6), "medium")
 	_holder.add_child(tease)
 	_holder.add_child(UI.spacer(0, true))
 	var h := UI.hbox(12)

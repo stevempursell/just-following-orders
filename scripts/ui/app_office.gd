@@ -51,8 +51,8 @@ func _build_root() -> Control:
 		listed = true
 	if not listed:
 		lv.add_child(UI.lbl("Empty. WHAAT? deals ship here.", UI.TINY, Color(1, 1, 1, 0.6)))
-	var sw: Dictionary = G.locker_cfg().get("sweep", {})
-	if not sw.is_empty() and G.state.fired.has("d1_facilities") and not G.state.fired.has("locker_sweep"):
+	var sw: Dictionary = G.next_sweep()
+	if not sw.is_empty():
 		lv.add_child(UI.lbl("Facilities clears it %s." % Cal.fmt_abs(Cal.abs_time(int(sw.day), int(sw.minute))), UI.TINY, UI.CORAL, "bold"))
 	lp.add_child(lv)
 	v.add_child(lp)
