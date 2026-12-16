@@ -62,6 +62,18 @@ Steve, on iPhone Safari via itch: scrolling still didn't feel native. Changes:
 - Hidden FPS readout: tap the title-screen version 5 times.
 - Not tested on a real iPhone (no device here); Chromium mobile emulation only. A "!is_inside_tree()" engine error during intro navigation in the web build predates this change (seen on 0.1.3 too).
 
+## 0.1.7: case catalog fixes
+
+From a player-side review of every case (solvability, discoverability, difficulty curve). Steve approved all eight fixes.
+- **Curve.** c012 The Snooze moves to Mon 11:00 and c004 The Manager to Tue 11:00, so Monday is hinted laterals and Tuesday gets the harder one. c001 stays Monday (Gary's Tuesday email and the Dale headline depend on it).
+- **c001.** Notes now mention Margaret's paddling pool by the fence (the key clue). Yellow screen is 4★ so case #1 has a non-referral literal answer. The GO AWAY gnome is scored (2★). All feedback is rewritten for Dale being missing since Monday evening; earlier text had him still looking over the fence days after he vanished.
+- **Notes carry the key clue.** c004 adds "Doug also wants the electric bill down"; c012 adds "Doctor says he needs to walk more".
+- **Scoring.** RoarMax 4→3★, ozone 5→4★ (the lateral nose clip is now the only 5★), plug-in air freshener 2★, door wedge 1★ with its own line. Cases can set `late_penalty` (like `early_penalty`); c007 uses 2, so missing the dry-ice window by hours is 3★.
+- **Reviews.** Costume, desk lamps, nose clip and hasp reviews no longer name the use case.
+- **c012.** The fitness band's name and keywords no longer say "alarm", so it isn't the top hit for "alarm clock"; it surfaces for fitness/step/walk/sleep.
+- **c008.** New 5★ answer: VILLAINE reading monocle +2.00 (en_monocle, new `monocle` art). Adaeze now wants Comfort "a little afraid of her"; cat-eye readers drop to 4★.
+- **Gerald's email.** `{gerald_found}` lines check `cN.got` (set when an order is delivered) instead of `cN.pids` (ordered), and a case's request text is frozen when it arrives. Previously Gerald described nose clips that land at 8 PM in his 12:15 PM email.
+
 ## Known issues / not done
 
 - No iOS export.

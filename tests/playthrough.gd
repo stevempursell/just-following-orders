@@ -117,9 +117,9 @@ func _play() -> void:
 	wait_until(11 * 60 + 5)
 	_close_overlays()
 	if route == "sloppy":
-		await buy("c004", "everythingnow", "occupancy sensor", ["en_desksense"], "en_exp")
+		await buy("c012", "everythingnow", "alarm clock", ["en_alarm_loud"], "en_exp")
 	else:
-		await buy("c004", "everythingnow", "desk lamp motion sensor", ["en_desk_lamps"], "en_exp")
+		await buy("c012", "everythingnow", "fitness tracker", ["en_coach_band"], "en_exp")
 	await shot("mon_cases")
 	await end_day("mon")
 	check(G.state.day == 1, "Tuesday")
@@ -131,9 +131,16 @@ func _play() -> void:
 	await buy("c007", "industrial", "dry ice", ["isd_dryice"], "isd_spec", {"isd_dryice": 30})
 	wait_until(10 * 60 + 5)
 	await buy("c006", "everythingnow", "dementia door alarm", ["en_wander_alarm"], "en_now")
-	await buy("c012", "everythingnow", "alarm clock", ["en_coach_band"], "en_exp")
+	wait_until(11 * 60 + 5)
+	if route == "sloppy":
+		await buy("c004", "everythingnow", "occupancy sensor", ["en_desksense"], "en_exp")
+	else:
+		await buy("c004", "everythingnow", "desk lamp motion sensor", ["en_desk_lamps"], "en_exp")
 	wait_until(13 * 60 + 5)
-	await buy("c008", "everythingnow", "cat eye reading glasses", ["en_readers_cateye"], "en_exp")
+	if route == "sloppy":
+		await buy("c008", "everythingnow", "cat eye reading glasses", ["en_readers_cateye"], "en_exp")
+	else:
+		await buy("c008", "everythingnow", "monocle", ["en_monocle"], "en_exp")
 	await end_day("tue")
 	# ---------------- Wednesday
 	await shot("wed_daystart")

@@ -75,7 +75,8 @@ static func evaluate(case_def: Dictionary, orders: Array, products: Dictionary) 
 			res.late = true
 			var ld := Cal.business_days_between(Cal.day_of(deadline), Cal.day_of(last_delivery))
 			res.late_days = maxi(ld, 1)
-			stars -= 1 if res.late_days <= 1 else 2
+			var lp := int(case_def.get("late_penalty", 1))
+			stars -= lp if res.late_days <= 1 else maxi(lp, 2)
 	if last_delivery >= 0 and case_def.has("not_before"):
 		var nb: Dictionary = case_def.not_before
 		if last_delivery < Cal.abs_time(int(nb.day), int(nb.minute)):

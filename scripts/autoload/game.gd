@@ -184,6 +184,8 @@ func _cost_once(kind: String, key: String, action: String, reason: String) -> in
 func process_events() -> void:
 	var t := now()
 	var flags: Dictionary = state.flags
+	# Deliveries first, so text written at arrival sees what has landed.
+	_process_deliveries(t)
 	# Cases arriving
 	for cid in Data.cases:
 		if state.cases.has(cid):
@@ -192,6 +194,8 @@ func process_events() -> void:
 		if Cal.abs_time(int(c.arrive.day), int(c.arrive.minute)) <= t and Cond.check(c.get("if"), flags):
 			state.cases[cid] = {"state": "new", "t": Cal.abs_time(int(c.arrive.day), int(c.arrive.minute)), "read": false, "orders": [], "result": {}}
 			_set_flag(cid + ".state", "new")
+			# Freeze the request text: {vars} reflect what had arrived when it was written.
+			state.cases[cid]["msg"] = fill(String(c.message))
 			if state.day == int(c.arrive.day) and t > state.cases[cid].t - 1:
 				notify.emit("case", "New case: " + c.title, Data.customer(c.customer).name)
 	# Emails
@@ -283,6 +287,11 @@ func _process_deliveries(t: int) -> void:
 		if o.status != "delivered" and int(o.deliver_at) <= t:
 			o.status = "delivered"
 			var cid: String = o.case
+			var got: Array = state.flags.get(cid + ".got", [])
+			for it in o.get("items", []):
+				if not (it.pid in got):
+					got.append(it.pid)
+			_set_flag(cid + ".got", got)
 			var all_done := true
 			for oid in state.cases[cid].orders:
 				var oo := get_order(oid)

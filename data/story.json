@@ -2,15 +2,15 @@
   "vars": {
     "gerald_found": {
       "lines": [
-        {"if": [["c003.pids", "has", "isd_ozone"]], "text": "An 'ozone generator.' She runs it in the basement while I'm home. I've had a headache for three days. The box says DO NOT OPERATE IN OCCUPIED SPACES. I read the box. I'm the occupied space."},
-        {"if": [["c003.pids", "has", "en_enzyme"]], "text": "Enzyme cleaner, a gallon of it. She scrubbed the basement floor at two in the morning. I asked what spilled. She said 'nothing yet.'"},
-        {"if": [["c003.pids", "has", "en_nose_clip"]], "text": "Swimmer's nose clips. I don't swim. She told me to wear one 'until further notice' and checks at breakfast. I took it off once, in the basement, for about two seconds. I'm wearing it again now."},
-        {"if": [["c006.pids", "has", "en_hasp"]], "text": "A padlock and hasp for the basement door. Last night she locked me down there. I got out through the coal chute. I am fifty-two years old."},
-        {"if": [["c006.pids", "has", "pr_warden"]], "text": "A brass deadbolt, keyed on both sides, for the basement. She's told the neighbors I 'wander.' I have never wandered in my life. I barely walk."},
-        {"if": [["c006.pids", "has", "en_wander_alarm"]], "text": "A 'dementia wandering alarm' on the basement door. I don't have dementia. Every time I go near the door it chimes and she appears. She's always so close."},
-        {"if": [["c006.pids", "has", "isd_storeroom"]], "text": "A commercial lock on the basement door. It locks from outside, but you can open it from inside. She was furious about that part. I wasn't supposed to see her be furious about that part."}
+        {"if": [["c003.got", "has", "isd_ozone"]], "text": "An 'ozone generator.' She runs it in the basement while I'm home. I've had a headache since it came. The box says DO NOT OPERATE IN OCCUPIED SPACES. I read the box. I'm the occupied space."},
+        {"if": [["c003.got", "has", "en_enzyme"]], "text": "Enzyme cleaner, a gallon of it. She scrubbed the basement floor at two in the morning. I asked what spilled. She said 'nothing yet.'"},
+        {"if": [["c003.got", "has", "en_nose_clip"]], "text": "Swimmer's nose clips. I don't swim. She told me to wear one 'until further notice' and checks at breakfast. I took it off once, in the basement, for about two seconds. I'm wearing it again now."},
+        {"if": [["c006.got", "has", "en_hasp"]], "text": "A padlock and hasp for the basement door. Last night she locked me down there. I got out through the coal chute. I am fifty-two years old."},
+        {"if": [["c006.got", "has", "pr_warden"]], "text": "A brass deadbolt, keyed on both sides, for the basement. She's told the neighbors I 'wander.' I have never wandered in my life. I barely walk."},
+        {"if": [["c006.got", "has", "en_wander_alarm"]], "text": "A 'dementia wandering alarm' on the basement door. I don't have dementia. Every time I go near the door it chimes and she appears. She's always so close."},
+        {"if": [["c006.got", "has", "isd_storeroom"]], "text": "A commercial lock on the basement door. It locks from outside, but you can open it from inside. She was furious about that part. I wasn't supposed to see her be furious about that part."}
       ],
-      "fallback": "An odor eliminator. A lock for the basement door. Things I never saw arrive. And then a line item from something called 'Client Continuity' that just says PACKAGE (UPGRADED)."
+      "fallback": "Orders for things that haven't come yet. Something for 'odors.' Something for the basement door. And then a line item from something called 'Client Continuity' that just says PACKAGE (UPGRADED)."
     },
     "kettering_context": {
       "lines": [
