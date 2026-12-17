@@ -166,6 +166,7 @@ func _settings() -> void:
 		b.custom_minimum_size = Vector2(80, 64)
 		ts.add_child(b)
 	v.add_child(ts)
+	v.add_child(UI.theme_picker(func(): get_tree().reload_current_scene()))
 	var rm := CheckButton.new()
 	rm.text = "Reduce motion"
 	rm.button_pressed = bool(G.settings.get("reduce_motion", false))

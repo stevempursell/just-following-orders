@@ -1,13 +1,20 @@
 extends Node
 ## Visual smoke test: drives the real UI through a scripted session and
 ## saves screenshots to /tmp/shots. Run under a display (xvfb-run):
-##   xvfb-run godot --path . res://tests/screens.tscn
+##   xvfb-run godot --path . res://tests/screens.tscn [-- dark]
+## With "dark", runs in dark mode and writes to /tmp/shots_dark.
 
 var out := "/tmp/shots"
 var desk: Node
 var n := 0
 
 func _ready() -> void:
+	var dark := "dark" in OS.get_cmdline_user_args()
+	G.settings.theme = "dark" if dark else "light"
+	G.settings.tacky = true
+	G.apply_theme()
+	if dark:
+		out = "/tmp/shots_dark"
 	DirAccess.make_dir_recursive_absolute(out)
 	G.save_path = "user://screens_save.json"
 	await _run()

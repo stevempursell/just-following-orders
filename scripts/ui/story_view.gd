@@ -138,7 +138,7 @@ func _show_card() -> void:
 	match String(c.kind):
 		"news":
 			Sfx.play("news")
-			var p := UI.panel(Color("#F3EEE3"), 4, 30)
+			var p := UI.panel(UI.tint(Color("#F3EEE3")), 4, 30)
 			var v := UI.vbox(12)
 			v.add_child(UI.lbl(c.title, UI.TINY, UI.INK2, "bold"))
 			v.add_child(UI.sep(UI.INK))
@@ -153,7 +153,7 @@ func _show_card() -> void:
 			Sfx.play("mail")
 			var cont: bool = c.get("from", "") == "continuity"
 			var note: bool = c.kind == "note"
-			var bg := UI.NIGHT if cont else (Color("#F7F0DC") if note else UI.PANEL)
+			var bg := UI.NIGHT if cont else (UI.tint(Color("#F7F0DC")) if note else UI.PANEL)
 			var fg := Color("#EDEAE2") if cont else UI.INK
 			var font := "mono" if cont else ("type" if note else "regular")
 			var p := UI.panel(bg, 18, 30, Color("#FF8A7E") if cont else UI.LINE, 2)

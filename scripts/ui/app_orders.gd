@@ -37,7 +37,7 @@ func _row(o: Dictionary) -> Control:
 	var c := G.case_def(o.case)
 	v.add_child(UI.lbl("%s  ·  to %s" % [c.title, o.ship_to], UI.TINY, UI.INK2))
 	v.add_child(UI.lbl(W.order_when(o), UI.SMALL, UI.GREEN if delivered else UI.INK, "bold"))
-	var card := UI.tappable(v, func(): open_order(o.id), Color("#F4F1EA") if delivered else UI.PANEL, UI.LINE, 16, 18)
+	var card := UI.tappable(v, func(): open_order(o.id), UI.tint(Color("#F4F1EA")) if delivered else UI.PANEL, UI.LINE, 16, 18)
 	return card
 
 func open_order(oid: String) -> void:

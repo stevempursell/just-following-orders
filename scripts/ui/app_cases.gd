@@ -7,12 +7,7 @@ func root_page() -> Dictionary:
 func _build_list() -> Control:
 	var v := UI.vbox(14)
 	if G.state.orders.is_empty() and G.state.day == 0:
-		var tip := UI.panel(Color("#E4F1EE"), 16, 20)
-		var tv := UI.vbox(6)
-		tv.add_child(UI.lbl("How this works", UI.SMALL, UI.TEAL_DARK, "black"))
-		tv.add_child(UI.lbl("Open a case and read what the client actually needs. Then tap Shop for this case to search the vendors. Every action costs time; the clock is top right.", UI.SMALL, UI.TEAL_DARK))
-		tip.add_child(tv)
-		v.add_child(tip)
+		desk.tacky("cases")
 	var groups := {"Needs action": [], "Awaiting delivery": [], "Delivered": [], "Closed": []}
 	for cid in G.all_cases_sorted():
 		match G.case_phase(cid):
@@ -22,6 +17,8 @@ func _build_list() -> Control:
 			_: groups["Closed"].append(cid)
 	if G.state.cases.is_empty():
 		return empty_state("No cases", "New requests will appear here.")
+	if not groups["Awaiting delivery"].is_empty():
+		desk.tacky("awaiting")
 	for g in groups:
 		if groups[g].is_empty():
 			continue
@@ -67,7 +64,7 @@ func _card(cid: String) -> Control:
 	v.add_child(bottom)
 	var bg := UI.NIGHT if dark else UI.PANEL
 	if c.kind == "unverified":
-		bg = Color("#ECEDEF")
+		bg = UI.tint(Color("#ECEDEF"))
 	return UI.tappable(v, func(): open_case(cid), bg, Color.TRANSPARENT if dark else UI.LINE, 18, 20)
 
 func open_case(cid: String) -> void:
@@ -96,14 +93,14 @@ func _build_case(cid: String) -> Control:
 	v.add_child(head)
 	# The request itself
 	var dark: bool = c.kind == "continuity"
-	var msg := UI.panel(UI.NIGHT if dark else Color("#FFFFFF"), 18, 26, UI.LINE, 0 if dark else 2)
+	var msg := UI.panel(UI.NIGHT if dark else UI.CARD, 18, 26, UI.LINE, 0 if dark else 2)
 	var mv := UI.vbox(10)
 	mv.add_child(UI.lbl(c.subject, UI.SMALL, Color("#FF8A7E") if dark else UI.INK2, "bold"))
 	mv.add_child(UI.rich(UI.esc(String(G.case_inst(cid).get("msg", G.fill(c.message)))), UI.BODY, Color("#EDEAE2") if dark else UI.INK, "mono" if dark else "regular"))
 	msg.add_child(mv)
 	v.add_child(msg)
 	# Case file
-	var file := UI.panel(Color("#FBF6EA"), 18, 24, UI.LINE, 2)
+	var file := UI.panel(UI.tint(Color("#FBF6EA")), 18, 24, UI.LINE, 2)
 	var fv := UI.vbox(10)
 	fv.add_child(UI.lbl("CASE FILE", UI.TINY, UI.INK2, "black"))
 	fv.add_child(W.kv("Budget", UI.money(float(c.budget)) + " incl. shipping", UI.INK, "bold"))
@@ -138,7 +135,7 @@ func _build_case(cid: String) -> Control:
 			v.add_child(_order_summary(cid, o))
 		var left := float(c.budget) - spent
 		if pend > 0:
-			v.add_child(UI.lbl("Rating and pay land once every order on this case is delivered.", UI.SMALL, UI.INK2, "medium"))
+			v.add_child(UI.lbl("Rated on delivery.", UI.SMALL, UI.INK2, "medium"))
 		v.add_child(UI.lbl("Spent %s of %s  ·  %s" % [UI.money(spent), UI.money(float(c.budget)), ("%s left" % UI.money(left)) if left >= 0 else ("%s OVER BUDGET" % UI.money(-left))], UI.SMALL, UI.CORAL if left < 0 else UI.INK2, "bold"))
 	# Locker 4: WHAAT? stock you can send without charging the case
 	if ci.state in ["new", "open", "ordered"] and G.locker_used() > 0:
@@ -167,7 +164,7 @@ func _locker_section(cid: String) -> Control:
 	var p := UI.panel(Color("#2B2F33"), 18, 20)
 	var vv := UI.vbox(12)
 	vv.add_child(UI.lbl("LOCKER 4 · OFF THE BOOKS", UI.TINY, Color("#F2B705"), "mono_bold"))
-	vv.add_child(UI.lbl("Send something you already bought. Provision van, about 2 hours. The case pays nothing, so the whole budget is yours if it's rated 4★+.", UI.TINY, Color(1, 1, 1, 0.75)))
+	desk.tacky("locker_case")
 	for e in G.state.locker:
 		if not (e.status in ["transit", "in"]):
 			continue
@@ -191,7 +188,7 @@ func _confirm_locker(lid: String, cid: String) -> void:
 	var e := G.locker_entry(lid)
 	var c := G.case_def(cid)
 	var mins := int(G.locker_cfg().get("handoff_minutes", 120))
-	desk.confirm("Send from Locker 4?", "%s goes to %s by Provision van, arriving about %s. Nothing is charged to the case.\n\nTakes %d minutes to pack." % [String(Data.product(e.pid).name).get_slice(" (", 0), Data.customer(c.customer).name, Cal.fmt_abs(G.now() + G.action_cost("locker_send") + mins), G.action_cost("locker_send")], "Send it", func():
+	desk.confirm("Send from Locker 4?", "%s → %s by Provision van, about %s. $0 to the case.\n\n%d min." % [String(Data.product(e.pid).name).get_slice(" (", 0), Data.customer(c.customer).name, Cal.fmt_abs(G.now() + G.action_cost("locker_send") + mins), G.action_cost("locker_send")], "Send it", func():
 		var r := G.send_from_locker(lid, cid)
 		if r.ok:
 			Sfx.play("stamp")

@@ -13,7 +13,7 @@ func _build_cart() -> Control:
 	if rets.is_empty():
 		return empty_state("Your cart is empty", "Find something in the Browser and add it here.")
 	for rid in rets:
-		var th: Dictionary = preload("res://scripts/ui/app_browser.gd").THEMES[rid]
+		var th: Dictionary = preload("res://scripts/ui/app_browser.gd")._themes()[rid]
 		var pv := UI.vbox(12)
 		pv.add_child(UI.lbl(th.logo, UI.BODY if rid != "industrial" else UI.SMALL, th.fg, th.font))
 		var items := G.cart_items(rid)
@@ -145,7 +145,7 @@ func _case_choice(cid: String) -> Control:
 	h.add_child(vv)
 	return UI.tappable(h, func():
 		co_case = cid
-		render(), Color("#E4F1EE") if sel else UI.PANEL, UI.TEAL if sel else UI.LINE, 14, 14)
+		render(), UI.tint(Color("#E4F1EE")) if sel else UI.PANEL, UI.TEAL if sel else UI.LINE, 14, 14)
 
 func _ship_choice(q: Dictionary) -> Control:
 	var sel: bool = q.id == co_ship
@@ -169,7 +169,7 @@ func _ship_choice(q: Dictionary) -> Control:
 			if q.earliest > dl:
 				msg = "✗ Misses the deadline (%s)" % Cal.fmt_abs(dl); col = UI.CORAL
 			elif q.latest > dl:
-				msg = "⚠ Might miss the deadline (%s)" % Cal.fmt_abs(dl); col = Color("#C07A00")
+				msg = "⚠ Might miss the deadline (%s)" % Cal.fmt_abs(dl); col = UI.tone(Color("#C07A00"))
 			elif c.has("not_before") and q.earliest < Cal.abs_time(int(c.not_before.day), int(c.not_before.minute)):
 				msg = "✗ Arrives before the client wants it"; col = UI.CORAL
 			else:
@@ -179,7 +179,7 @@ func _ship_choice(q: Dictionary) -> Control:
 	var b := UI.tappable(h, func():
 		if q.available:
 			co_ship = q.id
-			render(), Color("#E4F1EE") if sel else (UI.PANEL if q.available else Color("#F1EEE8")), UI.TEAL if sel else UI.LINE, 14, 14)
+			render(), UI.tint(Color("#E4F1EE")) if sel else (UI.PANEL if q.available else UI.tint(Color("#F1EEE8"))), UI.TEAL if sel else UI.LINE, 14, 14)
 	return b
 
 func _place(rid: String) -> void:

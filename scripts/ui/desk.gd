@@ -22,6 +22,7 @@ var progress_bg: ColorRect
 var content: Control
 var overlay: Control
 var toast_box: VBoxContainer
+var tacky_layer: Tacky
 var time_chip: PanelContainer
 var _last_chip: Control
 var modal_open := false
@@ -89,6 +90,8 @@ func _build() -> void:
 	toast_box.grow_vertical = Control.GROW_DIRECTION_BEGIN
 	toast_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(toast_box)
+	tacky_layer = Tacky.new()
+	add_child(tacky_layer)
 	overlay = Control.new()
 	overlay.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	overlay.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -140,7 +143,7 @@ func _build_topbar() -> Control:
 
 func _build_dock() -> Control:
 	var p := PanelContainer.new()
-	var sb := UI.box(Color("#FFFDF8"))
+	var sb := UI.box(UI.PANEL)
 	sb.border_color = UI.LINE
 	sb.border_width_top = 2
 	sb.content_margin_top = 8
@@ -191,6 +194,8 @@ func rebuild() -> void:
 # ------------------------------------------------------------- navigation
 
 func go(id: String) -> void:
+	if id != current and tacky_layer:
+		tacky_layer.on_navigate()
 	current = id
 	for k in apps:
 		apps[k].visible = k == id
@@ -265,8 +270,29 @@ func _on_time_spent(mins: int, reason: String) -> void:
 	tw.tween_callback(chip.queue_free)
 	Sfx.play("tap", 0.8)
 
+## Tacky explains a mechanic the first time the player meets it, then never again.
+func tacky(id: String) -> void:
+	if G.state.is_empty() or not G.settings.get("tacky", true) or tacky_layer == null:
+		return
+	var key := "tacky." + id
+	if G.state.flags.get(key, false):
+		return
+	var tip := String(Data.tacky.get("tips", {}).get(id, ""))
+	if tip == "":
+		return
+	G.state.flags[key] = true
+	tip = tip.format({
+		"slots": int(G.locker_cfg().get("slots", 3)),
+		"interest": str(snappedf(G.pay_cfg("interest_nightly", 0.01) * 100.0, 0.1)).trim_suffix(".0"),
+		"min": UI.money(G.pay_cfg("min_payment", 150)).trim_suffix(".00"),
+	})
+	if not G.state.flags.get("tacky.met", false):
+		G.state.flags["tacky.met"] = true
+		tip = String(Data.tacky.get("intro", "")) + "\n\n" + tip
+	tacky_layer.say(tip)
+
 func toast(kind: String, title: String, text: String) -> void:
-	var colors := {"mail": UI.INK, "case": UI.CORAL, "news": Color("#333333"), "error": UI.CORAL, "order": UI.TEAL, "cart": UI.TEAL, "pay": UI.GREEN, "deal": Color("#5B2B8C")}
+	var colors := {"mail": UI.SLAB, "case": UI.CORAL, "news": Color("#333333"), "error": UI.CORAL, "order": UI.TEAL, "cart": UI.TEAL, "pay": UI.GREEN, "deal": Color("#5B2B8C")}
 	var h := UI.hbox(14)
 	var icon_kind: String = {"mail": "inbox", "case": "cases", "news": "news", "error": "clock", "order": "orders", "cart": "cart", "pay": "office", "deal": "browser"}.get(kind, "inbox")
 	h.add_child(Icon.make(icon_kind, Color.WHITE, 40))
@@ -385,6 +411,7 @@ func _show_interrupt() -> void:
 # ------------------------------------------------------------- day flow
 
 func _on_day_over() -> void:
+	tacky_layer.clear()
 	pending_eval = true
 	if _interrupt_queue.is_empty():
 		_show_pending_eval.call_deferred()

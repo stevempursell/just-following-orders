@@ -12,7 +12,7 @@ func setup(d: Node, e: Dictionary, is_final: bool) -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	var bg := ColorRect.new()
-	bg.color = Color("#ECE6D8")
+	bg.color = UI.tint(Color("#ECE6D8")) if not UI.dark else UI.PAPER
 	bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(bg)
 	var v := UI.vbox(18)
@@ -67,9 +67,9 @@ func _build(v: VBoxContainer) -> void:
 	mv.add_child(UI.lbl("Spent %s of %s budgeted · %d policy violation%s" % [UI.money(m.budget_used), UI.money(m.budget_total), m.violations, "" if m.violations == 1 else "s"], UI.SMALL, UI.INK2))
 	var rated := int(m.get("rated", 0))
 	var transit := int(m.get("in_transit", 0))
-	var rt := "Client ratings received today: %d." % rated if rated > 0 else "No client ratings received today, so satisfaction is scored at 50% and on-time is assumed."
+	var rt := "Client ratings received today: %d." % rated if rated > 0 else "No client ratings today. Satisfaction scored at 50%."
 	if transit > 0:
-		rt += " %d order%s still in transit; clients rate on delivery." % [transit, "" if transit == 1 else "s"]
+		rt += " %d order%s still in transit." % [transit, "" if transit == 1 else "s"]
 	mv.add_child(UI.lbl(rt, UI.SMALL, UI.INK2))
 	mp.add_child(mv)
 	v.add_child(mp)
@@ -92,7 +92,7 @@ func _build(v: VBoxContainer) -> void:
 	if not ev.outstanding.is_empty():
 		v.add_child(UI.lbl("%d case%s carried over to tomorrow." % [ev.outstanding.size(), "" if ev.outstanding.size() == 1 else "s"], UI.SMALL, UI.INK2, "bold"))
 	# Manager memo
-	var memo := UI.panel(Color("#FFFDF5"), 4, 26, UI.LINE, 2)
+	var memo := UI.panel(UI.tint(Color("#FFFDF5")), 4, 26, UI.LINE, 2)
 	var memv := UI.vbox(10)
 	var mh := UI.hbox(12)
 	mh.add_child(W.avatar("delia", 52))
@@ -196,7 +196,6 @@ func _pay_panel(pay: Dictionary) -> Control:
 	nh.add_child(UI.lbl(("+" if net >= 0 else "−") + UI.money(absf(net)), UI.SMALL, UI.TEAL if net >= 0 else UI.CORAL, "mono_bold", false))
 	v.add_child(nh)
 	v.add_child(UI.lbl("Balance owed to Provision: " + UI.money(float(pay.get("debt", 0.0))), UI.BODY, UI.INK, "black"))
-	v.add_child(UI.lbl("Your PAY: %s. Interest of 1%% is added to the balance overnight." % UI.money(G.cash()), UI.SMALL, UI.INK2))
-	v.add_child(UI.lbl("Pay posts when a client rates a delivered case: $%d commission, plus the unspent budget if they rate it 4★ or better." % int(G.pay_cfg("commission", 10)), UI.TINY, UI.INK2))
+	v.add_child(UI.lbl("Your PAY: %s" % UI.money(G.cash()), UI.SMALL, UI.INK2))
 	p.add_child(v)
 	return p

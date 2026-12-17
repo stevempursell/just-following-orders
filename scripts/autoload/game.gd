@@ -13,12 +13,13 @@ const SETTINGS_PATH := "user://settings.json"
 const SAVE_VERSION := 1
 
 var state: Dictionary = {}
-var settings := {"sfx": 0.8, "music": 0.6, "text_scale": 1.0, "reduce_motion": false}
+var settings := {"sfx": 0.8, "music": 0.6, "text_scale": 1.0, "reduce_motion": false, "theme": "system", "tacky": true}
 var autosave := true
 var save_path := SAVE_PATH
 
 func _ready() -> void:
 	load_settings()
+	apply_theme()
 	get_tree().set_auto_accept_quit(false)
 
 func _notification(what: int) -> void:
@@ -150,6 +151,10 @@ func load_settings() -> void:
 		var d = JSON.parse_string(FileAccess.get_file_as_string(SETTINGS_PATH))
 		if d is Dictionary:
 			settings.merge(d, true)
+
+## Swap the UI palette to match the theme setting. Callers rebuild their screens.
+func apply_theme() -> void:
+	UI.apply_palette(UI.wants_dark(String(settings.get("theme", "system"))))
 
 func save_settings() -> void:
 	var f := FileAccess.open(SETTINGS_PATH, FileAccess.WRITE)

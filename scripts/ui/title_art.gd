@@ -62,4 +62,4 @@ func _draw() -> void:
 		draw_line(Vector2(px + bw - 44, belt_y - bh + 24), Vector2(px + bw - 16, belt_y - bh + 24), Color("#555555"), 2)
 		draw_line(Vector2(px + bw - 44, belt_y - bh + 32), Vector2(px + bw - 22, belt_y - bh + 32), Color("#999999"), 2)
 	# floor
-	draw_rect(Rect2(0, belt_y + 30, w, h - belt_y - 30), Color("#E9E2D3"))
+	draw_rect(Rect2(0, belt_y + 30, w, h - belt_y - 30), Color("#E9E2D3") if not UI.dark else Color("#1A1E26"))

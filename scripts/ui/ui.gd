@@ -3,17 +3,82 @@ extends RefCounted
 ## Widget factory and visual identity for ProvisionOS (the company tablet).
 ## All UI is built in code from these helpers so styling stays consistent.
 
-const PAPER := Color("#F3EEE3")
-const PANEL := Color("#FFFDF8")
-const INK := Color("#1F2A44")
-const INK2 := Color("#5B6B82")
-const LINE := Color("#DDD5C4")
-const TEAL := Color("#1E7F74")
-const TEAL_DARK := Color("#155E56")
-const CORAL := Color("#E2574C")
-const MUSTARD := Color("#E9B949")
-const GREEN := Color("#3C9D5D")
-const NIGHT := Color("#161C2C")
+# Palette. These are static vars, not consts, so dark mode can swap them.
+# Screens are built in code and rebuilt on a theme change, so every widget
+# reads the live palette when it is made.
+static var PAPER := Color("#F3EEE3")
+static var PANEL := Color("#FFFDF8")
+static var CARD := Color("#FFFFFF") # listing cards, inputs: pure white in light mode
+static var INK := Color("#1F2A44")
+static var INK2 := Color("#5B6B82")
+static var LINE := Color("#DDD5C4")
+static var TEAL := Color("#1E7F74")
+static var TEAL_DARK := Color("#155E56") # teal text on pale teal
+static var CORAL := Color("#E2574C")
+static var MUSTARD := Color("#E9B949")
+static var GREEN := Color("#3C9D5D")
+static var NIGHT := Color("#161C2C")
+static var SLAB := Color("#1F2A44") # dark panels that carry white text
+static var dark := false
+
+const LIGHT_PALETTE := {
+	"PAPER": Color("#F3EEE3"), "PANEL": Color("#FFFDF8"), "CARD": Color("#FFFFFF"),
+	"INK": Color("#1F2A44"), "INK2": Color("#5B6B82"), "LINE": Color("#DDD5C4"),
+	"TEAL": Color("#1E7F74"), "TEAL_DARK": Color("#155E56"), "CORAL": Color("#E2574C"),
+	"MUSTARD": Color("#E9B949"), "GREEN": Color("#3C9D5D"), "NIGHT": Color("#161C2C"),
+	"SLAB": Color("#1F2A44"),
+}
+const DARK_PALETTE := {
+	"PAPER": Color("#14171D"), "PANEL": Color("#1E222A"), "CARD": Color("#232832"),
+	"INK": Color("#E6E2D8"), "INK2": Color("#9AA4B4"), "LINE": Color("#343A46"),
+	"TEAL": Color("#2E9A8B"), "TEAL_DARK": Color("#8ED8CD"), "CORAL": Color("#EE6A5F"),
+	"MUSTARD": Color("#E9B949"), "GREEN": Color("#4DB874"), "NIGHT": Color("#0B0D12"),
+	"SLAB": Color("#2B3346"),
+}
+
+## Theme setting: "light", "dark" or "system".
+static func wants_dark(mode: String) -> bool:
+	match mode:
+		"dark": return true
+		"light": return false
+	return system_dark()
+
+static func system_dark() -> bool:
+	if OS.has_feature("web"):
+		var r = JavaScriptBridge.eval("!!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)", true)
+		return r == true
+	if DisplayServer.is_dark_mode_supported():
+		return DisplayServer.is_dark_mode()
+	return false
+
+static func apply_palette(want_dark: bool) -> void:
+	dark = want_dark
+	var pal: Dictionary = DARK_PALETTE if want_dark else LIGHT_PALETTE
+	PAPER = pal.PAPER; PANEL = pal.PANEL; CARD = pal.CARD
+	INK = pal.INK; INK2 = pal.INK2; LINE = pal.LINE
+	TEAL = pal.TEAL; TEAL_DARK = pal.TEAL_DARK; CORAL = pal.CORAL
+	MUSTARD = pal.MUSTARD; GREEN = pal.GREEN; NIGHT = pal.NIGHT; SLAB = pal.SLAB
+	RenderingServer.set_default_clear_color(PAPER)
+
+## A pale tinted surface (info box, highlight, note paper). In dark mode it
+## becomes a dark surface with a hint of the same hue.
+static func tint(light: Color) -> Color:
+	if not dark:
+		return light
+	var base := PANEL
+	if light.s < 0.04:
+		return Color(base.lightened(0.03), light.a)
+	var hue := Color.from_hsv(light.h, 0.55, 0.55)
+	return Color(base.lerp(hue, 0.16), light.a)
+
+## A dark text color chosen for a pale surface. In dark mode it becomes a
+## light color of the same hue so it reads on the dark tint.
+static func tone(c: Color) -> Color:
+	if not dark:
+		return c
+	if c.s < 0.08:
+		return Color(INK.lerp(INK2, clampf(c.v * 1.4, 0.0, 1.0)), c.a)
+	return Color(Color.from_hsv(c.h, minf(c.s, 0.55), 0.88), c.a)
 
 const BODY := 26
 const SMALL := 23
@@ -61,6 +126,8 @@ static func build_theme() -> Theme:
 	t.default_font_size = s(BODY)
 	t.set_color("font_color", "Label", INK)
 	t.set_color("default_color", "RichTextLabel", INK)
+	for st in ["font_color", "font_pressed_color", "font_hover_color", "font_hover_pressed_color", "font_focus_color"]:
+		t.set_color(st, "CheckButton", INK)
 	t.set_font("bold_font", "RichTextLabel", font("bold"))
 	t.set_font("italics_font", "RichTextLabel", font("medium"))
 	t.set_font("mono_font", "RichTextLabel", font("mono"))
@@ -77,7 +144,7 @@ static func build_theme() -> Theme:
 	t.set_stylebox("scroll", "VScrollBar", empty)
 	t.set_stylebox("scroll", "HScrollBar", empty)
 	# LineEdit
-	var le := box(Color.WHITE, 12, LINE, 2)
+	var le := box(CARD, 12, LINE, 2)
 	le.content_margin_left = 18
 	le.content_margin_right = 18
 	le.content_margin_top = 14
@@ -239,7 +306,7 @@ static func btn(text: String, cb: Callable = Callable(), kind: String = "primary
 		"danger":
 			bg = CORAL; fg = Color.WHITE
 		"dark":
-			bg = INK; fg = Color.WHITE
+			bg = SLAB; fg = Color.WHITE
 		"custom":
 			bg = colors[0]; fg = colors[1]
 			if colors.size() > 2:
@@ -277,9 +344,9 @@ static func tappable(content: Control, cb: Callable, bg: Color = PANEL, border: 
 	b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	var n := box(bg, radius, border, 2 if border.a > 0 else 0, pad)
 	var h := n.duplicate()
-	h.bg_color = bg.darkened(0.03)
+	h.bg_color = bg.lightened(0.04) if dark and bg.v < 0.4 else bg.darkened(0.03)
 	var p := n.duplicate()
-	p.bg_color = bg.darkened(0.07)
+	p.bg_color = bg.lightened(0.08) if dark and bg.v < 0.4 else bg.darkened(0.07)
 	b.add_theme_stylebox_override("normal", n)
 	b.add_theme_stylebox_override("hover", h)
 	b.add_theme_stylebox_override("pressed", p)
@@ -366,3 +433,19 @@ static func kind_badge(kind: String) -> PanelContainer:
 
 static func with_alpha(c: Color, a: float) -> Color:
 	return Color(c.r, c.g, c.b, a)
+
+## Light / Dark / Auto picker. `after` runs once the palette has changed, to rebuild the screen.
+static func theme_picker(after: Callable) -> Control:
+	var h := hbox(10)
+	h.add_child(lbl("Display", SMALL, INK, "bold"))
+	var cur := String(G.settings.get("theme", "system"))
+	for opt in [["Light", "light"], ["Dark", "dark"], ["Auto", "system"]]:
+		var on: bool = cur == opt[1]
+		var b := btn(opt[0], func():
+			G.settings.theme = opt[1]
+			G.save_settings()
+			G.apply_theme()
+			after.call(), "primary" if on else "secondary", SMALL)
+		b.custom_minimum_size = Vector2(110, 64)
+		h.add_child(b)
+	return h

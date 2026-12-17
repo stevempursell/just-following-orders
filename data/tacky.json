@@ -1,0 +1,13 @@
+{
+ "_doc": "Tacky, the ProvisionOS desktop helper (an animated thumbtack). Each tip teaches one mechanic, once, at the moment the player meets it. Tips are the only in-game how-to text; the UI keeps to terse labels and the emails carry the rules and the lore. {placeholders} are filled from balance values in desk.gd.",
+ "intro": "Hi! I'm Tacky, your ProvisionOS desktop helper. I'm pinned here. Permanently.",
+ "tips": {
+  "cases": "It looks like you're starting a job! Open a case, read what they actually need, then tap Shop. Every tap costs minutes. This one's free. I checked.",
+  "awaiting": "It looks like you're waiting for a delivery! Clients rate it when it arrives, and that's when you get paid. Staring at it doesn't make the van faster. I've tried.",
+  "whaat": "It looks like you're shopping off the books! WHAAT? goes on your own card, never a case. It all lands in Locker 4 overnight. {slots} slots. I don't get a locker. I get a wall.",
+  "locker_case": "It looks like Locker 4 has something in it! Send it to this client and the case pays nothing. Unspent budget is yours. Don't tell Facilities. I'm technically Facilities property.",
+  "store": "It looks like you deserve a treat! It comes out of your PAY first, then goes on your balance at {interest}% a night. Compound interest is a kind of magic. The bad kind.",
+  "friday": "It looks like Friday's coming! {min} toward your balance by noon Friday, right here in the Office. Or don't. I'm not your mom. I'm a thumbtack."
+ },
+ "unpin": "Unpinning myself. You can pin me again in Office settings. I'll be on the corkboard. Thinking."
+}

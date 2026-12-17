@@ -5,7 +5,7 @@ extends AppView
 var last := {} # retailer -> {query, results: [pid], label}
 var compare_list: Array = []
 
-const THEMES := {
+const LIGHT_THEMES := {
 	"everythingnow": {"bg": Color("#FF6A13"), "fg": Color("#FFFFFF"), "font": "display", "page": Color("#F4F4F2"), "price": Color("#B12704"), "card": Color("#FFFFFF"), "ink": Color("#151515"), "logo": "everything·now"},
 	"properly": {"bg": Color("#F6F1EA"), "fg": Color("#1B1B1B"), "font": "serif", "page": Color("#F6F1EA"), "price": Color("#1B1B1B"), "card": Color("#FFFDF9"), "ink": Color("#1B1B1B"), "logo": "properly."},
 	"bargain": {"bg": Color("#E8261C"), "fg": Color("#FFF200"), "font": "bargain", "page": Color("#FFF4C2"), "price": Color("#E8261C"), "card": Color("#FFFFFF"), "ink": Color("#2A1400"), "logo": "BARGAIN BASEMENT", "hsize": 26},
@@ -13,6 +13,27 @@ const THEMES := {
 	"whaat": {"bg": Color("#2A0F4A"), "fg": Color("#FFD400"), "font": "bargain", "page": Color("#F4EEFB"), "price": Color("#5B2B8C"), "card": Color("#FFFFFF"), "ink": Color("#1A0B2E"), "logo": "WHAAT?", "hsize": 30},
 	"ledger": {"bg": Color("#222222"), "fg": Color("#F3EEE3"), "font": "serif", "page": Color("#F3EEE3"), "logo": "The Oakhaven Ledger"},
 }
+
+# Vendor sites keep their brand header in dark mode; page, cards and text go dark.
+var THEMES: Dictionary = _themes()
+
+static func _themes() -> Dictionary:
+	var out := LIGHT_THEMES.duplicate(true)
+	if not UI.dark:
+		return out
+	for rid in out:
+		var th: Dictionary = out[rid]
+		th.page = UI.tint(th.page)
+		if th.has("card"):
+			th.card = UI.CARD
+		if th.has("ink"):
+			th.ink = UI.INK
+		if th.has("price"):
+			th.price = UI.tone(th.price)
+	out.properly.bg = Color("#1C1A17")
+	out.properly.fg = Color("#EDE6DA")
+	out.ledger.fg = Color("#EDE6DA")
+	return out
 
 func root_page() -> Dictionary:
 	return {"title": "Browser", "noscroll": true, "build": _build_home}
@@ -103,7 +124,7 @@ func _build_store(rid: String) -> Control:
 		_do_search(rid, le.text)
 	le.text_submitted.connect(func(_t): go.call())
 	sh.add_child(le)
-	var sb := UI.btn("Search", go, "custom", UI.SMALL, [th.bg if rid != "properly" else UI.INK, th.fg if rid != "properly" else Color.WHITE])
+	var sb := UI.btn("Search", go, "custom", UI.SMALL, [th.bg if rid != "properly" else UI.SLAB, th.fg if rid != "properly" else Color.WHITE])
 	sh.add_child(sb)
 	v.add_child(sh)
 	v.add_child(UI.lbl("Searching takes %d min. Repeat searches are free." % G.action_cost("search"), UI.TINY, UI.INK2))
@@ -117,7 +138,7 @@ func _build_store(rid: String) -> Control:
 		flow.add_child(cb)
 	v.add_child(flow)
 	# policy
-	var pol := UI.panel(Color(th.bg, 0.10) if rid != "properly" else Color("#EAE2D6"), 12, 14)
+	var pol := UI.panel(Color(th.bg, 0.10) if rid != "properly" else UI.tint(Color("#EAE2D6")), 12, 14)
 	pol.add_child(UI.lbl("Shipping: " + r.policy, UI.TINY, th.ink if th.has("ink") else UI.INK, "medium"))
 	v.add_child(pol)
 	# results
@@ -251,7 +272,7 @@ func _build_product(pid: String) -> Control:
 	var add := UI.btn("Add to cart" if in_cart == 0 else "In cart (%d) · Add more" % in_cart, func():
 		G.cart_add(pid, moq if in_cart == 0 else 1)
 		Sfx.play("cash", 1.3)
-		desk.toast("cart", "Added to cart", p.name), "custom", UI.BODY, [th.bg if rid != "properly" else UI.INK, th.fg if rid != "properly" else Color.WHITE])
+		desk.toast("cart", "Added to cart", p.name), "custom", UI.BODY, [th.bg if rid != "properly" else UI.SLAB, th.fg if rid != "properly" else Color.WHITE])
 	add.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	buy.add_child(add)
 	var cmp_on: bool = pid in compare_list
@@ -267,7 +288,7 @@ func _build_product(pid: String) -> Control:
 	v.add_child(UI.rich(UI.esc(String(p.get("desc", ""))), UI.SMALL, th.ink, "regular" if rid != "industrial" else "mono"))
 	# specs
 	v.add_child(_heading("Specifications", rid))
-	var specs := UI.panel(Color.WHITE, 12, 16, Color("#00000018"), 2)
+	var specs := UI.panel(UI.CARD, 12, 16, Color("#00000018"), 2)
 	var sv := UI.vbox(8)
 	var specs_d: Dictionary = p.get("specs", {})
 	for k in specs_d:
@@ -318,7 +339,7 @@ func _heading(t: String, rid: String) -> Label:
 	return UI.lbl(t, UI.BODY, th.ink, "black")
 
 func _review(rv: Dictionary, rid: String) -> Control:
-	var p := UI.panel(Color.WHITE, 12, 16, Color("#00000014"), 2)
+	var p := UI.panel(UI.CARD, 12, 16, Color("#00000014"), 2)
 	var v := UI.vbox(6)
 	var top := UI.hbox(8)
 	top.add_child(UI.stars(float(rv.get("stars", 0)), UI.SMALL))
@@ -353,11 +374,11 @@ func _compare_tray() -> Control:
 		render(), "custom", UI.TINY, [Color(1, 1, 1, 0.15), Color.WHITE])
 	clear.custom_minimum_size = Vector2(0, 56)
 	h.add_child(clear)
-	var go := UI.btn("Compare", open_compare, "custom", UI.TINY, [Color.WHITE, UI.TEAL_DARK])
+	var go := UI.btn("Compare", open_compare, "custom", UI.TINY, [Color.WHITE, Color("#155E56")])
 	go.custom_minimum_size = Vector2(0, 56)
 	go.disabled = compare_list.size() < 2
 	h.add_child(go)
-	var p := UI.panel(UI.TEAL_DARK, 0, 14)
+	var p := UI.panel(Color("#155E56"), 0, 14)
 	p.add_child(h)
 	return p
 
@@ -416,7 +437,7 @@ const PK_FG := Color("#E9B949")
 func _store_tile() -> Control:
 	var v := UI.vbox(6)
 	v.add_child(UI.lbl("Provision Associate Store", UI.H2, PK_FG, "black"))
-	v.add_child(UI.lbl("Gear and décor for Desk 4. Paid from your PAY, then your balance.", UI.TINY, Color(1, 1, 1, 0.8), "medium"))
+	v.add_child(UI.lbl("Gear and décor for Desk 4.", UI.TINY, Color(1, 1, 1, 0.8), "medium"))
 	v.add_child(UI.lbl("PAY %s  ·  OWED %s" % [UI.money(G.cash()), UI.money(G.debt())], UI.TINY, Color(1, 1, 1, 0.6), "mono_bold"))
 	return UI.tappable(v, open_perks, PK_BG, Color.TRANSPARENT, 18, 22)
 
@@ -426,9 +447,8 @@ func open_perks() -> void:
 
 func _build_perks() -> Control:
 	var v := UI.vbox(14)
-	var info := UI.panel(Color("#FFF7E0"), 14, 16, PK_FG, 2)
-	info.add_child(UI.lbl("For you, not for clients. Paid from your PAY (%s) first; anything over goes on your balance (%s), which gains 1%% a night. Delivered to Desk 4 at 9:00 AM next business day." % [UI.money(G.cash()), UI.money(G.debt())], UI.TINY, Color("#5A4410"), "medium"))
-	v.add_child(info)
+	desk.tacky("store")
+	v.add_child(UI.lbl("PAY %s  ·  OWED %s" % [UI.money(G.cash()), UI.money(G.debt())], UI.SMALL, UI.INK, "mono_bold"))
 	var last_kind := ""
 	for p in G.store_items():
 		if p.perk.kind != last_kind:
@@ -459,7 +479,7 @@ func _perk_card(p: Dictionary) -> Control:
 		row.add_child(UI.btn("Buy", func(): _confirm_perk(p), "custom", UI.SMALL, [PK_BG, PK_FG]))
 	tv.add_child(row)
 	h.add_child(tv)
-	var pc := UI.panel(Color("#FFFFFF"), 16, 16, UI.LINE, 2)
+	var pc := UI.panel(UI.CARD, 16, 16, UI.LINE, 2)
 	pc.add_child(h)
 	return pc
 
@@ -467,13 +487,13 @@ func _confirm_perk(p: Dictionary) -> void:
 	var sp := G.store_split(float(p.price))
 	var how := ""
 	if float(sp.card) <= 0.0:
-		how = "%s comes out of your PAY." % UI.money(float(sp.pay))
+		how = "%s from PAY." % UI.money(float(sp.pay))
 	elif float(sp.pay) <= 0.0:
-		how = "You have no PAY, so all %s goes on your balance, at 1%% a night." % UI.money(float(sp.card))
+		how = "%s on your balance." % UI.money(float(sp.card))
 	else:
-		how = "%s comes out of your PAY and %s goes on your balance, at 1%% a night." % [UI.money(float(sp.pay)), UI.money(float(sp.card))]
+		how = "%s from PAY, %s on your balance." % [UI.money(float(sp.pay)), UI.money(float(sp.card))]
 	var when := "Instant." if p.perk.get("instant", false) else "At Desk 4 tomorrow, 9:00 AM."
-	desk.confirm("Treat yourself?", "%s\n\n%s %s\n\nTakes %d minutes." % [String(p.name), how, when, G.action_cost("store_buy")], "Buy", func():
+	desk.confirm("Treat yourself?", "%s\n\n%s %s\n\n%d min." % [String(p.name), how, when, G.action_cost("store_buy")], "Buy", func():
 		var r := G.buy_store(p.id)
 		if r.ok:
 			Sfx.play("cash")
@@ -498,8 +518,8 @@ func _whaat_tile() -> Control:
 	for d in G.deals_on(int(G.state.day)):
 		if d.kind != "daily" and G.deal_status(d) == "live":
 			live = ("★ COLLECTOR DROP NOW" if d.kind == "collectible" else "⚡ LIGHTNING DEAL NOW") + " · ends " + Cal.fmt_clock(int(d.end))
-	v.add_child(UI.lbl(live if live != "" else "One deal a day. Personal card. Ships to Locker 4.", UI.TINY, Color(1, 1, 1, 0.85) if live == "" else WH_FG, "bold" if live != "" else "medium"))
-	v.add_child(UI.lbl("Locker 4: %d of %d slots used" % [G.locker_used(), int(G.locker_cfg().get("slots", 3))], UI.TINY, Color(1, 1, 1, 0.6), "medium"))
+	v.add_child(UI.lbl(live if live != "" else "One deal a day.", UI.TINY, Color(1, 1, 1, 0.85) if live == "" else WH_FG, "bold" if live != "" else "medium"))
+	v.add_child(UI.lbl("Locker 4 · %d/%d" % [G.locker_used(), int(G.locker_cfg().get("slots", 3))], UI.TINY, Color(1, 1, 1, 0.6), "medium"))
 	return UI.tappable(v, open_whaat, WH_BG, Color.TRANSPARENT, 18, 22)
 
 func open_whaat() -> void:
@@ -509,9 +529,7 @@ func open_whaat() -> void:
 
 func _build_whaat() -> Control:
 	var v := UI.vbox(16)
-	var warn := UI.panel(Color("#FFE9F1"), 14, 16, WH_PINK, 2)
-	warn.add_child(UI.lbl("WHAAT? is not a Provision approved vendor. Purchases go on your own card (added to what you owe) and can't be charged to a case. Everything ships overnight to Locker 4: arrives 9:00 AM next business day. Send it to a client from the case file; the case pays nothing.", UI.TINY, Color("#7A1238"), "medium"))
-	v.add_child(warn)
+	desk.tacky("whaat")
 	v.add_child(_locker_strip())
 	var day := int(G.state.day)
 	var shown := false
@@ -531,7 +549,7 @@ func _locker_strip() -> Control:
 	var p := UI.panel(Color("#2B2F33"), 14, 16)
 	var vv := UI.vbox(6)
 	var slots := int(G.locker_cfg().get("slots", 3))
-	vv.add_child(UI.lbl("LOCKER 4 · %d OF %d SLOTS · label still says 0416" % [G.locker_used(), slots], UI.TINY, Color("#F2B705"), "mono_bold"))
+	vv.add_child(UI.lbl("LOCKER 4 · %d/%d" % [G.locker_used(), slots], UI.TINY, Color("#F2B705"), "mono_bold"))
 	var any := false
 	for e in G.state.locker:
 		if not (e.status in ["transit", "in"]):
@@ -564,7 +582,7 @@ func _deal_card(d: Dictionary) -> Control:
 	v.add_child(top)
 	if lightning and st == "upcoming":
 		v.add_child(UI.lbl("???", UI.H1, THEMES.whaat.ink, "bargain"))
-		v.add_child(UI.lbl("Collector drops last 30 minutes. One figure, once, ever. We don't say which until it starts." if drop else "Lightning deals last 45 minutes. We don't say what it is until it starts. That's the lightning.", UI.SMALL, UI.INK2))
+		v.add_child(UI.lbl("One figure, once, ever." if drop else "That's the lightning.", UI.SMALL, UI.INK2))
 		return _card_wrap(v)
 	var h := UI.hbox(16)
 	h.add_child(ProductArt.new().setup(p, Vector2(170, 170)))
@@ -589,24 +607,24 @@ func _deal_card(d: Dictionary) -> Control:
 			if lightning and G.state.flags.get("credit.restricted", false):
 				v.add_child(UI.lbl("Card declined. Associate Credit: RESTRICTED.", UI.SMALL, UI.CORAL, "bold"))
 			elif G.locker_free() <= 0:
-				v.add_child(UI.lbl("Locker 4 is full. Send something to a client first.", UI.SMALL, UI.CORAL, "bold"))
+				v.add_child(UI.lbl("Locker 4 is full.", UI.SMALL, UI.CORAL, "bold"))
 			else:
 				v.add_child(UI.btn("Buy it. WHAAT?", func(): _confirm_deal(d), "custom", UI.BODY, [WH_BG, WH_FG]))
 		"bought":
-			v.add_child(UI.lbl("Yours. On your card. Bound for Locker 4.", UI.SMALL, UI.GREEN, "bold"))
+			v.add_child(UI.lbl("Yours. Bound for Locker 4.", UI.SMALL, UI.GREEN, "bold"))
 		"ended":
 			v.add_child(UI.lbl("Gone. Like everything.", UI.SMALL, UI.INK2, "bold"))
 	return _card_wrap(v)
 
 func _card_wrap(v: Control) -> Control:
-	var p := UI.panel(Color("#FFFFFF"), 18, 20, UI.LINE, 2)
+	var p := UI.panel(UI.CARD, 18, 20, UI.LINE, 2)
 	p.add_child(v)
 	return p
 
 func _confirm_deal(d: Dictionary) -> void:
 	var p := Data.product(d.pid)
 	var q := Shipping.quote(Data.ship_option("whaat", "wh_locker"), G.now(), "wh")
-	desk.confirm("Buy it?", "%s\n\n%s on your own card, added to what you owe Provision. Arrives in Locker 4 %s. Takes 1 of %d locker slots until you send it out.\n\nTakes %d minutes." % [String(p.name).get_slice(" (", 0), UI.money(float(d.price)), Cal.fmt_abs(q.actual), int(G.locker_cfg().get("slots", 3)), G.action_cost("buy_deal")], "Buy", func():
+	desk.confirm("Buy it?", "%s\n\n%s on your card. Locker 4, %s.\n\n%d min." % [String(p.name).get_slice(" (", 0), UI.money(float(d.price)), Cal.fmt_abs(q.actual), G.action_cost("buy_deal")], "Buy", func():
 		var r := G.buy_deal(d.id)
 		if r.ok:
 			Sfx.play("cash")
@@ -636,5 +654,5 @@ func _build_ledger() -> Control:
 			nv.add_child(UI.rich(UI.esc(n.body), UI.SMALL, UI.INK))
 		else:
 			nv.add_child(UI.lbl("Read story  (%d min)" % G.action_cost("read_news"), UI.TINY, UI.TEAL, "bold"))
-		v.add_child(UI.tappable(nv, func(): G.read_news(i), UI.PANEL if not n.read else Color("#FBF8F1"), UI.LINE, 4, 18))
+		v.add_child(UI.tappable(nv, func(): G.read_news(i), UI.PANEL if not n.read else UI.tint(Color("#FBF8F1")), UI.LINE, 4, 18))
 	return v
