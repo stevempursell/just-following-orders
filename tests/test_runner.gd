@@ -774,3 +774,58 @@ func test_minimum_paid() -> void:
 	ok(not G.state.flags.get("credit.restricted", false), "standing")
 	ok(G.state.inbox.any(func(m): return m.id == "p_paid"), "thank-you note")
 	ok(not G.state.inbox.any(func(m): return m.id == "p_reminder"), "no reminder when already paid")
+
+# ------------------------------------------------------------------ dark mode and Tacky
+
+## WCAG contrast ratio (sRGB linearized).
+func _lum(c: Color) -> float:
+	var l := c.srgb_to_linear()
+	return 0.2126 * l.r + 0.7152 * l.g + 0.0722 * l.b
+
+func _contrast(a: Color, b: Color) -> float:
+	var la := _lum(a) + 0.05
+	var lb := _lum(b) + 0.05
+	return maxf(la, lb) / minf(la, lb)
+
+func test_palettes_readable() -> void:
+	for dark in [false, true]:
+		UI.apply_palette(dark)
+		var tag := "dark" if dark else "light"
+		for bg in [UI.PAPER, UI.PANEL, UI.CARD]:
+			ok(_contrast(UI.INK, bg) >= 7.0, "%s: INK on %s reads (%.1f)" % [tag, bg.to_html(false), _contrast(UI.INK, bg)])
+			ok(_contrast(UI.INK2, bg) >= 4.5, "%s: INK2 on %s reads (%.1f)" % [tag, bg.to_html(false), _contrast(UI.INK2, bg)])
+		ok(_contrast(Color.WHITE, UI.SLAB) >= 7.0, "%s: white on SLAB reads" % tag)
+		ok(_contrast(Color.WHITE, UI.TEAL) >= 3.0, "%s: white on TEAL buttons" % tag)
+		# Pale info tints must keep their tinted text readable.
+		for pair in [[Color("#F7F0DC"), UI.INK], [Color("#E4F1EE"), UI.TEAL_DARK], [Color("#F4F1EA"), UI.INK]]:
+			ok(_contrast(UI.tone(pair[1]), UI.tint(pair[0])) >= 4.5, "%s: text on tint %s reads" % [tag, pair[0].to_html(false)])
+		var th: Dictionary = preload("res://scripts/ui/app_browser.gd")._themes()
+		for rid in ["everythingnow", "properly", "bargain", "industrial", "whaat"]:
+			ok(_contrast(th[rid].ink, th[rid].card) >= 7.0, "%s: %s card text reads" % [tag, rid])
+			ok(_contrast(th[rid].price, th[rid].card) >= 3.0, "%s: %s price reads" % [tag, rid])
+	UI.apply_palette(false)
+
+func test_tacky_tips() -> void:
+	var tips: Dictionary = Data.tacky.get("tips", {})
+	for id in ["cases", "awaiting", "whaat", "locker_case", "store", "friday"]:
+		ok(tips.has(id), "Tacky has a tip for " + id)
+	for id in tips:
+		var t := String(tips[id])
+		ok(t.length() <= 220, "Tacky tip %s is short (%d chars)" % [id, t.length()])
+		ok(t.begins_with("It looks like"), "Tacky tip %s opens like a helper should" % id)
+
+func test_tacky_once() -> void:
+	var desk: Node = load("res://scenes/desk.tscn").instantiate()
+	G.settings.tacky = true
+	add_child(desk)
+	desk.tacky("store")
+	ok(G.state.flags.get("tacky.store", false), "Tacky marks a tip as seen")
+	ok(G.state.flags.get("tacky.met", false), "first tip introduces Tacky")
+	var q: int = desk.tacky_layer._queue.size()
+	desk.tacky("store")
+	eq(desk.tacky_layer._queue.size(), q, "Tacky never repeats a tip")
+	G.settings.tacky = false
+	desk.tacky("whaat")
+	ok(not G.state.flags.get("tacky.whaat", false), "unpinned Tacky stays quiet")
+	G.settings.tacky = true
+	desk.queue_free()

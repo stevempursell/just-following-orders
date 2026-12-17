@@ -32,7 +32,7 @@ func _row(i: int, e: Dictionary) -> Control:
 		"continuity":
 			bg = UI.NIGHT; fg = Color("#F4F1EA"); sub = Color("#FF8A7E")
 		"note":
-			bg = Color("#F7F0DC"); font = "type"
+			bg = UI.tint(Color("#F7F0DC")); font = "type"
 	var h := UI.hbox(16)
 	h.add_child(W.avatar(e.from, 60))
 	var v := UI.vbox(2)
@@ -80,7 +80,7 @@ func _build_mail(i: int) -> Control:
 		"continuity":
 			bg = UI.NIGHT; fg = Color("#EDEAE2"); font = "mono"
 		"note":
-			bg = Color("#F7F0DC"); font = "type"
+			bg = UI.tint(Color("#F7F0DC")); font = "type"
 	var p := UI.panel(bg, 18, 28, UI.LINE, 0 if kind == "continuity" else 2)
 	var pv := UI.vbox(16)
 	pv.add_child(UI.lbl(e.subject, UI.H2, fg, "type" if kind == "note" else ("mono_bold" if kind == "continuity" else "black")))

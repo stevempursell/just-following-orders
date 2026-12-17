@@ -85,7 +85,7 @@ static func case_strip(cid: String, on_tap: Callable) -> Control:
 	var notes := " · ".join(PackedStringArray(c.get("notes", [])))
 	if G.case_inst(cid).get("read", false):
 		v.add_child(UI.lbl(notes, UI.TINY, Color(1, 1, 1, 0.8)))
-	return UI.tappable(v, on_tap, UI.INK, Color.TRANSPARENT, 0, 14)
+	return UI.tappable(v, on_tap, UI.SLAB, Color.TRANSPARENT, 0, 14)
 
 static func stepper(value: int, minv: int, on_change: Callable) -> HBoxContainer:
 	var h := UI.hbox(6)

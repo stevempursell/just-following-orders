@@ -8,7 +8,7 @@ func _build_root() -> Control:
 	var v := UI.vbox(16)
 	# Today
 	var today := G.build_eval(int(G.state.day))
-	var tp := UI.panel(UI.INK, 18, 24)
+	var tp := UI.panel(UI.SLAB, 18, 24)
 	var tv := UI.vbox(10)
 	tv.add_child(UI.lbl("TODAY · " + Cal.fmt_day_long(G.state.day).to_upper(), UI.TINY, Color(1, 1, 1, 0.6), "black"))
 	var m: Dictionary = today.metrics
@@ -28,9 +28,11 @@ func _build_root() -> Control:
 	pv.add_child(UI.lbl("Your PAY: " + UI.money(G.cash()), UI.H2, UI.TEAL, "black"))
 	var need := G.pay_cfg("min_payment", 150)
 	var paid := float(G.state.wallet.get("paid_week", 0.0))
-	var due_txt := "Minimum payment this week: %s by Friday 12:00 PM. Paid so far: %s." % [UI.money(need), UI.money(paid)]
+	var due_txt := "Minimum %s by Fri 12:00 PM · paid %s" % [UI.money(need), UI.money(paid)]
 	if G.state.flags.get("credit.restricted", false):
-		due_txt += " Associate Credit: RESTRICTED (no lightning deals; %d%% of earnings garnished)." % int(G.pay_cfg("garnish", 0.5) * 100)
+		due_txt += " · Credit RESTRICTED"
+	if int(G.state.day) >= 3 and paid < need and G.debt() > 0.0:
+		desk.tacky("friday")
 	pv.add_child(UI.lbl(due_txt, UI.SMALL, UI.CORAL if paid < need else UI.GREEN, "bold"))
 	if G.is_working() and G.cash() > 0.0 and G.debt() > 0.0:
 		var ph := UI.hbox(10)
@@ -47,8 +49,7 @@ func _build_root() -> Control:
 					desk.toast("error", "Couldn't pay", r.error), "secondary", UI.SMALL)
 			ph.add_child(b)
 		pv.add_child(ph)
-		pv.add_child(UI.lbl("Paying takes %d minutes." % G.action_cost("pay_debt"), UI.TINY, UI.INK2))
-	pv.add_child(UI.lbl("You earn %s per case plus every dollar of budget you don't spend, paid into your PAY when the client rates the delivery 4★ or better. Below 4★, the savings are retained and a %s referral fee applies. Desk 4 costs %s a day, and the balance gains %s%% interest every night." % [UI.money(G.pay_cfg("commission", 10)), UI.money(G.pay_cfg("referral_fee", 20)), UI.money(G.pay_cfg("desk_fee", 40)), str(G.pay_cfg("interest_nightly", 0.01) * 100.0)], UI.SMALL, UI.INK2))
+		pv.add_child(UI.lbl("%d min to pay." % G.action_cost("pay_debt"), UI.TINY, UI.INK2))
 	var ledger: Array = G.state.wallet.ledger
 	for i in range(ledger.size() - 1, maxi(-1, ledger.size() - 9), -1):
 		var e: Dictionary = ledger[i]
@@ -85,14 +86,14 @@ func _build_root() -> Control:
 		if have > 0 or G.state.locker.any(func(e): return Data.product(e.pid).has("collectible")):
 			dv.add_child(UI.lbl("%s: %d of %d on the desk" % [Data.deals.sets[sid].name, have, Data.deals.sets[sid].pids.size()], UI.TINY, UI.INK2, "bold"))
 	if G.state.desk.is_empty():
-		dv.add_child(UI.lbl("Nothing of yours yet. The Associate Store is in the browser.", UI.TINY, UI.INK2))
+		dv.add_child(UI.lbl("Nothing of yours yet.", UI.TINY, UI.INK2))
 	dp.add_child(dv)
 	v.add_child(dp)
 	# Locker 4
 	v.add_child(section("Locker 4"))
 	var lp := UI.panel(Color("#2B2F33"), 16, 20)
 	var lv := UI.vbox(6)
-	lv.add_child(UI.lbl("%d of %d slots used · label still says 0416" % [G.locker_used(), int(G.locker_cfg().get("slots", 3))], UI.SMALL, Color("#F2B705"), "mono_bold"))
+	lv.add_child(UI.lbl("%d/%d slots · label still says 0416" % [G.locker_used(), int(G.locker_cfg().get("slots", 3))], UI.SMALL, Color("#F2B705"), "mono_bold"))
 	var listed := false
 	for e in G.state.locker:
 		var nm := String(Data.product(e.pid).name).get_slice(" (", 0)
@@ -106,7 +107,7 @@ func _build_root() -> Control:
 					desk.toast("error", "Couldn't", r.error), "custom", UI.TINY, [Color("#F2B705"), Color("#2B2F33")]))
 		listed = true
 	if not listed:
-		lv.add_child(UI.lbl("Empty. WHAAT? deals ship here.", UI.TINY, Color(1, 1, 1, 0.6)))
+		lv.add_child(UI.lbl("Empty.", UI.TINY, Color(1, 1, 1, 0.6)))
 	var sw: Dictionary = G.next_sweep()
 	if not sw.is_empty():
 		lv.add_child(UI.lbl("Facilities clears it %s." % Cal.fmt_abs(Cal.abs_time(int(sw.day), int(sw.minute))), UI.TINY, UI.CORAL, "bold"))
@@ -151,6 +152,17 @@ func _build_root() -> Control:
 		b.custom_minimum_size = Vector2(80, 64)
 		ts.add_child(b)
 	v.add_child(ts)
+	v.add_child(UI.theme_picker(desk.rebuild))
+	var tk := CheckButton.new()
+	tk.text = "Tacky (desktop helper)"
+	tk.button_pressed = bool(G.settings.get("tacky", true))
+	tk.add_theme_font_size_override("font_size", UI.s(UI.SMALL))
+	tk.add_theme_color_override("font_color", UI.INK)
+	tk.add_theme_color_override("font_pressed_color", UI.INK)
+	tk.toggled.connect(func(on):
+		G.settings.tacky = on
+		G.save_settings())
+	v.add_child(tk)
 	v.add_child(UI.btn("Save and return to title", func():
 		G.save()
 		desk.to_title(), "secondary"))
