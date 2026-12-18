@@ -1,14 +1,14 @@
 extends Control
-## ProvisionOS: the company tablet. Hosts the apps, the clock, the dock,
-## notifications and the modal layer.
+## PAL Messenger: the company phone app. Every case is a chat with the
+## client; vendor sites open in an in-app browser sheet. Hosts the tabs, the
+## clock, banners, incoming-call interrupts and the modal layer.
 
 const APPS := [
-	["inbox", "Inbox", "inbox", preload("res://scripts/ui/app_inbox.gd")],
-	["cases", "Cases", "cases", preload("res://scripts/ui/app_cases.gd")],
+	["chats", "Chats", "chat", preload("res://scripts/ui/app_chats.gd")],
 	["browser", "Browser", "browser", preload("res://scripts/ui/app_browser.gd")],
 	["cart", "Cart", "cart", preload("res://scripts/ui/app_cart.gd")],
 	["orders", "Orders", "orders", preload("res://scripts/ui/app_orders.gd")],
-	["office", "Office", "office", preload("res://scripts/ui/app_office.gd")],
+	["office", "Me", "me", preload("res://scripts/ui/app_office.gd")],
 ]
 
 var apps := {}
@@ -20,6 +20,8 @@ var day_lbl: Label
 var progress: ColorRect
 var progress_bg: ColorRect
 var content: Control
+var tabbar: Control
+var return_to := "chats" # where the browser's Done button goes
 var overlay: Control
 var toast_box: VBoxContainer
 var tacky_layer: Tacky
@@ -45,7 +47,7 @@ func _ready() -> void:
 	elif G.state.phase == "ending":
 		show_ending()
 	else:
-		go("inbox" if G.unread_count() > 0 else "cases")
+		go("chats")
 		if G.state.minute == Cal.DAY_START and not G.state.get("day_card_%d" % G.state.day, false):
 			G.state["day_card_%d" % G.state.day] = true
 			show_day_card()
@@ -75,19 +77,15 @@ func _build() -> void:
 		content.add_child(app)
 		app.setup(self, a[1])
 		apps[a[0]] = app
-	root.add_child(_build_dock())
-	# notification layer
+	tabbar = _build_dock()
+	root.add_child(tabbar)
+	# Banners drop in from the top, like a phone's notifications.
 	toast_box = UI.vbox(10)
-	toast_box.alignment = BoxContainer.ALIGNMENT_END
 	toast_box.anchor_left = 0.0
 	toast_box.anchor_right = 1.0
-	toast_box.anchor_top = 1.0
-	toast_box.anchor_bottom = 1.0
 	toast_box.offset_left = 16
 	toast_box.offset_right = -16
-	toast_box.offset_bottom = -132
-	toast_box.offset_top = -132
-	toast_box.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	toast_box.offset_top = 16 + _safe_top()
 	toast_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(toast_box)
 	tacky_layer = Tacky.new()
@@ -107,7 +105,7 @@ func _safe_top() -> int:
 
 func _build_topbar() -> Control:
 	var p := PanelContainer.new()
-	var sb := UI.box(UI.NIGHT)
+	var sb := UI.box(UI.PAL)
 	sb.content_margin_left = 24
 	sb.content_margin_right = 24
 	sb.content_margin_top = 14 + _safe_top()
@@ -116,18 +114,18 @@ func _build_topbar() -> Control:
 	var v := UI.vbox(10)
 	var h := UI.hbox(12)
 	var brand := UI.vbox(0)
-	brand.add_child(UI.lbl("PROVISION", UI.SMALL, Color("#F3EEE3"), "display", false))
-	day_lbl = UI.lbl("", UI.TINY, Color(1, 1, 1, 0.6), "bold", false)
+	brand.add_child(UI.lbl("PAL", UI.SMALL, Color.WHITE, "display", false))
+	day_lbl = UI.lbl("", UI.TINY, Color(1, 1, 1, 0.75), "bold", false)
 	brand.add_child(day_lbl)
 	h.add_child(brand)
 	h.add_child(UI.spacer())
-	clock_lbl = UI.lbl("9:00 AM", UI.H1, Color("#F3EEE3"), "mono_bold", false)
+	clock_lbl = UI.lbl("9:00 AM", UI.H1, Color.WHITE, "mono_bold", false)
 	h.add_child(clock_lbl)
 	v.add_child(h)
 	var bar := Control.new()
 	bar.custom_minimum_size = Vector2(0, 8)
 	progress_bg = ColorRect.new()
-	progress_bg.color = Color(1, 1, 1, 0.12)
+	progress_bg.color = Color(1, 1, 1, 0.2)
 	progress_bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	bar.add_child(progress_bg)
 	progress = ColorRect.new()
@@ -143,10 +141,10 @@ func _build_topbar() -> Control:
 
 func _build_dock() -> Control:
 	var p := PanelContainer.new()
-	var sb := UI.box(UI.PANEL)
+	var sb := UI.box(UI.CARD)
 	sb.border_color = UI.LINE
 	sb.border_width_top = 2
-	sb.content_margin_top = 8
+	sb.content_margin_top = 6
 	sb.content_margin_bottom = 14
 	p.add_theme_stylebox_override("panel", sb)
 	var h := HBoxContainer.new()
@@ -156,12 +154,12 @@ func _build_dock() -> Control:
 		b.flat = true
 		b.focus_mode = Control.FOCUS_NONE
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		b.custom_minimum_size = Vector2(0, 96)
+		b.custom_minimum_size = Vector2(0, 92)
 		var vv := UI.vbox(2)
 		vv.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 		vv.alignment = BoxContainer.ALIGNMENT_CENTER
 		vv.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		var ic := Icon.make(a[2], UI.INK2, 40)
+		var ic := Icon.make(a[2], UI.INK2, 38)
 		ic.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 		vv.add_child(ic)
 		var l := UI.lbl(a[1], UI.TINY, UI.INK2, "bold", false)
@@ -196,18 +194,37 @@ func rebuild() -> void:
 func go(id: String) -> void:
 	if id != current and tacky_layer:
 		tacky_layer.on_navigate()
+	if id == "browser" and current != "browser" and current != "":
+		return_to = current
+	var was_browser := current == "browser"
 	current = id
 	for k in apps:
 		apps[k].visible = k == id
 	apps[id].on_shown()
+	# The browser is a full-screen sheet with its own toolbar; the tabs hide.
+	tabbar.visible = id != "browser"
+	if id == "browser" and not was_browser and not G.settings.get("reduce_motion", false) and is_inside_tree():
+		var b: Control = apps.browser
+		b.modulate.a = 0.0
+		var tw := b.create_tween()
+		tw.tween_property(b, "modulate:a", 1.0, 0.16)
+	var on_col := UI.PAL if not UI.dark else UI.TEAL_DARK
 	for k in dock_buttons:
 		var on: bool = k == id
-		dock_buttons[k].icon.set_color(UI.TEAL if on else UI.INK2)
-		dock_buttons[k].label.add_theme_color_override("font_color", UI.TEAL if on else UI.INK2)
+		dock_buttons[k].icon.set_color(on_col if on else UI.INK2)
+		dock_buttons[k].label.add_theme_color_override("font_color", on_col if on else UI.INK2)
+
+## The browser's Done button: back to the chat (or tab) you came from.
+func close_browser() -> void:
+	go(return_to if return_to != "browser" and apps.has(return_to) else "chats")
 
 func open_case(cid: String) -> void:
-	go("cases")
-	apps.cases.open_case(cid)
+	go("chats")
+	apps.chats.open_case(cid)
+
+func open_thread(who: String) -> void:
+	go("chats")
+	apps.chats.open_thread(who)
 
 func shop_for(cid: String) -> void:
 	active_case = cid
@@ -230,14 +247,15 @@ func _update_chrome() -> void:
 	if G.state.is_empty() or clock_lbl == null:
 		return
 	clock_lbl.text = Cal.fmt_clock(int(G.state.minute))
-	day_lbl.text = Cal.fmt_day_long(G.state.day).to_upper() + "  ·  OWED " + UI.money(G.debt()) + "  ·  PAY " + UI.money(G.cash())
+	day_lbl.text = Cal.fmt_day(G.state.day).to_upper() + "  ·  OWED " + UI.money(G.debt()) + "  ·  PAY " + UI.money(G.cash())
 	var frac := float(int(G.state.minute) - Cal.DAY_START) / float(Cal.DAY_END - Cal.DAY_START)
 	progress.anchor_right = clampf(frac, 0.0, 1.0)
 	progress.color = UI.CORAL if frac > 0.85 else UI.MUSTARD
-	_badge("inbox", G.unread_count())
-	_badge("cases", G.new_case_count())
+	_badge("chats", G.unread_count() + G.new_case_count())
 	_badge("cart", G.cart_count())
 	_badge("browser", G.unread_news())
+	if apps.has("browser"):
+		apps.browser.update_chrome()
 
 func _badge(id: String, n: int) -> void:
 	if not dock_buttons.has(id):
@@ -292,9 +310,9 @@ func tacky(id: String) -> void:
 	tacky_layer.say(tip)
 
 func toast(kind: String, title: String, text: String) -> void:
-	var colors := {"mail": UI.SLAB, "case": UI.CORAL, "news": Color("#333333"), "error": UI.CORAL, "order": UI.TEAL, "cart": UI.TEAL, "pay": UI.GREEN, "deal": Color("#5B2B8C")}
+	var colors := {"mail": Color("#15201B"), "case": UI.CORAL, "news": Color("#333333"), "error": UI.CORAL, "order": UI.PAL, "cart": UI.PAL, "pay": UI.GREEN, "deal": Color("#5B2B8C")}
 	var h := UI.hbox(14)
-	var icon_kind: String = {"mail": "inbox", "case": "cases", "news": "news", "error": "clock", "order": "orders", "cart": "cart", "pay": "office", "deal": "browser"}.get(kind, "inbox")
+	var icon_kind: String = {"mail": "chat", "case": "chat", "news": "news", "error": "clock", "order": "orders", "cart": "cart", "pay": "me", "deal": "browser"}.get(kind, "chat")
 	h.add_child(Icon.make(icon_kind, Color.WHITE, 40))
 	var v := UI.vbox(0)
 	v.add_child(UI.lbl(title, UI.SMALL, Color.WHITE, "bold"))
@@ -302,7 +320,7 @@ func toast(kind: String, title: String, text: String) -> void:
 		var t := text if text.length() < 80 else text.substr(0, 78) + "…"
 		v.add_child(UI.lbl(t, UI.TINY, Color(1, 1, 1, 0.85)))
 	h.add_child(v)
-	var target: String = {"mail": "inbox", "case": "cases", "news": "browser", "order": "orders", "cart": "cart", "pay": "office", "deal": "deal"}.get(kind, "")
+	var target: String = {"mail": "chats", "case": "chats", "news": "browser", "order": "orders", "cart": "cart", "pay": "office", "deal": "deal"}.get(kind, "")
 	var card := UI.tappable(h, func():
 		if target == "news":
 			go("browser")
@@ -310,17 +328,22 @@ func toast(kind: String, title: String, text: String) -> void:
 		elif target == "deal":
 			go("browser")
 			apps.browser.open_whaat()
+		elif target == "chats":
+			if current == "chats":
+				apps.chats.reset()
+			go("chats")
 		elif target != "":
-			go(target), colors.get(kind, UI.INK), Color.TRANSPARENT, 16, 18)
+			go(target), colors.get(kind, UI.INK), Color.TRANSPARENT, 22, 18)
 	card.modulate.a = 0.0
 	toast_box.add_child(card)
-	while toast_box.get_child_count() > 3:
-		var old := toast_box.get_child(0)
+	toast_box.move_child(card, 0)
+	while toast_box.get_child_count() > 2:
+		var old := toast_box.get_child(toast_box.get_child_count() - 1)
 		toast_box.remove_child(old)
 		old.queue_free()
 	var tw := card.create_tween()
 	tw.tween_property(card, "modulate:a", 1.0, 0.2)
-	tw.tween_interval(3.2)
+	tw.tween_interval(2.8)
 	tw.tween_property(card, "modulate:a", 0.0, 0.4)
 	tw.tween_callback(card.queue_free)
 
@@ -380,33 +403,57 @@ func _on_interrupt(it: Dictionary) -> void:
 	if _interrupt_queue.size() == 1:
 		_show_interrupt.call_deferred()
 
+## Company events ring through like an incoming call that you can't decline.
 func _show_interrupt() -> void:
 	if _interrupt_queue.is_empty():
 		return
 	var it: Dictionary = _interrupt_queue[0]
 	Sfx.play("alert")
 	_update_chrome()
-	_modal(func(layer):
-		var p := UI.panel(UI.PANEL, 22, 0)
-		var v := UI.vbox(0)
-		var head := UI.panel(UI.MUSTARD, 0, 22)
-		var hv := UI.vbox(2)
-		hv.add_child(UI.lbl("COMPANY EVENT  ·  −%d MIN" % int(it.cost), UI.TINY, UI.NIGHT, "black"))
-		hv.add_child(UI.lbl(it.title, UI.H2, UI.NIGHT, "black"))
-		head.add_child(hv)
-		v.add_child(head)
-		var body := UI.vbox(20)
-		body.add_child(UI.lbl(it.body, UI.BODY, UI.INK))
-		body.add_child(UI.btn(it.get("button", "OK"), func():
-			close_modal(layer)
-			_interrupt_queue.pop_front()
-			if not _interrupt_queue.is_empty():
-				_show_interrupt()
-			elif pending_eval:
-				_show_pending_eval(), "dark"))
-		v.add_child(UI.margin(body, 26))
-		p.add_child(v)
-		return p, 0.65)
+	modal_open = true
+	var layer := PanelContainer.new()
+	layer.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	layer.mouse_filter = Control.MOUSE_FILTER_STOP
+	var sb := UI.box(Color("#15201B"))
+	sb.content_margin_left = 56
+	sb.content_margin_right = 56
+	sb.content_margin_top = 120 + _safe_top()
+	sb.content_margin_bottom = 90
+	layer.add_theme_stylebox_override("panel", sb)
+	var v := UI.vbox(22)
+	var who := UI.lbl("Incoming call · Provision Services", UI.SMALL, Color(1, 1, 1, 0.7), "medium")
+	who.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	v.add_child(who)
+	var av := W.avatar("delia", 150)
+	av.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	v.add_child(av)
+	var t := UI.lbl(it.title, UI.H1, Color.WHITE, "black")
+	t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	v.add_child(t)
+	var chip := UI.chip("COMPANY EVENT  ·  −%d MIN" % int(it.cost), UI.MUSTARD, Color("#15201B"), UI.TINY, "black")
+	chip.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	v.add_child(chip)
+	v.add_child(UI.gap(10))
+	var body := UI.lbl(it.body, UI.BODY, Color(1, 1, 1, 0.9))
+	body.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	v.add_child(body)
+	v.add_child(UI.spacer(0, true))
+	var ok := UI.btn(it.get("button", "OK"), func():
+		close_modal(layer)
+		_interrupt_queue.pop_front()
+		if not _interrupt_queue.is_empty():
+			_show_interrupt()
+		elif pending_eval:
+			_show_pending_eval(), "custom", UI.BODY, [Color("#2FA36B"), Color.WHITE])
+	ok.custom_minimum_size = Vector2(0, 104)
+	var st: StyleBoxFlat = ok.get_theme_stylebox("normal").duplicate()
+	st.set_corner_radius_all(52)
+	ok.add_theme_stylebox_override("normal", st)
+	v.add_child(ok)
+	layer.add_child(v)
+	overlay.add_child(layer)
+	layer.modulate.a = 0.0
+	layer.create_tween().tween_property(layer, "modulate:a", 1.0, 0.18)
 
 # ------------------------------------------------------------- day flow
 
@@ -437,7 +484,7 @@ func after_eval() -> void:
 	for k in apps:
 		apps[k].reset()
 	active_case = ""
-	go("inbox")
+	go("chats")
 	_update_chrome()
 	G.state["day_card_%d" % G.state.day] = true
 	show_day_card()

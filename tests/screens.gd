@@ -40,11 +40,12 @@ func _run() -> void:
 	await shot("daycard")
 	for c in desk.overlay.get_children():
 		c.queue_free()
-	desk.go("inbox")
-	await shot("inbox")
-	desk.apps.inbox.open_mail(0)
+	desk.go("chats")
+	await shot("chats")
+	desk.open_thread("pal")
 	await shot("mail")
-	desk.go("cases")
+	desk.go("chats")
+	desk.apps.chats.reset()
 	await shot("cases")
 	desk.open_case("c002")
 	await shot("case")
@@ -76,6 +77,8 @@ func _run() -> void:
 	await shot("checkout")
 	desk.apps.cart._place("everythingnow")
 	await shot("placed")
+	desk.open_case("c002")
+	await shot("case_ordered")
 	desk.go("orders")
 	await shot("orders")
 	desk.go("office")
@@ -105,15 +108,12 @@ func _run() -> void:
 	for c in desk.overlay.get_children():
 		c.queue_free()
 	desk.modal_open = false
-	desk.go("cases")
-	desk.apps.cases.reset()
+	desk.go("chats")
+	desk.apps.chats.reset()
 	await shot("cases_wed")
 	desk.open_case("c015")
-	await get_tree().process_frame
-	await get_tree().process_frame
-	var sc: DragScroll = AppView._find_scroll(desk.apps.cases.body)
-	sc.scroll_vertical = 1800
 	await shot("locker_case")
+	var sc: DragScroll
 	desk.go("office")
 	await get_tree().process_frame
 	sc = AppView._find_scroll(desk.apps.office.body)

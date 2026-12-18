@@ -1,6 +1,24 @@
 extends AppView
-## Browser: the four approved vendors plus the local paper.
-## Each vendor site has its own look, search behavior and voice.
+## Browser: an in-app, Safari-style browser sheet over PAL. The four approved
+## vendors, WHAAT?, the Associate Store and the local paper are each their own
+## website with its own look, search behavior and voice.
+
+const HOSTS := {
+	"everythingnow": "everythingnow.com", "properly": "properly.co", "bargain": "bargainbasement.biz",
+	"industrial": "isd-supply.com", "whaat": "whaat.biz", "perks": "intranet.provision.co",
+	"ledger": "oakhavenledger.com", "compare": "compare.provision.co",
+}
+const SF_BLUE := Color("#0A63D8")
+const SF_BLUE_DARK := Color("#5AA2FF")
+
+var sf_title: Label
+var sf_host: Label
+var url_lbl: Label
+var url_lock: Icon
+var tb_back: Button
+var tb_fwd: Button
+var tb_cart_badge: PanelContainer
+var _fwd: Array = [] # pages you went back from, for the forward button
 
 var last := {} # retailer -> {query, results: [pid], label}
 var compare_list: Array = []
@@ -36,7 +54,182 @@ static func _themes() -> Dictionary:
 	return out
 
 func root_page() -> Dictionary:
-	return {"title": "Browser", "noscroll": true, "build": _build_home}
+	return {"title": "Favorites", "noscroll": true, "build": _build_home}
+
+# ----------------------------------------------------------- Safari chrome
+
+func setup(d: Node, name_: String) -> void:
+	super.setup(d, name_)
+	var top := _sf_top()
+	add_child(top)
+	move_child(top, 0)
+	add_child(_sf_bottom())
+	render()
+
+func _sf_bg() -> Color:
+	return Color("#F7F7F8") if not UI.dark else UI.PANEL
+
+func _sf_blue() -> Color:
+	return SF_BLUE if not UI.dark else SF_BLUE_DARK
+
+func _sf_top() -> Control:
+	var p := PanelContainer.new()
+	var sb := UI.box(_sf_bg())
+	sb.border_color = UI.LINE
+	sb.border_width_bottom = 2
+	sb.content_margin_left = 12
+	sb.content_margin_right = 12
+	sb.content_margin_top = 6
+	sb.content_margin_bottom = 6
+	p.add_theme_stylebox_override("panel", sb)
+	var h := UI.hbox(8)
+	var done := Button.new()
+	done.flat = true
+	done.text = "Done"
+	done.focus_mode = Control.FOCUS_NONE
+	done.custom_minimum_size = Vector2(130, 72)
+	done.alignment = HORIZONTAL_ALIGNMENT_LEFT
+	done.add_theme_font_override("font", UI.font("bold"))
+	done.add_theme_font_size_override("font_size", UI.s(UI.BODY))
+	for st in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color", "font_hover_pressed_color"]:
+		done.add_theme_color_override(st, _sf_blue())
+	done.pressed.connect(func():
+		Sfx.play("tap")
+		desk.close_browser())
+	h.add_child(done)
+	var mid := UI.vbox(0)
+	mid.alignment = BoxContainer.ALIGNMENT_CENTER
+	sf_title = UI.lbl("", UI.SMALL, UI.INK, "bold", false)
+	sf_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	sf_title.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	sf_title.clip_text = true
+	sf_title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	mid.add_child(sf_title)
+	sf_host = UI.lbl("", UI.TINY, UI.INK2, "regular", false)
+	sf_host.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	sf_host.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	mid.add_child(sf_host)
+	mid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	h.add_child(mid)
+	var right := Control.new()
+	right.custom_minimum_size = Vector2(130, 0)
+	h.add_child(right)
+	p.add_child(h)
+	return p
+
+func _sf_bottom() -> Control:
+	var p := PanelContainer.new()
+	var sb := UI.box(_sf_bg())
+	sb.border_color = UI.LINE
+	sb.border_width_top = 2
+	sb.content_margin_left = 18
+	sb.content_margin_right = 18
+	sb.content_margin_top = 12
+	sb.content_margin_bottom = 12
+	p.add_theme_stylebox_override("panel", sb)
+	var v := UI.vbox(6)
+	var pill := UI.hbox(12)
+	pill.add_child(UI.lbl("aA", UI.TINY, UI.INK, "black", false))
+	var mid := HBoxContainer.new()
+	mid.add_theme_constant_override("separation", 8)
+	mid.alignment = BoxContainer.ALIGNMENT_CENTER
+	mid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	url_lock = Icon.make("lock", UI.INK2, 26)
+	url_lock.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	mid.add_child(url_lock)
+	url_lbl = UI.lbl("", UI.SMALL, UI.INK, "medium", false)
+	mid.add_child(url_lbl)
+	pill.add_child(mid)
+	pill.add_child(Icon.make("search", UI.INK2, 26))
+	var url := UI.tappable(pill, func(): reset(), Color("#E6E6EA") if not UI.dark else UI.CARD, Color.TRANSPARENT, 22, 14)
+	v.add_child(url)
+	var tb := HBoxContainer.new()
+	tb.add_theme_constant_override("separation", 0)
+	tb_back = _tb_button("back", _sf_back)
+	tb.add_child(tb_back)
+	tb_fwd = _tb_button("fwd", _sf_forward)
+	tb.add_child(tb_fwd)
+	var cart := _tb_button("cart", func(): desk.go("cart"))
+	tb_cart_badge = UI.chip("", UI.CORAL, Color.WHITE, UI.TINY)
+	tb_cart_badge.position = Vector2(84, 0)
+	tb_cart_badge.visible = false
+	cart.add_child(tb_cart_badge)
+	tb.add_child(cart)
+	tb.add_child(_tb_button("book", func(): reset()))
+	tb.add_child(_tb_button("chat", func(): desk.close_browser()))
+	v.add_child(tb)
+	p.add_child(v)
+	return p
+
+func _tb_button(icon: String, cb: Callable) -> Button:
+	var b := Button.new()
+	b.flat = true
+	b.focus_mode = Control.FOCUS_NONE
+	b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	b.custom_minimum_size = Vector2(0, 76)
+	var cc := CenterContainer.new()
+	cc.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	cc.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	cc.add_child(Icon.make(icon, _sf_blue(), 38))
+	b.add_child(cc)
+	b.pressed.connect(func():
+		if b.disabled:
+			return
+		Sfx.play("tap")
+		cb.call())
+	return b
+
+func _tb_enable(b: Button, on: bool) -> void:
+	b.disabled = not on
+	(b.get_child(0).get_child(0) as Icon).set_color(_sf_blue() if on else UI.with_alpha(UI.INK2, 0.4))
+
+func _sf_back() -> void:
+	if stack.size() > 1:
+		_fwd.append(stack[-1])
+		back()
+
+func _sf_forward() -> void:
+	if _fwd.is_empty():
+		return
+	_remember_scroll()
+	stack.append(_fwd.pop_back())
+	render(true)
+
+func push(page: Dictionary) -> void:
+	_fwd.clear()
+	super.push(page)
+
+func reset() -> void:
+	_fwd.clear()
+	super.reset()
+
+func render(top: bool = false) -> void:
+	super.render(top)
+	back_btn.visible = false
+	# The site's own banner shows on sites; the start page has no banner.
+	header.visible = stack.size() > 1
+	var hb: StyleBoxFlat = header.get_theme_stylebox("panel")
+	if hb:
+		hb.content_margin_left = 24
+	update_chrome()
+
+## Title, address and toolbar state for the page on top.
+func update_chrome() -> void:
+	if sf_title == null or stack.is_empty():
+		return
+	var page: Dictionary = stack[-1]
+	var host := String(page.get("host", ""))
+	sf_title.text = String(page.get("sf_title", page.get("title", "")))
+	sf_host.text = host
+	sf_host.visible = host != ""
+	url_lbl.text = host if host != "" else "Search or enter website"
+	url_lbl.add_theme_color_override("font_color", UI.INK if host != "" else UI.INK2)
+	url_lock.visible = host != ""
+	_tb_enable(tb_back, stack.size() > 1)
+	_tb_enable(tb_fwd, not _fwd.is_empty())
+	var n := G.cart_count() if not G.state.is_empty() else 0
+	tb_cart_badge.visible = n > 0
+	(tb_cart_badge.get_child(0) as Label).text = str(n)
 
 func _strip() -> Control:
 	if desk.active_case != "" and G.case_inst(desk.active_case).get("state", "") in ["new", "open", "ordered"]:
@@ -58,8 +251,8 @@ func _wrap(content: Control) -> Control:
 
 func _build_home() -> Control:
 	var v := UI.vbox(16)
-	v.add_child(UI.lbl("Provision Approved Vendors", UI.H2, UI.INK, "black"))
-	v.add_child(UI.lbl("All purchases must be made through approved vendors and charged to a case.", UI.SMALL, UI.INK2))
+	v.add_child(UI.lbl("Favorites", UI.H1, UI.INK, "black"))
+	v.add_child(UI.lbl("Provision approved vendors. Charge every purchase to a case.", UI.SMALL, UI.INK2))
 	var grid := GridContainer.new()
 	grid.columns = 2
 	grid.add_theme_constant_override("h_separation", 14)
@@ -105,7 +298,7 @@ func store_theme(rid: String) -> Dictionary:
 
 func open_store(rid: String) -> void:
 	stack.resize(1)
-	push({"title": THEMES[rid].logo, "theme": store_theme(rid), "noscroll": true, "build": func(): return _build_store(rid)})
+	push({"title": THEMES[rid].logo, "sf_title": Data.retailers[rid].name, "host": HOSTS[rid], "theme": store_theme(rid), "noscroll": true, "build": func(): return _build_store(rid)})
 
 func _build_store(rid: String) -> Control:
 	var th: Dictionary = THEMES[rid]
@@ -239,7 +432,7 @@ func _result_row(p: Dictionary) -> Control:
 func open_product(pid: String) -> void:
 	G.inspect(pid)
 	var p := Data.product(pid)
-	push({"title": THEMES[p.retailer].logo, "theme": store_theme(p.retailer), "noscroll": true, "build": func(): return _build_product(pid)})
+	push({"title": THEMES[p.retailer].logo, "sf_title": String(p.name).get_slice(",", 0), "host": HOSTS[p.retailer], "theme": store_theme(p.retailer), "noscroll": true, "build": func(): return _build_product(pid)})
 
 func _build_product(pid: String) -> Control:
 	var p := Data.product(pid)
@@ -384,7 +577,7 @@ func _compare_tray() -> Control:
 
 func open_compare() -> void:
 	G.compare(compare_list)
-	push({"title": "Compare", "noscroll": true, "build": _build_compare})
+	push({"title": "Compare", "sf_title": "Provision Compare", "host": HOSTS.compare, "noscroll": true, "build": _build_compare})
 
 func _build_compare() -> Control:
 	var v := UI.vbox(14)
@@ -443,7 +636,7 @@ func _store_tile() -> Control:
 
 func open_perks() -> void:
 	stack.resize(1)
-	push({"title": "Associate Store", "theme": {"bg": PK_BG, "fg": PK_FG, "font": "black", "size": UI.H2}, "noscroll": true, "build": _build_perks})
+	push({"title": "Associate Store", "sf_title": "Provision Associate Store", "host": HOSTS.perks, "theme": {"bg": PK_BG, "fg": PK_FG, "font": "black", "size": UI.H2}, "noscroll": true, "build": _build_perks})
 
 func _build_perks() -> Control:
 	var v := UI.vbox(14)
@@ -525,7 +718,7 @@ func _whaat_tile() -> Control:
 func open_whaat() -> void:
 	G.browse_deals()
 	stack.resize(1)
-	push({"title": "WHAAT?", "theme": store_theme("whaat"), "noscroll": true, "build": _build_whaat})
+	push({"title": "WHAAT?", "host": HOSTS.whaat, "theme": store_theme("whaat"), "noscroll": true, "build": _build_whaat})
 
 func _build_whaat() -> Control:
 	var v := UI.vbox(16)
@@ -634,7 +827,7 @@ func _confirm_deal(d: Dictionary) -> void:
 
 func open_ledger() -> void:
 	stack.resize(1)
-	push({"title": "The Oakhaven Ledger", "theme": store_theme("ledger"), "build": _build_ledger})
+	push({"title": "The Oakhaven Ledger", "sf_title": "The Oakhaven Ledger", "host": HOSTS.ledger, "theme": store_theme("ledger"), "build": _build_ledger})
 
 func _build_ledger() -> Control:
 	var v := UI.vbox(14)

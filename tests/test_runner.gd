@@ -829,3 +829,55 @@ func test_tacky_once() -> void:
 	ok(not G.state.flags.get("tacky.whaat", false), "unpinned Tacky stays quiet")
 	G.settings.tacky = true
 	desk.queue_free()
+
+# ------------------------------------------------------------------ PAL Messenger (0.2.0)
+
+func test_chat_threads() -> void:
+	var desk: Node = load("res://scenes/desk.tscn").instantiate()
+	add_child(desk)
+	var chats = desk.apps.chats
+	var th: Dictionary = chats.threads()
+	ok(th.from.has("pal"), "PAL's welcome is a Provision chat")
+	ok(th.case.is_empty(), "no client mail on Monday morning")
+	desk.open_case("c002")
+	eq(desk.current, "chats", "a case opens as a chat")
+	eq(chats.stack.size(), 2, "case chat pushed over the list")
+	ok(G.case_inst("c002").read, "opening the chat reads the case")
+	G.cart_add("en_dino_costume")
+	ok(G.checkout("everythingnow", "c002", "en_exp").ok, "ordered")
+	G.state.day = 2
+	G.state.minute = 1200
+	G.process_events()
+	th = chats.threads()
+	ok(th.case.get("c002", []).any(func(i): return G.state.inbox[i].id == "fb_c002"), "the rating lands in the client's chat")
+	var all_from: Array = []
+	for k in th.from:
+		all_from.append_array(th.from[k])
+	ok(not all_from.any(func(i): return G.state.inbox[i].id == "fb_c002"), "and not in a separate thread")
+	var n := 0
+	for k in th.case:
+		n += th.case[k].size()
+	eq(n + all_from.size(), G.state.inbox.size(), "every mail is in exactly one chat")
+	desk.queue_free()
+
+func test_browser_sheet() -> void:
+	var desk: Node = load("res://scenes/desk.tscn").instantiate()
+	add_child(desk)
+	desk.open_case("c002")
+	desk.shop_for("c002")
+	eq(desk.current, "browser", "Shop opens the browser")
+	ok(not desk.tabbar.visible, "tabs hide under the browser sheet")
+	var b = desk.apps.browser
+	ok(b.tb_back.disabled, "back is off on the start page")
+	b.open_store("properly")
+	eq(b.url_lbl.text, "properly.co", "address bar shows the vendor's site")
+	ok(not b.tb_back.disabled, "back is on inside a site")
+	b._sf_back()
+	ok(not b.tb_fwd.disabled, "forward after going back")
+	b._sf_forward()
+	eq(b.url_lbl.text, "properly.co", "forward returns to the site")
+	desk.close_browser()
+	eq(desk.current, "chats", "Done returns to the chat")
+	ok(desk.tabbar.visible, "tabs come back")
+	eq(desk.apps.chats.stack.size(), 2, "still in the client's chat")
+	desk.queue_free()

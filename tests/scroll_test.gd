@@ -24,7 +24,7 @@ func _ready() -> void:
 	await frames(3)
 	for c in desk.overlay.get_children():
 		c.queue_free()
-	desk.go("cases")
+	desk.go("chats")
 	desk.open_case("c002")
 	desk.shop_for("c002")
 	desk.apps.browser.open_store("everythingnow")

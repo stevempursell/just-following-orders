@@ -18,7 +18,7 @@ Godot 4.5.1, GDScript, portrait phone layout (720×1280 design, scales to any po
 
 ## How to play
 
-1. Read the case in **Cases** (or the mail in **Inbox**). Each has a budget, a deadline, a ship-to address and some ambiguity.
+1. Open the client's chat in **Chats**. Every case is a conversation: the request, a pinned case file (budget, deadline, notes) and some ambiguity.
 2. Tap **Shop for this case**, pick a retailer, search or browse, inspect listings, read reviews, compare.
 3. Add to cart, then **Checkout**: charge it to a case and pick a shipping speed. Deadline badges tell you if it meets the date.
 4. Every action costs in-game minutes. The day ends at 5:00 PM (or when you clock out in **Office**), and you get a Performance Review.
@@ -36,7 +36,7 @@ xvfb-run -a godot --path . --rendering-driver opengl3 res://tests/screens.tscn  
 
 - `scripts/core/` pure logic: calendar, shipping quotes, search, evaluator, condition language.
 - `scripts/autoload/` `Data` (JSON loader), `G` (game state, time, saves), `Sfx` (audio).
-- `scripts/ui/` code-built UI: desk shell, six apps (Inbox, Cases, Browser, Cart, Orders, Office), story and evaluation screens.
+- `scripts/ui/` code-built UI: PAL Messenger shell (desk.gd), five tabs (Chats, Browser, Cart, Orders, Me), a Safari-style in-app browser for vendor sites, story and evaluation screens.
 - `data/` all content as JSON: retailers, products, cases, customers, story, balance.
 - `assets/` fonts (OFL/Apache, licenses included), synthesized audio, icon.
 - `tools/make_audio.py` regenerates all SFX and music.
