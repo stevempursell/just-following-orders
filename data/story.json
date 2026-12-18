@@ -166,8 +166,8 @@
    "minute": 540,
    "from": "pal",
    "kind": "system",
-   "subject": "Getting started with ProvisionOS",
-   "body": "Hello 0417. I am PAL, your Provision Assistant Liaison.\n\nHOW TO WORK A CASE\n1. CASES: open a case to read the request. The case file lists the client's requirements, budget and deadline.\n2. BROWSER: search our four approved vendors. Open listings. Read specifications. Read reviews. Compare.\n3. Add the right product to your CART.\n4. CHECKOUT: charge the order to the case and choose shipping. The delivery estimate is shown before you pay. The deadline is not my problem. It is yours.\n5. ORDERS: track deliveries. Clients rate what arrives.\n\nTIME COSTS\nReading a case: 5 min. Searching: 12 min. Opening a listing: 5 min. Reading reviews: 7 min. Comparing: 8 min. Checkout: 8 min. Revisiting something you have already seen is free. I am generous like that.\n\nClients rate every case from one to five stars. Please see the Policy Handbook regarding ratings.\n\nProvisionOS also includes Tacky, a desktop helper. I did not request Tacky. Tacky appears when it believes you need help.\n\nPAL"
+   "subject": "Getting started with PAL",
+   "body": "Hello 0417. I am PAL, your Provision Assistant Liaison.\n\nHOW TO WORK A CASE\n1. CHATS: every client case is a chat. Open it to read the request. The pinned card lists the client's notes, budget and deadline.\n2. SHOP: tap Shop for this case. The browser opens our four approved vendors. Open listings. Read specifications. Read reviews. Compare. Done takes you back to the chat.\n3. Add the right product to your CART.\n4. CHECKOUT: charge the order to the case and choose shipping. The delivery estimate is shown before you pay. The deadline is not my problem. It is yours.\n5. ORDERS: track deliveries. Clients rate what arrives, in the chat.\n\nTIME COSTS\nReading a case: 5 min. Searching: 12 min. Opening a listing: 5 min. Reading reviews: 7 min. Comparing: 8 min. Checkout: 8 min. Revisiting something you have already seen is free. I am generous like that.\n\nClients rate every case from one to five stars. Please see the Policy Handbook regarding ratings.\n\nPAL also includes Tacky, a desktop helper. I did not request Tacky. Tacky appears when it believes you need help.\n\nPAL"
   },
   {
    "id": "d0_policy",
@@ -445,7 +445,7 @@
    "from": "payroll",
    "kind": "company",
    "subject": "Your Associate Credit statement",
-   "body": "Associate 0417,\n\nYour opening balance is $4,800.00.\n\nHow it works:\n- Your commission and unspent budget are paid into your PAY when a client rates a delivery 4★ or better.\n- Your PAY is yours. You can pay it toward your balance from the Office, or spend it at the Provision Associate Store.\n- Interest of 1% is added to your balance every night, weekends included.\n- A minimum payment of $150.00 toward your balance is due every Friday by 12:00 PM.\n\nMissed minimum payments incur a late fee, a 50% garnishment of your earnings, and a review of your Associate Credit tier. Facilities may also review your desk.\n\nWe're here to help you succeed. Mostly by keeping track.\n\nPayroll & Associate Credit"
+   "body": "Associate 0417,\n\nYour opening balance is $4,800.00.\n\nHow it works:\n- Your commission and unspent budget are paid into your PAY when a client rates a delivery 4★ or better.\n- Your PAY is yours. You can pay it toward your balance from Me, or spend it at the Provision Associate Store.\n- Interest of 1% is added to your balance every night, weekends included.\n- A minimum payment of $150.00 toward your balance is due every Friday by 12:00 PM.\n\nMissed minimum payments incur a late fee, a 50% garnishment of your earnings, and a review of your Associate Credit tier. Facilities may also review your desk.\n\nWe're here to help you succeed. Mostly by keeping track.\n\nPayroll & Associate Credit"
   },
   {
    "id": "p_reminder",
@@ -461,7 +461,7 @@
    "from": "payroll",
    "kind": "company",
    "subject": "Reminder: minimum payment due Friday 12:00 PM",
-   "body": "Associate 0417,\n\nThis is a courtesy reminder that your minimum payment of $150.00 is due tomorrow, Friday, by 12:00 PM.\n\nYou can pay from the Office. It takes two minutes. Not paying takes no time at all, at first.\n\nPayroll & Associate Credit"
+   "body": "Associate 0417,\n\nThis is a courtesy reminder that your minimum payment of $150.00 is due tomorrow, Friday, by 12:00 PM.\n\nYou can pay from Me. It takes two minutes. Not paying takes no time at all, at first.\n\nPayroll & Associate Credit"
   },
   {
    "id": "p_pal_os",

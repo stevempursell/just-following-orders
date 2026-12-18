@@ -87,5 +87,5 @@ func _build_order(oid: String) -> Control:
 		v.add_child(h)
 	var dl := G.case_deadline(o.case)
 	v.add_child(UI.lbl("Client deadline: " + Cal.fmt_abs(dl), UI.SMALL, UI.CORAL if int(o.latest) > dl else UI.INK2, "bold"))
-	v.add_child(UI.btn("Open case", func(): desk.open_case(o.case), "secondary"))
+	v.add_child(UI.btn("Open the chat", func(): desk.open_case(o.case), "secondary"))
 	return v

@@ -19,6 +19,7 @@ static var MUSTARD := Color("#E9B949")
 static var GREEN := Color("#3C9D5D")
 static var NIGHT := Color("#161C2C")
 static var SLAB := Color("#1F2A44") # dark panels that carry white text
+static var PAL := Color("#0B5D47") # PAL Messenger brand: status bar, your own chat bubbles
 static var dark := false
 
 const LIGHT_PALETTE := {
@@ -26,14 +27,14 @@ const LIGHT_PALETTE := {
 	"INK": Color("#1F2A44"), "INK2": Color("#5B6B82"), "LINE": Color("#DDD5C4"),
 	"TEAL": Color("#1E7F74"), "TEAL_DARK": Color("#155E56"), "CORAL": Color("#E2574C"),
 	"MUSTARD": Color("#E9B949"), "GREEN": Color("#3C9D5D"), "NIGHT": Color("#161C2C"),
-	"SLAB": Color("#1F2A44"),
+	"SLAB": Color("#1F2A44"), "PAL": Color("#0B5D47"),
 }
 const DARK_PALETTE := {
 	"PAPER": Color("#14171D"), "PANEL": Color("#1E222A"), "CARD": Color("#232832"),
 	"INK": Color("#E6E2D8"), "INK2": Color("#9AA4B4"), "LINE": Color("#343A46"),
 	"TEAL": Color("#2E9A8B"), "TEAL_DARK": Color("#8ED8CD"), "CORAL": Color("#EE6A5F"),
 	"MUSTARD": Color("#E9B949"), "GREEN": Color("#4DB874"), "NIGHT": Color("#0B0D12"),
-	"SLAB": Color("#2B3346"),
+	"SLAB": Color("#2B3346"), "PAL": Color("#0E5443"),
 }
 
 ## Theme setting: "light", "dark" or "system".
@@ -57,7 +58,7 @@ static func apply_palette(want_dark: bool) -> void:
 	PAPER = pal.PAPER; PANEL = pal.PANEL; CARD = pal.CARD
 	INK = pal.INK; INK2 = pal.INK2; LINE = pal.LINE
 	TEAL = pal.TEAL; TEAL_DARK = pal.TEAL_DARK; CORAL = pal.CORAL
-	MUSTARD = pal.MUSTARD; GREEN = pal.GREEN; NIGHT = pal.NIGHT; SLAB = pal.SLAB
+	MUSTARD = pal.MUSTARD; GREEN = pal.GREEN; NIGHT = pal.NIGHT; SLAB = pal.SLAB; PAL = pal.PAL
 	RenderingServer.set_default_clear_color(PAPER)
 
 ## A pale tinted surface (info box, highlight, note paper). In dark mode it

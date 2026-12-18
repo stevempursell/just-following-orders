@@ -214,6 +214,6 @@ func _build_done(o: Dictionary) -> Control:
 	pv.add_child(W.kv("Total", UI.money(float(o.total)), UI.INK, "black"))
 	p.add_child(pv)
 	v.add_child(p)
-	v.add_child(UI.btn("Back to case", func(): desk.open_case(o.case), "primary"))
+	v.add_child(UI.btn("Back to the chat", func(): desk.open_case(o.case), "primary"))
 	v.add_child(UI.btn("View orders", func(): desk.go("orders"), "secondary"))
 	return v

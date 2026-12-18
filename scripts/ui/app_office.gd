@@ -1,8 +1,8 @@
 extends AppView
-## Office: today's numbers, past reviews, company directory and settings.
+## Me (the Office): today's numbers, past reviews, company directory and settings.
 
 func root_page() -> Dictionary:
-	return {"title": "Office", "build": _build_root}
+	return {"title": "Me · Associate 0417", "build": _build_root}
 
 func _build_root() -> Control:
 	var v := UI.vbox(16)

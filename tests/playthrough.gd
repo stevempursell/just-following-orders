@@ -178,8 +178,8 @@ func _play() -> void:
 	await end_day("mon")
 	check(G.state.day == 1, "Tuesday")
 	# ---------------- Tuesday
-	desk.go("inbox")
-	await shot("tue_inbox")
+	desk.go("chats")
+	await shot("tue_chats")
 	await buy("c005", "everythingnow", "chest freezer lock", ["en_frostking_pro"], "en_exp")
 	wait_until(9 * 60 + 35)
 	await buy("c007", "industrial", "dry ice", ["isd_dryice"], "isd_spec", {"isd_dryice": 30})

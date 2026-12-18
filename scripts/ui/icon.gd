@@ -93,5 +93,33 @@ func _draw() -> void:
 		"compare":
 			_line([[0.14, 0.2], [0.42, 0.2], [0.42, 0.82], [0.14, 0.82]], true)
 			_line([[0.58, 0.2], [0.86, 0.2], [0.86, 0.82], [0.58, 0.82]], true)
+		"chat":
+			_line([[0.12, 0.2], [0.88, 0.2], [0.88, 0.68], [0.46, 0.68], [0.24, 0.86], [0.26, 0.68], [0.12, 0.68]], true)
+			for x in [0.34, 0.5, 0.66]:
+				draw_circle(Q(x, 0.44), s * 0.045, color)
+		"me":
+			draw_arc(Q(0.5, 0.34), s * 0.17, 0, TAU, 24, color, thick * size.x / 40.0, true)
+			var arc := PackedVector2Array()
+			for i in 21:
+				var a := PI + PI * i / 20.0
+				arc.append(Q(0.5, 0.9) + Vector2(cos(a) * s * 0.34, sin(a) * s * 0.3))
+			draw_polyline(arc, color, thick * size.x / 40.0, true)
+		"fwd":
+			_line([[0.38, 0.16], [0.72, 0.5], [0.38, 0.84]])
+		"lock":
+			draw_rect(Rect2(Q(0.22, 0.46), Vector2(s * 0.56, s * 0.42)), color)
+			draw_arc(Q(0.5, 0.44), s * 0.19, PI, TAU, 16, color, thick * size.x / 40.0, true)
+			_line([[0.31, 0.44], [0.31, 0.5]])
+			_line([[0.69, 0.44], [0.69, 0.5]])
+		"book":
+			_line([[0.5, 0.24], [0.5, 0.86]])
+			_line([[0.5, 0.24], [0.1, 0.16], [0.1, 0.78], [0.5, 0.86], [0.9, 0.78], [0.9, 0.16]], true)
+		"info":
+			draw_arc(Q(0.5, 0.5), s * 0.4, 0, TAU, 28, color, thick * size.x / 40.0, true)
+			draw_circle(Q(0.5, 0.31), s * 0.05, color)
+			_line([[0.5, 0.44], [0.5, 0.74]])
+		"phone":
+			_line([[0.3, 0.1], [0.7, 0.1], [0.7, 0.9], [0.3, 0.9]], true)
+			_line([[0.44, 0.8], [0.56, 0.8]])
 		_:
 			draw_circle(Q(0.5, 0.5), s * 0.3, color)
