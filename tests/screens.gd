@@ -30,9 +30,16 @@ func shot(name: String) -> void:
 	print("shot ", name, " mem=", OS.get_static_memory_usage() / 1048576, "MB")
 
 func _run() -> void:
+	# Real splash scene; shot() returns before its 1.4 s hold ends.
+	var splash: Node = load("res://scenes/studio_splash.tscn").instantiate()
+	add_child(splash)
+	await shot("splash")
+	splash.queue_free()
 	var title: Node = load("res://scenes/title.tscn").instantiate()
 	add_child(title)
 	await shot("title")
+	title._credits()
+	await shot("credits")
 	title.queue_free()
 	G.new_game()
 	desk = load("res://scenes/desk.tscn").instantiate()
