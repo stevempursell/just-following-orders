@@ -4,13 +4,14 @@ config_version=5
 [application]
 
 config/name="Just Following Orders"
-config/version="0.2.0"
+config/version="0.2.1"
 config/description="A purchasing-agent simulation about doing your job very, very well."
-run/main_scene="res://scenes/title.tscn"
+run/main_scene="res://scenes/studio_splash.tscn"
 config/features=PackedStringArray("4.5", "GL Compatibility")
-boot_splash/bg_color=Color(0.953, 0.933, 0.89, 1)
-boot_splash/show_image=false
-config/icon="res://assets/icon.svg"
+boot_splash/bg_color=Color(0.18, 0.169, 0.157, 1)
+boot_splash/image="res://assets/branding/splash_portrait_1080x1920.png"
+boot_splash/fullsize=true
+config/icon="res://assets/branding/icon_1024.png"
 
 [autoload]
 

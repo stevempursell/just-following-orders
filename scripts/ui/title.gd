@@ -41,6 +41,10 @@ func _ready() -> void:
 	menu.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	v.add_child(menu)
 	_build_menu()
+	var cr := UI.lbl("© 2026 KnotTheory Games", UI.TINY, UI.INK2, "mono")
+	cr.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	cr.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	v.add_child(cr)
 	Sfx.play_music("music_title")
 
 func _build_menu() -> void:
@@ -181,7 +185,7 @@ func _settings() -> void:
 	add_child(layer)
 
 func _credits() -> void:
-	_dialog_info("Credits", "Just Following Orders: vertical slice demo.\n\nDesign, writing, code, art and audio produced for this demo. All products, retailers, people and towns are fictional.\n\nBuilt with Godot 4.5. Fonts: Inter, DM Serif Display, IBM Plex Mono, Archivo Black, Bowlby One SC (SIL Open Font License) and Special Elite (Apache 2.0).")
+	_dialog_info("Credits", "Just Following Orders: vertical slice demo by KnotTheory Games.\n\nDesign, writing, code, art and audio produced for this demo. All products, retailers, people and towns are fictional.\n\nBuilt with Godot 4.5. Fonts: Inter, DM Serif Display, IBM Plex Mono, Archivo Black, Bowlby One SC (SIL Open Font License) and Special Elite (Apache 2.0).")
 
 func _dialog_info(title: String, text: String) -> void:
 	var layer := ColorRect.new()
@@ -195,10 +199,30 @@ func _dialog_info(title: String, text: String) -> void:
 	var v := UI.vbox(18)
 	v.add_child(UI.lbl(title, UI.H2, UI.INK, "black"))
 	v.add_child(UI.lbl(text, UI.SMALL, UI.INK2))
+	if title == "Credits":
+		v.add_child(_studio_logo())
+		var cr := UI.lbl("© 2026 KnotTheory Games", UI.SMALL, UI.INK, "bold")
+		cr.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		v.add_child(cr)
 	v.add_child(UI.btn("Close", layer.queue_free, "dark"))
 	p.add_child(v)
 	cc.add_child(p)
 	add_child(layer)
+
+## The KnotTheory Games lockup, cut from the clean portrait splash (the
+## standalone lockup PNGs carry crop artifacts at their edges).
+func _studio_logo() -> Control:
+	var at := AtlasTexture.new()
+	at.atlas = load("res://assets/branding/splash_portrait_1080x1920.png")
+	at.region = Rect2(240, 680, 600, 560)
+	var p := UI.panel(Color("#2E2B28"), 16, 12)
+	var tr := TextureRect.new()
+	tr.texture = at
+	tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	tr.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	tr.custom_minimum_size = Vector2(0, 300)
+	p.add_child(tr)
+	return p
 
 func _toast(t: String) -> void:
 	push_warning(t)

@@ -242,3 +242,5 @@ func _build_recap() -> void:
 	h.add_child(a)
 	h.add_child(b)
 	_holder.add_child(h)
+	var site := UI.btn("KnotTheory Games  ·  knottheory.games", func(): OS.shell_open("https://knottheory.games"), "custom", UI.SMALL, [Color(0, 0, 0, 0), Color(1, 1, 1, 0.6)])
+	_holder.add_child(site)
