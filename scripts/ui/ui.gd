@@ -298,6 +298,23 @@ static func sep(color: Color = LINE) -> Control:
 	c.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	return c
 
+## What Android's Back button does while this layer is on top.
+static func on_back(layer: Control, cb: Callable) -> void:
+	layer.set_meta("on_back", cb)
+
+## Send Back to host's topmost child. False if that child doesn't handle it, so
+## Back never reaches a layer hidden under another.
+static func back_layer(host: Node) -> bool:
+	for i in range(host.get_child_count() - 1, -1, -1):
+		var c := host.get_child(i)
+		if c.is_queued_for_deletion():
+			continue
+		if not c.has_meta("on_back"):
+			return false
+		(c.get_meta("on_back") as Callable).call()
+		return true
+	return false
+
 ## Buttons. kind: primary | secondary | ghost | danger | dark | custom (use colors)
 static func btn(text: String, cb: Callable = Callable(), kind: String = "primary", size: int = BODY, colors: Array = []) -> Button:
 	var b := Button.new()

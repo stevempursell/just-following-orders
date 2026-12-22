@@ -1,10 +1,17 @@
 .godot/
 /build/
+# Godot's Android build template, reinstalled by each export
+/android/
 export_credentials.cfg
 __pycache__/
 
 # Secrets: never commit API keys
 itch*.txt
 *.key
+*.p8
+*.p12
+*.jks
+*.keystore
+*.mobileprovision
 butler_creds*
 .env

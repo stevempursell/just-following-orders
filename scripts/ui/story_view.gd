@@ -100,6 +100,14 @@ func _intro_step() -> void:
 	h.add_child(nxt)
 	_holder.add_child(h)
 
+## Back one card. False on the first one.
+func intro_back() -> bool:
+	if _i <= 0:
+		return false
+	_i -= 1
+	_intro_step()
+	return true
+
 func _type_in(l: Label) -> void:
 	if G.settings.get("reduce_motion", false):
 		return
@@ -263,7 +271,7 @@ func _build_recap() -> void:
 	_holder.add_child(sc)
 	if G.state.phase != "ending":
 		return
-	var tease := UI.lbl("Week five isn't written yet. Desk 4 will be here on Monday at 9:00 AM.\nSo will whatever Continuity has planned.", UI.SMALL, Color(1, 1, 1, 0.6), "medium")
+	var tease := UI.lbl("That's your first four weeks. Desk 4 will still be here on Monday at 9:00 AM.\nSo will whatever Continuity has planned.", UI.SMALL, Color(1, 1, 1, 0.6), "medium")
 	_holder.add_child(tease)
 	var h := UI.hbox(12)
 	var a := UI.btn("Title screen", func(): desk.to_title(), "custom", UI.BODY, [Color(1, 1, 1, 0.1), Color("#F3EEE3")])

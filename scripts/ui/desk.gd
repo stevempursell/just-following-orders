@@ -238,6 +238,30 @@ func open_order(oid: String) -> void:
 	go("orders")
 	apps.orders.open_order(oid)
 
+## Android's Back button. An open dialog closes the way its Cancel would, then
+## pages pop, then you land on Chats, and Back from there saves and leaves for
+## the title. Calls, reviews and day cards have one button and no way round it.
+func handle_back() -> void:
+	if overlay.get_children().any(func(c): return not c.is_queued_for_deletion()):
+		UI.back_layer(overlay)
+		return
+	if G.state.phase != "work": # the day just ended and its review is on the way
+		return
+	var app: AppView = apps[current]
+	if app.go_back():
+		Sfx.play("tap")
+	elif current == "browser":
+		close_browser()
+	elif current != "chats":
+		go("chats")
+	else:
+		G.save()
+		to_title()
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_WM_GO_BACK_REQUEST:
+		handle_back()
+
 func to_title() -> void:
 	get_tree().change_scene_to_file("res://scenes/title.tscn")
 
@@ -369,6 +393,7 @@ func _modal(build: Callable, dim: float = 0.55) -> Control:
 	var card: Control = build.call(layer)
 	card.custom_minimum_size.x = min(size.x - 60, 640)
 	center.add_child(card)
+	UI.on_back(layer, func(): close_modal(layer))
 	overlay.add_child(layer)
 	layer.modulate.a = 0.0
 	layer.create_tween().tween_property(layer, "modulate:a", 1.0, 0.18)
@@ -473,6 +498,8 @@ func _show_pending_eval() -> void:
 func show_eval(ev: Dictionary, final: bool) -> void:
 	var view := preload("res://scripts/ui/eval_view.gd").new()
 	view.setup(self, ev, final)
+	if not final:
+		UI.on_back(view, view.queue_free)
 	overlay.add_child(view)
 
 func after_eval() -> void:
@@ -506,4 +533,5 @@ func show_ending() -> void:
 	Sfx.play_music("music_eval")
 	var v := preload("res://scripts/ui/story_view.gd").new()
 	v.setup_ending(self)
+	UI.on_back(v, to_title)
 	overlay.add_child(v)

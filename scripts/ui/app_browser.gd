@@ -190,6 +190,13 @@ func _sf_back() -> void:
 		_fwd.append(stack[-1])
 		back()
 
+## Android's Back does what the toolbar's back arrow does, so forward still works.
+func go_back() -> bool:
+	if stack.size() < 2:
+		return false
+	_sf_back()
+	return true
+
 func _sf_forward() -> void:
 	if _fwd.is_empty():
 		return

@@ -164,3 +164,11 @@ Steve: "3 more weeks of in game missions", then "like 500 more items and make th
 Done ahead of the mobile builds: Google Play requires target API 36, which 4.7 uses by default (4.5 uses 35), and the TestFlight workflow shared with Square One runs 4.7.2. No gameplay change; the version stays 0.3.0.
 - **Antialiased lines are thinner in 4.7.** The engine now narrows them to make up for their soft edge, which thinned every icon and some product art. `UI.aa_width()` undoes it; use it for any antialiased `draw_line`/`draw_arc`/`draw_polyline`.
 - **Paragraph gaps are a few pixels taller.** 4.7 applies line spacing after a hard line break too, where 4.5 skipped it. Long chat bubbles are slightly taller and more even. Left as is.
+
+## Phone presets, Android Back, demo wording
+- **ID**: `com.stevepursell.justfollowingorders` on both stores, following Square One's pattern (Steve's call). It can't change after the first store upload.
+- **iPhone only for now** (`targeted_device_family=0`). The layout hasn't been checked on an iPad. iPad support can be added in a later version, but Apple doesn't let you take it away.
+- **iOS team ID is blank on purpose**; the build fills it in, and Godot refuses to export without one. Keystores and passwords stay out too.
+- **Android** builds an AAB for API 36, ARM only (32 and 64-bit). The adaptive icon is the studio mark shrunk to fit a round mask.
+- **Back** (`quit_on_go_back` is off): `handle_back()` in `desk.gd` and `title.gd`. A layer that Back may close registers itself with `UI.on_back(layer, callback)`; one that doesn't (company calls, tonight's review, day cards, the Monday recap) ignores Back. New dialogs built with `_modal()` get it for free. Otherwise Back pops the page, then goes to Chats, then saves and goes to the title, then quits.
+- **Wording**: no "demo" or "vertical slice" in player-facing text, because Apple rejects demos. `demo_days` in `balance.json` is only an internal name.
