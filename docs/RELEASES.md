@@ -15,3 +15,4 @@ Every build that went to players or testers, and the tag it was built from.
 | Version | Where | Date | Notes |
 | --- | --- | --- | --- |
 | 0.3.0 | itch | 2026-12-22 | Four weeks, 620 products. Godot 4.5.1. No tag |
+| 0.3.1 | iOS, build 1 | 2026-12-22 | First iPhone build, TestFlight only. Tag `v0.3.1`. Same content as 0.3.0, on Godot 4.7.2 |
