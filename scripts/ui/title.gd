@@ -47,6 +47,16 @@ func _ready() -> void:
 	v.add_child(cr)
 	Sfx.play_music("music_title")
 
+## Android's Back button: close the dialog on top, or leave the game.
+func handle_back() -> void:
+	if not UI.back_layer(self):
+		G.save_settings()
+		get_tree().quit()
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_WM_GO_BACK_REQUEST:
+		handle_back()
+
 func _build_menu() -> void:
 	for c in menu.get_children():
 		c.queue_free()
@@ -85,7 +95,7 @@ func _save_info() -> String:
 	if not (d is Dictionary):
 		return ""
 	if d.get("phase", "") == "ending":
-		return "Up to date. More weeks to come." if int(d.get("day", 0)) >= int(Data.balance.get("demo_days", 26)) - 1 else "Week one complete · continue to week two"
+		return "Week four complete" if int(d.get("day", 0)) >= int(Data.balance.get("demo_days", 26)) - 1 else "Week one complete · continue to week two"
 	return "%s · %s" % [Cal.fmt_day_long(int(d.day)), Cal.fmt_clock(int(d.minute))]
 
 func _continue() -> void:
@@ -103,6 +113,10 @@ func _new_game() -> void:
 	G.new_game()
 	var intro := preload("res://scripts/ui/story_view.gd").new()
 	add_child(intro)
+	UI.on_back(intro, func():
+		if not intro.intro_back():
+			intro.queue_free()
+			_build_menu())
 	intro.setup_intro(func(): get_tree().change_scene_to_file("res://scenes/desk.tscn"))
 
 func _dialog(title: String, text: String, ok: String, cb: Callable) -> void:
@@ -129,6 +143,7 @@ func _dialog(title: String, text: String, ok: String, cb: Callable) -> void:
 	v.add_child(h)
 	p.add_child(v)
 	cc.add_child(p)
+	UI.on_back(layer, layer.queue_free)
 	add_child(layer)
 
 func _settings() -> void:
@@ -177,15 +192,17 @@ func _settings() -> void:
 	rm.add_theme_font_size_override("font_size", UI.s(UI.SMALL))
 	rm.toggled.connect(func(on): G.settings.reduce_motion = on)
 	v.add_child(rm)
-	v.add_child(UI.btn("Done", func():
+	var done := func():
 		G.save_settings()
-		layer.queue_free(), "dark"))
+		layer.queue_free()
+	v.add_child(UI.btn("Done", done, "dark"))
 	p.add_child(v)
 	cc.add_child(p)
+	UI.on_back(layer, done)
 	add_child(layer)
 
 func _credits() -> void:
-	_dialog_info("Credits", "Just Following Orders: vertical slice demo by KnotTheory Games.\n\nDesign, writing, code, art and audio produced for this demo. All products, retailers, people and towns are fictional.\n\nBuilt with Godot 4.7. Fonts: Inter, DM Serif Display, IBM Plex Mono, Archivo Black, Bowlby One SC (SIL Open Font License) and Special Elite (Apache 2.0).")
+	_dialog_info("Credits", "Just Following Orders, by KnotTheory Games.\n\nDesign, writing, code, art and audio by KnotTheory Games. All products, retailers, people and towns are fictional.\n\nBuilt with Godot 4.7. Fonts: Inter, DM Serif Display, IBM Plex Mono, Archivo Black, Bowlby One SC (SIL Open Font License) and Special Elite (Apache 2.0).")
 
 func _dialog_info(title: String, text: String) -> void:
 	var layer := ColorRect.new()
@@ -207,6 +224,7 @@ func _dialog_info(title: String, text: String) -> void:
 	v.add_child(UI.btn("Close", layer.queue_free, "dark"))
 	p.add_child(v)
 	cc.add_child(p)
+	UI.on_back(layer, layer.queue_free)
 	add_child(layer)
 
 ## The KnotTheory Games lockup, cut from the clean portrait splash (the

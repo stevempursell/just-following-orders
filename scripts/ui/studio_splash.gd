@@ -33,6 +33,10 @@ func _unhandled_key_input(e: InputEvent) -> void:
 	if e.pressed:
 		_leave()
 
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_WM_GO_BACK_REQUEST:
+		_leave()
+
 func _leave() -> void:
 	if _leaving or not is_inside_tree():
 		return

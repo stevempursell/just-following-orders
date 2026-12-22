@@ -2,7 +2,7 @@
 
 A dark-comedy purchasing simulation. You are Associate 0417 at Provision Services, a remote procurement firm. Clients send requests; you shop four online retailers against budgets, deadlines and fine print, and you are graded on it. Some of the requests are not what they seem.
 
-Godot 4.7.2, GDScript, portrait phone layout (720×1280 design, scales to any portrait window). This is a one-week vertical slice (Mon–Fri) with no story ending: the week closes on a recap and the debt keeps going.
+Godot 4.7.2, GDScript, portrait phone layout (720×1280 design, scales to any portrait window). Four working weeks (Dec 7 to Jan 1), each closing on a recap. There is no story ending: the debt keeps going.
 
 ## Play it
 
@@ -14,7 +14,12 @@ Godot 4.7.2, GDScript, portrait phone layout (720×1280 design, scales to any po
   godot --headless --path . --export-release Linux   build/linux/JustFollowingOrders.x86_64
   ```
   Export templates for 4.7.2 must be installed. The web build is single-threaded (no COOP/COEP headers needed), so any static server works: `python3 -m http.server -d build/web 8060`.
-- iOS was not exported (needs macOS + Xcode + signing). The project is set to portrait handheld orientation and uses the Compatibility renderer, so it should export with the standard iOS preset.
+- **Phones:** the `iOS` and `Android` presets use the ID `com.stevepursell.justfollowingorders`. Never change it after the first store upload. Raise the version in `project.godot` and both presets for each release, plus the iOS build number and Android version code for each upload.
+  ```
+  godot --headless --path . --export-release iOS build/ios/JustFollowingOrders.ipa   # writes an Xcode project; set the Apple team ID in the preset first
+  godot --headless --path . --install-android-build-template --export-release Android build/android/JustFollowingOrders.aab   # needs Java 17, the Android SDK and a keystore
+  ```
+  Keep the team ID, keystore and passwords out of the repo. Godot reads the keystore from `GODOT_ANDROID_KEYSTORE_RELEASE_PATH`, `_USER` and `_PASSWORD`.
 
 ## How to play
 

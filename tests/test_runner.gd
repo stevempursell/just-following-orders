@@ -1049,3 +1049,96 @@ func test_credit_recovers_when_paid() -> void:
 			G.next_day()
 	_wait_to(725)
 	ok(not G.state.flags.get("credit.restricted", false), "back in good standing on Friday")
+
+# ------------------------------------------------------------------ mobile
+
+func _layers(host: Node) -> int:
+	return host.get_children().filter(func(c): return not c.is_queued_for_deletion()).size()
+
+func test_back_button_desk() -> void:
+	ok(not ProjectSettings.get_setting("application/config/quit_on_go_back"), "Back doesn't quit by default")
+	var desk: Node = load("res://scenes/desk.tscn").instantiate()
+	add_child(desk)
+	eq(_layers(desk.overlay), 1, "Monday's day card is up")
+	desk.notification(NOTIFICATION_WM_GO_BACK_REQUEST)
+	eq(_layers(desk.overlay), 1, "Back doesn't skip the day card")
+	for c in desk.overlay.get_children():
+		c.free()
+	desk.open_case("c002")
+	desk.shop_for("c002")
+	var b = desk.apps.browser
+	b.open_store("properly")
+	desk.notification(NOTIFICATION_WM_GO_BACK_REQUEST)
+	eq(b.stack.size(), 1, "Back leaves the store page")
+	eq(desk.current, "browser", "still in the browser")
+	ok(not b.tb_fwd.disabled, "forward works after Back")
+	desk.notification(NOTIFICATION_WM_GO_BACK_REQUEST)
+	eq(desk.current, "chats", "Back closes the browser")
+	eq(desk.apps.chats.stack.size(), 2, "into the chat you shopped from")
+	var bought := [false]
+	desk.confirm("Sure?", "", "Buy", func(): bought[0] = true)
+	desk.notification(NOTIFICATION_WM_GO_BACK_REQUEST)
+	eq(_layers(desk.overlay), 0, "Back cancels a confirm")
+	ok(not desk.modal_open and not bought[0], "and doesn't confirm it")
+	eq(desk.apps.chats.stack.size(), 2, "and leaves the page behind it alone")
+	desk.notification(NOTIFICATION_WM_GO_BACK_REQUEST)
+	eq(desk.apps.chats.stack.size(), 1, "Back returns to the chat list")
+	desk.go("orders")
+	desk.notification(NOTIFICATION_WM_GO_BACK_REQUEST)
+	eq(desk.current, "chats", "Back from another tab lands on Chats")
+	desk._interrupt_queue = [{"title": "Fire drill", "body": "Now.", "cost": 5}]
+	desk._show_interrupt()
+	desk.notification(NOTIFICATION_WM_GO_BACK_REQUEST)
+	eq(_layers(desk.overlay), 1, "Back can't decline a company call")
+	for c in desk.overlay.get_children():
+		c.free()
+	G.clock_out()
+	desk.notification(NOTIFICATION_WM_GO_BACK_REQUEST)
+	ok(not desk.is_queued_for_deletion() and desk.current == "chats", "Back waits for tonight's review")
+	desk.show_eval(G.state.evals[-1], false)
+	desk.notification(NOTIFICATION_WM_GO_BACK_REQUEST)
+	eq(_layers(desk.overlay), 0, "Back closes an old review")
+	desk.show_eval(G.state.evals[-1], true)
+	desk.notification(NOTIFICATION_WM_GO_BACK_REQUEST)
+	eq(_layers(desk.overlay), 1, "Back can't skip tonight's review")
+	desk.queue_free()
+
+func test_back_button_title() -> void:
+	var title: Node = load("res://scenes/title.tscn").instantiate()
+	add_child(title)
+	var base := _layers(title)
+	for open in [title._settings, title._credits, title._confirm_new]:
+		open.call()
+		eq(_layers(title), base + 1, "dialog opens")
+		title.notification(NOTIFICATION_WM_GO_BACK_REQUEST)
+		eq(_layers(title), base, "Back closes it")
+	title._new_game()
+	var intro: Node = title.get_child(title.get_child_count() - 1)
+	intro._i = 1
+	intro._intro_step()
+	title.notification(NOTIFICATION_WM_GO_BACK_REQUEST)
+	eq(intro._i, 0, "Back turns the intro back a card")
+	title.notification(NOTIFICATION_WM_GO_BACK_REQUEST)
+	eq(_layers(title), base, "Back on the first card returns to the title")
+	title.queue_free()
+
+func test_mobile_presets() -> void:
+	var cfg := ConfigFile.new()
+	eq(cfg.load("res://export_presets.cfg"), OK, "presets load")
+	var version := str(ProjectSettings.get_setting("application/config/version"))
+	var seen := {}
+	for s in cfg.get_sections():
+		if s.ends_with(".options"):
+			continue
+		var o := s + ".options"
+		seen[cfg.get_value(s, "platform")] = true
+		match cfg.get_value(s, "platform"):
+			"iOS":
+				eq(cfg.get_value(o, "application/bundle_identifier"), "com.stevepursell.justfollowingorders", "iOS bundle ID")
+				eq(cfg.get_value(o, "application/short_version"), version, "iOS version matches the project")
+				eq(cfg.get_value(o, "application/app_store_team_id"), "", "no team ID committed")
+			"Android":
+				eq(cfg.get_value(o, "package/unique_name"), "com.stevepursell.justfollowingorders", "Android package name")
+				eq(cfg.get_value(o, "version/name"), version, "Android version matches the project")
+				ok(not cfg.has_section_key(o, "keystore/release_password"), "no keystore password committed")
+	ok(seen.has("iOS") and seen.has("Android"), "both phone presets exist")

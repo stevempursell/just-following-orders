@@ -80,6 +80,13 @@ func back() -> void:
 		stack.pop_back()
 		render()
 
+## Back one page. False when already on the root page.
+func go_back() -> bool:
+	if stack.size() < 2:
+		return false
+	back()
+	return true
+
 func _on_changed() -> void:
 	if not is_visible_in_tree():
 		_dirty = true
