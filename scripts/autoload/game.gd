@@ -92,6 +92,11 @@ func load_game() -> bool:
 	if not (d is Dictionary) or int(d.get("version", 0)) != SAVE_VERSION:
 		return false
 	state = _fix_types(d)
+	# A save that stopped where an older build's content ended picks up on Monday.
+	if state.get("phase", "") == "ending" and not is_last_day():
+		state.phase = "eval"
+		state.erase("ending")
+		next_day()
 	changed.emit()
 	return true
 
@@ -759,6 +764,8 @@ func clock_out() -> void:
 
 func end_day() -> void:
 	state.phase = "eval"
+	# Clocking out before noon on Friday doesn't get you out of the payment.
+	_process_credit(Cal.abs_time(int(state.day), Cal.DAY_END))
 	var fee := pay_cfg("desk_fee", 40)
 	_post("Desk 4 daily lease (chair, headset, ProvisionOS seat)", -fee, now(), "", "fee")
 	var ev := build_eval(int(state.day))
@@ -870,7 +877,7 @@ func build_eval(day: int) -> Dictionary:
 	return {"day": day, "rows": rows, "metrics": m, "score": score, "referred": referred, "outstanding": outstanding, "comment": comment, "notes": notes, "pay": pay}
 
 func is_last_day() -> bool:
-	return int(state.day) >= int(Data.balance.get("demo_days", 3)) - 1
+	return int(state.day) >= int(Data.balance.get("demo_days", 26)) - 1
 
 func next_day() -> void:
 	if state.phase != "eval":
@@ -1267,6 +1274,7 @@ func _process_desk(t: int) -> void:
 	for sid in Data.deals.get("sets", {}):
 		if set_progress(sid).size() == Data.deals.sets[sid].pids.size():
 			_set_flag("desk.set_complete", true)
+			_set_flag("desk.set." + String(sid), true)
 
 func _charge_interest(nights: int) -> void:
 	var rate := pay_cfg("interest_nightly", 0.0)
@@ -1290,7 +1298,15 @@ func _process_credit(t: int) -> void:
 	state.fired[key] = true
 	var need := pay_cfg("min_payment", 150)
 	if float(state.wallet.get("paid_week", 0.0)) + 0.005 >= need:
+		var first: bool = not state.flags.has("credit.paid_min")
 		_set_flag("credit.paid_min", true)
+		if state.flags.get("credit.restricted", false):
+			# One good Friday buys back the tier. It never buys back the fee.
+			_set_flag("credit.restricted", false)
+			_set_flag("credit.garnish", false)
+			add_mail("payroll", "Associate Credit tier: STANDARD", "Associate 0417,\n\nThis week's minimum payment was received on time. The garnishment has ended and your Associate Credit tier has been restored to STANDARD. Your card will work again.\n\nWe never doubted you. We did write it down, though.\n\nPayroll & Associate Credit", "company", dt, key)
+		elif not first:
+			add_mail("payroll", "Payment received", "Associate 0417,\n\nYour minimum payment for this week has been received. Interest continues to accrue. So does our regard.\n\nPayroll & Associate Credit", "company", dt, key)
 		return
 	_set_flag("credit.missed", int(state.flags.get("credit.missed", 0)) + 1)
 	_set_flag("credit.restricted", true)

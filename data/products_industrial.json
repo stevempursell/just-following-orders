@@ -501,7 +501,7 @@
   "moq": 10,
   "stock": 300,
   "art": {
-   "kind": "box",
+   "kind": "glove",
    "color": "#1A1D20",
    "color2": "#F2B705",
    "label": "NG-5L"
@@ -648,7 +648,7 @@
   "moq": 1,
   "stock": 18,
   "art": {
-   "kind": "generic",
+   "kind": "cart",
    "color": "#F2B705",
    "color2": "#1A1D20",
    "label": "PJ55"
@@ -746,7 +746,7 @@
   "moq": 12,
   "stock": 1200,
   "art": {
-   "kind": "generic",
+   "kind": "jacket",
    "color": "#D4F000",
    "color2": "#C0C0C0",
    "label": "HV-2Y"

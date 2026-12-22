@@ -425,7 +425,7 @@
  "en_enzyme": {
   "retailer": "everythingnow",
   "name": "BIOBANISH Professional Strength Enzyme Odor Eliminator, 1 Gallon, Pet Urine Stain & Smell Remover Deodorizer for Carpet Basement Garage",
-  "category": "Household Supplies",
+  "category": "Health & Household",
   "price": 24.99,
   "seller": "BIOBANISH LABS",
   "rating": 4.6,
@@ -489,7 +489,7 @@
  "en_charcoal": {
   "retailer": "everythingnow",
   "name": "PURABOO Bamboo Charcoal Air Purifying Bags, 12 Pack, Natural Activated Charcoal Odor Absorber Deodorizer for Closet Car Basement Shoes",
-  "category": "Household Supplies",
+  "category": "Health & Household",
   "price": 18.99,
   "seller": "PURABOO",
   "rating": 4.3,
@@ -545,7 +545,7 @@
  "en_desksense": {
   "retailer": "everythingnow",
   "name": "DESKSENSE Desk Occupancy Sensors 6-Pack, PIR Motion Only, Workplace Utilization Monitor with App Dashboard, Discreet Under-Desk Mount",
-  "category": "Office Electronics",
+  "category": "Electronics",
   "price": 179.0,
   "seller": "DESKSENSE WORKPLACE",
   "rating": 4.2,
@@ -604,7 +604,7 @@
  "en_workleaf": {
   "retailer": "everythingnow",
   "name": "WORKLEAF AI Productivity Plant, Smart Planter with Engagement Analytics, Office Desk Decor Succulent Pot with App, Boost Team Focus",
-  "category": "Office Electronics",
+  "category": "Electronics",
   "price": 149.0,
   "seller": "WORKLEAF INC.",
   "rating": 4.7,
@@ -662,7 +662,7 @@
  "en_jiggler": {
   "retailer": "everythingnow",
   "name": "IDLESHIELD Undetectable Mouse Jiggler, USB Mouse Mover Keeps Computer Awake, Prevents Screen Lock & Away Status, No Software Plug and Play",
-  "category": "Office Electronics",
+  "category": "Electronics",
   "price": 12.99,
   "seller": "IDLESHIELD",
   "rating": 4.6,
@@ -718,7 +718,7 @@
  "en_frostking": {
   "retailer": "everythingnow",
   "name": "FrostKing 15 Cu Ft Chest Freezer, Deep Freeze Garage Ready, Adjustable Thermostat, Removable Storage Baskets, White",
-  "category": "Appliances",
+  "category": "Kitchen Appliances",
   "price": 449.0,
   "seller": "FROSTKING APPLIANCE",
   "rating": 4.5,
@@ -776,7 +776,7 @@
  "en_frostking_pro": {
   "retailer": "everythingnow",
   "name": "FrostKing PRO 15 Cu Ft Chest Freezer with Keyed Lock, Deep Freeze Garage Ready, LED Light, 2 Keys Included, White",
-  "category": "Appliances",
+  "category": "Kitchen Appliances",
   "price": 529.0,
   "seller": "FROSTKING APPLIANCE",
   "rating": 4.6,
@@ -835,7 +835,7 @@
  "en_hasp": {
   "retailer": "everythingnow",
   "name": "IRONKEEP Heavy-Duty Padlock Hasp + Keyed Padlock Set, Hardened Steel Door Latch for Shed Gate Garage Basement, 3 Keys",
-  "category": "Tools & Home Improvement",
+  "category": "Home Improvement & Tools",
   "price": 22.99,
   "seller": "IRONKEEP HARDWARE",
   "rating": 4.6,
@@ -1006,7 +1006,7 @@
  "en_readers_cateye": {
   "retailer": "everythingnow",
   "name": "VISTELLA Cat-Eye Reading Glasses +2.00 for Women, Tortoiseshell Retro Readers with Spring Hinges, Blue Light Blocking",
-  "category": "Health & Personal Care",
+  "category": "Health & Household",
   "price": 19.99,
   "seller": "VISTELLA EYEWEAR",
   "rating": 4.5,
@@ -1063,7 +1063,7 @@
  "en_readers_cateye3": {
   "retailer": "everythingnow",
   "name": "VISTELLA Cat-Eye Reading Glasses +3.00 for Women, Tortoiseshell Retro Readers with Spring Hinges, Blue Light Blocking",
-  "category": "Health & Personal Care",
+  "category": "Health & Household",
   "price": 19.99,
   "seller": "VISTELLA EYEWEAR",
   "rating": 4.4,
@@ -1113,7 +1113,7 @@
  "en_readers_owl": {
   "retailer": "everythingnow",
   "name": "Big Round Readers +2.00 — Owl Collection by HOOTVUE, Oversized Round Reading Glasses Large Lens Wide View Women Men",
-  "category": "Health & Personal Care",
+  "category": "Health & Household",
   "price": 14.99,
   "seller": "HOOTVUE",
   "rating": 4.6,
@@ -1169,7 +1169,7 @@
  "en_monocle": {
   "retailer": "everythingnow",
   "name": "VILLAINE Reading Monocle +2.00 with Gold Chain, Single-Lens Magnifying Eyeglass, Vintage Gentleman's Accessory",
-  "category": "Health & Personal Care",
+  "category": "Health & Household",
   "price": 16.99,
   "seller": "VILLAINE & SONS",
   "rating": 4.3,
@@ -1226,7 +1226,7 @@
  "en_flip_phone": {
   "retailer": "everythingnow",
   "name": "TALKBRIK Prepaid Flip Phone, SIM Card Included, No Contract, 4G Basic Cell Phone Big Buttons, Works Out of the Box",
-  "category": "Cell Phones",
+  "category": "Cell Phones & Accessories",
   "price": 29.0,
   "seller": "TALKBRIK MOBILE",
   "rating": 4.3,
@@ -1284,7 +1284,7 @@
  "en_smartphone": {
   "retailer": "everythingnow",
   "name": "NOVAFON Lite Prepaid Smartphone, SIM Card Included, No Contract, 6.1 inch Touchscreen 4G Android Phone, Dual Camera",
-  "category": "Cell Phones",
+  "category": "Cell Phones & Accessories",
   "price": 79.0,
   "seller": "NOVAFON",
   "rating": 4.1,
@@ -1342,7 +1342,7 @@
  "en_bus_saver": {
   "retailer": "everythingnow",
   "name": "Greyline Coach e-Voucher: Night Saver Fare, Departures After 9 PM, Any Destination, One Way, Delivered by Email Instantly",
-  "category": "Travel & Tickets",
+  "category": "Travel & Luggage",
   "price": 34.0,
   "seller": "GREYLINE COACHES (Authorized Reseller)",
   "rating": 4.0,
@@ -1399,7 +1399,7 @@
  "en_bus_anytime": {
   "retailer": "everythingnow",
   "name": "Greyline Coach e-Voucher: Anytime Fare, Any Departure, Any Destination, One Way, Delivered by Email Instantly",
-  "category": "Travel & Tickets",
+  "category": "Travel & Luggage",
   "price": 49.0,
   "seller": "GREYLINE COACHES (Authorized Reseller)",
   "rating": 4.2,
@@ -1449,7 +1449,7 @@
  "en_poly6": {
   "retailer": "everythingnow",
   "name": "CLEARWALL Clear Polyethylene Sheeting 6 Mil, 10 x 25 ft, Heavy Duty Plastic Sheeting Vapor Barrier Poly Film for Painting Construction",
-  "category": "Tools & Home Improvement",
+  "category": "Home Improvement & Tools",
   "price": 34.99,
   "seller": "CLEARWALL SUPPLY",
   "rating": 4.6,
@@ -1507,7 +1507,7 @@
  "en_poly2": {
   "retailer": "everythingnow",
   "name": "PAINTPRO Plastic Drop Cloth 2 Mil, 9 x 12 ft, Clear Painters Plastic Sheeting Furniture Cover Poly Tarp, Disposable",
-  "category": "Tools & Home Improvement",
+  "category": "Home Improvement & Tools",
   "price": 6.99,
   "seller": "PAINTPRO",
   "rating": 4.2,
@@ -1615,7 +1615,7 @@
  "en_snack_crate": {
   "retailer": "everythingnow",
   "name": "MUNCHMORALE Office Snack Crate, 60 Pieces, Variety Pack of Chips Cookies Candy Bars & Healthy-ish Snacks, Team Appreciation Gift Box",
-  "category": "Grocery & Gourmet",
+  "category": "Food & Grocery",
   "price": 39.99,
   "seller": "MUNCHMORALE",
   "rating": 4.7,
@@ -1727,7 +1727,7 @@
  "en_raincoat": {
   "retailer": "everythingnow",
   "name": "DRYSKY Women's Men's Yellow Raincoat, Classic Fisherman Rain Jacket with Hood, Waterproof Windbreaker Slicker",
-  "category": "Clothing",
+  "category": "Clothing & Shoes",
   "price": 36.99,
   "seller": "DRYSKY",
   "rating": 4.4,
@@ -1750,7 +1750,7 @@
   "moq": 1,
   "stock": 88,
   "art": {
-   "kind": "generic",
+   "kind": "jacket",
    "color": "#FFD21F",
    "color2": "#2B2B2B",
    "label": ""
@@ -1775,7 +1775,7 @@
  "en_dino_costume": {
   "retailer": "everythingnow",
   "name": "REXCAPADE Inflatable T-Rex Costume for Adults, Funny Dinosaur Blow Up Halloween Party Cosplay Suit with Fan",
-  "category": "Clothing",
+  "category": "Clothing & Shoes",
   "price": 26.99,
   "seller": "REXCAPADE",
   "rating": 4.5,
@@ -1830,7 +1830,7 @@
  "en_smoke_detector": {
   "retailer": "everythingnow",
   "name": "ALARMLY Smoke Detector, 10-Year Sealed Battery, Photoelectric Fire Alarm with Test Button, Ceiling Mount",
-  "category": "Tools & Home Improvement",
+  "category": "Home Improvement & Tools",
   "price": 18.49,
   "seller": "ALARMLY",
   "rating": 4.6,
@@ -1879,7 +1879,7 @@
  "en_door_stopper": {
   "retailer": "everythingnow",
   "name": "WEDGEHOLD Rubber Door Stopper Wedge 4-Pack, Heavy Duty Non-Slip Door Stop for Carpet Tile Wood Floors",
-  "category": "Tools & Home Improvement",
+  "category": "Home Improvement & Tools",
   "price": 9.99,
   "seller": "WEDGEHOLD",
   "rating": 4.5,
@@ -1927,7 +1927,7 @@
  "en_phone_case": {
   "retailer": "everythingnow",
   "name": "ARMORVEX Phone Case Shockproof Clear Bumper Cover, Military Grade Drop Protection, Slim Fit Universal 6.1 inch",
-  "category": "Cell Phones",
+  "category": "Cell Phones & Accessories",
   "price": 11.99,
   "seller": "ARMORVEX",
   "rating": 4.3,
@@ -2046,7 +2046,7 @@
   "moq": 1,
   "stock": 130,
   "art": {
-   "kind": "generic",
+   "kind": "doll",
    "color": "#D9443B",
    "color2": "#3F7D3A",
    "label": "GO"
@@ -2071,7 +2071,7 @@
  "en_air_freshener": {
   "retailer": "everythingnow",
   "name": "FRESHAURA Plug-In Air Freshener Starter Kit, Linen Breeze Scent, 1 Warmer + 3 Refills, Long Lasting Room Fragrance",
-  "category": "Household Supplies",
+  "category": "Health & Household",
   "price": 11.49,
   "seller": "FRESHAURA",
   "rating": 4.4,
@@ -2119,7 +2119,7 @@
  "en_mini_fridge": {
   "retailer": "everythingnow",
   "name": "CHILLCUBE Mini Fridge 3.2 Cu Ft with Small Freezer Compartment, Compact Refrigerator for Dorm Office Bedroom, Black",
-  "category": "Appliances",
+  "category": "Kitchen Appliances",
   "price": 139.99,
   "seller": "CHILLCUBE",
   "rating": 4.3,
@@ -2167,7 +2167,7 @@
  "en_mystery_box": {
   "retailer": "everythingnow",
   "name": "MYSTERYMAXX Mystery Box, Guaranteed Value Up to $500!!, Electronics Toys Home Goods Surprise Unboxing Random Lucky Box, What Will You Get?",
-  "category": "Everything",
+  "category": "Everything Else",
   "price": 49.99,
   "seller": "MYSTERYMAXX LLC",
   "rating": 3.1,
@@ -2278,7 +2278,7 @@
  "en_desk_lamps": {
   "retailer": "everythingnow",
   "name": "LUMENWISE LED Desk Lamp 6-Pack with Motion Sensor Auto-Off, Energy Saving Office Task Light, Shuts Off After 10 Min Without Movement",
-  "category": "Office Electronics",
+  "category": "Electronics",
   "price": 54.99,
   "seller": "LUMENWISE",
   "rating": 4.5,
@@ -2335,7 +2335,7 @@
  "en_puppy_visit": {
   "retailer": "everythingnow",
   "name": "PAWSITIVE Office Puppy Visit, 1 Hour, 4 Puppies + Handler, Team Wellness Experience (Oakhaven Area)",
-  "category": "Experiences",
+  "category": "Experiences & Digital",
   "price": 39.0,
   "seller": "PAWSITIVE EXPERIENCES",
   "rating": 4.9,
@@ -2768,7 +2768,7 @@
   "stock": 200,
   "units": 1,
   "name": "VAPORA 400W Fog Machine with Wireless Remote, Halloween Party Smoke Machine, Includes Fluid",
-  "category": "Party Supplies",
+  "category": "Party & Seasonal",
   "price": 89.0,
   "seller": "VAPORA FX",
   "rating": 4.2,
@@ -2862,7 +2862,7 @@
   "stock": 40,
   "units": 1,
   "name": "BUBBLEWAVE Party Bubble Machine, 5,000 Bubbles per Minute, Remote, Includes Fluid",
-  "category": "Party Supplies",
+  "category": "Party & Seasonal",
   "price": 24.99,
   "seller": "BubbleWave",
   "rating": 4.3,
@@ -2910,7 +2910,7 @@
   "stock": 40,
   "units": 1,
   "name": "Speak Without Fear: Public Speaking Masterclass (9 hr video course, instant access)",
-  "category": "Digital",
+  "category": "Experiences & Digital",
   "price": 29.0,
   "seller": "Learnwise",
   "rating": 4.1,
@@ -2956,7 +2956,7 @@
   "stock": 40,
   "units": 1,
   "name": "Mirrored Aviator Sunglasses, Polarized, Gold Frame",
-  "category": "Accessories",
+  "category": "Clothing & Shoes",
   "price": 12.99,
   "seller": "SunDays",
   "rating": 4.0,
@@ -3191,7 +3191,7 @@
   "stock": 40,
   "units": 1,
   "name": "FALCONVIEW 10x42 Binoculars, Waterproof, Birdwatching",
-  "category": "Outdoors",
+  "category": "Sports & Outdoors",
   "price": 27.99,
   "seller": "FalconView",
   "rating": 4.3,
@@ -3284,7 +3284,7 @@
   "stock": 40,
   "units": 1,
   "name": "Self-Adhesive Felt Pads, 200 Pack, Assorted (Furniture Feet, Chair Legs)",
-  "category": "Home Improvement",
+  "category": "Home Improvement & Tools",
   "price": 6.99,
   "seller": "FloorGuard",
   "rating": 4.4,
@@ -3331,7 +3331,7 @@
   "stock": 40,
   "units": 1,
   "name": "SOFTLOFT Shaggy Area Rug, 5 x 7 ft, Noise-Reducing",
-  "category": "Home & Living",
+  "category": "Furniture & Decor",
   "price": 22.99,
   "seller": "SoftLoft",
   "rating": 4.2,

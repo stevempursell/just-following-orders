@@ -85,7 +85,7 @@ func _save_info() -> String:
 	if not (d is Dictionary):
 		return ""
 	if d.get("phase", "") == "ending":
-		return "Week one complete"
+		return "Up to date. More weeks to come." if int(d.get("day", 0)) >= int(Data.balance.get("demo_days", 26)) - 1 else "Week one complete · continue to week two"
 	return "%s · %s" % [Cal.fmt_day_long(int(d.day)), Cal.fmt_clock(int(d.minute))]
 
 func _continue() -> void:

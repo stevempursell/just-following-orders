@@ -41,7 +41,7 @@ func _ready() -> void:
 	G.interrupt.connect(_on_interrupt)
 	G.day_over.connect(_on_day_over)
 	_update_chrome()
-	Sfx.play_music("music_office" if int(G.state.day) < 2 else "music_tense")
+	Sfx.play_music("music_office" if int(G.state.day) % 7 < 2 else "music_tense")
 	if G.state.phase == "eval":
 		show_eval(G.state.evals[-1], true)
 	elif G.state.phase == "ending":
@@ -480,7 +480,7 @@ func after_eval() -> void:
 	if G.state.phase == "ending":
 		show_ending()
 		return
-	Sfx.play_music("music_office" if int(G.state.day) < 2 else "music_tense")
+	Sfx.play_music("music_office" if int(G.state.day) % 7 < 2 else "music_tense")
 	for k in apps:
 		apps[k].reset()
 	active_case = ""
@@ -488,6 +488,14 @@ func after_eval() -> void:
 	_update_chrome()
 	G.state["day_card_%d" % G.state.day] = true
 	show_day_card()
+	if Cal.weekday(int(G.state.day)) == 0:
+		show_week_recap(Cal.week_of(int(G.state.day)) - 1)
+
+## Monday morning: last week's recap sits on top of the day card.
+func show_week_recap(week: int) -> void:
+	var v := preload("res://scripts/ui/story_view.gd").new()
+	v.setup_week_recap(self, week)
+	overlay.add_child(v)
 
 func show_day_card() -> void:
 	var v := preload("res://scripts/ui/story_view.gd").new()

@@ -1,13 +1,16 @@
 extends Node
-## Full 5-day playthrough driven through the real UI (desk + apps).
+## Full four-week playthrough driven through the real UI (desk + apps).
 ## Usage: xvfb-run godot --path . res://tests/playthrough.tscn -- [route]
 ## route: escape (default) | report | bystander | sloppy
 ## Saves screenshots of key screens to /tmp/play/<route>_*.png and prints a log.
+
+const Weeks := preload("res://tests/week_plan.gd")
 
 var desk: Node
 var route := "escape"
 var out := "/tmp/play"
 var errors := 0
+var tomorrow: Array = []
 
 func _ready() -> void:
 	var args := OS.get_cmdline_user_args()
@@ -287,7 +290,9 @@ func _play() -> void:
 		await buy("c021", "everythingnow", "rug", ["en_rug"], "en_now")
 	else:
 		await buy("c021", "everythingnow", "felt pads", ["en_felt_pads"], "en_now")
-	wait_until(10 * 60 + 35)
+	wait_until(10 * 60 + 41)
+	if esc:
+		await deal("d4_flash")
 	if slop:
 		await buy("c011", "everythingnow", "snack", ["en_snack_crate"], "en_exp")
 	else:
@@ -299,8 +304,14 @@ func _play() -> void:
 		check(not G.state.flags.get("credit.restricted", false), "minimum paid")
 	desk.go("office")
 	await shot("fri_office")
+	if esc:
+		await deal("d4_daily")
 	await end_day("fri")
-	check(G.state.phase == "ending", "week over")
+	check(G.state.day == 7 and G.state.phase == "work", "week two starts on Monday (day %d, %s)" % [G.state.day, G.state.phase])
+	for week in [1, 2, 3]:
+		for wd in 5:
+			await _play_later_day(week * 7 + wd)
+	check(G.state.phase == "ending", "content ends after week four")
 	log_("OUTCOME " + String(G.state.ending.id))
 	await shot("recap")
 	var expect: String = {"escape": "escape", "sloppy": "escape", "report": "reported", "bystander": "bystander"}[route]
@@ -308,6 +319,14 @@ func _play() -> void:
 	if esc:
 		for cid in ["c013", "c014", "c015", "c016", "c017", "c018", "c020", "c021"]:
 			check(int(G.state.flags.get(cid + ".rated", 0)) == 5, "%s rated 5 (got %s)" % [cid, str(G.state.flags.get(cid + ".rated"))])
+		for cid in Weeks.PLAN:
+			var want := 5
+			if Weeks.PLAN[cid].deal == "":
+				want = int(G.case_def(cid).slots[0].fits[Weeks.PLAN[cid].shop[2]][0])
+			check(int(G.state.flags.get(cid + ".rated", 0)) == want, "%s rated %d (got %s)" % [cid, want, str(G.state.flags.get(cid + ".rated"))])
+		check(int(G.state.flags.get("c316.rated", 0)) == 5, "0388 got both parts")
+		for sid in ["desk_buddies_2", "desk_buddies_h"]:
+			check(bool(G.state.flags.get("desk.set." + sid, false)), "completed the %s set" % sid)
 	for cid in G.state.cases:
 		log_("  %s %s rated %s" % [cid, String(G.case_inst(cid).state), str(G.state.flags.get(cid + ".rated"))])
 	log_("final debt %.2f" % G.debt())
@@ -321,3 +340,66 @@ func _play() -> void:
 		check(str(G.state.get(k)) == str(before.get(k)).replace(".0", ""), "save roundtrip " + k)
 	for k in ["orders", "inbox", "cases", "flags", "cart"]:
 		check(G.state[k].size() == before[k].size(), "save roundtrip " + k + " count")
+
+## Weeks two to four, from Weeks.PLAN. "escape" answers from Locker 4 whenever a
+## deal fits and collects both new figure sets; the other routes shop at retail.
+## "sloppy" also ignores every fourth case and never pays its balance.
+func _play_later_day(day: int) -> void:
+	check(G.state.day == day, "day %d (got %d)" % [day, G.state.day])
+	var esc := route == "escape"
+	var wd := day % 7
+	if wd in [0, 4]:
+		await shot("d%d_start" % day)
+	if route != "sloppy" and wd >= 3:
+		pay_minimum(false)
+	for e in G.locker_items().duplicate():
+		if Data.product(e.pid).has("collectible"):
+			check(G.display_collectible(e.lid).ok, "%s on the desk" % e.pid)
+	# What happens today, in order: [minute, callable]
+	var todo: Array = tomorrow
+	tomorrow = []
+	var last_send := 541
+	var n := 0
+	for cid in Data.cases:
+		var c: Dictionary = Data.cases[cid]
+		if int(c.arrive.day) != day:
+			continue
+		n += 1
+		var at := int(c.arrive.minute) + 1
+		if cid == "c316" or cid == "c121":
+			if route == "report":
+				todo.append([at, func(): G.report_case(cid)])
+			elif route != "bystander":
+				var parts: Array = Weeks.HANDLE if cid == "c316" else [Weeks.PLAN[cid].shop]
+				todo.append([at, func():
+					for s in parts:
+						await buy(cid, s[0], s[1], [s[2]], s[3], {s[2]: s[4]})])
+			continue
+		var plan: Dictionary = Weeks.PLAN[cid]
+		if esc and plan.deal != "":
+			var pid: String = G.deal(plan.deal).pid
+			last_send = maxi(last_send, at)
+			todo.append([at, func(): await send(pid, cid)])
+		elif not (route == "sloppy" and n == 4):
+			var s: Array = plan.shop
+			var go := func(): await buy(cid, s[0], s[1], [s[2]], s[3], {s[2]: s[4]})
+			if s[3] == "en_now" and at > 770 and int(c.deadline.day) > day:
+				tomorrow.append([545, go]) # too late for today's 2 PM cutoff
+			else:
+				todo.append([at, go])
+	if esc:
+		for d in Data.deals.deals:
+			if int(d.day) != day:
+				continue
+			var wanted: bool = d.kind == "collectible" or Weeks.PLAN.values().any(func(p): return p.deal == d.id)
+			if wanted:
+				var id: String = d.id
+				todo.append([last_send + 1 if d.kind == "daily" else int(d.start), func(): await deal(id)])
+	todo.sort_custom(func(a, b): return a[0] < b[0])
+	for t in todo:
+		wait_until(t[0])
+		_close_overlays()
+		await t[1].call()
+	if wd == 4 and route == "sloppy":
+		check(G.state.flags.get("credit.restricted", false), "still restricted on day %d" % day)
+	await end_day("d%d" % day)

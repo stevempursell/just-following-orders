@@ -98,7 +98,11 @@ func _draw() -> void:
 		"nameplate": _nameplate(c, c2)
 		"keyboard": _keyboard(c, c2)
 		"figure": _figure(c, c2)
-		_: _box(c, c2)
+		var kind:
+			if ArtShapes.KINDS.has(kind):
+				ArtShapes.draw(self, kind, c, c2)
+			else:
+				_box(c, c2)
 	var label := String(art.get("label", ""))
 	if label != "":
 		var f := UI.font("display")

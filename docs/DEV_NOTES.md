@@ -148,3 +148,14 @@ Steve reviewed six alternate-UI prototypes (2026-12-17) and picked concept 2, PA
 - **Me**: the old Office, renamed. PAL's welcome email, Payroll's statement and Tacky's tips now say Chats / Shop / Me.
 - Not changed: title, day card, evaluation and week recap screens; Tacky; cart, checkout and orders layouts (colors only).
 - Tests: 1,241 checks (new: chat threads, browser sheet). Playthroughs pass on all four routes. `scroll_test` still has the same 2 pre-existing failures.
+
+## 0.3.0: four weeks and 500 more products
+Steve: "3 more weeks of in game missions", then "like 500 more items and make them seem as diverse as real e-commerce sites".
+
+- **Catalog**: 500 new retail products in `data/products_<vendor>_more.json` (EverythingNow 280, Bargain Basement 83, properly. 72, Industrial Solutions 65), 620 in total, plus 10 Associate Store items and the WHAAT? stock for the new deals. Store pages list 12 at a time with "Show more", and long department lists collapse behind "All departments". Search caches results, weights partial matches lower and shows at most 3 sponsored hits. `ArtShapes` (`scripts/ui/art_shapes.gd`) adds the new drawing kinds as short shape strings; `tests/art_sheet.tscn` draws them all.
+- **Weeks two to four** (Dec 14 to Jan 1): 61 cases (c101-c121, c201-c220, c301-c320), 12 new clients, two more Desk Buddies sets, five more locker sweeps, mail, news and calls. Weekly recap on Monday morning. There is still no ending: `demo_days` is 26 and Friday, Jan 1 shows the last recap. A save that finished week one carries on into week two.
+- **Credit**: one on-time Friday payment lifts a restriction (the late fee stays). Clocking out before noon on Friday no longer dodges the payment.
+- **Week-one cases** also score the sensible new products, so they don't get a flat 1 star.
+- **c316 is tight on purpose but not a trap**: it arrives at 12:45 with two parts. EverythingNow's same-day cutoff is 2 PM and Industrial's will-call is 4 PM, so buy the warm thing first. The playthrough bot, which browses a little, misses the vest's cutoff when it buys the handle first.
+- **Content rules enforced by tests**: every case has an on-time, on-budget answer found on the first page of a search (`tests/week_plan.gd` holds one worked answer per case); useful WHAAT? deals answer a later case; requests don't name the deal that solves them.
+- **Tests**: see the PR for counts. The playthrough covers all 20 workdays on the four routes. `tests/shop_shots.tscn` screenshots the stores in week three. Balance is tuned against a bot, not a person.

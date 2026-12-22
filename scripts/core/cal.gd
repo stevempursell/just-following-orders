@@ -61,11 +61,19 @@ static func fmt_clock(minute: int) -> String:
 		h12 = 12
 	return "%d:%02d %s" % [h12, mm, ampm]
 
+## "Dec 14", "Jan 1": the calendar date of a day, across month ends.
+static func fmt_date(day: int) -> String:
+	var d := START_DATE + day
+	return "%s %d" % [MONTH, d] if d <= 31 else "Jan %d" % (d - 31)
+
+static func week_of(day: int) -> int:
+	return int(floor(float(day) / 7.0))
+
 static func fmt_day(day: int) -> String:
-	return "%s, %s %d" % [WEEKDAYS[weekday(day)], MONTH, START_DATE + day]
+	return "%s, %s" % [WEEKDAYS[weekday(day)], fmt_date(day)]
 
 static func fmt_day_long(day: int) -> String:
-	return "%s, %s %d" % [WEEKDAYS_LONG[weekday(day)], MONTH, START_DATE + day]
+	return "%s, %s" % [WEEKDAYS_LONG[weekday(day)], fmt_date(day)]
 
 static func fmt_abs(t: int) -> String:
 	return "%s, %s" % [fmt_day(day_of(t)), fmt_clock(minute_of(t))]

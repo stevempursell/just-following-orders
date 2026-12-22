@@ -546,7 +546,7 @@
    "id": "p_set",
    "day": 0,
    "minute": 0,
-   "trigger": "desk.set_complete",
+   "trigger": "desk.set.desk_buddies",
    "from": "delia",
    "kind": "company",
    "subject": "Desk of the Week!",
@@ -561,6 +561,385 @@
    "kind": "company",
    "subject": "Payment received",
    "body": "Associate 0417,\n\nThank you. Your minimum payment for this week has been received.\n\nYour Associate Credit tier remains STANDARD. Interest continues to accrue nightly. We'll be in touch next Friday, and every Friday.\n\nPayroll & Associate Credit"
+  },
+  {
+   "id": "d7_delia",
+   "day": 7,
+   "minute": 540,
+   "from": "delia",
+   "kind": "company",
+   "subject": "Week two!",
+   "body": "Morning, 0417!\n\nWelcome to week two. Most associates tell me it's the week the job stops feeling like a job and starts feeling like a building.\n\nYour Friday numbers went upstairs. They came back down with a tick on them. I don't know what the tick means. It's a very confident tick.\n\nDesk 5 is still free if you'd like somewhere to put your coat. Please don't put your coat there.\n\nD."
+  },
+  {
+   "id": "d7_0412",
+   "day": 7,
+   "minute": 700,
+   "from": "0412",
+   "kind": "note",
+   "subject": "desk 5",
+   "body": "They dusted Desk 5 again this morning. Nobody's sat there since before my time, and I've been here longer than the carpet.\n\nThere's a lanyard hanging on the lamp. It's got no number on it yet.\n\nDon't look at it. I looked at it.\n\n— 0412, Desk 3"
+  },
+  {
+   "id": "d8_facilities",
+   "day": 8,
+   "minute": 545,
+   "from": "facilities",
+   "kind": "company",
+   "subject": "Locker 4: clearances, Wednesday and Friday",
+   "body": "Associate,\n\nLocker 4 has filled up again. We have stopped asking how.\n\nClearances this week are at 2:00 PM on Wednesday and 2:00 PM on Friday. Items that were in the locker before the day of the clearance will be disposed of. This is the procedure you're used to. We're used to it too.\n\nFacilities"
+  },
+  {
+   "id": "d8_postcard",
+   "day": 8,
+   "minute": 900,
+   "if": [
+    [
+     "c009.ontime"
+    ]
+   ],
+   "from": "gerald",
+   "kind": "customer",
+   "subject": "(postcard, forwarded by the mail room)",
+   "body": "No return address. The picture's a pier.\n\n\"It's cold and the chips are terrible and I've been for a walk every single day. I've wandered. I'm told it's allowed.\n\nThe phone still works. I've got a room with a door that has one lock, and it's on my side.\n\nYou didn't have to. G.\""
+  },
+  {
+   "id": "d8_voss",
+   "day": 8,
+   "minute": 900,
+   "if": [
+    [
+     "!c009.ontime"
+    ]
+   ],
+   "from": "voss",
+   "kind": "customer",
+   "subject": "For your records",
+   "body": "Associate,\n\nPeople ask whether Gerald is \"doing better.\" I say he's resting. I'm told that he is.\n\nYour colleagues have been very thorough. They even took his slippers.\n\nR. Voss"
+  },
+  {
+   "id": "d9_delia",
+   "day": 9,
+   "minute": 540,
+   "from": "delia",
+   "kind": "company",
+   "subject": "About your mug",
+   "body": "Hi 0417,\n\nA quick one. Someone's been seen talking to the reporter from the Ledger. I'm not saying it's anybody. I'm saying there's a photograph, and it's of the back of a head, and I've been going round looking at the backs of heads.\n\nYours is lovely. Carry on!\n\nD."
+  },
+  {
+   "id": "d10_people",
+   "day": 10,
+   "minute": 600,
+   "from": "people",
+   "kind": "company",
+   "subject": "The assessors",
+   "body": "A reminder that Provision's field assessors are colleagues, and should be greeted as colleagues.\n\nIf an assessor stands at your desk, continue working. If an assessor writes something down, continue working. If an assessor asks who else lives with you, that's just their way of saying hello.\n\nPeople & Culture"
+  },
+  {
+   "id": "d10_nell_thanks",
+   "day": 10,
+   "minute": 990,
+   "trigger": "c121.reported",
+   "from": "delia",
+   "kind": "company",
+   "subject": "Re: FW: off the record",
+   "body": "0417, thank you. Forwarding it was exactly right.\n\nI've spoken to the Ledger. We've known their advertising people for years. Ms. Hartigan is going to be covering the flower show.\n\nD."
+  },
+  {
+   "id": "d11_delia",
+   "day": 11,
+   "minute": 540,
+   "from": "delia",
+   "kind": "company",
+   "subject": "Two Fridays!",
+   "body": "0417!\n\nTwo Fridays in a row. There's a chart in my office with everyone's Fridays on it. Yours is the only line that's still going up. It's mostly a chart of when lines stop.\n\nReview at five. Payroll at noon, if you haven't.\n\nD."
+  },
+  {
+   "id": "d11_bean",
+   "day": 11,
+   "minute": 960,
+   "if": [
+    [
+     "c114.rated",
+     ">=",
+     4
+    ]
+   ],
+   "from": "bean",
+   "kind": "customer",
+   "subject": "Tonight",
+   "body": "Hello,\n\nI've put on the good shirt. I've taken off the good shirt. I've ironed the other shirt.\n\nWhatever happens, thank you. You're the second-longest conversation I've had this month.\n\nHarold"
+  },
+  {
+   "id": "d14_delia",
+   "day": 14,
+   "minute": 540,
+   "from": "delia",
+   "kind": "company",
+   "subject": "Christmas week",
+   "body": "Morning, 0417!\n\nA few seasonal notes:\n\n- Provision is open on Christmas Day. So are you.\n- The tree in the lobby is not to be watered. It isn't a tree.\n- Secret Santa has been replaced by Assigned Santa. You've been assigned. He knows.\n\nIt's our busiest week. People want things more when it's dark.\n\nD."
+  },
+  {
+   "id": "d14_facilities",
+   "day": 14,
+   "minute": 550,
+   "from": "facilities",
+   "kind": "company",
+   "subject": "Locker 4: festive clearances, Tuesday and Thursday",
+   "body": "Associate,\n\nIn recognition of the season, Locker 4 will be cleared at 2:00 PM on Tuesday and again at 2:00 PM on Thursday. The usual terms apply.\n\nOne of us opened a box marked for you by mistake. We'd like to know what it's for. Actually, we wouldn't.\n\nFacilities"
+  },
+  {
+   "id": "d15_0412",
+   "day": 15,
+   "minute": 690,
+   "from": "0412",
+   "kind": "note",
+   "subject": "assigned santa",
+   "body": "I got you, by the way. I'm not supposed to say.\n\nIt's a biscuit tin. It's got biscuits in. I checked, because you can't always tell with a biscuit tin.\n\nUnder the biscuits there's a key. I don't know what it opens. I've had it since 0416 gave it to me and I'm tired of having it.\n\n— 0412"
+  },
+  {
+   "id": "d16_gerald",
+   "day": 16,
+   "minute": 840,
+   "if": [
+    [
+     "c009.ontime"
+    ]
+   ],
+   "from": "gerald",
+   "kind": "customer",
+   "subject": "(Christmas card, forwarded by the mail room)",
+   "body": "There's a robin on the front. Inside it's just handwriting.\n\n\"I've joined a choir. I'm behind a pillar but you can hear me. I sent Renata a card as well, and I didn't put where from.\n\nThere's a woman here who says I've got a lovely face. I had to ask her to say it again. G.\""
+  },
+  {
+   "id": "d16_people",
+   "day": 16,
+   "minute": 600,
+   "from": "people",
+   "kind": "company",
+   "subject": "Holiday wellbeing",
+   "body": "The holidays can be a lonely time. Provision's own research shows that associates who feel lonely are 11% faster at checkout.\n\nIf you're struggling, the Wellness Room is open. It has a chair in it now.\n\nPeople & Culture"
+  },
+  {
+   "id": "d17_payrollx",
+   "day": 17,
+   "minute": 900,
+   "from": "payroll",
+   "kind": "company",
+   "subject": "Your holiday bonus",
+   "body": "Associate 0417,\n\nWe're delighted to confirm your holiday bonus. It has been applied to your balance, where it was used to pay for the administration of your holiday bonus.\n\nThe net effect is festive.\n\nPayroll & Associate Credit"
+  },
+  {
+   "id": "d18_delia",
+   "day": 18,
+   "minute": 540,
+   "from": "delia",
+   "kind": "company",
+   "subject": "Merry Christmas, 0417",
+   "body": "Merry Christmas!\n\nI'm in too. I'm always in. I came in at six, and I put the lights on, and I sat at my desk and I thought, this is nice.\n\nThere's a mince pie on your keyboard. It's had a bite out of it. I don't know who's done that. I've had a look at everybody's teeth.\n\nD."
+  },
+  {
+   "id": "d18_0416",
+   "day": 18,
+   "minute": 1000,
+   "from": "0416",
+   "kind": "note",
+   "subject": "(recovered draft, never sent)",
+   "body": "0417 —\n\nIf PAL's given you this, it's Christmas, and you're at my desk. I'm sorry about the chair.\n\nI used to think the cases were the job. They're not. They're how it finds out what people will do without being told.\n\nYou keep sending goats eyeballs. I don't know if that's in the plan. I don't think it is.\n\nKeep doing that."
+  },
+  {
+   "id": "d21_delia",
+   "day": 21,
+   "minute": 540,
+   "from": "delia",
+   "kind": "company",
+   "subject": "The quiet week",
+   "body": "Morning, 0417!\n\nThe week between Christmas and New Year. Nobody knows what day it is. We do. It's Monday.\n\nYou'll notice someone's been at Desk 6. It's being prepared. There's a new associate in the new year and I'd like you to be yourself, but slightly less.\n\nD."
+  },
+  {
+   "id": "d21_annex",
+   "day": 21,
+   "minute": 870,
+   "from": "morris",
+   "kind": "customer",
+   "subject": "The end one",
+   "body": "Evening,\n\nI don't know who I'm meant to tell, so I'm telling you.\n\nYou know the switched-off one, third from the end, with the tape on. It's been switched on. I came in and it was humming. It's a G. It's not as good a G as it used to be.\n\nThe chord's back. I haven't sung to it yet. I thought I'd ask who it is first.\n\nMorris"
+  },
+  {
+   "id": "d22_facilities",
+   "day": 22,
+   "minute": 545,
+   "from": "facilities",
+   "kind": "company",
+   "subject": "Locker 4: year-end clearance, Wednesday 2:00 PM",
+   "body": "Associate,\n\nOne clearance this week. Wednesday, 2:00 PM. Items that were in the locker before Wednesday will be disposed of.\n\nWe've been asked to calculate the total weight of what we've taken out of Locker 4 this quarter. The scale broke. It's in Locker 5.\n\nFacilities"
+  },
+  {
+   "id": "d23_delia",
+   "day": 23,
+   "minute": 540,
+   "from": "delia",
+   "kind": "company",
+   "subject": "New number",
+   "body": "Hi 0417,\n\n0418 came in for a look round this morning. Very keen. They asked what happened to 0416, and I said \"promoted,\" and then I remembered that I'd told you \"reassigned,\" so if it comes up, it was both.\n\nThey liked your desk best. Everyone does.\n\nD."
+  },
+  {
+   "id": "d24_delia",
+   "day": 24,
+   "minute": 540,
+   "from": "delia",
+   "kind": "company",
+   "subject": "New Year's Eve",
+   "body": "0417,\n\nLast working day of the year! Tomorrow is the first working day of the year.\n\nI always make a resolution. Last year's was to learn everybody's name. I've got as far as the numbers.\n\nWhat's yours? Don't tell me. It'll be in your file.\n\nD."
+  },
+  {
+   "id": "d24_0388_ack",
+   "day": 24,
+   "minute": 1020,
+   "trigger": "c316.reported",
+   "from": "delia",
+   "kind": "company",
+   "subject": "Re: FW: from down the corridor",
+   "body": "Thank you, 0417.\n\nI must say I'm surprised. Nine years. You think you know somebody's order history.\n\n0388 won't be needing anything now.\n\nD."
+  },
+  {
+   "id": "d25_0388_good",
+   "day": 25,
+   "minute": 560,
+   "if": [
+    [
+     "c316.ontime"
+    ],
+    [
+     "c316.rated",
+     ">=",
+     4
+    ]
+   ],
+   "from": "0388",
+   "kind": "note",
+   "subject": "it opens",
+   "body": "0417,\n\nThree o'clock this morning, Morris says. No knocking. Just a click, and the door at the end, and somebody walking out past his desk in a blanket. He said good evening. They said, \"Is it five o'clock?\" He said, \"Near enough.\"\n\nIt's written down as \"unit fault.\" There are fourteen again.\n\nI declined four requisitions today. Nothing's happened yet. I've bought myself a plant.\n\n— 0388"
+  },
+  {
+   "id": "d25_0388_bad",
+   "day": 25,
+   "minute": 560,
+   "if": [
+    {
+     "any": [
+      [
+       "!c316.ontime"
+      ],
+      [
+       "c316.rated",
+       "<",
+       4
+      ]
+     ]
+    }
+   ],
+   "from": "0412",
+   "kind": "note",
+   "subject": "fulfilment",
+   "body": "0388's desk's been cleaned. They'd put in nine years.\n\nThere's a new handle on the inside of the cold-room door, Morris says. It doesn't do anything. Somebody's painted it on.\n\n— 0412"
+  },
+  {
+   "id": "d25_delia",
+   "day": 25,
+   "minute": 540,
+   "from": "delia",
+   "kind": "company",
+   "subject": "Happy New Year",
+   "body": "Happy New Year, 0417!\n\nFour weeks. I looked it up, and that's the longest anyone's had Desk 4 since we started writing it down.\n\nI'll do your review at five, as usual. Then it's the weekend, and then it's Monday. It's nice, isn't it, knowing what comes next?\n\nD."
+  },
+  {
+   "id": "p_reminder_w2",
+   "day": 10,
+   "minute": 605,
+   "if": [
+    [
+     "wallet.paid_week",
+     "<",
+     150
+    ]
+   ],
+   "from": "payroll",
+   "kind": "company",
+   "subject": "Reminder: minimum payment due Friday 12:00 PM",
+   "body": "Associate 0417,\n\nA courtesy reminder that your minimum payment of $150.00 is due tomorrow, Friday, by 12:00 PM.\n\nYou'll have noticed that your balance isn't going down very quickly. That's how you can tell it's working.\n\nPayroll & Associate Credit"
+  },
+  {
+   "id": "p_reminder_w3",
+   "day": 17,
+   "minute": 605,
+   "if": [
+    [
+     "wallet.paid_week",
+     "<",
+     150
+    ]
+   ],
+   "from": "payroll",
+   "kind": "company",
+   "subject": "Reminder: minimum payment due Friday 12:00 PM",
+   "body": "Associate 0417,\n\nYour minimum payment of $150.00 is due tomorrow, Friday, by 12:00 PM. Tomorrow is also Christmas Day. We mention it only so you don't confuse the two.\n\nPayroll & Associate Credit"
+  },
+  {
+   "id": "p_reminder_w4",
+   "day": 24,
+   "minute": 605,
+   "if": [
+    [
+     "wallet.paid_week",
+     "<",
+     150
+    ]
+   ],
+   "from": "payroll",
+   "kind": "company",
+   "subject": "Reminder: minimum payment due Friday 12:00 PM",
+   "body": "Associate 0417,\n\nYour minimum payment of $150.00 is due tomorrow, Friday, by 12:00 PM.\n\nOur New Year's resolution is to be paid.\n\nPayroll & Associate Credit"
+  },
+  {
+   "id": "p_set2",
+   "day": 7,
+   "minute": 0,
+   "trigger": "desk.set.desk_buddies_2",
+   "from": "delia",
+   "kind": "company",
+   "subject": "Desk of the Month!",
+   "body": "0417!\n\nSeries TWO? The whole set? I've put Desk 4 up for Desk of the Month. The Axolotl's smiling at me. Did it always face that way?\n\nD."
+  },
+  {
+   "id": "p_seth",
+   "day": 14,
+   "minute": 0,
+   "trigger": "desk.set.desk_buddies_h",
+   "from": "0412",
+   "kind": "note",
+   "subject": "your little man",
+   "body": "You got the one with the lantern.\n\nHe's not in the catalogue. I rang them up about it once. They said there are four figures in the Holiday Edition.\n\nI'd turn him to face the corridor. That's what he's for, I think.\n\n— 0412"
+  },
+  {
+   "id": "p_monitor3",
+   "day": 16,
+   "minute": 0,
+   "trigger": "desk.has.pk_monitor3",
+   "from": "0412",
+   "kind": "note",
+   "subject": "the curved one",
+   "body": "It goes all the way round you now. I waved. You didn't see me.\n\nI suppose that's what it's for.\n\n— 0412"
+  },
+  {
+   "id": "p_aquarium",
+   "day": 9,
+   "minute": 0,
+   "trigger": "desk.has.pk_aquarium",
+   "from": "facilities",
+   "kind": "company",
+   "subject": "Desk 4: aquarium",
+   "body": "Associate,\n\nAn aquarium has been noted at Desk 4. Livestock isn't permitted.\n\nWe've been told that the fish is a screen. We watched it for some time. We'd like that to be true.\n\nFacilities"
   }
  ],
  "news": [
@@ -704,6 +1083,221 @@
    ],
    "headline": "Hollow Lane egg stall unattended",
    "body": "The honesty stall at the end of Hollow Lane, a fixture for forty years, stood unattended on Friday with its jar empty. A large goat was standing at the gate. 'Staring down the lane,' said a passing motorist. 'Like she was waiting for somebody to come back.'"
+  },
+  {
+   "id": "n7_goat",
+   "day": 7,
+   "minute": 540,
+   "if": [
+    [
+     "c015.rated",
+     ">=",
+     4
+    ]
+   ],
+   "headline": "Goat draws crowds to Hollow Lane",
+   "body": "Traffic on Hollow Lane was at a standstill on Sunday as visitors queued to see a goat. 'You feel seen,' said one, who'd come from Lowfield. The goat's owner, 81, had no comment, and then said 'Mind the verge.'"
+  },
+  {
+   "id": "n7_market",
+   "day": 7,
+   "minute": 540,
+   "if": [
+    {
+     "any": [
+      [
+       "!c015.rated"
+      ],
+      [
+       "c015.rated",
+       "<",
+       4
+      ]
+     ]
+    }
+   ],
+   "headline": "Hollow Lane stall enters its 41st year",
+   "body": "The honesty stall at the end of Hollow Lane has opened for its forty-first winter. 'It's a table,' said its owner, 81, when asked for the secret."
+  },
+  {
+   "id": "n7_waving",
+   "day": 7,
+   "minute": 780,
+   "headline": "Rise in neighborly waving reported on Larch Lane",
+   "body": "Residents describe Larch Lane as 'much friendlier' since a number of long-term absentees returned. 'They all wave,' said Mrs. Pell, of number 18. 'At the same time.'"
+  },
+  {
+   "id": "n8_school",
+   "day": 8,
+   "minute": 540,
+   "headline": "Primary school praises visiting assembly",
+   "body": "Fenner Primary has thanked 'a local firm' for a free assembly on sharing. The head said the children had been 'an absolute dream' since. A parent reported that her son had tidied his room, then hers, then next door's."
+  },
+  {
+   "id": "n9_rudd",
+   "day": 9,
+   "minute": 600,
+   "headline": "Leaf-blower vote delayed for 14th month",
+   "body": "Oakhaven council rose at 1 a.m. without a decision on leaf-blowers. 'We're close,' said Councilman Rudd, who then clarified that he meant the building."
+  },
+  {
+   "id": "n10_ledger",
+   "day": 10,
+   "minute": 540,
+   "headline": "Editor's note: letters",
+   "body": "The Ledger has received a number of letters about 'polite men with clipboards.' We'd ask readers to include a name and address. Several of you did, and have since asked us to take them out again."
+  },
+  {
+   "id": "n11_escape",
+   "day": 11,
+   "minute": 600,
+   "if": [
+    [
+     "c009.ontime"
+    ]
+   ],
+   "headline": "Coach company thanks passenger for 'lovely letter'",
+   "body": "Greyline has pinned up a letter from a passenger on its 9:40 p.m. service. 'He said it was the best four hours of his life,' said the driver. 'The heating was broken.'"
+  },
+  {
+   "id": "n11_nativity",
+   "day": 11,
+   "minute": 900,
+   "headline": "Tonight: Fenner Primary Nativity, 9:30 p.m., by candlelight",
+   "body": "Families are asked to arrive early and to ignore any roaring."
+  },
+  {
+   "id": "n14_nell",
+   "day": 14,
+   "minute": 540,
+   "if": [
+    [
+     "c121.rated",
+     ">=",
+     4
+    ]
+   ],
+   "headline": "What's behind the door marked Annex B?",
+   "body": "By Nell Hartigan.\n\nThere are fourteen chest freezers in a room on Provision Way, and I've stood next to them. They hum in tune. One's switched off. I can't tell you what's in the others. I can tell you that each one's got a visitors' chair.\n\nProvision Services was asked for a comment and sent a fruit basket. (Page 2: the fruit basket.)"
+  },
+  {
+   "id": "n14_flowers",
+   "day": 14,
+   "minute": 540,
+   "if": [
+    {
+     "any": [
+      [
+       "!c121.rated"
+      ],
+      [
+       "c121.rated",
+       "<",
+       4
+      ]
+     ]
+    }
+   ],
+   "headline": "Flower show 'very nice'",
+   "body": "By Nell Hartigan.\n\nThere were flowers."
+  },
+  {
+   "id": "n14_lights",
+   "day": 14,
+   "minute": 570,
+   "headline": "Larch Lane lights: judging tonight",
+   "body": "Judges will walk Larch Lane from 9:30 this evening. Last year's winner had eleven thousand bulbs. 'We're looking for warmth,' said the chair."
+  },
+  {
+   "id": "n15_thief",
+   "day": 15,
+   "minute": 600,
+   "headline": "Police warn of 'discerning' parcel thief",
+   "body": "A doorstep thief on Canal Street is said to read the labels before choosing. 'He's got taste,' said an officer. 'He left mine.'"
+  },
+  {
+   "id": "n16_santa",
+   "day": 16,
+   "minute": 540,
+   "headline": "Santa seen on several streets at once",
+   "body": "Residents of Fenner Court and Mill Row report a visit from Father Christmas 'eleven days early, and with a form.' He was described as 'very polite.' None of them remembers what they signed."
+  },
+  {
+   "id": "n17_eve",
+   "day": 17,
+   "minute": 540,
+   "headline": "Christmas Eve: where to be",
+   "body": "6 p.m.: carols at the precinct. 9:30 p.m.: St. Olave's donkey procession, 'donkey permitting.' All evening: stay in, a spokesperson for Provision Services suggests. 'We'll come to you.'"
+  },
+  {
+   "id": "n18_xmas",
+   "day": 18,
+   "minute": 540,
+   "headline": "Merry Christmas from the Ledger",
+   "body": "There's no news today. Nobody's rung. We came in anyway. If you're reading this at work, there are two of us."
+  },
+  {
+   "id": "n21_happy",
+   "day": 21,
+   "minute": 540,
+   "headline": "Oakhaven named 'Most Satisfied Town'",
+   "body": "Oakhaven has come top of a national survey, with 100% of respondents giving the highest score. 'We've never seen that,' said the organisers. 'We rang back to check. It was the same voice.'"
+  },
+  {
+   "id": "n22_vote",
+   "day": 22,
+   "minute": 960,
+   "headline": "Leaf-blowers: council to vote 'tonight, possibly'",
+   "body": "Members have been advised to bring a cushion."
+  },
+  {
+   "id": "n23_done",
+   "day": 23,
+   "minute": 540,
+   "if": [
+    [
+     "c303.rated",
+     ">=",
+     4
+    ]
+   ],
+   "headline": "LEAF-BLOWERS SETTLED",
+   "body": "After fourteen months, Oakhaven council approved leaf-blowing hours on Tuesday night in what one member called 'a real hurry.' The session was over in minutes. 'I don't know what came over us,' she said. 'I just wanted to sit down.'"
+  },
+  {
+   "id": "n23_notdone",
+   "day": 23,
+   "minute": 540,
+   "if": [
+    {
+     "any": [
+      [
+       "!c303.rated"
+      ],
+      [
+       "c303.rated",
+       "<",
+       4
+      ]
+     ]
+    }
+   ],
+   "headline": "Leaf-blowers: talks to resume in March",
+   "body": "Tuesday's session ended after five hours and forty minutes, when a cushion was moved and seconded."
+  },
+  {
+   "id": "n24_nye",
+   "day": 24,
+   "minute": 540,
+   "headline": "New Year's Eve weather: clear, minus four",
+   "body": "Good conditions for fireworks, says the council. A Larch Lane resident said he'd be sitting out regardless. 'We both will,' he said."
+  },
+  {
+   "id": "n25_new",
+   "day": 25,
+   "minute": 540,
+   "headline": "First baby of the year 'already asked to leave a review'",
+   "body": "A girl was born at 12:04 a.m. at Oakhaven General. Her parents say a card had already arrived. It was addressed to her by name. They hadn't told anyone the name."
   }
  ],
  "interrupts": [
@@ -751,6 +1345,141 @@
    "title": "Week One All-Hands",
    "button": "Return to desk",
    "body": "The all-hands is held in Annex B, 'for the space.' It is very cold. Dr. Halvorsen thanks everyone for their requisitions.\n\nAlong the far wall, fourteen chest freezers hum in harmony. One has a strip of tape on the lid that says 0416. It's unplugged. The lid is open. It's empty."
+  },
+  {
+   "id": "i7_values",
+   "day": 7,
+   "minute": 810,
+   "cost": 15,
+   "title": "Values Refresh",
+   "button": "Feel refreshed",
+   "body": "Provision's values have been refreshed. There were nine. There are now eight. Delia reads them out, and everybody tries to work out which one's gone.\n\nIt was honesty."
+  },
+  {
+   "id": "i8_badge",
+   "day": 8,
+   "minute": 765,
+   "cost": 10,
+   "title": "Badge Check",
+   "button": "Take back your badge",
+   "body": "A man from Facilities holds your badge next to your face. He looks from one to the other for a long time.\n\n'Close enough,' he says."
+  },
+  {
+   "id": "i9_cake",
+   "day": 9,
+   "minute": 870,
+   "cost": 15,
+   "title": "Birthday Cake",
+   "button": "Finish your slice",
+   "body": "There's a cake in the break room. It says HAPPY BIRTHDAY 0416.\n\nEverybody has a slice. Nobody says anything. It's a very good cake."
+  },
+  {
+   "id": "i10_lift",
+   "day": 10,
+   "minute": 735,
+   "cost": 15,
+   "title": "Lift Maintenance",
+   "button": "Sit down",
+   "body": "The lift is being serviced, so you're asked to take the stairs. There are more stairs than you remember. The bottom flight's cold.\n\nYou go back up. You weren't going anywhere."
+  },
+  {
+   "id": "i11_allhands",
+   "day": 11,
+   "minute": 840,
+   "cost": 20,
+   "title": "Week Two All-Hands",
+   "button": "Return to desk",
+   "body": "The all-hands is held in Annex B. Somebody's put out chairs, one beside each freezer, facing it.\n\nDelia asks if there are any questions. There's a pause. A knock. 'Good question,' says Delia."
+  },
+  {
+   "id": "i14_tree",
+   "day": 14,
+   "minute": 870,
+   "cost": 15,
+   "title": "Tree Lighting",
+   "button": "Clap",
+   "body": "Everyone gathers in the lobby for the lighting of the tree. It's a coat stand, painted green. Delia flips the switch, and all the exit signs come on.\n\nPeople clap."
+  },
+  {
+   "id": "i15_choir",
+   "day": 15,
+   "minute": 735,
+   "cost": 15,
+   "title": "Staff Choir",
+   "button": "Mouth along",
+   "body": "The staff choir is rehearsing 'Silent Night' in the corridor. They're doing it silently. You can tell who's flat."
+  },
+  {
+   "id": "i16_jumper",
+   "day": 16,
+   "minute": 690,
+   "cost": 10,
+   "title": "Festive Jumper Hour",
+   "button": "Hand it back",
+   "body": "Festive jumpers may be worn between 11:30 and 12:30. They're issued at the door and collected afterwards. Yours says HO. The person next to you has the other one."
+  },
+  {
+   "id": "i17_santa",
+   "day": 17,
+   "minute": 825,
+   "cost": 15,
+   "title": "Assigned Santa",
+   "button": "Say thank you",
+   "body": "You unwrap your Assigned Santa gift in front of everyone. It's a photograph of you, at your desk, unwrapping a gift.\n\nYou're wearing the same thing."
+  },
+  {
+   "id": "i18_lunch",
+   "day": 18,
+   "minute": 765,
+   "cost": 20,
+   "title": "Christmas Lunch",
+   "button": "Put on the hat",
+   "body": "Lunch is served at your desk. It's exactly what you were going to ask for. You hadn't said.\n\nThere's a cracker. Inside it is a paper hat, and a requisition number."
+  },
+  {
+   "id": "i21_stock",
+   "day": 21,
+   "minute": 840,
+   "cost": 15,
+   "title": "Stocktake",
+   "button": "Be counted",
+   "body": "Facilities are counting everything before the year ends. Chairs, lamps, staplers. A woman with a clicker walks past your desk.\n\nClick."
+  },
+  {
+   "id": "i22_newdesk",
+   "day": 22,
+   "minute": 900,
+   "cost": 10,
+   "title": "Measuring Up",
+   "button": "Hold still",
+   "body": "Two men are measuring Desk 4. They measure the desk, the chair, and, very quickly, you.\n\n'It's for next door,' says one of them. 'They want it the same.'"
+  },
+  {
+   "id": "i23_shadow",
+   "day": 23,
+   "minute": 810,
+   "cost": 15,
+   "title": "Shadowing",
+   "button": "Wave goodbye",
+   "body": "Associate 0418 shadows you for fifteen minutes. They're very good at it. When you reach for the mouse, they reach for a mouse.\n\n'What happens if you get one wrong?' they ask. Delia laughs. So do you. You don't know why you did that."
+  },
+  {
+   "id": "i24_toast",
+   "day": 24,
+   "minute": 870,
+   "cost": 15,
+   "title": "Year-End Toast",
+   "button": "Raise your cup",
+   "body": "Delia hands round small paper cups. 'To another year,' she says.\n\n'To another year,' says everyone. You look in the cup. It's ice."
+  },
+  {
+   "id": "i25_allhands",
+   "day": 25,
+   "minute": 825,
+   "cost": 20,
+   "title": "Week Four All-Hands",
+   "button": "Return to desk",
+   "body": "The all-hands is in Annex B. There's a fifteenth chair. Nobody mentions it, so you count again.\n\n'That one's spare,' says Delia. 'We like to have a spare.'"
   }
  ],
  "endings": [
@@ -780,19 +1509,31 @@
  "eval": {
   "A": [
    "Exemplary. Your spend discipline is the kind of thing we put on mugs.",
-   "Outstanding work. The Office of Client Continuity has asked for your name. That's a compliment. Probably."
+   "Outstanding work. The Office of Client Continuity has asked for your name. That's a compliment. Probably.",
+   "I've run out of nice words for you, 0417, so I've asked People & Culture for some more. They sent 'compliant.'",
+   "Flawless. I had it framed. The frame came from Locker 4. We don't talk about it.",
+   "If every associate worked like you, we'd only need the one. It's been discussed."
   ],
   "B": [
    "Solid work. A few clients were less than delighted, but delight is a luxury and luxuries are budgeted separately.",
-   "Good day. Not a great day. 'Good' is where most careers quietly end, but that's not you! Yet."
+   "Good day. Not a great day. 'Good' is where most careers quietly end, but that's not you! Yet.",
+   "Very nearly excellent. I've written 'very nearly' in pencil, so there's hope.",
+   "A strong day. I described it upstairs as 'strong.' They asked how strong. I flexed.",
+   "Good! I'd say more, but there's a box and it only fits 'Good!'"
   ],
   "C": [
    "Adequate. Adequate is a word we use in reviews when we have run out of other words.",
-   "We've seen better. We've seen worse. 0416 was worse, briefly, near the end."
+   "We've seen better. We've seen worse. 0416 was worse, briefly, near the end.",
+   "This was a day. I'm required to say one nice thing. You were here.",
+   "Middling. We do need people in the middle. It's how you can tell where the ends are.",
+   "I showed your numbers to 0412. They patted my arm. They don't usually pat."
   ],
   "D": [
    "This was a difficult day. Difficult days are recorded. Recorded days are reviewed. Reviewed associates are... let's talk tomorrow.",
-   "I'm going to be honest, because honesty is one of our values (number nine). This was not it."
+   "I'm going to be honest, because honesty is one of our values (number nine). This was not it.",
+   "I've put today in a drawer. It doesn't lock, so please do better tomorrow.",
+   "I'm not angry. I've had someone sent up who can be angry for me.",
+   "Let's never speak of today. It'll be in writing, though."
   ],
   "over_budget": "You exceeded budget on at least one case. The company card is the company's card. I said that on day one. I say it on every day one.",
   "unauthorized": "You purchased for a non-client. That's a serious policy violation. We will discuss it. 'We' includes people you haven't met.",
