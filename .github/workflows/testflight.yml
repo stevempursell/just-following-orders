@@ -1,0 +1,110 @@
+# Builds a tagged version for iPhone and uploads it to App Store Connect, where it lands in TestFlight.
+# Adapted from Square One's Release Workflow. It only runs when started by hand, and never submits anything for App Store review.
+#
+# This repo is public, so treat the logs and the exported project as public too. The signing key can manage the whole
+# Apple account: only the upload job may touch the testflight environment, and that job must never run code from this
+# repo or from a third-party action. Never remove the checksums or the pinned action commits.
+#
+# Needs four secrets in the "testflight" environment: ASC_KEY_ID, ASC_ISSUER_ID, ASC_KEY_P8, APPLE_TEAM_ID.
+name: TestFlight
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Tag to build, such as v0.3.1'
+        required: true
+permissions:
+  contents: read
+concurrency: testflight
+env:
+  GODOT: 4.7.2
+  GODOT_SHA512: 9aa00f7a605200940bce3027a567b782f49bd8e940dd06ae9e987bd65aee1b1467edd56ed84fcdcbdd44354bf613bdbb4e5d2913e925850368e150c59ed54c65
+  TEMPLATES_SHA512: ca4d71c4d7b81dfc15d1a98baa07534aa95b03fdda78a0075b06672e1648d2e5f40980c9adc28d23e1b92e732ee7bf3461997aa804af74ec2fcd7a93ccb84079
+jobs:
+  export:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: 'refs/tags/${{ inputs.tag }}'
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Check the tag, version and build number
+        env:
+          TAG: ${{ inputs.tag }}
+        run: |
+          if ! git merge-base --is-ancestor HEAD origin/main; then echo "::error::$TAG isn't on main"; exit 1; fi
+          git show origin/main:docs/RELEASES.md > "$RUNNER_TEMP/log.md"
+          version=$(sed -n 's/^config\/version="\(.*\)"/\1/p' project.godot)
+          short=$(sed -n 's/^application\/short_version="\(.*\)"/\1/p' export_presets.cfg)
+          build=$(sed -n 's/^application\/version="\(.*\)"/\1/p' export_presets.cfg)
+          last=$( (grep -oE 'iOS, build [0-9]+' "$RUNNER_TEMP/log.md" || echo 'build 0') | grep -oE '[0-9]+' | sort -n | tail -n 1)
+          echo "tag $TAG, project $version, iOS $short build $build, last build in the log $last"
+          if [ "v$version" != "$TAG" ] || [ "$short" != "$version" ]; then echo "::error::The tag, project.godot and the iOS preset don't agree on the version"; exit 1; fi
+          if [ "$build" -le "$last" ]; then echo "::error::Build $build was already used; raise the iOS application/version above $last"; exit 1; fi
+      - name: Get Godot
+        run: |
+          cd "$RUNNER_TEMP"
+          from=https://github.com/godotengine/godot/releases/download/$GODOT-stable
+          curl -fsSL --retry 3 -o godot.zip "$from/Godot_v$GODOT-stable_linux.x86_64.zip"
+          curl -fsSL --retry 3 -o templates.tpz "$from/Godot_v$GODOT-stable_export_templates.tpz"
+          printf '%s  godot.zip\n%s  templates.tpz\n' "$GODOT_SHA512" "$TEMPLATES_SHA512" | sha512sum -c -
+          unzip -q godot.zip
+          to="$HOME/.local/share/godot/export_templates/$GODOT.stable"
+          mkdir -p "$to"; unzip -qoj templates.tpz templates/ios.zip templates/version.txt -d "$to"
+      - name: Run the unit tests
+        run: |
+          godot="$RUNNER_TEMP/Godot_v$GODOT-stable_linux.x86_64"
+          "$godot" --headless --path . --import
+          "$godot" --headless --path . res://tests/test_runner.tscn
+      # Godot won't export without a team ID, but the archive is unsigned, so a placeholder does. The real one is used when signing.
+      - name: Export the Xcode project
+        run: |
+          godot="$RUNNER_TEMP/Godot_v$GODOT-stable_linux.x86_64"; out="$RUNNER_TEMP/xcode"; mkdir "$out"
+          sed -i 's/^application\/app_store_team_id=""/application\/app_store_team_id="0000000000"/' export_presets.cfg
+          "$godot" --headless --path . --export-release iOS "$out/JustFollowingOrders.xcodeproj"
+          test -s "$out/JustFollowingOrders.pck" && test -f "$out/JustFollowingOrders.xcodeproj/project.pbxproj"
+          tar -czf "$RUNNER_TEMP/xcode.tgz" -C "$out" .
+          ls -la "$RUNNER_TEMP/xcode.tgz"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with: { name: xcode, path: '${{ runner.temp }}/xcode.tgz', retention-days: 1, compression-level: 0 }
+  upload:
+    needs: export
+    runs-on: macos-latest
+    environment: testflight
+    timeout-minutes: 30
+    steps:
+      - name: Check the secrets are there
+        env:
+          HAVE: ${{ secrets.ASC_KEY_ID != '' && secrets.ASC_ISSUER_ID != '' && secrets.ASC_KEY_P8 != '' && secrets.APPLE_TEAM_ID != '' }}
+        run: |
+          if [ "$HAVE" != true ]; then echo "::error::Add ASC_KEY_ID, ASC_ISSUER_ID, ASC_KEY_P8 and APPLE_TEAM_ID to the testflight environment"; exit 1; fi
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with: { name: xcode }
+      # archived unsigned, then signed once during export, so no development certificate is made on every run
+      - name: Archive
+        run: |
+          mkdir xcode && tar -xzf xcode.tgz -C xcode
+          xcodebuild -project xcode/JustFollowingOrders.xcodeproj -scheme JustFollowingOrders -configuration Release -sdk iphoneos \
+            -destination 'generic/platform=iOS' -archivePath JustFollowingOrders.xcarchive CODE_SIGNING_ALLOWED=NO -quiet archive
+          plutil -p JustFollowingOrders.xcarchive/Products/Applications/*.app/Info.plist | grep -E 'CFBundle(Identifier|DisplayName|ShortVersionString|Version)"'
+      - name: Sign and upload
+        env:
+          KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+          TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+        run: |
+          key="$RUNNER_TEMP/asc.p8"; trap 'rm -f "$key"' EXIT
+          (umask 077; printf '%s\n' "$KEY_P8" > "$key")
+          opts=export.plist
+          plutil -create xml1 $opts
+          plutil -insert method -string app-store-connect $opts
+          plutil -insert destination -string upload $opts
+          plutil -insert signingStyle -string automatic $opts
+          plutil -insert teamID -string "$TEAM_ID" $opts
+          plutil -insert manageAppVersionAndBuildNumber -bool false $opts
+          xcodebuild -exportArchive -archivePath JustFollowingOrders.xcarchive -exportOptionsPlist $opts -exportPath export \
+            -allowProvisioningUpdates -authenticationKeyPath "$key" -authenticationKeyID "$KEY_ID" -authenticationKeyIssuerID "$ISSUER_ID"

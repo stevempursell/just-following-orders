@@ -172,3 +172,6 @@ Done ahead of the mobile builds: Google Play requires target API 36, which 4.7 u
 - **Android** builds an AAB for API 36, ARM only (32 and 64-bit). The adaptive icon is the studio mark shrunk to fit a round mask.
 - **Back** (`quit_on_go_back` is off): `handle_back()` in `desk.gd` and `title.gd`. A layer that Back may close registers itself with `UI.on_back(layer, callback)`; one that doesn't (company calls, tonight's review, day cards, the Monday recap) ignores Back. New dialogs built with `_modal()` get it for free. Otherwise Back pops the page, then goes to Chats, then saves and goes to the title, then quits.
 - **Wording**: no "demo" or "vertical slice" in player-facing text, because Apple rejects demos. `demo_days` in `balance.json` is only an internal name.
+
+## 0.3.1: TestFlight workflow
+Same game as `main` after the Godot upgrade and phone presets; the new number tells it apart from the 0.3.0 on itch, which is Godot 4.5.1. `.github/workflows/testflight.yml` is Square One's working Release Workflow with changes for a public repo: the export job runs repo code but gets no secrets (it exports with a placeholder team ID), the upload job gets the secrets but runs no repo code, and actions are pinned to commits. `docs/RELEASES.md` is the build log the workflow checks.
