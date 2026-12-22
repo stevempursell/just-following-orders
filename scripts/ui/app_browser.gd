@@ -20,6 +20,8 @@ var tb_fwd: Button
 var tb_cart_badge: PanelContainer
 var _fwd: Array = [] # pages you went back from, for the forward button
 
+const PAGE := 12 # results per page; more on request, so long lists stay light
+var _all_cats := {} # retailer -> true once every department is showing
 var last := {} # retailer -> {query, results: [pid], label}
 var compare_list: Array = []
 
@@ -325,10 +327,18 @@ func _build_store(rid: String) -> Control:
 	var flow := HFlowContainer.new()
 	flow.add_theme_constant_override("h_separation", 8)
 	flow.add_theme_constant_override("v_separation", 8)
-	for cat in G.categories(rid):
+	var cats := G.categories(rid)
+	var all_cats: bool = _all_cats.get(rid, false) or cats.size() <= 10
+	for cat in (cats if all_cats else cats.slice(0, 8)):
 		var cb := UI.btn(cat, func(): _do_category(rid, cat), "secondary", UI.TINY)
 		cb.custom_minimum_size = Vector2(0, 52)
 		flow.add_child(cb)
+	if not all_cats:
+		var ab := UI.btn("All departments (%d)" % cats.size(), func():
+			_all_cats[rid] = true
+			render(), "primary", UI.TINY)
+		ab.custom_minimum_size = Vector2(0, 52)
+		flow.add_child(ab)
 	v.add_child(flow)
 	# policy
 	var pol := UI.panel(Color(th.bg, 0.10) if rid != "properly" else UI.tint(Color("#EAE2D6")), 12, 14)
@@ -338,15 +348,20 @@ func _build_store(rid: String) -> Control:
 	var state: Dictionary = last.get(rid, {})
 	if state.is_empty():
 		v.add_child(UI.lbl({"everythingnow": "Trending now", "properly": "this season", "bargain": "HOT DEAL TODAY!!!", "industrial": "FEATURED STOCK"}[rid], UI.BODY, th.ink, th.font if rid != "industrial" else "mono_bold"))
-		for p in Search.run("", Data.products_of(rid), rid):
+		for p in Search.front(Data.products_of(rid), int(G.state.day)):
 			v.add_child(_result_row(p))
 	else:
 		var res: Array = state.results
 		v.add_child(UI.lbl("%d results for \"%s\"" % [res.size(), state.label], UI.SMALL, UI.INK2, "medium"))
 		if res.is_empty():
 			v.add_child(UI.lbl({"everythingnow": "No results. Have you tried buying something else?", "properly": "nothing here suits that, yet.", "bargain": "NO FOUND!! TRY OTHER WORD!!", "industrial": "0 MATCHES. CHECK SPELLING OR CONTACT YOUR ACCOUNT REP."}[rid], UI.BODY, UI.INK2))
-		for p in res:
+		var shown := int(state.get("shown", PAGE))
+		for p in res.slice(0, shown):
 			v.add_child(_result_row(Data.product(p)))
+		if res.size() > shown:
+			v.add_child(UI.btn("Show more (%d left)" % (res.size() - shown), func():
+				last[rid]["shown"] = shown + PAGE
+				render(), "secondary", UI.SMALL))
 	var page := _wrap(v)
 	page.add_theme_stylebox_override("panel", UI.box(th.page))
 	var bgp := PanelContainer.new()

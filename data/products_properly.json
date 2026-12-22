@@ -2,7 +2,7 @@
  "pr_trellis": {
   "retailer": "properly",
   "name": "The Helios Trellis, with Heirloom Sunflower Seeds",
-  "category": "garden",
+  "category": "nature",
   "price": 210,
   "seller": "Properly Atelier",
   "rating": 4.8,
@@ -59,7 +59,7 @@
  "pr_wood_dino": {
   "retailer": "properly",
   "name": "The Archosaur, Heirloom Beech-Wood Dinosaur",
-  "category": "children",
+  "category": "objects",
   "price": 145,
   "seller": "Properly Atelier",
   "rating": 4.9,
@@ -117,7 +117,7 @@
  "pr_candles": {
   "retailer": "properly",
   "name": "Maison Absence Candle Trio: Nothing, Less, Gone",
-  "category": "home fragrance",
+  "category": "objects",
   "price": 96,
   "seller": "Maison Absence",
   "rating": 4.7,
@@ -173,7 +173,7 @@
  "pr_hourglass": {
   "retailer": "properly",
   "name": "The Diligence Hourglass, 60 Minutes, Hand-Blown",
-  "category": "study",
+  "category": "objects",
   "price": 220,
   "seller": "Properly Atelier",
   "rating": 4.8,
@@ -230,7 +230,7 @@
  "pr_arctique": {
   "retailer": "properly",
   "name": "Arctique Chest Freezer, 14.2 cu ft, Lockable, Matte Sage",
-  "category": "appliances",
+  "category": "kitchen",
   "price": 1890,
   "seller": "Arctique Maison",
   "rating": 4.9,
@@ -288,7 +288,7 @@
  "pr_warden": {
   "retailer": "properly",
   "name": "The Warden Double-Cylinder Deadbolt, Solid Brass",
-  "category": "hardware",
+  "category": "household",
   "price": 240,
   "seller": "Properly Atelier",
   "rating": 4.8,
@@ -345,7 +345,7 @@
  "pr_ice_spheres": {
   "retailer": "properly",
   "name": "Glacier Clear Ice Spheres for Whisky, Set of 12",
-  "category": "bar",
+  "category": "kitchen",
   "price": 68,
   "seller": "Glacier Bar Co.",
   "rating": 4.6,
@@ -402,7 +402,7 @@
  "pr_lucida": {
   "retailer": "properly",
   "name": "Lucida Reading Frame +2.00, Italian Acetate",
-  "category": "eyewear",
+  "category": "wearing",
   "price": 185,
   "seller": "Lucida Ottica",
   "rating": 4.9,
@@ -458,7 +458,7 @@
  "pr_quiet_phone": {
   "retailer": "properly",
   "name": "The Quiet Phone, Calls and Texts Only",
-  "category": "technology",
+  "category": "objects",
   "price": 340,
   "seller": "Quiet Objects",
   "rating": 4.5,
@@ -515,7 +515,7 @@
  "pr_repose": {
   "retailer": "properly",
   "name": "Repose Linen Travel Sleeve for Mattresses, Queen",
-  "category": "bedroom",
+  "category": "textiles",
   "price": 160,
   "seller": "Repose Linens",
   "rating": 4.7,
@@ -628,7 +628,7 @@
  "pr_umbrella": {
   "retailer": "properly",
   "name": "The Intentional Umbrella, Ash and Waxed Cotton",
-  "category": "accessories",
+  "category": "wearing",
   "price": 90,
   "seller": "Properly Atelier",
   "rating": 4.6,
@@ -651,7 +651,7 @@
   "moq": 1,
   "stock": 15,
   "art": {
-   "kind": "generic",
+   "kind": "umbrella",
    "color": "#3B3B3B",
    "color2": "#C8A574",
    "label": ""
@@ -724,7 +724,7 @@
  "pr_wool_throw": {
   "retailer": "properly",
   "name": "Highland Wool Throw, Undyed",
-  "category": "living",
+  "category": "textiles",
   "price": 275,
   "seller": "Properly Atelier",
   "rating": 4.9,
@@ -772,7 +772,7 @@
  "pr_lamp": {
   "retailer": "properly",
   "name": "The Dusk Lamp, Hand-Thrown Stoneware",
-  "category": "lighting",
+  "category": "objects",
   "price": 320,
   "seller": "Properly Atelier",
   "rating": 4.7,
@@ -796,7 +796,7 @@
   "moq": 1,
   "stock": 5,
   "art": {
-   "kind": "generic",
+   "kind": "lamp",
    "color": "#B6A58C",
    "color2": "#F3E3B5",
    "label": ""
@@ -845,7 +845,7 @@
   "moq": 1,
   "stock": 4,
   "art": {
-   "kind": "generic",
+   "kind": "fruit",
    "color": "#F2D43A",
    "color2": "#6E8A2E",
    "label": ""
@@ -918,7 +918,7 @@
  "pr_dawn_lamp": {
   "retailer": "properly",
   "name": "The Dawn Lamp, Gentle Sunrise Alarm",
-  "category": "bedroom",
+  "category": "textiles",
   "price": 165,
   "seller": "Properly",
   "rating": 4.8,
@@ -970,7 +970,7 @@
   "stock": 40,
   "units": 1,
   "name": "The Valet: Full-Figure Tailoring Mannequin, Male, Linen over Beech",
-  "category": "Objects",
+  "category": "objects",
   "price": 145.0,
   "seller": "Properly Atelier",
   "rating": 4.9,

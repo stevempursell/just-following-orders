@@ -1,7 +1,7 @@
 class_name Search
 extends RefCounted
 ## Retailer search. Each retailer's engine has a personality:
-##  everythingnow: sponsored listings float to the top, plus some that barely match.
+##  everythingnow: up to three sponsored listings first, and always room for one more ad.
 ##  properly: curated; only strong matches, at most 6.
 ##  bargain: fuzzy substring matching, so lots of near-misses.
 ##  industrial: strict matching, sorted by SKU.
@@ -29,11 +29,23 @@ static func stem(t: String) -> String:
 		return t.substr(0, t.length() - 1)
 	return t
 
+## Tokenized listing text, cached: the catalog is static and hundreds of items deep.
+static var _cache: Dictionary = {}
+
+static func clear_cache() -> void:
+	_cache.clear()
+
 static func _words(p: Dictionary, field: String) -> PackedStringArray:
+	var key := String(p.get("id", "")) + "|" + field
+	if _cache.has(key):
+		return _cache[key]
 	var v = p.get(field, "")
 	if v is Array:
 		v = " ".join(PackedStringArray(v))
-	return tokenize(String(v))
+	var out := tokenize(String(v))
+	if p.has("id"):
+		_cache[key] = out
+	return out
 
 static func score(p: Dictionary, tokens: PackedStringArray, fuzzy: bool) -> Dictionary:
 	var fields := {"name": 3.0, "keywords": 2.5, "category": 2.0, "desc": 0.6}
@@ -43,19 +55,26 @@ static func score(p: Dictionary, tokens: PackedStringArray, fuzzy: bool) -> Dict
 		var best := 0.0
 		for f in fields:
 			for w in _words(p, f):
-				var hit := false
+				# Whole words beat partial ones ("cat" the pet over "catch").
+				var hit := 0.0
 				if w == t:
-					hit = true
+					hit = 1.0
 				elif t.length() >= 3 and w.begins_with(t):
-					hit = true
+					hit = 0.6
 				elif fuzzy and t.length() >= 4 and (w.find(t.substr(0, 4)) >= 0):
-					hit = true
-				if hit:
-					best = maxf(best, fields[f])
+					hit = 0.4
+				best = maxf(best, fields[f] * hit)
 		if best > 0.0:
 			matched += 1
 			total += best
 	return {"score": total, "matched": matched}
+
+## Store front: a few standing features plus a shelf that changes daily.
+static func front(products: Array, day: int) -> Array:
+	var feat: Array = products.filter(func(p): return p.get("featured", false)).slice(0, 4)
+	var rest: Array = products.filter(func(p): return not (p in feat))
+	rest.sort_custom(func(a, b): return hash("%s@%d" % [a.id, day]) < hash("%s@%d" % [b.id, day]))
+	return feat + rest.slice(0, 8)
 
 static func run(query: String, products: Array, retailer_id: String) -> Array:
 	var tokens := tokenize(query)
@@ -76,13 +95,21 @@ static func run(query: String, products: Array, retailer_id: String) -> Array:
 			continue
 		if retailer_id == "industrial" and cover < 0.99 and tokens.size() > 1 and s.matched < 2:
 			continue
-		if retailer_id == "everythingnow" and p.get("sponsored", false):
-			rank += 100.0
 		scored.append({"p": p, "rank": rank})
 	if retailer_id == "industrial":
 		scored.sort_custom(func(a, b): return a.rank > b.rank if absf(a.rank - b.rank) > 2.0 else String(a.p.id) < String(b.p.id))
 	else:
-		scored.sort_custom(func(a, b): return a.rank > b.rank)
+		scored.sort_custom(func(a, b): return a.rank > b.rank if not is_equal_approx(a.rank, b.rank) else String(a.p.id) < String(b.p.id))
+	# In a deep catalog, drop the stragglers that only brush against the query.
+	if scored.size() > 12 and retailer_id != "bargain":
+		var floor_rank: float = scored.reduce(func(m, x): return maxf(m, x.rank), 0.0) * 0.2
+		var kept := scored.filter(func(x): return x.rank >= floor_rank)
+		if kept.size() >= 6:
+			scored = kept
+	if retailer_id == "everythingnow":
+		# Paid placement: the three best-matching sponsored listings go first.
+		var ads := scored.filter(func(x): return x.p.get("sponsored", false)).slice(0, 3)
+		scored = ads + scored.filter(func(x): return not (x in ads))
 	var out: Array = scored.map(func(x): return x.p)
 	if retailer_id == "everythingnow" and not out.is_empty():
 		# The everything-store always finds room for an ad.

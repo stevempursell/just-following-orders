@@ -24,9 +24,14 @@ func reload() -> void:
 	deals = _load("res://data/deals.json")
 	tacky = _load("res://data/tacky.json")
 	products.clear()
+	Search.clear_cache()
 	# WHAAT? isn't an approved vendor: its stock loads but never shows in vendor search.
 	for r in retailer_order + ["whaat", "perks"]:
 		var p := _load("res://data/products_%s.json" % r)
+		# Second shelf: the wider catalog lives beside the original file.
+		var more := "res://data/products_%s_more.json" % r
+		if FileAccess.file_exists(more):
+			p.merge(_load(more))
 		for id in p:
 			var prod: Dictionary = p[id]
 			prod["id"] = id

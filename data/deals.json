@@ -15,6 +15,36 @@
     "day": 4,
     "minute": 840,
     "announce": "d3_facilities"
+   },
+   {
+    "id": "locker_sweep_3",
+    "day": 9,
+    "minute": 840,
+    "announce": "d8_facilities"
+   },
+   {
+    "id": "locker_sweep_4",
+    "day": 11,
+    "minute": 840,
+    "announce": "d8_facilities"
+   },
+   {
+    "id": "locker_sweep_5",
+    "day": 15,
+    "minute": 840,
+    "announce": "d14_facilities"
+   },
+   {
+    "id": "locker_sweep_6",
+    "day": 17,
+    "minute": 840,
+    "announce": "d14_facilities"
+   },
+   {
+    "id": "locker_sweep_7",
+    "day": 23,
+    "minute": 840,
+    "announce": "d22_facilities"
    }
   ]
  },
@@ -168,6 +198,446 @@
    "end": 970,
    "price": 24.0,
    "was": 96.0
+  },
+  {
+   "id": "d7_daily",
+   "kind": "daily",
+   "pid": "wh_wavecat",
+   "day": 7,
+   "start": 540,
+   "end": 1020,
+   "price": 9.0,
+   "was": 149.0
+  },
+  {
+   "id": "d7_flash",
+   "kind": "lightning",
+   "pid": "wh_chimes",
+   "day": 7,
+   "start": 725,
+   "end": 770,
+   "price": 12.0,
+   "was": 210.0
+  },
+  {
+   "id": "d8_daily",
+   "kind": "daily",
+   "pid": "wh_wasp",
+   "day": 8,
+   "start": 540,
+   "end": 1020,
+   "price": 6.0,
+   "was": 39.0
+  },
+  {
+   "id": "d8_flash",
+   "kind": "lightning",
+   "pid": "wh_birds",
+   "day": 8,
+   "start": 660,
+   "end": 705,
+   "price": 5.0,
+   "was": 48.0
+  },
+  {
+   "id": "d9_daily",
+   "kind": "daily",
+   "pid": "wh_survey",
+   "day": 9,
+   "start": 540,
+   "end": 1020,
+   "price": 4.0,
+   "was": 70.0
+  },
+  {
+   "id": "d9_flash",
+   "kind": "lightning",
+   "pid": "wh_drone",
+   "day": 9,
+   "start": 770,
+   "end": 815,
+   "price": 8.0,
+   "was": 120.0
+  },
+  {
+   "id": "d10_daily",
+   "kind": "daily",
+   "pid": "wh_bagpipes",
+   "day": 10,
+   "start": 540,
+   "end": 1020,
+   "price": 14.0,
+   "was": 260.0
+  },
+  {
+   "id": "d10_flash",
+   "kind": "lightning",
+   "pid": "wh_metronome",
+   "day": 10,
+   "start": 690,
+   "end": 735,
+   "price": 7.0,
+   "was": 180.0
+  },
+  {
+   "id": "d11_daily",
+   "kind": "daily",
+   "pid": "wh_inkpad",
+   "day": 11,
+   "start": 540,
+   "end": 1020,
+   "price": 5.0,
+   "was": 55.0
+  },
+  {
+   "id": "d11_flash",
+   "kind": "lightning",
+   "pid": "wh_santalegs",
+   "day": 11,
+   "start": 905,
+   "end": 950,
+   "price": 6.0,
+   "was": 65.0
+  },
+  {
+   "id": "d14_daily",
+   "kind": "daily",
+   "pid": "wh_spill",
+   "day": 14,
+   "start": 540,
+   "end": 1020,
+   "price": 3.0,
+   "was": 18.0
+  },
+  {
+   "id": "d14_flash",
+   "kind": "lightning",
+   "pid": "wh_reindeer",
+   "day": 14,
+   "start": 745,
+   "end": 790,
+   "price": 8.0,
+   "was": 95.0
+  },
+  {
+   "id": "d15_daily",
+   "kind": "daily",
+   "pid": "wh_boxes",
+   "day": 15,
+   "start": 540,
+   "end": 1020,
+   "price": 4.0,
+   "was": 44.0
+  },
+  {
+   "id": "d15_flash",
+   "kind": "lightning",
+   "pid": "wh_cast",
+   "day": 15,
+   "start": 820,
+   "end": 865,
+   "price": 6.0,
+   "was": 72.0
+  },
+  {
+   "id": "d16_daily",
+   "kind": "daily",
+   "pid": "wh_stompers",
+   "day": 16,
+   "start": 540,
+   "end": 1020,
+   "price": 5.0,
+   "was": 38.0
+  },
+  {
+   "id": "d16_flash",
+   "kind": "lightning",
+   "pid": "wh_horserear",
+   "day": 16,
+   "start": 775,
+   "end": 820,
+   "price": 7.0,
+   "was": 110.0
+  },
+  {
+   "id": "d17_daily",
+   "kind": "daily",
+   "pid": "wh_turkeymould",
+   "day": 17,
+   "start": 540,
+   "end": 1020,
+   "price": 5.0,
+   "was": 60.0
+  },
+  {
+   "id": "d17_flash",
+   "kind": "lightning",
+   "pid": "wh_officerecord",
+   "day": 17,
+   "start": 860,
+   "end": 905,
+   "price": 4.0,
+   "was": 45.0
+  },
+  {
+   "id": "d18_daily",
+   "kind": "daily",
+   "pid": "wh_pramwheels",
+   "day": 18,
+   "start": 540,
+   "end": 1020,
+   "price": 8.0,
+   "was": 85.0
+  },
+  {
+   "id": "d18_flash",
+   "kind": "lightning",
+   "pid": "wh_curtains",
+   "day": 18,
+   "start": 800,
+   "end": 845,
+   "price": 9.0,
+   "was": 130.0
+  },
+  {
+   "id": "d21_daily",
+   "kind": "daily",
+   "pid": "wh_bangbutton",
+   "day": 21,
+   "start": 540,
+   "end": 1020,
+   "price": 5.0,
+   "was": 49.0
+  },
+  {
+   "id": "d21_flash",
+   "kind": "lightning",
+   "pid": "wh_kevin",
+   "day": 21,
+   "start": 690,
+   "end": 735,
+   "price": 2.0,
+   "was": 25.0
+  },
+  {
+   "id": "d22_daily",
+   "kind": "daily",
+   "pid": "wh_golfcup",
+   "day": 22,
+   "start": 540,
+   "end": 1020,
+   "price": 6.0,
+   "was": 58.0
+  },
+  {
+   "id": "d22_flash",
+   "kind": "lightning",
+   "pid": "wh_soldier",
+   "day": 22,
+   "start": 850,
+   "end": 895,
+   "price": 7.0,
+   "was": 66.0
+  },
+  {
+   "id": "d23_daily",
+   "kind": "daily",
+   "pid": "wh_spool",
+   "day": 23,
+   "start": 540,
+   "end": 1020,
+   "price": 8.0,
+   "was": 90.0
+  },
+  {
+   "id": "d23_flash",
+   "kind": "lightning",
+   "pid": "wh_sydneyhats",
+   "day": 23,
+   "start": 915,
+   "end": 960,
+   "price": 3.0,
+   "was": 40.0
+  },
+  {
+   "id": "d24_daily",
+   "kind": "daily",
+   "pid": "wh_shopdummy",
+   "day": 24,
+   "start": 540,
+   "end": 1020,
+   "price": 13.0,
+   "was": 220.0
+  },
+  {
+   "id": "d8_flash2",
+   "kind": "lightning",
+   "pid": "wh_harpsichord",
+   "day": 8,
+   "start": 870,
+   "end": 915,
+   "price": 11.0,
+   "was": 900.0
+  },
+  {
+   "id": "d10_flash2",
+   "kind": "lightning",
+   "pid": "wh_soup",
+   "day": 10,
+   "start": 840,
+   "end": 885,
+   "price": 5.0,
+   "was": 42.0
+  },
+  {
+   "id": "d15_flash2",
+   "kind": "lightning",
+   "pid": "wh_trophy2",
+   "day": 15,
+   "start": 640,
+   "end": 685,
+   "price": 2.0,
+   "was": 22.0
+  },
+  {
+   "id": "d22_flash2",
+   "kind": "lightning",
+   "pid": "wh_globehalf",
+   "day": 22,
+   "start": 640,
+   "end": 685,
+   "price": 4.0,
+   "was": 60.0
+  },
+  {
+   "id": "d24_flash",
+   "kind": "lightning",
+   "pid": "wh_calendar",
+   "day": 24,
+   "start": 900,
+   "end": 945,
+   "price": 1.0,
+   "was": 15.0
+  },
+  {
+   "id": "d25_daily",
+   "kind": "daily",
+   "pid": "wh_regret2",
+   "day": 25,
+   "start": 540,
+   "end": 1020,
+   "price": 5.0,
+   "was": 5.0
+  },
+  {
+   "id": "d25_flash",
+   "kind": "lightning",
+   "pid": "wh_gravy",
+   "day": 25,
+   "start": 700,
+   "end": 745,
+   "price": 2.0,
+   "was": 30.0
+  },
+  {
+   "id": "dc_printer_penguin",
+   "kind": "collectible",
+   "pid": "wh_bud_printer_penguin",
+   "day": 7,
+   "start": 630,
+   "end": 660,
+   "price": 9.0,
+   "was": 36.0
+  },
+  {
+   "id": "dc_meeting_moose",
+   "kind": "collectible",
+   "pid": "wh_bud_meeting_moose",
+   "day": 8,
+   "start": 800,
+   "end": 830,
+   "price": 9.0,
+   "was": 36.0
+  },
+  {
+   "id": "dc_overtime_otter",
+   "kind": "collectible",
+   "pid": "wh_bud_overtime_otter",
+   "day": 9,
+   "start": 930,
+   "end": 960,
+   "price": 10.0,
+   "was": 40.0
+  },
+  {
+   "id": "dc_passive_aggressive_panda",
+   "kind": "collectible",
+   "pid": "wh_bud_passive_aggressive_panda",
+   "day": 10,
+   "start": 600,
+   "end": 630,
+   "price": 11.0,
+   "was": 44.0
+  },
+  {
+   "id": "dc_annex_axolotl",
+   "kind": "collectible",
+   "pid": "wh_bud_annex_axolotl",
+   "day": 11,
+   "start": 930,
+   "end": 960,
+   "price": 24.0,
+   "was": 96.0
+  },
+  {
+   "id": "dc_tinsel_tortoise",
+   "kind": "collectible",
+   "pid": "wh_bud_tinsel_tortoise",
+   "day": 14,
+   "start": 930,
+   "end": 960,
+   "price": 9.0,
+   "was": 36.0
+  },
+  {
+   "id": "dc_mistletoad",
+   "kind": "collectible",
+   "pid": "wh_bud_mistletoad",
+   "day": 16,
+   "start": 640,
+   "end": 670,
+   "price": 9.0,
+   "was": 36.0
+  },
+  {
+   "id": "dc_eggnog_hog",
+   "kind": "collectible",
+   "pid": "wh_bud_eggnog_hog",
+   "day": 17,
+   "start": 930,
+   "end": 960,
+   "price": 10.0,
+   "was": 40.0
+  },
+  {
+   "id": "dc_resolution_rhino",
+   "kind": "collectible",
+   "pid": "wh_bud_resolution_rhino",
+   "day": 21,
+   "start": 930,
+   "end": 960,
+   "price": 11.0,
+   "was": 44.0
+  },
+  {
+   "id": "dc_the_night_shift",
+   "kind": "collectible",
+   "pid": "wh_bud_the_night_shift",
+   "day": 24,
+   "start": 620,
+   "end": 650,
+   "price": 24.0,
+   "was": 96.0
   }
  ],
  "sets": {
@@ -179,6 +649,26 @@
     "wh_bud_duck",
     "wh_bud_mole",
     "wh_bud_cat"
+   ]
+  },
+  "desk_buddies_2": {
+   "name": "Desk Buddies Series 2",
+   "pids": [
+    "wh_bud_printer_penguin",
+    "wh_bud_meeting_moose",
+    "wh_bud_overtime_otter",
+    "wh_bud_passive_aggressive_panda",
+    "wh_bud_annex_axolotl"
+   ]
+  },
+  "desk_buddies_h": {
+   "name": "Desk Buddies Holiday Edition",
+   "pids": [
+    "wh_bud_tinsel_tortoise",
+    "wh_bud_mistletoad",
+    "wh_bud_eggnog_hog",
+    "wh_bud_resolution_rhino",
+    "wh_bud_the_night_shift"
    ]
   }
  }

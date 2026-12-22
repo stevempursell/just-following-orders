@@ -105,7 +105,7 @@ func _build(v: VBoxContainer) -> void:
 	memo.add_child(memv)
 	v.add_child(memo)
 	if final:
-		var label := "Go home" if not G.is_last_day() else "Go home (end of demo)"
+		var label := "Go home" if not G.is_last_day() else "Go home (end of week four)"
 		v.add_child(UI.btn(label, func():
 			Sfx.play("thud")
 			queue_free()

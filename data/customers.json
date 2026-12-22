@@ -130,5 +130,77 @@
   "role": "Your mobile carrier",
   "color": "#FF6A13",
   "addr": ""
+ },
+ "ames": {
+  "name": "Lois Ames",
+  "role": "Reception teacher, Fenner Primary",
+  "color": "#4C8C4A",
+  "addr": "Fenner Primary, Oakhaven"
+ },
+ "nadia": {
+  "name": "Nadia Birch",
+  "role": "Nineteen Decembers. One trophy.",
+  "color": "#B0476B",
+  "addr": "31 Weir Road, Oakhaven"
+ },
+ "vicar": {
+  "name": "Rev. Alan Tipping",
+  "role": "St. Olave's. Very soothing.",
+  "color": "#5B4B8A",
+  "addr": "St. Olave's Vicarage, Church Lane, Oakhaven"
+ },
+ "linda": {
+  "name": "Linda Crabbe",
+  "role": "Day-shift supervisor. Likes round numbers.",
+  "color": "#C98B4F",
+  "addr": "Day Shift Office, Lowfield Depot"
+ },
+ "priya": {
+  "name": "Priya Raman",
+  "role": "Kettering Dynamics. Please don't copy in Bram.",
+  "color": "#E2574C",
+  "addr": "Unit 3, Mill Yard, Oakhaven"
+ },
+ "ofori": {
+  "name": "Comfort Ofori",
+  "role": "Third pew. Rummy, Wednesdays.",
+  "color": "#D9822B",
+  "addr": "2A Fenner Court, Oakhaven"
+ },
+ "morris": {
+  "name": "Morris Tull",
+  "role": "Night guard, Annex B. Second tenor.",
+  "color": "#3A5A8C",
+  "addr": "Security Desk, Annex B"
+ },
+ "nell": {
+  "name": "Nell Hartigan",
+  "role": "UNVERIFIED — not a Provision client",
+  "color": "#8A8F98",
+  "addr": "The Oakhaven Ledger, 2 Canal Street"
+ },
+ "rudd": {
+  "name": "Cllr. Douglas Rudd",
+  "role": "Councilman. On record.",
+  "color": "#7A3B2E",
+  "addr": "1 Civic Rise, Oakhaven"
+ },
+ "walt": {
+  "name": "Walt Brannigan",
+  "role": "Store Santa, eleven years",
+  "color": "#C0392B",
+  "addr": "Fenner's Department Store, Oakhaven"
+ },
+ "sorrel": {
+  "name": "Sorrel Maddox",
+  "role": "Lives with Biscuit (dog)",
+  "color": "#3BA7A0",
+  "addr": "6 Orchard Bend, Oakhaven"
+ },
+ "0388": {
+  "name": "Associate 0388",
+  "role": "UNVERIFIED — Fulfilment. Never declined.",
+  "color": "#8A8F98",
+  "addr": "Security Desk, Annex B"
  }
 }

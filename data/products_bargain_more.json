@@ -1,0 +1,3241 @@
+{
+ "bb_heater_space": {
+  "retailer": "bargain",
+  "name": "HEATER SMALL 1500 WATT!! ORANGE GLOW",
+  "category": "HOME CLEAN",
+  "price": 14.0,
+  "seller": "HOME HAPPY TRADING",
+  "rating": 4.5,
+  "review_count": 2956,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "space heater warm electric room small winter",
+  "desc": "ROOM BECOMES SUMMER. FUSE BECOMES MEMORY. DO NOT COVER WITH THE BLANKET, WE ASK AGAIN.",
+  "specs": {
+   "WATTS": "1500",
+   "GLOW": "ORANGE",
+   "PLUG": "NEEDS"
+  },
+  "ship": [
+   "bb_slow",
+   "bb_less"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 427,
+  "art": {
+   "kind": "device",
+   "color": "#E2574C",
+   "color2": "#1E1E1E",
+   "label": "HOT"
+  },
+  "reviews": [
+   {
+    "name": "Ina",
+    "stars": 4,
+    "title": "hot",
+    "text": "yes",
+    "verified": true
+   }
+  ]
+ },
+ "bb_wool_throw": {
+  "retailer": "bargain",
+  "name": "BLANKET WOOL REAL SHEEP!! 60 x 80",
+  "category": "HOME CLEAN",
+  "price": 16.0,
+  "seller": "HOME HAPPY TRADING",
+  "rating": 4.9,
+  "review_count": 1196,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "blanket wool throw warm bed heavy",
+  "desc": "FROM SHEEP. SHEEP KNOWS. ITCH IS PROOF OF QUALITY.",
+  "specs": {
+   "SIZE": "60 x 80 IN",
+   "WOOL": "80%",
+   "ITCH": "100%"
+  },
+  "ship": [
+   "bb_slow",
+   "bb_less"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 378,
+  "art": {
+   "kind": "towel",
+   "color": "#8E1F1F",
+   "color2": "#E9DCC9",
+   "label": "WOOL"
+  },
+  "reviews": [
+   {
+    "name": "Tom",
+    "stars": 5,
+    "title": "itchy but warm",
+    "text": "so is my uncle",
+    "verified": true
+   }
+  ]
+ },
+ "bb_party_hats": {
+  "retailer": "bargain",
+  "name": "HAT PARTY CONE 100 PIECE!!",
+  "category": "PARTY!!",
+  "price": 5.0,
+  "seller": "PARTY MOUNTAIN CO",
+  "rating": 4.0,
+  "review_count": 329,
+  "sponsored": true,
+  "featured": false,
+  "keywords": "party hat cone paper birthday new year",
+  "desc": "ONE HUNDRED FUN. ELASTIC BITES THE CHIN. THIS IS THE PARTY.",
+  "specs": {
+   "COUNT": "100",
+   "ELASTIC": "SHARP"
+  },
+  "ship": [
+   "bb_slow",
+   "bb_less"
+  ],
+  "units": 100,
+  "moq": 1,
+  "stock": 750,
+  "art": {
+   "kind": "cone",
+   "color": "#C2577A",
+   "color2": "#F2C230",
+   "label": "x100"
+  },
+  "reviews": [
+   {
+    "name": "Bo",
+    "stars": 3,
+    "title": "elastic",
+    "text": "97 work",
+    "verified": true
+   }
+  ]
+ },
+ "bb_drain_snake": {
+  "retailer": "bargain",
+  "name": "SNAKE FOR DRAIN 25 FOOT (NOT ANIMAL)",
+  "category": "TOOL HARDWARE",
+  "price": 7.0,
+  "seller": "STRONGMAN HARDWARE TRADING",
+  "rating": 4.8,
+  "review_count": 2344,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "drain snake plumbing clog auger pipe",
+  "desc": "MANY CUSTOMER WRITE IS IT ALIVE. NO. GO IN PIPE, TURN, APOLOGIZE TO WHAT COMES.",
+  "specs": {
+   "LENGTH": "25 FT",
+   "ALIVE": "NO"
+  },
+  "ship": [
+   "bb_slow",
+   "bb_less"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 425,
+  "art": {
+   "kind": "rope",
+   "color": "#8E97A3",
+   "color2": "#1E1E1E",
+   "label": ""
+  },
+  "reviews": [
+   {
+    "name": "Ed",
+    "stars": 5,
+    "title": "found my ring",
+    "text": "and somebody else's ring",
+    "verified": true
+   }
+  ]
+ },
+ "bb_umbrella_bowl": {
+  "retailer": "bargain",
+  "name": "UMBRELLA BLACK STRONG!! WIND CANNOT",
+  "category": "FASHION",
+  "price": 4.0,
+  "seller": "ELEGANT PERSON FASHION",
+  "rating": 3.4,
+  "review_count": 2641,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "umbrella black rain wind weather",
+  "desc": "WIND TRIED. NOW IS BOWL. STILL GOOD UMBRELLA IF RAIN COMES FROM BELOW.",
+  "specs": {
+   "SIZE": "42 IN",
+   "DIRECTION": "BOTH"
+  },
+  "ship": [
+   "bb_slow",
+   "bb_less"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 429,
+  "art": {
+   "kind": "umbrella",
+   "color": "#1E1E1E",
+   "color2": "#8A5A3A",
+   "label": ""
+  },
+  "reviews": [
+   {
+    "name": "May",
+    "stars": 2,
+    "title": "is bowl",
+    "text": "confirmed",
+    "verified": false
+   }
+  ]
+ },
+ "bb_socks_bulk": {
+  "retailer": "bargain",
+  "name": "SOCK WHITE 50 PIECE (25 FRIEND)",
+  "category": "FASHION",
+  "price": 9.0,
+  "seller": "ELEGANT PERSON FASHION",
+  "rating": 4.3,
+  "review_count": 2641,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "socks white bulk pack cotton",
+  "desc": "EVERY SOCK HAS FRIEND. ONE SOCK DOES NOT. WE ARE SORRY FOR HIM.",
+  "specs": {
+   "COUNT": "50",
+   "FRIEND": "24.5"
+  },
+  "ship": [
+   "bb_slow",
+   "bb_less"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 61,
+  "art": {
+   "kind": "sock",
+   "color": "#FFFFFF",
+   "color2": "#8E97A3",
+   "label": "x50"
+  },
+  "reviews": [
+   {
+    "name": "Lee",
+    "stars": 4,
+    "title": "49",
+    "text": "i am looking after the last one",
+    "verified": true
+   }
+  ]
+ },
+ "bb_flipflop": {
+  "retailer": "bargain",
+  "name": "FLIP AND FLOP 10 PAIR!! BEACH FOOT",
+  "category": "FASHION",
+  "price": 8.0,
+  "seller": "ELEGANT PERSON FASHION",
+  "rating": 4.1,
+  "review_count": 161,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "flip flops sandals beach summer shoes",
+  "desc": "FLIP IS LEFT. FLOP IS RIGHT. DO NOT RUN. YOU WILL RUN.",
+  "specs": {
+   "PAIR": "10",
+   "RUN": "NO"
+  },
+  "ship": [
+   "bb_slow",
+   "bb_less"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 213,
+  "art": {
+   "kind": "shoe",
+   "color": "#3BA7A0",
+   "color2": "#F2C230",
+   "label": "x10"
+  },
+  "reviews": [
+   {
+    "name": "Gus",
+    "stars": 3,
+    "title": "i ran",
+    "text": "see photo of ankle",
+    "verified": true
+   }
+  ]
+ },
+ "bb_sunglass": {
+  "retailer": "bargain",
+  "name": "GLASSES SUN 24 PIECE COOL MAN",
+  "category": "FASHION",
+  "price": 10.0,
+  "seller": "ELEGANT PERSON FASHION",
+  "rating": 4.8,
+  "review_count": 440,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "sunglasses cool black party bulk",
+  "desc": "COOL MAN SAYS NOTHING. NOW YOU ALSO.",
+  "specs": {
+   "COUNT": "24",
+   "UV": "SOME"
+  },
+  "ship": [
+   "bb_slow",
+   "bb_less"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 693,
+  "art": {
+   "kind": "glasses",
+   "color": "#1E1E1E",
+   "color2": "#5B6B82",
+   "label": "x24"
+  },
+  "reviews": [
+   {
+    "name": "...",
+    "stars": 5,
+    "title": "...",
+    "text": "...",
+    "verified": true
+   }
+  ]
+ },
+ "bb_cap": {
+  "retailer": "bargain",
+  "name": "HAT BALL 'NEW YOURK'!!",
+  "category": "FASHION",
+  "price": 3.0,
+  "seller": "ELEGANT PERSON FASHION",
+  "rating": 4.9,
+  "review_count": 1196,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "baseball cap hat new york sun",
+  "desc": "CITY THAT NEVER SPELLS. ADJUST AT BACK.",
+  "specs": {
+   "SIZE": "HEAD",
+   "SPELL": "CLOSE"
+  },
+  "ship": [
+   "bb_slow",
+   "bb_less"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 215,
+  "art": {
+   "kind": "cap",
+   "color": "#22304F",
+   "color2": "#E2574C",
+   "label": "NY?"
+  },
+  "reviews": [
+   {
+    "name": "Vinny",
+    "stars": 5,
+    "title": "from new yourk",
+    "text": "this is how we say it",
+    "verified": true
+   }
+  ]
+ },
+ "bb_belt": {
+  "retailer": "bargain",
+  "name": "BELT ONE THOUSAND HOLE",
+  "category": "FASHION",
+  "price": 4.0,
+  "seller": "ELEGANT PERSON FASHION",
+  "rating": 3.9,
+  "review_count": 296,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "belt holes adjustable leather waist",
+  "desc": "FIT EVERY WAIST. IS MOSTLY HOLE. AIR WEARS IT TOO.",
+  "specs": {
+   "HOLE": "1000 (WE COUNT)",
+   "LEATHER": "BETWEEN"
+  },
+  "ship": [
+   "bb_slow",
+   "bb_less"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 73,
+  "art": {
+   "kind": "belt",
+   "color": "#1E1E1E",
+   "color2": "#C9A227",
+   "label": "1000"
+  },
+  "reviews": [
+   {
+    "name": "Rob",
+    "stars": 3,
+    "title": "broke at 612",
+    "text": "counted",
+    "verified": true
+   }
+  ]
+ },
+ "bb_watch_rolax": {
+  "retailer": "bargain",
+  "name": "WATCH GENTLEMAN LUXURY 'ROLAX'",
+  "category": "FASHION",
+  "price": 11.0,
+  "seller": "ELEGANT PERSON FASHION",
+  "rating": 4.2,
+  "review_count": 1889,
+  "sponsored": true,
+  "featured": false,
+  "keywords": "watch wrist gold luxury men time",
+  "desc": "TELLS TIME, TWICE CORRECT. GOLD COLOR IS VISITING.",
+  "specs": {
+   "GOLD": "COLOR",
+   "TIME": "ABOUT"
+  },
+  "ship": [
+   "bb_slow",
+   "bb_less"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 309,
+  "art": {
+   "kind": "watch",
+   "color": "#C9A227",
+   "color2": "#1E1E1E",
+   "label": ""
+  },
+  "reviews": [
+   {
+    "name": "Sir Dean",
+    "stars": 3,
+    "title": "green wrist",
+    "text": "elegant green",
+    "verified": true
+   }
+  ]
+ },
+ "bb_ring": {
+  "retailer": "bargain",
+  "name": "RING DIAMOND!! (GLASS) SHE WILL SAY YES",
+  "category": "FASHION",
+  "price": 6.0,
+  "seller": "ELEGANT PERSON FASHION",
+  "rating": 4.9,
+  "review_count": 2849,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "ring diamond glass jewelry engagement",
+  "desc": "DIAMOND IS FOREVER. THIS IS UNTIL SINK. KNEEL NOT INCLUDED.",
+  "specs": {
+   "STONE": "GLASS",
+   "YES": "NOT PROMISE"
+  },
+  "ship": [
+   "bb_slow",
+   "bb_less"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 527,
+  "art": {
+   "kind": "ring",
+   "color": "#C0C6CC",
+   "color2": "#CFE6F2",
+   "label": ""
+  },
+  "reviews": [
+   {
+    "name": "Jon",
+    "stars": 5,
+    "title": "she said yes",
+    "text": "then she said is it glass. still yes",
+    "verified": true
+   }
+  ]
+ },
+ "bb_poncho": {
+  "retailer": "bargain",
+  "name": "PONCHO RAIN 50 PIECE. YOU ARE BAG",
+  "category": "FASHION",
+  "price": 8.0,
+  "seller": "ELEGANT PERSON FASHION",
+  "rating": 4.6,
+  "review_count": 3404,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "poncho rain plastic disposable bulk waterproof",
+  "desc": "HOLE IS FOR HEAD. OTHER HOLE IS MISTAKE.",
+  "specs": {
+   "COUNT": "50",
+   "HOLE": "1 (2)"
+  },
+  "ship": [
+   "bb_slow",
+   "bb_less"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 270,
+  "art": {
+   "kind": "jacket",
+   "color": "#CFE6F2",
+   "color2": "#8EC9F2",
+   "label": "x50"
+  },
+  "reviews": [
+   {
+    "name": "Fest",
+    "stars": 4,
+    "title": "dry bag",
+    "text": "i am dry. i am bag.",
+    "verified": true
+   }
+  ]
+ },
+ "bb_wig_blond": {
+  "retailer": "bargain",
+  "name": "HAIR YELLOW LONG!! (WIG)",
+  "category": "PARTY!!",
+  "price": 8.0,
+  "seller": "PARTY MOUNTAIN CO",
+  "rating": 4.7,
+  "review_count": 1265,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "wig blonde long hair costume disguise",
+  "desc": "YOU WERE BROWN. NOW TRAIN STATION DOES NOT KNOW YOU.",
+  "specs": {
+   "LENGTH": "24 IN",
+   "HEAD": "ONE SIZE"
+  },
+  "ship": [
+   "bb_slow",
+   "bb_less"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 266,
+  "art": {
+   "kind": "wig",
+   "color": "#F2D94E",
+   "color2": "#C9A227",
+   "label": ""
+  },
+  "reviews": [
+   {
+    "name": "K.",
+    "stars": 5,
+    "title": "nobody knew",
+    "text": "i walked past my own husband. twice.",
+    "verified": false
+   }
+  ]
+ },
+ "bb_teeth": {
+  "retailer": "bargain",
+  "name": "TEETH VAMPIRE 72 PIECE BULK",
+  "category": "PARTY!!",
+  "price": 5.0,
+  "seller": "PARTY MOUNTAIN CO",
+  "rating": 4.5,
+  "review_count": 1561,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "vampire teeth fangs halloween plastic party",
+  "desc": "FOR SMALL VAMPIRE GATHERING OR ONE VERY SERIOUS.",
+  "specs": {
+   "COUNT": "72",
+   "BITE": "NO"
+  },
+  "ship": [
+   "bb_slow",
+   "bb_less"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 150,
+  "art": {
+   "kind": "mask",
+   "color": "#FFFFFF",
+   "color2": "#C0392B",
+   "label": "x72"
+  },
+  "reviews": [
+   {
+    "name": "Vlad (Ohio)",
+    "stars": 4,
+    "title": "sharp enough",
+    "text": "dentist sad",
+    "verified": false
+   }
+  ]
+ },
+ "bb_balloon_long": {
+  "retailer": "bargain",
+  "name": "BALLOON LONG 200!! BECOME DOG",
+  "category": "PARTY!!",
+  "price": 5.0,
+  "seller": "PARTY MOUNTAIN CO",
+  "rating": 4.4,
+  "review_count": 769,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "balloon long twisting animals modelling dog",
+  "desc": "IS SNAKE. WITH TRAINING, DOG. WITHOUT TRAINING, BIGGER NOISE.",
+  "specs": {
+   "COUNT": "200",
+   "DOG": "IF YOU BELIEVE"
+  },
+  "ship": [
+   "bb_slow",
+   "bb_less"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 158,
+  "art": {
+   "kind": "balloon",
+   "color": "#C2577A",
+   "color2": "#8EC9F2",
+   "label": "x200"
+  },
+  "reviews": [
+   {
+    "name": "Clown Pete",
+    "stars": 4,
+    "title": "worm mostly",
+    "text": "kids polite",
+    "verified": false
+   }
+  ]
+ },
+ "bb_disco_light": {
+  "retailer": "bargain",
+  "name": "LIGHT DISCO TURNING!! NEIGHBOUR SEE",
+  "category": "PARTY!!",
+  "price": 9.0,
+  "seller": "PARTY MOUNTAIN CO",
+  "rating": 4.9,
+  "review_count": 3521,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "disco light party rotating colour usb",
+  "desc": "RED GREEN BLUE RED. MUSIC YOU BRING. POLICE BRING SELF.",
+  "specs": {
+   "COLOR": "3",
+   "STOP": "UNPLUG"
+  },
+  "ship": [
+   "bb_slow",
+   "bb_less"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 296,
+  "art": {
+   "kind": "bulb",
+   "color": "#7B2FF7",
+   "color2": "#F2C230",
+   "label": ""
+  },
+  "reviews": [
+   {
+    "name": "Zed",
+    "stars": 5,
+    "title": "police danced",
+    "text": "a bit",
+    "verified": true
+   }
+  ]
+ },
+ "bb_tablecloth": {
+  "retailer": "bargain",
+  "name": "CLOTH TABLE PLASTIC 12 PIECE",
+  "category": "PARTY!!",
+  "price": 6.0,
+  "seller": "PARTY MOUNTAIN CO",
+  "rating": 4.9,
+  "review_count": 49,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "tablecloth plastic party cover disposable",
+  "desc": "SPILL HAPPENS. ROLL ALL IN CLOTH. WALK AWAY. YOU WERE NEVER HERE.",
+  "specs": {
+   "COUNT": "12",
+   "SIZE": "54 x 108 IN"
+  },
+  "ship": [
+   "bb_slow",
+   "bb_less"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 408,
+  "art": {
+   "kind": "towel",
+   "color": "#C0392B",
+   "color2": "#FFFFFF",
+   "label": "x12"
+  },
+  "reviews": [
+   {
+    "name": "Mum",
+    "stars": 5,
+    "title": "walked away",
+    "text": "felt like a criminal. wonderful.",
+    "verified": true
+   }
+  ]
+ },
+ "bb_paper_plate": {
+  "retailer": "bargain",
+  "name": "PLATE PAPER 500 PIECE NO WASH EVER",
+  "category": "HOME CLEAN",
+  "price": 11.0,
+  "seller": "HOME HAPPY TRADING",
+  "rating": 3.5,
+  "review_count": 1484,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "paper plates disposable bulk party food",
+  "desc": "DISH IS PAST. SOUP IS NOT RECOMMEND.",
+  "specs": {
+   "COUNT": "500",
+   "SOUP": "NO"
+  },
+  "ship": [
+   "bb_slow",
+   "bb_less"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 710,
+  "art": {
+   "kind": "plate",
+   "color": "#FFFFFF",
+   "color2": "#8EC9F2",
+   "label": "x500"
+  },
+  "reviews": [
+   {
+    "name": "Al",
+    "stars": 2,
+    "title": "soup",
+    "text": "i know. i know.",
+    "verified": false
+   }
+  ]
+ },
+ "bb_spoon": {
+  "retailer": "bargain",
+  "name": "SPOON WOOD 300!! SMALL",
+  "category": "HOME CLEAN",
+  "price": 4.0,
+  "seller": "HOME HAPPY TRADING",
+  "rating": 4.9,
+  "review_count": 716,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "wooden spoons disposable small ice cream craft",
+  "desc": "FOR ICE CREAM OR TINY ROWING.",
+  "specs": {
+   "COUNT": "300",
+   "ROW": "YES"
+  },
+  "ship": [
+   "bb_slow",
+   "bb_less"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 369,
+  "art": {
+   "kind": "cutlery",
+   "color": "#E9C27A",
+   "color2": "#C98B4F",
+   "label": "x300"
+  },
+  "reviews": [
+   {
+    "name": "Bea",
+    "stars": 5,
+    "title": "rowed",
+    "text": "hamster approves",
+    "verified": true
+   }
+  ]
+ },
+ "bb_mop": {
+  "retailer": "bargain",
+  "name": "MOP HEAD LIKE WIZARD",
+  "category": "HOME CLEAN",
+  "price": 6.0,
+  "seller": "HOME HAPPY TRADING",
+  "rating": 4.9,
+  "review_count": 2540,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "mop floor cleaning string wood handle",
+  "desc": "WET FLOOR, THEN CLEAN FLOOR, THEN SIT. MOP HAS KIND FACE.",
+  "specs": {
+   "HANDLE": "48 IN",
+   "FACE": "KIND"
+  },
+  "ship": [
+   "bb_slow",
+   "bb_less"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 684,
+  "art": {
+   "kind": "broom",
+   "color": "#F4F1EA",
+   "color2": "#C98B4F",
+   "label": ""
+  },
+  "reviews": [
+   {
+    "name": "Dot",
+    "stars": 5,
+    "title": "he does",
+    "text": "named him merle",
+    "verified": true
+   }
+  ]
+ },
+ "bb_bucket_lid": {
+  "retailer": "bargain",
+  "name": "BUCKET WITH LID!! FINALLY LID",
+  "category": "HOME CLEAN",
+  "price": 6.0,
+  "seller": "HOME HAPPY TRADING",
+  "rating": 4.9,
+  "review_count": 3404,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "bucket lid storage plastic 5 gallon",
+  "desc": "YEARS CUSTOMER ASK WHERE IS LID. HERE IS LID. NOW YOU ARE HAPPY? WRITE US.",
+  "specs": {
+   "SIZE": "5 GAL",
+   "LID": "YES!!"
+  },
+  "ship": [
+   "bb_slow",
+   "bb_less"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 631,
+  "art": {
+   "kind": "bucket",
+   "color": "#F2A93B",
+   "color2": "#FFFFFF",
+   "label": ""
+  },
+  "reviews": [
+   {
+    "name": "Cal",
+    "stars": 5,
+    "title": "happy",
+    "text": "writing as asked",
+    "verified": false
+   }
+  ]
+ },
+ "bb_sponge_big": {
+  "retailer": "bargain",
+  "name": "SPONGE SIZE OF DOG",
+  "category": "HOME CLEAN",
+  "price": 7.0,
+  "seller": "HOME HAPPY TRADING",
+  "rating": 4.6,
+  "review_count": 481,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "sponge giant large car wash cleaning",
+  "desc": "MEDIUM DOG. HOLDS TWO GALLON THEN GIVES BACK ON YOUR SHOE.",
+  "specs": {
+   "SIZE": "DOG (MEDIUM)",
+   "HOLD": "2 GAL"
+  },
+  "ship": [
+   "bb_slow",
+   "bb_less"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 689,
+  "art": {
+   "kind": "towel",
+   "color": "#F2D94E",
+   "color2": "#E9B949",
+   "label": "DOG"
+  },
+  "reviews": [
+   {
+    "name": "Ty",
+    "stars": 4,
+    "title": "dog jealous",
+    "text": "they sleep together now",
+    "verified": false
+   }
+  ]
+ },
+ "bb_tupper": {
+  "retailer": "bargain",
+  "name": "BOX FOOD 60 PIECE LID 40",
+  "category": "HOME CLEAN",
+  "price": 9.0,
+  "seller": "HOME HAPPY TRADING",
+  "rating": 4.8,
+  "review_count": 3404,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "food containers storage plastic lids kitchen",
+  "desc": "WE ARE HONEST SHOP. NORMAL SHOP TELL YOU 60 AND 60. YOU KNOW TRUTH.",
+  "specs": {
+   "BOX": "60",
+   "LID": "40"
+  },
+  "ship": [
+   "bb_slow",
+   "bb_less"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 639,
+  "art": {
+   "kind": "box",
+   "color": "#CFE6F2",
+   "color2": "#E2574C",
+   "label": "60/40"
+  },
+  "reviews": [
+   {
+    "name": "Jo",
+    "stars": 5,
+    "title": "honest",
+    "text": "first shop to respect me",
+    "verified": true
+   }
+  ]
+ },
+ "bb_knife_ceramic": {
+  "retailer": "bargain",
+  "name": "KNIFE WHITE SHARP LIKE MOTHER IN LAW",
+  "category": "HOME CLEAN",
+  "price": 7.0,
+  "seller": "HOME HAPPY TRADING",
+  "rating": 4.5,
+  "review_count": 1640,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "knife ceramic white sharp kitchen",
+  "desc": "CUT TOMATO, CUT ONION, CUT SILENCE.",
+  "specs": {
+   "BLADE": "6 IN",
+   "TOMATO": "FEAR"
+  },
+  "ship": [
+   "bb_slow",
+   "bb_less"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 866,
+  "art": {
+   "kind": "knife",
+   "color": "#FFFFFF",
+   "color2": "#1E1E1E",
+   "label": ""
+  },
+  "reviews": [
+   {
+    "name": "Ray",
+    "stars": 4,
+    "title": "sharp",
+    "text": "she visited. knife was duller.",
+    "verified": true
+   }
+  ]
+ },
+ "bb_ironing": {
+  "retailer": "bargain",
+  "name": "BOARD FOR IRON. STANDS (SOMETIMES)",
+  "category": "HOME CLEAN",
+  "price": 14.0,
+  "seller": "HOME HAPPY TRADING",
+  "rating": 3.8,
+  "review_count": 524,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "ironing board folding laundry clothes",
+  "desc": "OPEN WITH CARE. SOUND IS NORMAL. CAT LEAVES HOUSE.",
+  "specs": {
+   "HEIGHT": "5 POSITION",
+   "SOUND": "SCREAM"
+  },
+  "ship": [
+   "bb_slow",
+   "bb_less"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 871,
+  "art": {
+   "kind": "table",
+   "color": "#8EC9F2",
+   "color2": "#8E97A3",
+   "label": ""
+  },
+  "reviews": [
+   {
+    "name": "Lin",
+    "stars": 3,
+    "title": "scream",
+    "text": "cat returned thursday",
+    "verified": false
+   }
+  ]
+ },
+ "bb_laundrybag": {
+  "retailer": "bargain",
+  "name": "BAG WASHING BIG. BLUE RED WHITE",
+  "category": "HOME CLEAN",
+  "price": 3.0,
+  "seller": "HOME HAPPY TRADING",
+  "rating": 4.7,
+  "review_count": 2744,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "laundry bag large checked storage moving zip",
+  "desc": "BAG OF ALL AUNTS OF WORLD. CARRY HOUSE INSIDE.",
+  "specs": {
+   "SIZE": "HOUSE",
+   "ZIP": "BRAVE"
+  },
+  "ship": [
+   "bb_slow",
+   "bb_less"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 568,
+  "art": {
+   "kind": "bag",
+   "color": "#2F8FCE",
+   "color2": "#C0392B",
+   "label": "BIG"
+  },
+  "reviews": [
+   {
+    "name": "Auntie Bisi",
+    "stars": 5,
+    "title": "the bag",
+    "text": "i have 40. bought 6.",
+    "verified": true
+   }
+  ]
+ },
+ "bb_hooks": {
+  "retailer": "bargain",
+  "name": "HOOK STICKY 100 (HOLD 2 HOUR)",
+  "category": "HOME CLEAN",
+  "price": 4.0,
+  "seller": "HOME HAPPY TRADING",
+  "rating": 4.5,
+  "review_count": 3521,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "adhesive hooks sticky wall hang",
+  "desc": "HOLD COAT TWO HOUR. ENOUGH FOR DINNER PARTY.",
+  "specs": {
+   "COUNT": "100",
+   "HOLD": "2 HR"
+  },
+  "ship": [
+   "bb_slow",
+   "bb_less"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 567,
+  "art": {
+   "kind": "hook",
+   "color": "#FFFFFF",
+   "color2": "#8E97A3",
+   "label": "x100"
+  },
+  "reviews": [
+   {
+    "name": "Meg",
+    "stars": 4,
+    "title": "1 hr 50",
+    "text": "during dessert",
+    "verified": false
+   }
+  ]
+ },
+ "bb_mirror_big": {
+  "retailer": "bargain",
+  "name": "MIRROR TALL. SHOWS WHOLE PERSON!!",
+  "category": "FURNITURE SIT",
+  "price": 19.0,
+  "seller": "SIT DOWN FURNITURE GLOBAL",
+  "rating": 4.1,
+  "review_count": 104,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "mirror tall full length wall bedroom",
+  "desc": "HEAD AND ALSO FEET SAME TIME. IS CHEAP SO YOU ARE SLIGHTLY WIDE.",
+  "specs": {
+   "HEIGHT": "60 IN",
+   "WIDE": "SLIGHTLY"
+  },
+  "ship": [
+   "bb_slow",
+   "bb_less"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 867,
+  "art": {
+   "kind": "mirror",
+   "color": "#8A5A3A",
+   "color2": "#CFE6F2",
+   "label": ""
+  },
+  "reviews": [
+   {
+    "name": "Flo",
+    "stars": 3,
+    "title": "slightly",
+    "text": "they said slightly",
+    "verified": true
+   }
+  ]
+ },
+ "bb_stool": {
+  "retailer": "bargain",
+  "name": "STOOL PLASTIC RED. EVERY COUNTRY HAS",
+  "category": "FURNITURE SIT",
+  "price": 5.0,
+  "seller": "SIT DOWN FURNITURE GLOBAL",
+  "rating": 4.9,
+  "review_count": 3404,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "plastic stool red small seat stacking",
+  "desc": "SIT, EAT NOODLE, SOLVE FAMILY PROBLEM.",
+  "specs": {
+   "LOAD": "200 LB",
+   "NOODLE": "NO"
+  },
+  "ship": [
+   "bb_slow",
+   "bb_less"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 367,
+  "art": {
+   "kind": "stool",
+   "color": "#C0392B",
+   "color2": "#8E1F1F",
+   "label": ""
+  },
+  "reviews": [
+   {
+    "name": "Minh",
+    "stars": 5,
+    "title": "problem solved",
+    "text": "sold the van",
+    "verified": false
+   }
+  ]
+ },
+ "bb_shelf": {
+  "retailer": "bargain",
+  "name": "SHELF WIRE 4 FLOOR. APARTMENT FOR THINGS",
+  "category": "FURNITURE SIT",
+  "price": 24.0,
+  "seller": "SIT DOWN FURNITURE GLOBAL",
+  "rating": 4.5,
+  "review_count": 616,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "wire shelving unit storage metal shelf rack",
+  "desc": "THINGS LIVE ON FLOOR 1 TO 4. NO ELEVATOR.",
+  "specs": {
+   "FLOOR": "4",
+   "LOAD": "400 LB"
+  },
+  "ship": [
+   "bb_slow",
+   "bb_less"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 213,
+  "art": {
+   "kind": "shelf",
+   "color": "#C0C6CC",
+   "color2": "#8E97A3",
+   "label": "4F"
+  },
+  "reviews": [
+   {
+    "name": "Pat",
+    "stars": 4,
+    "title": "top floor noisy",
+    "text": "it's the blender",
+    "verified": true
+   }
+  ]
+ },
+ "bb_bedframe": {
+  "retailer": "bargain",
+  "name": "BED IRON. SQUEAK IS FREE",
+  "category": "FURNITURE SIT",
+  "price": 49.0,
+  "seller": "SIT DOWN FURNITURE GLOBAL",
+  "rating": 4.7,
+  "review_count": 2849,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "bed frame metal iron double bedroom",
+  "desc": "NEIGHBOUR THINKS YOU ARE BUSY. YOU ARE ONLY TURNING OVER.",
+  "specs": {
+   "SIZE": "DOUBLE",
+   "SQUEAK": "FREE"
+  },
+  "ship": [
+   "bb_slow",
+   "bb_less"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 461,
+  "art": {
+   "kind": "bed",
+   "color": "#1E1E1E",
+   "color2": "#C9D1D9",
+   "label": ""
+  },
+  "reviews": [
+   {
+    "name": "Gil",
+    "stars": 4,
+    "title": "reputation",
+    "text": "undeserved",
+    "verified": true
+   }
+  ]
+ },
+ "bb_pillow4": {
+  "retailer": "bargain",
+  "name": "PILLOW 4 PIECE FLAT LIKE LETTER",
+  "category": "FURNITURE SIT",
+  "price": 10.0,
+  "seller": "SIT DOWN FURNITURE GLOBAL",
+  "rating": 4.5,
+  "review_count": 2249,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "pillow set bed sleeping vacuum packed",
+  "desc": "ARRIVE FLAT. SHAKE, WAIT, BELIEVE. AFTER ONE WEEK IS PILLOW.",
+  "specs": {
+   "COUNT": "4",
+   "WAIT": "1 WEEK"
+  },
+  "ship": [
+   "bb_slow",
+   "bb_less"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 761,
+  "art": {
+   "kind": "pillow",
+   "color": "#FFFFFF",
+   "color2": "#C9D1D9",
+   "label": "x4"
+  },
+  "reviews": [
+   {
+    "name": "Una",
+    "stars": 4,
+    "title": "day 6",
+    "text": "something is happening",
+    "verified": false
+   }
+  ]
+ },
+ "bb_clock_wall": {
+  "retailer": "bargain",
+  "name": "CLOCK CAT TAIL MOVES. EYES ALSO",
+  "category": "FURNITURE SIT",
+  "price": 9.0,
+  "seller": "SIT DOWN FURNITURE GLOBAL",
+  "rating": 4.9,
+  "review_count": 40,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "cat clock wall tail moving eyes kitchen",
+  "desc": "LEFT, RIGHT, LEFT. HE SEES TIME. HE SEES YOU EAT.",
+  "specs": {
+   "TAIL": "YES",
+   "JUDGE": "YES"
+  },
+  "ship": [
+   "bb_slow",
+   "bb_less"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 738,
+  "art": {
+   "kind": "cat",
+   "color": "#1E1E1E",
+   "color2": "#FFFFFF",
+   "label": ""
+  },
+  "reviews": [
+   {
+    "name": "Sid",
+    "stars": 5,
+    "title": "i eat in the hall",
+    "text": "now",
+    "verified": true
+   }
+  ]
+ },
+ "bb_painting_boat": {
+  "retailer": "bargain",
+  "name": "PICTURE OF BOAT. BIG. OFFICE KIND",
+  "category": "FURNITURE SIT",
+  "price": 13.0,
+  "seller": "SIT DOWN FURNITURE GLOBAL",
+  "rating": 4.8,
+  "review_count": 296,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "painting picture boat sea framed wall art",
+  "desc": "NOBODY EVER LIKE OR HATE. BOAT GOES LEFT.",
+  "specs": {
+   "SIZE": "36 x 24 IN",
+   "BOAT": "1"
+  },
+  "ship": [
+   "bb_slow",
+   "bb_less"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 729,
+  "art": {
+   "kind": "picture",
+   "color": "#4A6FA5",
+   "color2": "#C98B4F",
+   "label": ""
+  },
+  "reviews": [
+   {
+    "name": "Dentist",
+    "stars": 5,
+    "title": "boat",
+    "text": "yes.",
+    "verified": false
+   }
+  ]
+ },
+ "bb_drill_bits": {
+  "retailer": "bargain",
+  "name": "BIT DRILL 200!! GOLD COLOUR",
+  "category": "TOOL HARDWARE",
+  "price": 8.0,
+  "seller": "STRONGMAN HARDWARE TRADING",
+  "rating": 4.7,
+  "review_count": 401,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "drill bits set titanium metal wood",
+  "desc": "ONE HUNDRED NINETY SNAP. TEN ARE HERO.",
+  "specs": {
+   "COUNT": "200",
+   "HERO": "10"
+  },
+  "ship": [
+   "bb_slow",
+   "bb_less"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 499,
+  "art": {
+   "kind": "screws",
+   "color": "#C9A227",
+   "color2": "#8E97A3",
+   "label": "x200"
+  },
+  "reviews": [
+   {
+    "name": "Bill",
+    "stars": 4,
+    "title": "met a hero",
+    "text": "size 6",
+    "verified": true
+   }
+  ]
+ },
+ "bb_glue": {
+  "retailer": "bargain",
+  "name": "GLUE!!! ALL THINGS!!!",
+  "category": "TOOL HARDWARE",
+  "price": 2.0,
+  "seller": "STRONGMAN HARDWARE TRADING",
+  "rating": 4.3,
+  "review_count": 1265,
+  "sponsored": true,
+  "featured": false,
+  "keywords": "super glue adhesive strong repair bond",
+  "desc": "CUP, SHOE, MARRIAGE. DO NOT TOUCH. YOU TOUCHED.",
+  "specs": {
+   "HOLD": "FOREVER",
+   "FINGER": "ALSO"
+  },
+  "ship": [
+   "bb_slow",
+   "bb_less"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 556,
+  "art": {
+   "kind": "tubecream",
+   "color": "#E2574C",
+   "color2": "#F2C230",
+   "label": "GLUE"
+  },
+  "reviews": [
+   {
+    "name": "Finn",
+    "stars": 4,
+    "title": "typing with one hand",
+    "text": "other is on the cup",
+    "verified": true
+   }
+  ]
+ },
+ "bb_zip_tie": {
+  "retailer": "bargain",
+  "name": "TIE ZIP 1000 PIECE FIX WORLD",
+  "category": "TOOL HARDWARE",
+  "price": 5.0,
+  "seller": "STRONGMAN HARDWARE TRADING",
+  "rating": 4.7,
+  "review_count": 1721,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "zip ties cable plastic black bulk",
+  "desc": "CAR, FENCE, GATE, OTHER CAR.",
+  "specs": {
+   "COUNT": "1000",
+   "HOLD": "50 LB"
+  },
+  "ship": [
+   "bb_slow",
+   "bb_less"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 251,
+  "art": {
+   "kind": "cable",
+   "color": "#1E1E1E",
+   "color2": "#5B6B82",
+   "label": "x1000"
+  },
+  "reviews": [
+   {
+    "name": "Dale's Neighbor",
+    "stars": 5,
+    "title": "whole fence",
+    "text": "is only ties now",
+    "verified": true
+   }
+  ]
+ },
+ "bb_sheet_blue": {
+  "retailer": "bargain",
+  "name": "SHEET BLUE. COVER BOAT OR SHAME",
+  "category": "TOOL HARDWARE",
+  "price": 6.0,
+  "seller": "STRONGMAN HARDWARE TRADING",
+  "rating": 4.6,
+  "review_count": 769,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "tarp blue waterproof cover sheet outdoor",
+  "desc": "TEN BY TWELVE. MAKES EVERY GARDEN LOOK LIKE AFTER.",
+  "specs": {
+   "SIZE": "10 x 12 FT",
+   "NOISE": "CRINKLE"
+  },
+  "ship": [
+   "bb_slow",
+   "bb_less"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 109,
+  "art": {
+   "kind": "towel",
+   "color": "#2F8FCE",
+   "color2": "#C9A227",
+   "label": ""
+  },
+  "reviews": [
+   {
+    "name": "Nate",
+    "stars": 4,
+    "title": "looks worse",
+    "text": "but dry",
+    "verified": true
+   }
+  ]
+ },
+ "bb_gloves_work": {
+  "retailer": "bargain",
+  "name": "GLOVE WORK 24 PAIR RED PALM",
+  "category": "TOOL HARDWARE",
+  "price": 9.0,
+  "seller": "STRONGMAN HARDWARE TRADING",
+  "rating": 4.9,
+  "review_count": 329,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "work gloves grip palm bulk construction",
+  "desc": "HAND LOOKS EMPLOYED.",
+  "specs": {
+   "PAIR": "24",
+   "EMPLOY": "LOOK"
+  },
+  "ship": [
+   "bb_slow",
+   "bb_less"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 59,
+  "art": {
+   "kind": "glove",
+   "color": "#C0392B",
+   "color2": "#C9D1D9",
+   "label": "x24"
+  },
+  "reviews": [
+   {
+    "name": "Uncle Ste",
+    "stars": 5,
+    "title": "looked employed",
+    "text": "leaned on a van all day",
+    "verified": false
+   }
+  ]
+ },
+ "bb_flashlight": {
+  "retailer": "bargain",
+  "name": "TORCH VERY LIGHT!! SEE TOMORROW",
+  "category": "TOOL HARDWARE",
+  "price": 6.0,
+  "seller": "STRONGMAN HARDWARE TRADING",
+  "rating": 4.5,
+  "review_count": 440,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "flashlight torch bright led night battery",
+  "desc": "POINT AT MOON, MOON ASK WHAT.",
+  "specs": {
+   "LUMEN": "1 MILLION (SAY)",
+   "BATTERY": "3 AAA"
+  },
+  "ship": [
+   "bb_slow",
+   "bb_less"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 435,
+  "art": {
+   "kind": "lamp",
+   "color": "#1E1E1E",
+   "color2": "#FFE08A",
+   "label": ""
+  },
+  "reviews": [
+   {
+    "name": "Kai",
+    "stars": 4,
+    "title": "moon said nothing",
+    "text": "but it knew",
+    "verified": false
+   }
+  ]
+ },
+ "bb_extension": {
+  "retailer": "bargain",
+  "name": "WIRE LONG 50 FOOT. SOCKET GOES WHERE YOU GO",
+  "category": "TOOL HARDWARE",
+  "price": 9.0,
+  "seller": "STRONGMAN HARDWARE TRADING",
+  "rating": 4.7,
+  "review_count": 481,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "extension cord outdoor power cable 50 ft",
+  "desc": "ELECTRIC ON A LEASH.",
+  "specs": {
+   "LENGTH": "50 FT",
+   "PLUG": "1 TO 3"
+  },
+  "ship": [
+   "bb_slow",
+   "bb_less"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 91,
+  "art": {
+   "kind": "cable",
+   "color": "#F2A93B",
+   "color2": "#1E1E1E",
+   "label": "50"
+  },
+  "reviews": [
+   {
+    "name": "Ann",
+    "stars": 5,
+    "title": "hoovered the drive",
+    "text": "because i could",
+    "verified": true
+   }
+  ]
+ },
+ "bb_headlamp": {
+  "retailer": "bargain",
+  "name": "LAMP OF HEAD. MINER, READER, WEIRD",
+  "category": "SPORT RUN",
+  "price": 5.0,
+  "seller": "RUN FAST SPORTING",
+  "rating": 4.6,
+  "review_count": 1721,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "headlamp led head torch camping light",
+  "desc": "BOTH HAND FREE. EVERY PERSON YOU TALK TO IS BLIND.",
+  "specs": {
+   "LUMEN": "300",
+   "TALK": "LOOK AWAY"
+  },
+  "ship": [
+   "bb_slow",
+   "bb_less"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 869,
+  "art": {
+   "kind": "lamp",
+   "color": "#E2574C",
+   "color2": "#1E1E1E",
+   "label": ""
+  },
+  "reviews": [
+   {
+    "name": "Sue",
+    "stars": 4,
+    "title": "family dinner",
+    "text": "they wear sunglasses now",
+    "verified": true
+   }
+  ]
+ },
+ "bb_binoc": {
+  "retailer": "bargain",
+  "name": "LOOK FAR DOUBLE EYE 10X",
+  "category": "SPORT RUN",
+  "price": 11.0,
+  "seller": "RUN FAST SPORTING",
+  "rating": 4.9,
+  "review_count": 3289,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "binoculars bird watching far zoom",
+  "desc": "BIRD, SHIP, NEIGHBOUR BUILDING SOMETHING IN SHED.",
+  "specs": {
+   "ZOOM": "10",
+   "SHED": "CLEAR"
+  },
+  "ship": [
+   "bb_slow",
+   "bb_less"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 214,
+  "art": {
+   "kind": "binoculars",
+   "color": "#1E1E1E",
+   "color2": "#5B6B82",
+   "label": "10X"
+  },
+  "reviews": [
+   {
+    "name": "Vera",
+    "stars": 5,
+    "title": "it's a smaller shed",
+    "text": "inside the shed",
+    "verified": true
+   }
+  ]
+ },
+ "bb_football": {
+  "retailer": "bargain",
+  "name": "BALL FOR FOOT",
+  "category": "SPORT RUN",
+  "price": 5.0,
+  "seller": "RUN FAST SPORTING",
+  "rating": 3.8,
+  "review_count": 1409,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "football soccer ball sport kick",
+  "desc": "ROUND ON MOST SIDES. KICK, RUN, SAY SORRY TO GREENHOUSE.",
+  "specs": {
+   "SIZE": "5",
+   "ROUND": "MOSTLY"
+  },
+  "ship": [
+   "bb_slow",
+   "bb_less"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 526,
+  "art": {
+   "kind": "ball",
+   "color": "#FFFFFF",
+   "color2": "#1E1E1E",
+   "label": ""
+  },
+  "reviews": [
+   {
+    "name": "Ravi",
+    "stars": 3,
+    "title": "turns left",
+    "text": "so do i",
+    "verified": true
+   }
+  ]
+ },
+ "bb_tent_pop": {
+  "retailer": "bargain",
+  "name": "TENT JUMPS OPEN BY SELF!! STAND BACK",
+  "category": "SPORT RUN",
+  "price": 19.0,
+  "seller": "RUN FAST SPORTING",
+  "rating": 4.3,
+  "review_count": 1804,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "pop up tent camping instant beach",
+  "desc": "OPEN: ONE SECOND. CLOSE: NOBODY KNOWS. LIVE IN IT NOW.",
+  "specs": {
+   "OPEN": "1 SEC",
+   "CLOSE": "?"
+  },
+  "ship": [
+   "bb_slow",
+   "bb_less"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 833,
+  "art": {
+   "kind": "tent",
+   "color": "#3BA7A0",
+   "color2": "#F2A93B",
+   "label": ""
+  },
+  "reviews": [
+   {
+    "name": "Gav",
+    "stars": 4,
+    "title": "in the car, open",
+    "text": "driving home from inside",
+    "verified": true
+   }
+  ]
+ },
+ "bb_float": {
+  "retailer": "bargain",
+  "name": "DONUT FLOAT BIG. ONE BITE MISSING",
+  "category": "SPORT RUN",
+  "price": 8.0,
+  "seller": "RUN FAST SPORTING",
+  "rating": 4.9,
+  "review_count": 481,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "pool float inflatable donut swim summer",
+  "desc": "WHO BIT. WE DO NOT ASK. HOLDS ONE ADULT, SAD OR HAPPY.",
+  "specs": {
+   "SIZE": "48 IN",
+   "BITE": "1"
+  },
+  "ship": [
+   "bb_slow",
+   "bb_less"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 49,
+  "art": {
+   "kind": "ball",
+   "color": "#E9A6B8",
+   "color2": "#C98B4F",
+   "label": ""
+  },
+  "reviews": [
+   {
+    "name": "Lou",
+    "stars": 5,
+    "title": "drifted",
+    "text": "met another donut",
+    "verified": true
+   }
+  ]
+ },
+ "bb_bat": {
+  "retailer": "bargain",
+  "name": "BAT AND NOT BALL",
+  "category": "SPORT RUN",
+  "price": 6.0,
+  "seller": "RUN FAST SPORTING",
+  "rating": 3.9,
+  "review_count": 1409,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "baseball bat wood sport",
+  "desc": "BALL IS OTHER LISTING. WE HAD MEETING ABOUT THIS.",
+  "specs": {
+   "BAT": "1",
+   "BALL": "0"
+  },
+  "ship": [
+   "bb_slow",
+   "bb_less"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 108,
+  "art": {
+   "kind": "rod",
+   "color": "#C98B4F",
+   "color2": "#1E1E1E",
+   "label": ""
+  },
+  "reviews": [
+   {
+    "name": "Hank",
+    "stars": 3,
+    "title": "meeting went badly",
+    "text": "clearly",
+    "verified": true
+   }
+  ]
+ },
+ "bb_doll_100": {
+  "retailer": "bargain",
+  "name": "BABY SMALL PLASTIC 100 PIECE",
+  "category": "TOY KIDS",
+  "price": 7.0,
+  "seller": "HAPPYKID MEGA STORE",
+  "rating": 4.8,
+  "review_count": 1889,
+  "sponsored": false,
+  "featured": true,
+  "keywords": "mini plastic babies party favors tiny dolls",
+  "desc": "PUT IN CAKE. PUT IN ICE. PUT IN DESK OF ENEMY, ONE EACH DAY.",
+  "specs": {
+   "COUNT": "100",
+   "REASON": "YOUR"
+  },
+  "ship": [
+   "bb_slow",
+   "bb_less"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 713,
+  "art": {
+   "kind": "doll",
+   "color": "#E9B99A",
+   "color2": "#FFFFFF",
+   "label": "x100"
+  },
+  "reviews": [
+   {
+    "name": "Accounts",
+    "stars": 5,
+    "title": "day 41",
+    "text": "he has not said anything",
+    "verified": true
+   }
+  ]
+ },
+ "bb_dino_100": {
+  "retailer": "bargain",
+  "name": "LIZARD OLD 48 PIECE",
+  "category": "TOY KIDS",
+  "price": 8.0,
+  "seller": "HAPPYKID MEGA STORE",
+  "rating": 4.8,
+  "review_count": 3404,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "dinosaur toys plastic figures kids bulk",
+  "desc": "ALL DEAD MILLION YEAR. NOW EIGHT DOLLAR.",
+  "specs": {
+   "COUNT": "48",
+   "DEAD": "YES"
+  },
+  "ship": [
+   "bb_slow",
+   "bb_less"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 860,
+  "art": {
+   "kind": "dino",
+   "color": "#6CC24A",
+   "color2": "#C98B4F",
+   "label": "x48"
+  },
+  "reviews": [
+   {
+    "name": "Tobi (4)",
+    "stars": 5,
+    "title": "RAAAA",
+    "text": "mum typed this",
+    "verified": true
+   }
+  ]
+ },
+ "bb_puzzle_wood": {
+  "retailer": "bargain",
+  "name": "BRAIN HURT WOOD 6 PIECE",
+  "category": "TOY KIDS",
+  "price": 8.0,
+  "seller": "HAPPYKID MEGA STORE",
+  "rating": 3.4,
+  "review_count": 89,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "wooden brain teaser puzzle game mind",
+  "desc": "COMES TOGETHER. YOU TAKE APART. IS NOW FIREWOOD WITH MEMORY.",
+  "specs": {
+   "COUNT": "6",
+   "ANSWER": "NO"
+  },
+  "ship": [
+   "bb_slow",
+   "bb_less"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 114,
+  "art": {
+   "kind": "puzzle",
+   "color": "#C98B4F",
+   "color2": "#8A5A3A",
+   "label": "x6"
+  },
+  "reviews": [
+   {
+    "name": "Prof",
+    "stars": 2,
+    "title": "firewood",
+    "text": "good fire",
+    "verified": true
+   }
+  ]
+ },
+ "bb_yoyo": {
+  "retailer": "bargain",
+  "name": "WHEEL ON STRING 12",
+  "category": "TOY KIDS",
+  "price": 4.0,
+  "seller": "HAPPYKID MEGA STORE",
+  "rating": 4.8,
+  "review_count": 296,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "yo-yo toys string classic kids party",
+  "desc": "GOES DOWN. COMES BACK. BETTER THAN MOST.",
+  "specs": {
+   "COUNT": "12",
+   "BACK": "USUALLY"
+  },
+  "ship": [
+   "bb_slow",
+   "bb_less"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 862,
+  "art": {
+   "kind": "spool",
+   "color": "#E2574C",
+   "color2": "#2F8FCE",
+   "label": "x12"
+  },
+  "reviews": [
+   {
+    "name": "Fran",
+    "stars": 5,
+    "title": "better than most",
+    "text": "than kevin",
+    "verified": true
+   }
+  ]
+ },
+ "bb_marbles": {
+  "retailer": "bargain",
+  "name": "BALL GLASS SMALL 500. FLOOR DANGER",
+  "category": "TOY KIDS",
+  "price": 6.0,
+  "seller": "HAPPYKID MEGA STORE",
+  "rating": 4.7,
+  "review_count": 881,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "marbles glass balls bulk kids game",
+  "desc": "FOR CHILD, VASE, OR SLOW ESCAPE FROM BURGLAR.",
+  "specs": {
+   "COUNT": "500",
+   "FOUND LATER": "488"
+  },
+  "ship": [
+   "bb_slow",
+   "bb_less"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 464,
+  "art": {
+   "kind": "ball",
+   "color": "#3BA7A0",
+   "color2": "#E2574C",
+   "label": "x500"
+  },
+  "reviews": [
+   {
+    "name": "Mac",
+    "stars": 4,
+    "title": "burglar",
+    "text": "was me at 2 am",
+    "verified": true
+   }
+  ]
+ },
+ "bb_whoopee": {
+  "retailer": "bargain",
+  "name": "BAG OF RUDE AIR 24",
+  "category": "TOY KIDS",
+  "price": 5.0,
+  "seller": "HAPPYKID MEGA STORE",
+  "rating": 4.7,
+  "review_count": 296,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "whoopee cushion prank joke rubber",
+  "desc": "UNDER BOSS. UNDER PRIEST. HISTORY BEGINS.",
+  "specs": {
+   "COUNT": "24",
+   "PRIEST": "LAUGHED"
+  },
+  "ship": [
+   "bb_slow",
+   "bb_less"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 94,
+  "art": {
+   "kind": "balloon",
+   "color": "#E9A6B8",
+   "color2": "#C2577A",
+   "label": "x24"
+  },
+  "reviews": [
+   {
+    "name": "Fr. Tim",
+    "stars": 5,
+    "title": "i did laugh",
+    "text": "i did laugh",
+    "verified": true
+   }
+  ]
+ },
+ "bb_soap_bulk": {
+  "retailer": "bargain",
+  "name": "SOAP HOTEL TINY 200 PIECE",
+  "category": "BEAUTY FACE",
+  "price": 12.0,
+  "seller": "FACE NUMBER ONE COSMETIC",
+  "rating": 4.7,
+  "review_count": 1976,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "hotel soap bar tiny bulk travel",
+  "desc": "LIKE HOLIDAY BUT AT SINK. EACH ONE GONE BEFORE CLEAN.",
+  "specs": {
+   "COUNT": "200",
+   "CLEAN": "PARTLY"
+  },
+  "ship": [
+   "bb_slow",
+   "bb_less"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 96,
+  "art": {
+   "kind": "packet",
+   "color": "#F4F1EA",
+   "color2": "#8EC9F2",
+   "label": "x200"
+  },
+  "reviews": [
+   {
+    "name": "Marge",
+    "stars": 5,
+    "title": "every day is checkout",
+    "text": "every day is checkout",
+    "verified": false
+   }
+  ]
+ },
+ "bb_comb": {
+  "retailer": "bargain",
+  "name": "COMB 100 PIECE FOR ONE HEAD",
+  "category": "BEAUTY FACE",
+  "price": 3.0,
+  "seller": "FACE NUMBER ONE COSMETIC",
+  "rating": 4.4,
+  "review_count": 824,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "combs hair plastic black bulk",
+  "desc": "YOU WILL STILL NOT FIND ONE.",
+  "specs": {
+   "COUNT": "100",
+   "FIND": "0"
+  },
+  "ship": [
+   "bb_slow",
+   "bb_less"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 108,
+  "art": {
+   "kind": "comb",
+   "color": "#1E1E1E",
+   "color2": "#5B6B82",
+   "label": "x100"
+  },
+  "reviews": [
+   {
+    "name": "Wes",
+    "stars": 4,
+    "title": "0",
+    "text": "they were in a drawer. the drawer is gone.",
+    "verified": true
+   }
+  ]
+ },
+ "bb_makeup_brush": {
+  "retailer": "bargain",
+  "name": "BRUSH FACE 32 PIECE",
+  "category": "BEAUTY FACE",
+  "price": 7.0,
+  "seller": "FACE NUMBER ONE COSMETIC",
+  "rating": 4.7,
+  "review_count": 401,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "makeup brushes set cosmetic face powder",
+  "desc": "EYE, CHEEK, OTHER EYE, 29 MORE EYE.",
+  "specs": {
+   "COUNT": "32",
+   "SHED": "LIKE CAT"
+  },
+  "ship": [
+   "bb_slow",
+   "bb_less"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 812,
+  "art": {
+   "kind": "brush",
+   "color": "#C2577A",
+   "color2": "#1E1E1E",
+   "label": "x32"
+  },
+  "reviews": [
+   {
+    "name": "Tia",
+    "stars": 4,
+    "title": "sheds",
+    "text": "i have a small beard now",
+    "verified": false
+   }
+  ]
+ },
+ "bb_nailclip": {
+  "retailer": "bargain",
+  "name": "CLIP FOR NAIL OF GIANT",
+  "category": "BEAUTY FACE",
+  "price": 4.0,
+  "seller": "FACE NUMBER ONE COSMETIC",
+  "rating": 4.8,
+  "review_count": 329,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "nail clippers large heavy duty toenail",
+  "desc": "SOUND LIKE BRANCH. CLOSE WINDOW.",
+  "specs": {
+   "SIZE": "GIANT",
+   "RANGE": "9 FT"
+  },
+  "ship": [
+   "bb_slow",
+   "bb_less"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 447,
+  "art": {
+   "kind": "clip",
+   "color": "#C0C6CC",
+   "color2": "#8E97A3",
+   "label": "XL"
+  },
+  "reviews": [
+   {
+    "name": "Otto",
+    "stars": 5,
+    "title": "hit the tv",
+    "text": "still on",
+    "verified": false
+   }
+  ]
+ },
+ "bb_lotion": {
+  "retailer": "bargain",
+  "name": "CREAM HAND (ALSO DOOR)",
+  "category": "BEAUTY FACE",
+  "price": 5.0,
+  "seller": "FACE NUMBER ONE COSMETIC",
+  "rating": 4.8,
+  "review_count": 104,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "hand cream lotion moisturiser skin",
+  "desc": "SOFT HAND. SILENT HINGE. ONE TUBE.",
+  "specs": {
+   "HAND": "YES",
+   "DOOR": "YES"
+  },
+  "ship": [
+   "bb_slow",
+   "bb_less"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 566,
+  "art": {
+   "kind": "tubecream",
+   "color": "#8FD0A8",
+   "color2": "#FFFFFF",
+   "label": ""
+  },
+  "reviews": [
+   {
+    "name": "Bert",
+    "stars": 5,
+    "title": "door",
+    "text": "never tried the hand",
+    "verified": true
+   }
+  ]
+ },
+ "bb_phonecharger": {
+  "retailer": "bargain",
+  "name": "CHARGER FAST!! WARM IS NORMAL",
+  "category": "ELECTRONIC",
+  "price": 4.0,
+  "seller": "MEGAPHONE DIGITAL ZONE",
+  "rating": 3.6,
+  "review_count": 716,
+  "sponsored": true,
+  "featured": false,
+  "keywords": "phone charger fast usb wall plug",
+  "desc": "WARM IS NORMAL. HOT IS NORMAL. CALL US AT ORANGE.",
+  "specs": {
+   "WATT": "YES",
+   "CERTIFICATE": "PICTURE OF"
+  },
+  "ship": [
+   "bb_slow",
+   "bb_less"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 496,
+  "art": {
+   "kind": "device",
+   "color": "#FFFFFF",
+   "color2": "#E2574C",
+   "label": "HOT"
+  },
+  "reviews": [
+   {
+    "name": "Nia",
+    "stars": 2,
+    "title": "orange",
+    "text": "called. they were calm.",
+    "verified": false
+   }
+  ]
+ },
+ "bb_keyboard_mini": {
+  "retailer": "bargain",
+  "name": "KEYBOARD NO LETTER Q",
+  "category": "ELECTRONIC",
+  "price": 7.0,
+  "seller": "MEGAPHONE DIGITAL ZONE",
+  "rating": 3.0,
+  "review_count": 161,
+  "sponsored": false,
+  "featured": true,
+  "keywords": "keyboard mini wireless computer cheap",
+  "desc": "FACTORY MISTAKE, YOUR SAVING. HOW OFTEN DO YOU REALLY.",
+  "specs": {
+   "KEY": "77",
+   "Q": "NO"
+  },
+  "ship": [
+   "bb_slow",
+   "bb_less"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 173,
+  "art": {
+   "kind": "keyboard",
+   "color": "#1E1E1E",
+   "color2": "#5B6B82",
+   "label": "NO Q"
+  },
+  "reviews": [
+   {
+    "name": "A. Uinn",
+    "stars": 1,
+    "title": "that is my name",
+    "text": "that is my name",
+    "verified": true
+   }
+  ]
+ },
+ "bb_calculator": {
+  "retailer": "bargain",
+  "name": "MACHINE OF SUM 5 PIECE",
+  "category": "OFFICE",
+  "price": 6.0,
+  "seller": "PAPER DRAGON OFFICE",
+  "rating": 4.4,
+  "review_count": 184,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "calculator pocket small school bulk",
+  "desc": "FOUR AGREE. IF FIVE SAY DIFFERENT, FIVE IS LYING.",
+  "specs": {
+   "COUNT": "5",
+   "AGREE": "4"
+  },
+  "ship": [
+   "bb_slow",
+   "bb_less"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 783,
+  "art": {
+   "kind": "calculator",
+   "color": "#1E1E1E",
+   "color2": "#CFE0C3",
+   "label": "x5"
+  },
+  "reviews": [
+   {
+    "name": "Tax Tom",
+    "stars": 4,
+    "title": "went with five",
+    "text": "big mistake",
+    "verified": true
+   }
+  ]
+ },
+ "bb_pencil": {
+  "retailer": "bargain",
+  "name": "PENCIL 200 YELLOW SHARPENED BY SOMEONE",
+  "category": "OFFICE",
+  "price": 7.0,
+  "seller": "PAPER DRAGON OFFICE",
+  "rating": 4.9,
+  "review_count": 1129,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "pencils yellow hb bulk school",
+  "desc": "ONE MAN SHARPENED. HIS NAME PENG. THANK HIM IN REVIEW.",
+  "specs": {
+   "COUNT": "200",
+   "PENG": "1"
+  },
+  "ship": [
+   "bb_slow",
+   "bb_less"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 719,
+  "art": {
+   "kind": "pen",
+   "color": "#F2C230",
+   "color2": "#E9A6B8",
+   "label": "x200"
+  },
+  "reviews": [
+   {
+    "name": "All of Room 4",
+    "stars": 5,
+    "title": "thank you peng",
+    "text": "thank you peng",
+    "verified": true
+   }
+  ]
+ },
+ "bb_rubberband": {
+  "retailer": "bargain",
+  "name": "BAND RUBBER 2 POUND BALL OR NO BALL",
+  "category": "OFFICE",
+  "price": 5.0,
+  "seller": "PAPER DRAGON OFFICE",
+  "rating": 4.8,
+  "review_count": 2156,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "rubber bands elastic office bulk",
+  "desc": "YOU WILL MAKE BALL. EVERYBODY MAKE BALL.",
+  "specs": {
+   "WEIGHT": "2 LB",
+   "BALL": "SOON"
+  },
+  "ship": [
+   "bb_slow",
+   "bb_less"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 723,
+  "art": {
+   "kind": "spool",
+   "color": "#C98B4F",
+   "color2": "#E2574C",
+   "label": "2 LB"
+  },
+  "reviews": [
+   {
+    "name": "Desk 9",
+    "stars": 5,
+    "title": "made ball",
+    "text": "it's day three. it's a good ball.",
+    "verified": true
+   }
+  ]
+ },
+ "bb_folder": {
+  "retailer": "bargain",
+  "name": "FOLDER PAPER 100 BROWN SECRET",
+  "category": "OFFICE",
+  "price": 9.0,
+  "seller": "PAPER DRAGON OFFICE",
+  "rating": 4.9,
+  "review_count": 209,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "manila folders file paper office bulk",
+  "desc": "PUT LUNCH MENU INSIDE. CARRY FAST. PEOPLE MOVE.",
+  "specs": {
+   "COUNT": "100",
+   "SECRET": "LOOK"
+  },
+  "ship": [
+   "bb_slow",
+   "bb_less"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 838,
+  "art": {
+   "kind": "folder",
+   "color": "#E9C27A",
+   "color2": "#C98B4F",
+   "label": "x100"
+  },
+  "reviews": [
+   {
+    "name": "Intern",
+    "stars": 5,
+    "title": "got promoted",
+    "text": "nobody's opened it",
+    "verified": true
+   }
+  ]
+ },
+ "bb_noodle": {
+  "retailer": "bargain",
+  "name": "NOODLE CUP 48. DINNER OF TRUTH",
+  "category": "FOOD (OK)",
+  "price": 17.0,
+  "seller": "EAT WELL EXPORT",
+  "rating": 4.7,
+  "review_count": 1804,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "instant noodles cup ramen bulk food",
+  "desc": "THREE MINUTE. NO WITNESS.",
+  "specs": {
+   "COUNT": "48",
+   "SALT": "ALL"
+  },
+  "ship": [
+   "bb_slow",
+   "bb_less"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 469,
+  "art": {
+   "kind": "bowl",
+   "color": "#E2574C",
+   "color2": "#F2C230",
+   "label": "x48"
+  },
+  "reviews": [
+   {
+    "name": "Uni Dan",
+    "stars": 5,
+    "title": "term one",
+    "text": "term two",
+    "verified": true
+   }
+  ]
+ },
+ "bb_rice": {
+  "retailer": "bargain",
+  "name": "RICE 25 POUND. ZIP BAG AFTER, SEAT CUSHION",
+  "category": "FOOD (OK)",
+  "price": 18.0,
+  "seller": "EAT WELL EXPORT",
+  "rating": 4.8,
+  "review_count": 1484,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "rice bulk bag 25 lb food",
+  "desc": "EAT RICE. SEW BAG. SIT ON HISTORY.",
+  "specs": {
+   "WEIGHT": "25 LB",
+   "CUSHION": "1"
+  },
+  "ship": [
+   "bb_slow",
+   "bb_less"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 593,
+  "art": {
+   "kind": "bag",
+   "color": "#F4F1EA",
+   "color2": "#C0392B",
+   "label": "25 LB"
+  },
+  "reviews": [
+   {
+    "name": "Lola",
+    "stars": 5,
+    "title": "sat",
+    "text": "comfortable history",
+    "verified": true
+   }
+  ]
+ },
+ "bb_candy_mix": {
+  "retailer": "bargain",
+  "name": "SWEET MIX 5 POUND NO LABEL",
+  "category": "FOOD (OK)",
+  "price": 11.0,
+  "seller": "EAT WELL EXPORT",
+  "rating": 4.3,
+  "review_count": 184,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "candy mix bulk sweets assorted",
+  "desc": "RED IS CHERRY OR FIRE. FIND OUT WITH FRIEND.",
+  "specs": {
+   "WEIGHT": "5 LB",
+   "BLUE": "SOAP?"
+  },
+  "ship": [
+   "bb_slow",
+   "bb_less"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 685,
+  "art": {
+   "kind": "candy",
+   "color": "#C2577A",
+   "color2": "#6CC24A",
+   "label": "5 LB"
+  },
+  "reviews": [
+   {
+    "name": "Gigi",
+    "stars": 4,
+    "title": "blue is soap",
+    "text": "i had nine",
+    "verified": false
+   }
+  ]
+ },
+ "bb_biscuit_tin": {
+  "retailer": "bargain",
+  "name": "TIN BISCUIT (BISCUIT INSIDE!! REAL)",
+  "category": "FOOD (OK)",
+  "price": 7.0,
+  "seller": "EAT WELL EXPORT",
+  "rating": 4.7,
+  "review_count": 524,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "butter cookies tin biscuit danish sewing",
+  "desc": "WE KNOW YOU OPEN ONE BEFORE AND WAS SEWING. NOT TODAY.",
+  "specs": {
+   "BISCUIT": "YES",
+   "THREAD": "NO"
+  },
+  "ship": [
+   "bb_slow",
+   "bb_less"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 717,
+  "art": {
+   "kind": "can",
+   "color": "#22304F",
+   "color2": "#E9B949",
+   "label": ""
+  },
+  "reviews": [
+   {
+    "name": "Nana's Boy",
+    "stars": 5,
+    "title": "cried",
+    "text": "actual biscuits",
+    "verified": true
+   }
+  ]
+ },
+ "bb_water_gun": {
+  "retailer": "bargain",
+  "name": "GUN WATER ORANGE 6 PIECE",
+  "category": "TOY KIDS",
+  "price": 8.0,
+  "seller": "HAPPYKID MEGA STORE",
+  "rating": 4.8,
+  "review_count": 2956,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "water gun squirt toys summer kids",
+  "desc": "SUMMER WAR. AUNT IS NOT TARGET. AUNT IS TARGET.",
+  "specs": {
+   "COUNT": "6",
+   "RANGE": "20 FT"
+  },
+  "ship": [
+   "bb_slow",
+   "bb_less"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 251,
+  "art": {
+   "kind": "spray",
+   "color": "#F2A93B",
+   "color2": "#3BA7A0",
+   "label": "x6"
+  },
+  "reviews": [
+   {
+    "name": "Aunt",
+    "stars": 5,
+    "title": "i had the hose",
+    "text": "i had the hose",
+    "verified": true
+   }
+  ]
+ },
+ "bb_dogtoy": {
+  "retailer": "bargain",
+  "name": "CHICKEN RUBBER FOR DOG SCREAM",
+  "category": "ANIMAL",
+  "price": 4.0,
+  "seller": "ANIMAL FRIEND TRADING",
+  "rating": 4.1,
+  "review_count": 1804,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "dog toy rubber chicken squeaky scream",
+  "desc": "DOG BITES. CHICKEN SCREAMS. DOG IS PROUD. YOU ARE AWAKE.",
+  "specs": {
+   "SCREAM": "YES",
+   "BATTERY": "NO"
+  },
+  "ship": [
+   "bb_slow",
+   "bb_less"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 51,
+  "art": {
+   "kind": "bird",
+   "color": "#F2C230",
+   "color2": "#E2574C",
+   "label": "AAA"
+  },
+  "reviews": [
+   {
+    "name": "3 AM",
+    "stars": 3,
+    "title": "AAA",
+    "text": "AAAAAA",
+    "verified": true
+   }
+  ]
+ },
+ "bb_catbed": {
+  "retailer": "bargain",
+  "name": "HOUSE FOR CAT (CAT SITS ON BOX INSTEAD)",
+  "category": "ANIMAL",
+  "price": 12.0,
+  "seller": "ANIMAL FRIEND TRADING",
+  "rating": 4.9,
+  "review_count": 1129,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "cat house bed cave pet indoor",
+  "desc": "WE SEND HOUSE IN GOOD BOX. YOU WILL SEE.",
+  "specs": {
+   "HOUSE": "UNUSED",
+   "BOX": "LOVED"
+  },
+  "ship": [
+   "bb_slow",
+   "bb_less"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 809,
+  "art": {
+   "kind": "box",
+   "color": "#C9A8E9",
+   "color2": "#8B5CC2",
+   "label": ""
+  },
+  "reviews": [
+   {
+    "name": "Tom's Human",
+    "stars": 5,
+    "title": "the box",
+    "text": "correct",
+    "verified": true
+   }
+  ]
+ },
+ "bb_birdcage": {
+  "retailer": "bargain",
+  "name": "CAGE FOR BIRD OR PLANT OR SMALL SECRET",
+  "category": "ANIMAL",
+  "price": 18.0,
+  "seller": "ANIMAL FRIEND TRADING",
+  "rating": 4.4,
+  "review_count": 1196,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "bird cage metal decorative hanging",
+  "desc": "DOOR WORKS. BIRD DECIDES.",
+  "specs": {
+   "HEIGHT": "18 IN",
+   "SECRET": "SMALL"
+  },
+  "ship": [
+   "bb_slow",
+   "bb_less"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 259,
+  "art": {
+   "kind": "birdhouse",
+   "color": "#C9A227",
+   "color2": "#FFFFFF",
+   "label": ""
+  },
+  "reviews": [
+   {
+    "name": "Iris",
+    "stars": 4,
+    "title": "plant",
+    "text": "it has started leaning on the bars",
+    "verified": true
+   }
+  ]
+ },
+ "bb_garden_gnome_army": {
+  "retailer": "bargain",
+  "name": "SMALL MEN GARDEN 20 PIECE",
+  "category": "GARDEN OUTSIDE",
+  "price": 15.0,
+  "seller": "GREENFAST WORLD TRADING",
+  "rating": 4.6,
+  "review_count": 2344,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "garden gnomes mini figures lawn set",
+  "desc": "TWENTY MEN. EACH MORNING COUNT AGAIN.",
+  "specs": {
+   "COUNT": "20",
+   "MORNING": "21"
+  },
+  "ship": [
+   "bb_slow",
+   "bb_less"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 735,
+  "art": {
+   "kind": "soldier",
+   "color": "#C0392B",
+   "color2": "#2F8FCE",
+   "label": "x20"
+  },
+  "reviews": [
+   {
+    "name": "Gladys",
+    "stars": 4,
+    "title": "21",
+    "text": "one has a different hat",
+    "verified": true
+   }
+  ]
+ },
+ "bb_hosepipe": {
+  "retailer": "bargain",
+  "name": "WATERING CAN. ELEPHANT (PLASTIC)",
+  "category": "GARDEN OUTSIDE",
+  "price": 5.0,
+  "seller": "GREENFAST WORLD TRADING",
+  "rating": 4.7,
+  "review_count": 41,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "watering can elephant garden plants kids",
+  "desc": "NOSE GIVES WATER. LIKE REAL. ALMOST NOTHING ELSE LIKE REAL.",
+  "specs": {
+   "HOLD": "2 QT",
+   "NOSE": "1"
+  },
+  "ship": [
+   "bb_slow",
+   "bb_less"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 711,
+  "art": {
+   "kind": "jug",
+   "color": "#8E97A3",
+   "color2": "#E9A6B8",
+   "label": ""
+  },
+  "reviews": [
+   {
+    "name": "Mimi",
+    "stars": 5,
+    "title": "nose",
+    "text": "plants laugh",
+    "verified": true
+   }
+  ]
+ },
+ "bb_fake_flower": {
+  "retailer": "bargain",
+  "name": "FLOWER NEVER DIE 60 PIECE",
+  "category": "GARDEN OUTSIDE",
+  "price": 9.0,
+  "seller": "GREENFAST WORLD TRADING",
+  "rating": 4.9,
+  "review_count": 184,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "artificial flowers fake bouquet roses decor",
+  "desc": "LOVE DIES, FLOWER NO. PUT IN CAR, GRAVE, RESTAURANT.",
+  "specs": {
+   "COUNT": "60",
+   "DIE": "NO"
+  },
+  "ship": [
+   "bb_slow",
+   "bb_less"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 426,
+  "art": {
+   "kind": "plant",
+   "color": "#C0392B",
+   "color2": "#3F7D3A",
+   "label": "x60"
+  },
+  "reviews": [
+   {
+    "name": "Widower Len",
+    "stars": 5,
+    "title": "fifteen years",
+    "text": "still red",
+    "verified": false
+   }
+  ]
+ },
+ "bb_car_mat": {
+  "retailer": "bargain",
+  "name": "MAT FLOOR CAR 4 PIECE. ONE IS BATHROOM MAT",
+  "category": "CAR THING",
+  "price": 11.0,
+  "seller": "CAR AND ALSO CAR PARTS LTD",
+  "rating": 4.8,
+  "review_count": 76,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "car floor mats rubber set universal",
+  "desc": "MIX HAPPEN IN FACTORY. SOFT FOR DRIVER.",
+  "specs": {
+   "COUNT": "3 + 1",
+   "SOFT": "1"
+  },
+  "ship": [
+   "bb_slow",
+   "bb_less"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 874,
+  "art": {
+   "kind": "rug",
+   "color": "#1E1E1E",
+   "color2": "#5B6B82",
+   "label": "x4"
+  },
+  "reviews": [
+   {
+    "name": "Cabbie",
+    "stars": 5,
+    "title": "driver's one",
+    "text": "best mistake i own",
+    "verified": true
+   }
+  ]
+ },
+ "bb_wheelcover": {
+  "retailer": "bargain",
+  "name": "COVER FOR WHEEL OF STEERING. FUR",
+  "category": "CAR THING",
+  "price": 6.0,
+  "seller": "CAR AND ALSO CAR PARTS LTD",
+  "rating": 4.3,
+  "review_count": 76,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "steering wheel cover fluffy fur car",
+  "desc": "DRIVE LIKE HOLDING CAT. CAT DOES NOT LIKE LEFT TURN.",
+  "specs": {
+   "FUR": "PINK",
+   "SIZE": "15 IN"
+  },
+  "ship": [
+   "bb_slow",
+   "bb_less"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 685,
+  "art": {
+   "kind": "wheel",
+   "color": "#C2577A",
+   "color2": "#E9A6B8",
+   "label": ""
+  },
+  "reviews": [
+   {
+    "name": "Trish",
+    "stars": 4,
+    "title": "sheds",
+    "text": "passport photo ruined",
+    "verified": true
+   }
+  ]
+ },
+ "bb_bumper": {
+  "retailer": "bargain",
+  "name": "STICKER CAR 'I AM NOT DRIVE THIS'",
+  "category": "CAR THING",
+  "price": 2.0,
+  "seller": "CAR AND ALSO CAR PARTS LTD",
+  "rating": 3.0,
+  "review_count": 1721,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "bumper sticker car funny decal vinyl",
+  "desc": "FOR LEGAL REASON.",
+  "specs": {
+   "SIZE": "11 x 3 IN",
+   "LEGAL": "NO"
+  },
+  "ship": [
+   "bb_slow",
+   "bb_less"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 51,
+  "art": {
+   "kind": "tag",
+   "color": "#F2C230",
+   "color2": "#1E1E1E",
+   "label": "NOT I"
+  },
+  "reviews": [
+   {
+    "name": "Judge",
+    "stars": 1,
+    "title": "no",
+    "text": "no",
+    "verified": true
+   }
+  ]
+ },
+ "bb_statue_lion": {
+  "retailer": "bargain",
+  "name": "LION STONE (FOAM) FOR GATE. 1 PIECE",
+  "category": "FURNITURE SIT",
+  "price": 17.0,
+  "seller": "SIT DOWN FURNITURE GLOBAL",
+  "rating": 3.8,
+  "review_count": 3289,
+  "sponsored": false,
+  "featured": true,
+  "keywords": "lion statue gate foam stone garden decor",
+  "desc": "RICH HOUSE HAS TWO. YOU START WITH ONE.",
+  "specs": {
+   "LION": "1",
+   "WIND": "TAKES"
+  },
+  "ship": [
+   "bb_slow",
+   "bb_less"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 822,
+  "art": {
+   "kind": "cat",
+   "color": "#C9B79C",
+   "color2": "#8E97A3",
+   "label": ""
+  },
+  "reviews": [
+   {
+    "name": "Big Lou",
+    "stars": 3,
+    "title": "wind",
+    "text": "he's three gates down. looks happier.",
+    "verified": false
+   }
+  ]
+ },
+ "bb_fan_hand": {
+  "retailer": "bargain",
+  "name": "FAN HAND PAPER 50. DRAMA",
+  "category": "PARTY!!",
+  "price": 7.0,
+  "seller": "PARTY MOUNTAIN CO",
+  "rating": 4.8,
+  "review_count": 1640,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "hand fan paper folding wedding summer",
+  "desc": "OPEN FAST FOR SCANDAL. CLOSE FAST FOR ANSWER.",
+  "specs": {
+   "COUNT": "50",
+   "SNAP": "GOOD"
+  },
+  "ship": [
+   "bb_slow",
+   "bb_less"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 502,
+  "art": {
+   "kind": "fan",
+   "color": "#C2577A",
+   "color2": "#F4F1EA",
+   "label": "x50"
+  },
+  "reviews": [
+   {
+    "name": "Dame Jo",
+    "stars": 5,
+    "title": "SNAP",
+    "text": "he left the room",
+    "verified": false
+   }
+  ]
+ },
+ "bb_oldphone": {
+  "retailer": "bargain",
+  "name": "TELEPHONE OF GRANDMOTHER. NO NUMBER ONE",
+  "category": "ELECTRONIC",
+  "price": 10.0,
+  "seller": "MEGAPHONE DIGITAL ZONE",
+  "rating": 4.5,
+  "review_count": 49,
+  "sponsored": false,
+  "featured": true,
+  "keywords": "rotary telephone old retro vintage phone",
+  "desc": "DIAL GO 2 TO 0. IF FRIEND HAS ONE IN NUMBER, IS NOT FRIEND.",
+  "specs": {
+   "DIAL": "9 HOLE",
+   "RING": "BIG"
+  },
+  "ship": [
+   "bb_slow",
+   "bb_less"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 690,
+  "art": {
+   "kind": "phone",
+   "color": "#8E1F1F",
+   "color2": "#C9A227",
+   "label": ""
+  },
+  "reviews": [
+   {
+    "name": "Nel",
+    "stars": 4,
+    "title": "lost some friends",
+    "text": "good ones too",
+    "verified": true
+   }
+  ]
+ },
+ "bb_doormat": {
+  "retailer": "bargain",
+  "name": "MAT DOOR 'WELLCOME'",
+  "category": "HOME CLEAN",
+  "price": 5.0,
+  "seller": "HOME HAPPY TRADING",
+  "rating": 4.8,
+  "review_count": 3176,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "doormat welcome mat entrance floor",
+  "desc": "EXTRA L IS FREE. L IS FOR LOVE.",
+  "specs": {
+   "SIZE": "24 x 16 IN",
+   "L": "3"
+  },
+  "ship": [
+   "bb_slow",
+   "bb_less"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 142,
+  "art": {
+   "kind": "rug",
+   "color": "#8A5A3A",
+   "color2": "#1E1E1E",
+   "label": ""
+  },
+  "reviews": [
+   {
+    "name": "Lil",
+    "stars": 5,
+    "title": "love",
+    "text": "all my llamas agree",
+    "verified": true
+   }
+  ]
+ }
+}

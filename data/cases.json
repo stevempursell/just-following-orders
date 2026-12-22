@@ -60,6 +60,22 @@
      "en_gnome": [
       2,
       "He says GO AWAY. Dale did, apparently, on Monday, before the gnome even came. Now he's pointing a rude sign at an empty garden, and I feel I've been unkind to someone who isn't there."
+     ],
+     "bb_float": [
+      3,
+      "It's a doughnut. Dale can see it over the fence. He asked if it was a tyre. It's cheered me up a bit."
+     ],
+     "pr_screen_fold": [
+      2,
+      "It's very elegant. It comes up to Dale's chest."
+     ],
+     "bb_garden_gnome_army": [
+      2,
+      "Twenty small men. Dale waves at them now. He waves at them before me."
+     ],
+     "en_inflatable_santa": [
+      3,
+      "It's eight foot of Santa. Dale does look at that instead. It needs an extension lead and I feel I'm being humoured."
      ]
     }
    }
@@ -123,6 +139,18 @@
      "pr_wood_dino": [
       4,
       "Exquisite. Silent. Smells of a forest. He used it as a hammer. Also, it cost more than I said, and I did say."
+     ],
+     "bb_dino_100": [
+      4,
+      "Forty-eight dinosaurs and not a sound out of any of them. I have trodden on eleven."
+     ],
+     "en_dino_boots": [
+      3,
+      "He loves the boots. He would not take them off for the cake. Grandma asked where the roaring was."
+     ],
+     "en_dino_backpack": [
+      3,
+      "A lovely bag. He put the cake in it."
      ]
     }
    }
@@ -189,6 +217,18 @@
      "en_air_freshener": [
       2,
       "Linen Breeze, it says. The hall smells of linen. The basement smells of linen and the other thing. Gerald says it's like a laundrette that's hiding something. He's sniffing at the basement door again."
+     ],
+     "en_f_airfresh": [
+      2,
+      "The house smells of lemons and of the other thing. Gerald says they've met."
+     ],
+     "pr_incense": [
+      2,
+      "Gerald says it now smells as though something died in an office."
+     ],
+     "en_f_perfume": [
+      2,
+      "I sprayed it everywhere. Gerald sneezed, and then he said it was still there."
      ]
     }
    }
@@ -257,6 +297,18 @@
      "en_jiggler": [
       1,
       "This is a mouse jiggler. It makes computers look busy. This is the opposite of what I asked for. Also, I found three already in the office."
+     ],
+     "isd_mirror_convex": [
+      3,
+      "I can see all six desks and most of my own forehead. They can see me too. Doug asked what it does for the electric bill."
+     ],
+     "en_f_webcam": [
+      1,
+      "Legal noticed the microphone before I'd plugged it in."
+     ],
+     "en_f_dashcam": [
+      1,
+      "It records sound. Legal have asked me to stop buying things."
      ]
     }
    }
@@ -378,6 +430,22 @@
      "en_door_stopper": [
       1,
       "It's a doorstop. It holds the door OPEN. I needed the opposite. Gerald thanked me for it, which tells you everything."
+     ],
+     "isd_hasp": [
+      5,
+      "Fitted on the outside, as it says. Good and solid. He hasn't wandered since."
+     ],
+     "en_f_deadbolt": [
+      2,
+      "It's very clever. It opens from his side too. He's good with numbers."
+     ],
+     "en_f_doorhandle": [
+      1,
+      "It's a handle. He knows how to use a handle."
+     ],
+     "pr_doorstop": [
+      1,
+      "He moved it."
      ]
     }
    }
@@ -502,6 +570,10 @@
      "pr_lucida": [
       4,
       "Beautiful. Italian. Expensive. More than I said. I will wear them to church so the money is seen by God."
+     ],
+     "pr_glasses_reading": [
+      1,
+      "I can't read a thing in them, and I felt sad about it."
      ]
     }
    }
@@ -630,6 +702,10 @@
      "bb_tarp": [
       1,
       "This tarp is decorative."
+     ],
+     "bb_sheet_blue": [
+      1,
+      "Does not meet specification. Blue."
      ]
     }
    },
@@ -717,6 +793,22 @@
      "isd_earmuffs": [
       2,
       "Industrial ear defenders. Ten pairs. They are wearing them in meetings. I think it is a message."
+     ],
+     "en_escape_kit": [
+      3,
+      "They got out in forty minutes. They've started looking at the actual door."
+     ],
+     "pr_dog_portrait": [
+      3,
+      "It's one dog, and nobody knows whose. Priya smiled. The other five asked who's paying for it."
+     ],
+     "en_convo_cards": [
+      2,
+      "The first card said 'What are you afraid of?' We've put them away."
+     ],
+     "bb_biscuit_tin": [
+      3,
+      "There were actually biscuits in it. That's the most anyone's trusted us all year. They were gone by ten."
      ]
     }
    }
@@ -772,6 +864,18 @@
      "pr_dawn_lamp": [
       2,
       "It wakes you gently, with a simulated sunrise. I have slept through about four thousand real sunrises. I slept through this one too. Also it cost a great deal more than forty dollars."
+     ],
+     "en_airhorn": [
+      3,
+      "My sister did it. I woke up. So did the street. I can't ask her every day."
+     ],
+     "en_f_smoke": [
+      2,
+      "I slept through it. I'm told that's worse."
+     ],
+     "bb_clock_wall": [
+      1,
+      "It doesn't make a noise. It just watched me be late."
      ]
     }
    }
@@ -847,6 +951,22 @@
      "en_fly_mask": [
       1,
       "I don't know what this is for. Gertrude wore it for a bit."
+     ],
+     "isd_mirror_convex": [
+      4,
+      "They look up and there they are, with an egg in their hand. Most of them put it back."
+     ],
+     "bb_clock_wall": [
+      4,
+      "The eyes go side to side. Nobody's sure when it's their turn. Takings are up."
+     ],
+     "en_scarecrow": [
+      4,
+      "I sat him in my chair. People say good morning to him, and then they pay him."
+     ],
+     "en_f_safe": [
+      2,
+      "The money's very safe. It's the eggs that go."
      ]
     }
    }
@@ -920,6 +1040,18 @@
      "bb_cashbox": [
       2,
       "They took the box. Locked. With the money in it. I hope they enjoy the key I didn't send them."
+     ],
+     "en_f_solarlights": [
+      3,
+      "It's lovely and pretty. They can see which eggs are the big ones."
+     ],
+     "en_scarecrow": [
+      2,
+      "He's very good in the day. At night he's just a bit more dark."
+     ],
+     "isd_floodlight": [
+      1,
+      "There's no plug out there, dear. I did say."
      ]
     }
    }
@@ -1058,6 +1190,14 @@
      "en_dummy_cam": [
       1,
       "A camera in the sitting room? They asked who was watching. I didn't have a good answer. Nobody does, in that house."
+     ],
+     "en_f_paint": [
+      2,
+      "Two coats. It came back at four o'clock, a little happier."
+     ],
+     "pr_incense": [
+      2,
+      "They walked in, sniffed, looked up, and left. In that order."
      ]
     }
    }
@@ -1135,6 +1275,10 @@
      "en_floodlight": [
       1,
       "He comes in the afternoon. In broad daylight. It lit him up a bit, if anything."
+     ],
+     "en_scarecrow": [
+      4,
+      "He's in the front window with his hat on. The clipboard man wrote 'two'. He did look at him for a long time."
      ]
     }
    }
@@ -1198,6 +1342,14 @@
      "en_mirror_shades": [
       2,
       "I couldn't see them looking at me. They could still see me. It turns out that's the part that matters."
+     ],
+     "en_f_confetti": [
+      3,
+      "Every time I dried up, I fired one. I had six. It was a seven-cannon speech."
+     ],
+     "en_donkey_standee": [
+      3,
+      "They all looked at the donkey. So did I. I lost my place."
      ]
     }
    }
@@ -1398,6 +1550,22 @@
      "en_screen_yellow": [
       1,
       "A privacy screen. He isn't looking. That's the problem now. I've put it in the shed."
+     ],
+     "bb_float": [
+      4,
+      "I put the hat on it. It goes round and round by the fence. He opened one eye. That's one more than yesterday."
+     ],
+     "en_wide_hat": [
+      2,
+      "We've got the hat. It's on the peg. Now there's two of them on the peg."
+     ],
+     "en_hand_warmers": [
+      3,
+      "He's holding them. He's warmer. He's still facing the sun."
+     ],
+     "bb_heater_space": [
+      3,
+      "It took the chill off him. It smells of hot dust. He hasn't turned round."
      ]
     }
    }
@@ -1466,6 +1634,26 @@
      "en_coach_band": [
       1,
       "I don't know why you sent me this. It woke me at four and told me to take some steps. I took them downstairs and knocked on his door. Now we're both up. We had tea. I'm still not asleep."
+     ],
+     "en_f_wool_socks": [
+      4,
+      "He wears them over his boots, bless him. It's much softer. It's still four in the morning."
+     ],
+     "pr_socks_grey": [
+      4,
+      "He was very touched. He said nobody's ever given him anything already mended. He goes about in them now."
+     ],
+     "bb_flipflop": [
+      2,
+      "Now it slaps."
+     ],
+     "en_f_throwrug": [
+      2,
+      "He walks round it. He doesn't want to spoil it."
+     ],
+     "en_white_noise": [
+      2,
+      "I have the sea on now. Somebody's marching in the sea."
      ]
     }
    }
@@ -1476,5 +1664,3817 @@
   "actions": [
    "decline"
   ]
+ },
+ "c101": {
+  "number": "0417-101",
+  "customer": "agnes",
+  "kind": "standing",
+  "title": "The Stall, the Crowd",
+  "arrive": {
+   "day": 7,
+   "minute": 585
+  },
+  "subject": "Standing order (5)",
+  "message": "Standing order.\n\nThere's too many of them now. They come up from Lowfield for Gertrude. They stand all over the lane with their telephones out and lean on her. She can't get to her water.\n\nI've told them to shift. I'm eighty-one, they say \"aw.\"\n\nThey do shift for the man who reads the meters. He says \"mind yourselves\" and forty of them step back on the verge. He's a small man. He's only got the waistcoat.\n\nI'm not having a fence. She'd be insulted.\n\nBy Wednesday. $35.\n\nA. Thrupp",
+  "budget": 35,
+  "deadline": {
+   "day": 9,
+   "minute": 1200
+  },
+  "ship_to": "Thrupp's Stall, Hollow Lane, Oakhaven",
+  "notes": [
+   "Crowds lean on Gertrude (goat) and won't move for Agnes",
+   "They move at once for the meter man. 'He's only got the waistcoat'",
+   "Gertrude is pony-sized",
+   "No fence: 'she'd be insulted'",
+   "By Wednesday, $35"
+  ],
+  "slots": [
+   {
+    "id": "main",
+    "label": "Crowd solution",
+    "need": 1,
+    "fits": {
+     "en_hivis_single": [
+      5,
+      "It said it would fit over anything, so I put it on Gertrude. She walked down the lane and forty people stepped back on the verge. One of them asked her where to park. She's moved two cars since. I've never seen her so pleased with herself."
+     ],
+     "isd_vests": [
+      5,
+      "Twelve waistcoats. I pinned two together and put them on Gertrude. She walked down the lane and they all stepped back. A man asked her where he should park. I've the other ten put by."
+     ],
+     "en_queue_tickets": [
+      4,
+      "They take a number and they wait. Very orderly. Gertrude ate forty-one to sixty, so there was some confusion at the end."
+     ],
+     "isd_barrier": [
+      4,
+      "A belt on a post. They stand behind it like it's a bank. Gertrude went underneath to see what they were looking at."
+     ],
+     "isd_cones": [
+      3,
+      "They walked round the cones. Gertrude's carrying one about."
+     ],
+     "en_f_carhorn": [
+      2,
+      "They laughed and asked for it again."
+     ]
+    }
+   }
+  ],
+  "missing_fb": "I don't see how this shifts anybody.",
+  "late_fb": "It came after Wednesday. She drank her water at midnight, when they'd gone.",
+  "expire_fb": "Nothing came. They're leaning on her now.",
+  "actions": [
+   "decline"
+  ],
+  "standing": true
+ },
+ "c102": {
+  "number": "0417-102",
+  "customer": "ames",
+  "kind": "priority",
+  "title": "The Snowflakes",
+  "arrive": {
+   "day": 7,
+   "minute": 600
+  },
+  "subject": "28 children, all of a sudden",
+  "message": "Hello,\n\nI teach Reception at Fenner Primary. Tomorrow is paper snowflake day. It is the only day of the year they are quiet.\n\nSomething odd has happened. Since the assembly on Thursday, all twenty-eight of them pick everything up with the wrong hand. The wrong hand for our cupboard, I mean. They're perfectly happy. They're very calm. They all put their coats on with the same arm first, at the same moment.\n\nThe assembly was by a visiting company. Lovely men. They'd brought clipboards.\n\nI've stopped trying to fix the children. I'd like to fix the cupboard. Nothing we have cuts for them any more, it only folds the paper.\n\nThere are twenty-eight of them and sharing has been discussed and rejected. By tomorrow night at the latest. $60.\n\nLois Ames",
+  "budget": 60,
+  "deadline": {
+   "day": 8,
+   "minute": 1290
+  },
+  "ship_to": "Reception, Fenner Primary, Oakhaven",
+  "notes": [
+   "28 children (4-5), all using their other hand since Thursday",
+   "Nothing in the cupboard cuts for them any more: it folds the paper",
+   "Paper snowflakes, one each: sharing 'rejected'",
+   "'I'd like to fix the cupboard,' not the children",
+   "By tomorrow night, $60"
+  ],
+  "slots": [
+   {
+    "id": "main",
+    "label": "Something that cuts",
+    "need": 1,
+    "fits": {
+     "wh_scissors": [
+      5,
+      "Forty pairs! From a school that's closed, it says. Every one of them cut a snowflake first time, all twenty-eight, in complete silence. When they unfolded them they were all the same snowflake. I've put them up. They're beautiful. I don't look at them for long."
+     ],
+     "en_snow_punch": [
+      4,
+      "One press, one snowflake, either hand. Every one of them queued. The snowflakes are identical, but then so were the queue."
+     ],
+     "en_f_glitter": [
+      1,
+      "You have sent glitter to a Reception class. I'd like you to think about that."
+     ],
+     "en_tissue_wrap": [
+      2,
+      "It folds even better."
+     ]
+    }
+   }
+  ],
+  "missing_fb": "It doesn't cut, I'm afraid.",
+  "late_fb": "It came after snowflake day. We did potato prints. They all did the same potato.",
+  "expire_fb": "Nothing came. They sat with the paper in front of them for an hour, perfectly happy.",
+  "actions": [
+   "decline"
+  ]
+ },
+ "c103": {
+  "number": "0417-103",
+  "customer": "nadia",
+  "kind": "routine",
+  "title": "The Worst Present",
+  "arrive": {
+   "day": 7,
+   "minute": 690
+  },
+  "subject": "It has to be terrible",
+  "message": "Hi,\n\nMy brother and I have a contest every December. Worst present wins. It's been running nineteen years and I haven't won since 2016.\n\nHere's my problem. Everything I give him, he can tell I chose it. A singing fish: he said, \"You thought about this.\" A single roller skate: \"There's a story here.\" He holds it up and says you can feel the effort.\n\nThe one that won in 2016 was a carrier bag I'd left in his hall by accident.\n\nSo it can't look chosen. I don't even want to know what it is. If I know, it'll show on my face.\n\nHe's coming Wednesday. $60, but I'd be ashamed to spend it.\n\nNadia Birch",
+  "budget": 60,
+  "deadline": {
+   "day": 9,
+   "minute": 1200
+  },
+  "ship_to": "31 Weir Road, Oakhaven",
+  "notes": [
+   "Worst present wins. Her brother can always tell she chose it",
+   "The only winner was a bag she left there by accident",
+   "She doesn't want to know what it is either",
+   "By Wednesday. $60, 'but I'd be ashamed to spend it'"
+  ],
+  "slots": [
+   {
+    "id": "main",
+    "label": "A terrible present",
+    "need": 1,
+    "fits": {
+     "wh_regret": [
+      5,
+      "'Contents: Yes.' I couldn't tell him what it was, because I didn't know. He opened it. We both looked in. Neither of us has said what we saw. He handed me the trophy. We've put the lid back on."
+     ],
+     "en_mystery_box": [
+      4,
+      "I really didn't know, and he could tell I didn't. But it had a phone charger in it, and he needed a phone charger. Second place. He's using it now."
+     ],
+     "en_f_petrock": [
+      3,
+      "He read the birth certificate. 'You thought about this,' he said. He loves Gary."
+     ],
+     "en_f_dirt": [
+      3,
+      "'It's from here,' he read. Then he got a bit emotional. Disaster."
+     ],
+     "pr_jar_air": [
+      2,
+      "He used to go to that cinema. He cried. Terrible result."
+     ],
+     "en_f_mysterybutton": [
+      2,
+      "It matched his coat."
+     ]
+    }
+   }
+  ],
+  "missing_fb": "He liked it. That's the worst thing you could have done.",
+  "late_fb": "It came after he'd gone. He won with a coupon.",
+  "expire_fb": "Nothing came. I gave him nothing, and he said it was 'elegant.'",
+  "actions": [
+   "decline"
+  ]
+ },
+ "c104": {
+  "number": "0417-104",
+  "customer": "halvorsen",
+  "kind": "priority",
+  "title": "What Time Is It",
+  "arrive": {
+   "day": 7,
+   "minute": 780
+  },
+  "subject": "They keep asking",
+  "message": "Associate,\n\nI have three specimens in the recovery ward. They are waking well. They ask one question, and they ask it all day, and all night: \"What time is it?\"\n\nIf I tell them, they become upset. If I say I don't know, they become upset. On Saturday an orderly was tired and said \"Five o'clock.\" All three smiled, folded their hands and lay back. One of them said, \"Nearly home, then.\"\n\nAn hour later they asked again.\n\nI can't have an orderly standing there. They look at the wall when they ask. There is nothing on the wall.\n\nBy Wednesday evening. $45. Nothing with a tick. They count.\n\nI.H.",
+  "budget": 45,
+  "deadline": {
+   "day": 9,
+   "minute": 1200
+  },
+  "ship_to": "Annex B, 1 Provision Way",
+  "notes": [
+   "Three specimens ask 'What time is it?' day and night",
+   "The true time upsets them. So does no answer",
+   "Told 'five o'clock' once, they smiled: 'Nearly home, then'",
+   "They look at the bare wall when they ask",
+   "Nothing that ticks. By Wednesday, $45"
+  ],
+  "slots": [
+   {
+    "id": "main",
+    "label": "An answer",
+    "need": 1,
+    "fits": {
+     "en_clock_five": [
+      5,
+      "It is on the wall. They ask, they look, they smile. 'Nearly home.' It has been nearly home for two days. Heart rates are excellent. One of the orderlies has started coming in on his break to stand under it."
+     ],
+     "en_sleep_masks": [
+      4,
+      "They cannot see the wall, so they do not ask it anything. They sleep. One of them asks in his sleep, but quietly."
+     ],
+     "en_white_noise": [
+      3,
+      "Rain. They can't hear themselves ask. I can still hear them ask."
+     ],
+     "bb_clock_wall": [
+      2,
+      "It is a cat. Its eyes move. They have stopped asking the time. They have not stopped looking at the cat."
+     ],
+     "en_f_vinyl": [
+      1,
+      "No."
+     ],
+     "en_f_planner": [
+      2,
+      "One of them has started filling it in. We are not comfortable with the entries."
+     ]
+    }
+   }
+  ],
+  "missing_fb": "This does not tell them anything.",
+  "late_fb": "It came late. They asked all night.",
+  "expire_fb": "Nothing came. An orderly has been saying 'five o'clock' since Monday. He has lost his voice. They are looking at the wall.",
+  "actions": [
+   "decline"
+  ]
+ },
+ "c105": {
+  "number": "CC-2318",
+  "customer": "continuity",
+  "kind": "continuity",
+  "title": "Requisition CC-2318",
+  "arrive": {
+   "day": 8,
+   "minute": 540
+  },
+  "subject": "Requisition CC-2318",
+  "message": "REQUISITION CC-2318\nClient: Provision Services (Field Assessment)\nAssigned: 0417\n\nProcure twenty-four (24) clipboards, letter size, with writing instruments.\n\nClip: must not snap.\nInstruments: must not click.\n\nThe assessors work close to people. The last ones clicked. A household looked up.\n\nShip to: Annex B, 1 Provision Way.\nDeliver no later than Friday.\n\n— C.",
+  "budget": 100,
+  "deadline": {
+   "day": 11,
+   "minute": 1200
+  },
+  "ship_to": "Annex B, 1 Provision Way",
+  "notes": [
+   "24 clipboards, letter size, with pens",
+   "The clip must not snap. The pens must not click",
+   "'The last ones clicked. A household looked up'",
+   "To Annex B by Friday. $100"
+  ],
+  "slots": [
+   {
+    "id": "main",
+    "label": "Clipboards",
+    "need": 24,
+    "fits": {
+     "en_clipboards_quiet": [
+      5,
+      "Received. Twenty-four assessors walked the length of Annex B and back. We heard nothing. We were in the room. — C."
+     ],
+     "en_clipboards_click": [
+      2,
+      "Received. They click. Twenty-four of them click. It has been described as 'crickets.' — C."
+     ]
+    },
+    "short_fb": "There are not twenty-four. The remainder have been asked to look official with their hands."
+   }
+  ],
+  "missing_fb": "This is not a clipboard. — C.",
+  "late_fb": "Delivery was late. The assessors held their arms as if. — C.",
+  "expire_fb": "Requisition not fulfilled. The assessors memorised everything. It has made them sad. — C.",
+  "actions": [
+   "decline"
+  ],
+  "company": true
+ },
+ "c106": {
+  "number": "0417-106",
+  "customer": "okafor",
+  "kind": "routine",
+  "title": "The Eyebrows",
+  "arrive": {
+   "day": 8,
+   "minute": 600
+  },
+  "subject": "Comfort and the cards",
+  "message": "Good morning dear,\n\nI have played rummy with my friend Comfort Ofori every Wednesday for thirty years and I have won once. Once! It was the day the dentist had numbed my whole face for a crown.\n\nShe does not count cards. I have watched. She looks at ME. I pick up a good card and she puts hers down and says, \"Oh, that's nice for you, Adaeze.\"\n\nMy daughter-in-law says it is my eyebrows. She says I have \"loud eyebrows.\" I have tried to hold them. When I hold them my mouth goes.\n\nI am not going to have a crown every week. I only have so many teeth.\n\nComfort comes tomorrow at nine, after church. Before then, please, and $40.\n\nWith love,\nAdaeze Okafor",
+  "budget": 40,
+  "deadline": {
+   "day": 9,
+   "minute": 1260
+  },
+  "ship_to": "4B Fenner Court, Oakhaven",
+  "notes": [
+   "Adaeze loses at rummy: Comfort reads her face, not the cards",
+   "'Loud eyebrows.' If she holds them, her mouth goes",
+   "She won once: the day the dentist had numbed her whole face",
+   "No more crowns",
+   "Before tomorrow night, $40"
+  ],
+  "slots": [
+   {
+    "id": "main",
+    "label": "A quiet face",
+    "need": 1,
+    "fits": {
+     "en_clay_mask": [
+      5,
+      "I told her it was for my pores. It set like a wall. I picked up three kings and my face did NOTHING. Comfort put her cards down and picked them up again. She said, 'Adaeze, are you well?' I could not even smile. I took fourteen dollars and a brooch."
+     ],
+     "en_mirror_shades": [
+      4,
+      "Indoors, at night, like a film star. She could not see my eyes. She could see her own cards in them, and so could I. But my mouth went. I won two out of five."
+     ],
+     "en_f_moustaches": [
+      3,
+      "We laughed so much nobody dealt."
+     ],
+     "en_f_scarf": [
+      3,
+      "I wore it up to my nose. The eyebrows were still there, dear. That was the whole problem."
+     ],
+     "bb_fan_hand": [
+      4,
+      "I held the fan up. When I got a good card the fan went faster. But I won two hands, and I felt like a duchess."
+     ],
+     "en_f_cards": [
+      2,
+      "Lovely cards. She won with those too."
+     ]
+    }
+   }
+  ],
+  "missing_fb": "Comfort said, 'What's that for?' and then she looked at my face and she knew.",
+  "late_fb": "It came after she'd gone home. With my money.",
+  "expire_fb": "Nothing came. I lost eleven dollars and she said 'never mind.' Never MIND.",
+  "actions": [
+   "decline"
+  ]
+ },
+ "c107": {
+  "number": "0417-107",
+  "customer": "gary",
+  "kind": "routine",
+  "title": "The Wave",
+  "arrive": {
+   "day": 8,
+   "minute": 615
+  },
+  "subject": "He won't stop",
+  "message": "Hello again,\n\nDale's taken to waving. It was nice, to begin with.\n\nHe stands in his garden and he waves, and he doesn't stop until somebody waves back. If I wave, he stops for about four minutes. Then he starts again. He's got his eyes shut. I don't know how he knows.\n\nI've been out there since Sunday. My arm's gone. Yesterday I nipped in for a sandwich and he waved at Mrs. Pell's washing for forty minutes, because a sleeve was moving, and I'll tell you this, he was perfectly content.\n\nI don't want him to stop. I'd just like to go in.\n\nHe's at the far end of his lawn, mind. Tonight if possible. $35.\n\nGary",
+  "budget": 35,
+  "deadline": {
+   "day": 8,
+   "minute": 1290
+  },
+  "ship_to": "20 Larch Lane, Oakhaven",
+  "notes": [
+   "Dale waves (eyes shut) until something waves back",
+   "Gary's been waving since Sunday and his arm's gone",
+   "Dale was content waving at a sleeve moving on a washing line",
+   "He's at the far end of the lawn: needs to be seen from there",
+   "Tonight, $35"
+  ],
+  "slots": [
+   {
+    "id": "main",
+    "label": "Something to wave back",
+    "need": 1,
+    "fits": {
+     "wh_wavecat": [
+      5,
+      "I put him on the patio table. Three foot of cat, gold, one arm going. Dale waved. The cat waved. Dale waved. I went in and had soup sitting down. I looked out at nine and they were still at it, the pair of them, in the porch light. I think it's the best conversation either of them's had."
+     ],
+     "en_waving_cat": [
+      4,
+      "It's a nice little cat, but Dale can't make him out from the lawn. I've had to put him on the fence with a lamp behind. Dale waves at the shadow. It'll do."
+     ],
+     "en_airdancer": [
+      4,
+      "Eighteen foot of it. Dale waved with both arms. So did Mrs. Pell. I'm over what I said I'd spend, but I'm in the kitchen."
+     ],
+     "en_mannequin_arm": [
+      3,
+      "It's a very good arm. It doesn't wave, though. I've been waving it. I'm not sure what I've gained."
+     ],
+     "en_f_banner": [
+      3,
+      "It flaps a bit. He waved at HAPPY for an hour. BIRTHDAY fell down."
+     ]
+    }
+   }
+  ],
+  "missing_fb": "Dale waved at it. It didn't wave back. I had to go out.",
+  "late_fb": "It came after dark. I'd put a glove on a stick by then.",
+  "expire_fb": "Nothing came. I'm writing this with my left hand.",
+  "actions": [
+   "decline"
+  ]
+ },
+ "c108": {
+  "number": "0417-108",
+  "customer": "kettering",
+  "kind": "routine",
+  "title": "The Meeting",
+  "arrive": {
+   "day": 8,
+   "minute": 690
+  },
+  "subject": "Weekly sync",
+  "message": "Hi,\n\nOur weekly sync is booked for thirty minutes. Last week's was three hours ten. I ran it, so I'd know.\n\nI've tried a hard stop. People say \"just quickly.\" I've tried a talking stick. Doug won't give it back. I've tried standing up, and now they all just stand.\n\nThe only meeting that ever finished early was in July. Priya was halfway through a slide. The ice-cream van turned into Mill Yard, and there was nobody in the room. I don't mean they left. I mean there was just nobody. The chairs were still moving.\n\nIt's December. He doesn't come back till May.\n\nThe next one's Wednesday at five. $60.\n\nBram",
+  "budget": 60,
+  "deadline": {
+   "day": 9,
+   "minute": 1260
+  },
+  "ship_to": "Unit 3, Mill Yard, Oakhaven",
+  "notes": [
+   "Half-hour meeting runs three hours",
+   "'Hard stop', talking stick, standing: all failed",
+   "One ended early: the ice-cream van turned into the yard in July",
+   "The van isn't back till May",
+   "By Wednesday, $60"
+  ],
+  "slots": [
+   {
+    "id": "main",
+    "label": "Something to end the meeting",
+    "need": 1,
+    "fits": {
+     "wh_chimes": [
+      5,
+      "I put it behind the plant and pressed the button at twenty-nine minutes. 'Greensleeves.' Doug was mid-sentence. Doug was in the CAR PARK. They were all out there, in December, in the dark, holding change. Nobody was cross. We just went home. Priya's asked if we can do it Thursday."
+     ],
+     "en_countdown_timer": [
+      4,
+      "Everyone could see it. It buzzed. Doug said 'just quickly' to a buzzer. We were out in fifty-five minutes, which is a company record."
+     ],
+     "en_gavel": [
+      3,
+      "I banged it. Everyone stopped. Then everyone wanted a go."
+     ],
+     "en_f_icecream": [
+      3,
+      "Nice ice cream. They stayed for seconds. Four hours."
+     ],
+     "en_airhorn": [
+      2,
+      "It ended the meeting. It also ended Doug's hearing in the one ear. There's a new committee."
+     ]
+    }
+   }
+  ],
+  "missing_fb": "We had a forty-minute discussion about what it was.",
+  "late_fb": "It came after the sync. The sync was still going, though.",
+  "expire_fb": "Nothing arrived. We're still in there. I'm typing this under the table.",
+  "actions": [
+   "decline"
+  ]
+ },
+ "c109": {
+  "number": "0417-109",
+  "customer": "ashby",
+  "kind": "routine",
+  "title": "The Footsteps",
+  "arrive": {
+   "day": 9,
+   "minute": 570
+  },
+  "subject": "14 Weir Road",
+  "message": "Hi there,\n\nCorinne. New one: 14 Weir Road. Three beds, lovely light, and somebody walks about in the attic.\n\nIt's nobody. I've been up. There's no floor to walk on.\n\nHere's what I've learned in this job. People forgive a noise. They'll forgive nearly anything if they've got somebody to blame. Last month we had a scratching in a wall and I said \"squirrels\" and they paid asking.\n\nI tried \"pipes\" on this one. The gentleman listened and said, \"That's a heel, then a toe.\" So I need better than pipes. I need them to look round the kitchen, hear it, and say, \"Ah.\"\n\nViewing's tonight at nine-thirty, they work late. I can't bring anything live, I'm allergic to most things. $40.\n\nCorinne",
+  "budget": 40,
+  "deadline": {
+   "day": 9,
+   "minute": 1290
+  },
+  "ship_to": "14 Weir Road, Oakhaven",
+  "notes": [
+   "Footsteps in an empty attic at 14 Weir Road",
+   "People forgive a noise if they have someone to blame ('squirrels' worked; 'pipes' didn't)",
+   "They'll be in the kitchen when they hear it, and should say 'Ah'",
+   "Nothing live: Corinne's allergic",
+   "Tonight before 9:30, $40"
+  ],
+  "slots": [
+   {
+    "id": "main",
+    "label": "Someone to blame",
+    "need": 1,
+    "fits": {
+     "en_cat_bowl": [
+      5,
+      "I put it by the back door with a splash of milk in. Up it started, heel and toe, right across the ceiling. She looked up. Then she looked down at the bowl. 'Ah,' she said. 'Mr. Biscuit.' They've offered. They want him left with the house. I said I'd ask."
+     ],
+     "en_white_noise": [
+      4,
+      "Rain on Tin, quite loud. They didn't hear a thing. They did ask why it was only raining in the kitchen."
+     ],
+     "en_f_speaker": [
+      3,
+      "I played jazz. It started walking in time."
+     ],
+     "en_rug": [
+      2,
+      "I'm not going up there to lay it."
+     ],
+     "en_f_catlaser": [
+      3,
+      "They looked for the cat. There was a dot, but no cat. That's worse, isn't it?"
+     ],
+     "en_knock_jokes": [
+      2,
+      "I don't want to encourage it."
+     ]
+    }
+   }
+  ],
+  "missing_fb": "They looked at it, then at the ceiling, then at each other.",
+  "late_fb": "It came after they'd gone. They went quite quickly.",
+  "expire_fb": "Nothing arrived. I said 'pipes' again. The pipes went downstairs.",
+  "actions": [
+   "decline"
+  ]
+ },
+ "c110": {
+  "number": "0417-110",
+  "customer": "vicar",
+  "kind": "routine",
+  "title": "The Sermon",
+  "arrive": {
+   "day": 9,
+   "minute": 630
+  },
+  "subject": "They nod off",
+  "message": "Dear Associate,\n\nI'm the vicar at St. Olave's. I am, I'm told, very soothing.\n\nBy the second page they're gone. All of them. Row by row, like lamps. Last Sunday I stopped talking altogether, and it was eleven minutes before anybody noticed.\n\nI've shortened it. I've raised my voice, which woke a baby, who was then also bored.\n\nThey were awake just once this year. August, the fifth of Trinity. There was a wasp. Nobody took their eyes off it. I've never been so listened to. I did the whole of Leviticus.\n\nI can't very well pray for a wasp. There's an evening service on Thursday, if you can manage it by then. $40 from the flower fund.\n\nRev. Alan Tipping",
+  "budget": 40,
+  "deadline": {
+   "day": 10,
+   "minute": 1200
+  },
+  "ship_to": "St. Olave's Vicarage, Church Lane, Oakhaven",
+  "notes": [
+   "The congregation falls asleep by page two",
+   "Shorter and louder didn't help",
+   "Wide awake only once: in August, there was a wasp",
+   "By Thursday's evening service. $40"
+  ],
+  "slots": [
+   {
+    "id": "main",
+    "label": "An alert congregation",
+    "need": 1,
+    "fits": {
+     "wh_wasp": [
+      5,
+      "I worked it from the pulpit with my left hand. It did one slow circle over the choir at the start of page two. Two hundred eyes. Nobody blinked. I read all eleven pages. I read the parish notices. Mrs. Pell says it's the most she's ever got out of Habakkuk. The collection was up. People were already holding things."
+     ],
+     "en_coffee_urn": [
+      4,
+      "Everyone had two cups and sat bolt upright. By page four they were also crossing their legs. I finished early, to visible relief."
+     ],
+     "en_espresso_chews": [
+      4,
+      "I passed them along the pews. They were awake. They were very, very awake. The hymn took fifty seconds."
+     ],
+     "en_f_drone": [
+      3,
+      "It was a great success until the candles. Nobody's hurt. We need a new altar cloth."
+     ],
+     "en_airhorn": [
+      1,
+      "I'd rather not discuss it. I have written to the family."
+     ],
+     "en_karaoke_mic": [
+      2,
+      "I'm now soothing at three times the volume."
+     ]
+    }
+   }
+  ],
+  "missing_fb": "They slept through it.",
+  "late_fb": "It came after the service. I'd done my best. I heard snoring in harmony.",
+  "expire_fb": "Nothing came. I fell asleep myself, on page three. Nobody saw.",
+  "actions": [
+   "decline"
+  ]
+ },
+ "c111": {
+  "number": "0417-111",
+  "customer": "linda",
+  "kind": "routine",
+  "title": "First In",
+  "arrive": {
+   "day": 9,
+   "minute": 690
+  },
+  "subject": "Regarding my start time",
+  "message": "To whom it may concern,\n\nI supervise nine people on the day shift, one of whom is Desmond Pike, whom you know. Since you helped him he has been arriving at 5:40 in the morning. He says \"Morning, Linda\" when I come in at nine. He says it kindly.\n\nI'm the supervisor. I should be first in. I'm not a morning person. I'm barely a lunchtime person.\n\nMy old supervisor, Mr. Crewe, was always in before us. I never once saw him arrive. In twenty-two years I never saw HIM before ten, come to think of it. When he retired we cleared his office, and he owned two of the same jacket.\n\nI didn't understand it at the time.\n\nBy Friday, please. $45.\n\nLinda Crabbe",
+  "budget": 45,
+  "deadline": {
+   "day": 11,
+   "minute": 1200
+  },
+  "ship_to": "Day Shift Office, Lowfield Depot",
+  "notes": [
+   "Linda should be first in. Desmond's there at 5:40",
+   "Mr. Crewe was 'always in', though nobody ever saw him before ten",
+   "When he retired: two of the same jacket",
+   "She's not going to get up earlier",
+   "By Friday, $45"
+  ],
+  "slots": [
+   {
+    "id": "main",
+    "label": "Being first in",
+    "need": 1,
+    "fits": {
+     "en_blazer_navy": [
+      5,
+      "It lives on my chair. At 5:40 Desmond says 'Morning, Linda' to it. He's told people I 'don't stop.' On Friday I came in at ten to eleven, carrying nothing, and somebody apologised for interrupting me. I finally understand Mr. Crewe. I think he was mostly fishing."
+     ],
+     "en_lamp_timer": [
+      4,
+      "My office light comes on at 5:30. Desmond assumes I'm in there. He's started leaving me coffee. It's cold by the time I get it, but it's a kind thought."
+     ],
+     "isd_labcoat": [
+      3,
+      "There's a lab coat on my chair. Everyone's been very quiet and two people have booked holiday."
+     ],
+     "en_silhouette": [
+      4,
+      "It's a man. In my window. From the car park they think I've got someone in. They come in very quietly."
+     ],
+     "en_alarm_loud": [
+      2,
+      "I'd rather be second."
+     ],
+     "bb_runaway_clock": [
+      1,
+      "It went under the wardrobe and I went back to sleep."
+     ]
+    }
+   }
+  ],
+  "missing_fb": "I still wasn't first in. Desmond said good morning to me.",
+  "late_fb": "It came after Friday. Desmond had already offered me his spare alarm.",
+  "expire_fb": "Nothing came. He's started making me tea.",
+  "actions": [
+   "decline"
+  ]
+ },
+ "c112": {
+  "number": "0417-112",
+  "customer": "priya",
+  "kind": "routine",
+  "title": "The Nod",
+  "arrive": {
+   "day": 9,
+   "minute": 750
+  },
+  "subject": "The lights",
+  "message": "Hi,\n\nPriya at Kettering Dynamics. Please don't copy in Bram.\n\nHe's put in smart lights. If nothing moves for four minutes, the building thinks it's empty and goes dark. We're six people who type. So every four minutes we're sitting in the pitch black and somebody has to wave their arms and shout \"WE'RE STILL HERE.\"\n\nIt's written down as \"engagement.\"\n\nDoug taped a pencil to the fan, but it's the same movement over and over in one spot, so the system's learned it. It needs to look like someone's alive. Bending down, standing up. Having a little drink.\n\nWe've each got a desk, so more than one would be good, but honestly one would do. By tomorrow night. $35.\n\nPriya",
+  "budget": 35,
+  "deadline": {
+   "day": 10,
+   "minute": 1260
+  },
+  "ship_to": "Unit 3, Mill Yard, Oakhaven (attn: Priya)",
+  "notes": [
+   "Office lights go off if nothing moves for four minutes",
+   "A pencil on a fan was too regular: the system learned it",
+   "'Needs to look like someone's alive. Bending down. Having a little drink'",
+   "By tomorrow night, $35. Don't tell Bram"
+  ],
+  "slots": [
+   {
+    "id": "main",
+    "label": "Signs of life",
+    "need": 1,
+    "fits": {
+     "wh_birds": [
+      5,
+      "Six of them! We've got one each. They bend down, they have a drink, they stand up, they think about it. The lights haven't gone off since Thursday. The dashboard says our engagement's the highest it's ever been. Bram's giving a talk on it. We all go home at three."
+     ],
+     "en_fan_usb": [
+      4,
+      "We pointed it at Doug's paperwork. It works if we move the paperwork. Doug's got no idea what order anything's in, but it's light."
+     ],
+     "en_waving_cat": [
+      4,
+      "He waves about forty times a minute. The system took two days to learn him. Then we turned him round and it had to start again."
+     ],
+     "en_jiggler": [
+      2,
+      "The mouse is alive. The building doesn't care about the mouse."
+     ],
+     "en_nl_warm": [
+      3,
+      "Now when it goes dark, it's a nice dark."
+     ],
+     "en_workleaf": [
+      1,
+      "This reports to Bram. You've sent us a plant that reports to Bram."
+     ]
+    }
+   }
+  ],
+  "missing_fb": "It just sat there. So did we, in the dark.",
+  "late_fb": "It came after that. We've got quite good at typing in the dark.",
+  "expire_fb": "Nothing came. WE'RE STILL HERE.",
+  "actions": [
+   "decline"
+  ]
+ },
+ "c113": {
+  "number": "CC-2321",
+  "customer": "continuity",
+  "kind": "continuity",
+  "title": "Requisition CC-2321",
+  "arrive": {
+   "day": 10,
+   "minute": 540
+  },
+  "subject": "Requisition CC-2321",
+  "message": "REQUISITION CC-2321\nClient: Provision Services (Recovery Ward)\nAssigned: 0417\n\nProcure twelve (12) plug-in night lights.\n\nColour: warm white.\nOperation: on. Continuously.\n\nThey should not be able to tell when it is dark.\n\nShip to: Annex B, 1 Provision Way.\nDeliver no later than Monday.\n\n— C.",
+  "budget": 60,
+  "deadline": {
+   "day": 14,
+   "minute": 1200
+  },
+  "ship_to": "Annex B, 1 Provision Way",
+  "notes": [
+   "12 night lights, warm white",
+   "On continuously",
+   "'They should not be able to tell when it is dark'",
+   "To Annex B by Monday. $60"
+  ],
+  "slots": [
+   {
+    "id": "main",
+    "label": "Night lights",
+    "need": 12,
+    "fits": {
+     "en_nl_warm": [
+      5,
+      "Received. Twelve. They are on. They were on before we plugged them in, one orderly says. He has been rested. — C."
+     ],
+     "en_nl_sensor": [
+      2,
+      "Received. These come on when it is dark. All of them noticed. One said, 'Oh. It's night.' It took some time. — C."
+     ],
+     "en_nl_blue": [
+      2,
+      "Received. The light is blue. They have begun to hold their breath. — C."
+     ],
+     "en_f_solarlights": [
+      1,
+      "These require sun. — C."
+     ]
+    },
+    "short_fb": "There are not twelve. Half the ward can tell."
+   }
+  ],
+  "missing_fb": "This is not a night light. — C.",
+  "late_fb": "Delivery was late. It got dark. They could tell. — C.",
+  "expire_fb": "Requisition not fulfilled. An orderly stood in the ward with a lamp all weekend. — C.",
+  "actions": [
+   "decline"
+  ],
+  "company": true
+ },
+ "c114": {
+  "number": "0417-114",
+  "customer": "bean",
+  "kind": "routine",
+  "title": "The Date",
+  "arrive": {
+   "day": 10,
+   "minute": 585
+  },
+  "subject": "I freeze",
+  "message": "Hello again,\n\nHarold Bean, the canoe speech. It went well. A bridesmaid called Ottoline laughed at the canoe bit, and we're having dinner tomorrow. She wasn't looking at me when she laughed, so I was fine.\n\nBut at dinner there's only one other person and they look right at you.\n\nI've been practising. My sister asked me \"So, tell me about yourself,\" and I said \"No.\"\n\nI'm not hopeless. I had a brilliant chat last month with a man in the precinct doing a survey. Twenty-five minutes. He'd ask me something and I'd say \"somewhat agree.\" I told him things I've never told anyone. I was sorry when we got to the last page.\n\nIt's tomorrow at nine-thirty, table for two. $35.\n\nHarold",
+  "budget": 35,
+  "deadline": {
+   "day": 11,
+   "minute": 1290
+  },
+  "ship_to": "12 Weir Road, Oakhaven",
+  "notes": [
+   "Dinner for two tomorrow with Ottoline. Harold freezes when asked things",
+   "'Tell me about yourself.' 'No.'",
+   "Best chat he ever had: a man doing a survey, 25 minutes. 'Somewhat agree'",
+   "He was sorry when they got to the last page",
+   "By tomorrow at 9:30 PM, $35"
+  ],
+  "slots": [
+   {
+    "id": "main",
+    "label": "Something to say",
+    "need": 1,
+    "fits": {
+     "wh_survey": [
+      5,
+      "I put the pad on the table and said would she mind. 'On a scale of one to five, how satisfied are you with the bread?' She said four. I said would she like to expand on that. She DID. We did two hundred questions. They stacked the chairs round us. At the end there's a box that says 'Would you use this service again?' and she ticked it and turned the pad round and said, 'Now you.'"
+     ],
+     "en_convo_cards": [
+      4,
+      "Good questions, but it was me who had to read them out while she looked at me. We got to 'What's your favourite soup?' It's leek. She likes leek. So there's that."
+     ],
+     "en_f_invisink": [
+      3,
+      "I wrote notes on my arm. The restaurant hasn't got ultraviolet. I just looked at my arm for a while."
+     ],
+     "en_speaking_course": [
+      2,
+      "I made eye contact for nine seconds, like the man said. She asked if I was all right."
+     ],
+     "en_dummy": [
+      3,
+      "She laughed. Then he asked her back to his, and I hadn't told him to."
+     ]
+    }
+   }
+  ],
+  "missing_fb": "I held it all through dinner. She asked what it was. I said 'No.'",
+  "late_fb": "It came after dinner. I'd said 'leek' four times.",
+  "expire_fb": "Nothing came. I said 'No' to the waiter.",
+  "actions": [
+   "decline"
+  ]
+ },
+ "c115": {
+  "number": "0417-115",
+  "customer": "ofori",
+  "kind": "routine",
+  "title": "The Church",
+  "arrive": {
+   "day": 10,
+   "minute": 630
+  },
+  "subject": "My entrance",
+  "message": "Good morning,\n\nI am Comfort Ofori. You have been helping Adaeze to cheat at cards and I congratulate you.\n\nI have sat in the third pew of St. Olave's for thirty-one years and nobody turns round. I bought a hat. Nobody turns round, because the hat is behind them. When you come in at the back, you must come in like weather.\n\nIt has happened once. Easter. The fire door blew open just as I stepped in, and my scarf went out behind me like a flag on a ship. Every head. The organist stopped. I have thought about it every day since.\n\nI can't have the fire door again, they've put a man on it.\n\nThe carol service is Sunday, and I'd like it by Saturday so I can practise. $45. The scarf I have.\n\nComfort Ofori",
+  "budget": 45,
+  "deadline": {
+   "day": 11,
+   "minute": 1260
+  },
+  "ship_to": "2A Fenner Court, Oakhaven",
+  "notes": [
+   "Comfort wants every head to turn when she walks in",
+   "Happened once: a door blew open and her scarf streamed out behind her",
+   "Hats don't work: 'the hat is behind them'",
+   "She has the scarf. The fire door has a man on it",
+   "Needs to be with her by Friday night, $45"
+  ],
+  "slots": [
+   {
+    "id": "main",
+    "label": "An entrance",
+    "need": 1,
+    "fits": {
+     "en_fan_usb": [
+      5,
+      "I held it in my handbag, pointing up. I came through the door slowly and the scarf ROSE. In a church. With no wind. Every head, and then the heads behind those heads. The organist played a chord I don't think is in the book. The vicar said 'Good heavens.' I sat down in the third pew. I didn't look at anyone. Adaeze says I was glowing."
+     ],
+     "en_wide_hat": [
+      4,
+      "They turned round, dear, because I hit them. Seven inches is seven inches. But they turned round."
+     ],
+     "en_f_scarf": [
+      3,
+      "I have a scarf. I said I have a scarf. Now I have two scarves and no wind."
+     ],
+     "en_fog_machine": [
+      4,
+      "I came out of a cloud. Half of them thought I was the Second Coming, and the other half called the brigade."
+     ],
+     "en_f_confetti": [
+      3,
+      "They turned round. Then they swept. I was asked to help."
+     ],
+     "en_f_carhorn": [
+      2,
+      "That isn't the kind of turning round I meant."
+     ]
+    }
+   }
+  ],
+  "missing_fb": "I came in. Nobody turned round.",
+  "late_fb": "It came too late to practise. I came in like drizzle.",
+  "expire_fb": "Nothing came. I came in at the back and I sat down.",
+  "actions": [
+   "decline"
+  ]
+ },
+ "c116": {
+  "number": "0417-116",
+  "customer": "morris",
+  "kind": "routine",
+  "title": "The Chord",
+  "arrive": {
+   "day": 10,
+   "minute": 840
+  },
+  "subject": "Annex B, nights",
+  "message": "Evening. Or whatever it is there.\n\nMorris Tull, night guard, Annex B. I sing. Nobody minds, there's nobody up. I used to be second tenor with the Lowfield Male Voice.\n\nThere's fourteen freezers down there and they hum. Each one's got its own note, near enough. Put them together and it's the best backing I ever had. We were doing \"Abide With Me\" most nights.\n\nOne of them's been switched off. Third from the end, with the tape on. It was the G. The low one. Now there's a hole in the chord and I fall in it every time.\n\nI can't hold the G and sing on top of it. I've only the one mouth. I don't want a radio, it's got to just sit there and hum.\n\nBy tomorrow night. $30.\n\nM. Tull",
+  "budget": 30,
+  "deadline": {
+   "day": 11,
+   "minute": 1290
+  },
+  "ship_to": "Security Desk, Annex B, 1 Provision Way",
+  "notes": [
+   "Morris sings at night to the hum of fourteen freezers",
+   "One's been switched off. It was the low G",
+   "He can't hold the G himself: 'I've only the one mouth'",
+   "No radio. Needs to 'just sit there and hum'",
+   "By tomorrow night, $30"
+  ],
+  "slots": [
+   {
+    "id": "main",
+    "label": "A low G",
+    "need": 1,
+    "fits": {
+     "wh_drone": [
+      5,
+      "Stuck on G, it said, like that was a fault. I switched it on, put it on the lid with the tape, and the whole room just closed up. Like a door shutting properly. I sang all of 'Abide With Me' and I don't mind telling you I had to sit down. On the last verse there was somebody else on the tenor line. I was so pleased I didn't look round."
+     ],
+     "en_pitch_pipe": [
+      4,
+      "Perfect G. You blow it, then you sing, then you blow it again. So it's G, line, G, line. A bit like a sheep. But it's the right G."
+     ],
+     "en_f_kazoo": [
+      3,
+      "Twelve kazoos. I taped one to the vent. It's a G, all right. It's an angry one."
+     ],
+     "en_f_harmonica": [
+      3,
+      "Key of C. There's a G in it. There's a lot of other stuff in it too."
+     ],
+     "en_white_noise": [
+      3,
+      "Setting 14, 'Refrigerator.' It's an F sharp. I nearly cried."
+     ],
+     "en_anc_phones": [
+      1,
+      "I couldn't hear any of them. Never been so lonely."
+     ]
+    }
+   }
+  ],
+  "missing_fb": "It doesn't hum.",
+  "late_fb": "It came after my shift. I'd sung round the hole.",
+  "expire_fb": "Nothing came. I did 'Silent Night.' Seemed about right.",
+  "actions": [
+   "decline"
+  ]
+ },
+ "c121": {
+  "number": "UNVERIFIED",
+  "customer": "nell",
+  "kind": "unverified",
+  "title": "The Visitor",
+  "arrive": {
+   "day": 10,
+   "minute": 705
+  },
+  "subject": "off the record",
+  "message": "You don't know me. I'm Nell Hartigan, I write for the Ledger. I'm not a client. I know that's a problem for you, I've read your handbook. Somebody posted me one.\n\nI'm working on a piece about your firm. I've asked for a tour four times. I get a very nice letter.\n\nThere's a door marked Annex B. People walk in and out of it all day, and I've watched the man on the desk. He doesn't look at their faces. He looks to see if they're holding the right thing.\n\nI need whatever it is that makes a person nobody asks about. It has to be with me by nine tonight.\n\nI can pay you back. $40. You could also report me. I'd understand. They probably told you it was a kindness.\n\nN.H.",
+  "budget": 40,
+  "deadline": {
+   "day": 10,
+   "minute": 1290
+  },
+  "ship_to": "The Oakhaven Ledger, 2 Canal Street (attn: N.H.)",
+  "notes": [
+   "NOT a Provision client: unauthorized spend",
+   "A Ledger reporter wants to walk into Annex B",
+   "The man on the desk 'doesn't look at faces. He looks to see if they're holding the right thing'",
+   "Tonight by nine, $40. You could also report it"
+  ],
+  "slots": [
+   {
+    "id": "main",
+    "label": "The right thing to hold",
+    "need": 1,
+    "fits": {
+     "en_clipboards_quiet": [
+      5,
+      "I held one and looked slightly disappointed. The man on the desk said, 'Afternoon.' I was in there twenty minutes. I'm not going to write down what I saw in an email. There are fourteen of them. One's got tape on. It's empty, and somebody's written on the inside of the lid. Look after yourself, 0417."
+     ],
+     "en_hivis_single": [
+      5,
+      "He held the door. He HELD the door. I was in there twenty minutes. There are fourteen of them. One's empty, and there's writing on the inside of the lid. I'm not putting it in an email. Look after yourself, 0417."
+     ],
+     "en_clipboards_click": [
+      4,
+      "I held one and frowned. He let me straight in. Then I clicked the pen. You've never seen so many people look up at once. I got four minutes."
+     ],
+     "en_lanyard": [
+      4,
+      "My card said LEDGER. He nodded. I don't think he reads. I got as far as the second door."
+     ],
+     "en_blazer_navy": [
+      3,
+      "I blended right in. That wasn't the trouble. I'd nothing in my hands."
+     ],
+     "isd_hardhat": [
+      4,
+      "He asked me about the roof. I said it was a roof. He let me in."
+     ]
+    }
+   }
+  ],
+  "missing_fb": "He asked what it was for. I didn't have an answer.",
+  "late_fb": "It came after nine. The desk was closed. The lights in the Annex weren't.",
+  "expire_fb": "Nothing came. I got another very nice letter.",
+  "actions": [
+   "decline",
+   "report"
+  ],
+  "unauthorized": true
+ },
+ "c117": {
+  "number": "0417-117",
+  "customer": "voss",
+  "kind": "routine",
+  "title": "The Callers",
+  "arrive": {
+   "day": 11,
+   "minute": 555
+  },
+  "subject": "Visitors",
+  "message": "Good morning.\n\nIt's been a difficult few weeks and people have been very kind. I'd like them to stop.\n\nThey come to the door with casseroles. They stand in my hall, and they tilt their heads, and they say \"any news?\", and then they look at the basement door.\n\nI can't be seen to turn people away. It would be remarked on. I want them to decide for themselves to go home.\n\nThe Pruitts, at number 14, are a much more unpleasant family than I am, and nobody called on them for a whole year. That was the year their boy took up the cornet. You'd see people get as far as the gate.\n\nBy Tuesday, please. $60.\n\nRenata Voss",
+  "budget": 60,
+  "deadline": {
+   "day": 15,
+   "minute": 1200
+  },
+  "ship_to": "9 Orchard Bend, Oakhaven",
+  "notes": [
+   "Neighbours keep calling with casseroles and looking at the basement door",
+   "She can't be seen to turn them away. They must decide to leave",
+   "Nobody called on the Pruitts the year their boy took up the cornet",
+   "By Tuesday, $60"
+  ],
+  "slots": [
+   {
+    "id": "main",
+    "label": "Fewer callers",
+    "need": 1,
+    "fits": {
+     "wh_bagpipes": [
+      5,
+      "I'd never touched one before. It turns out that doesn't matter. I started on Monday at ten. Mrs. Pell got as far as the gate, with a lasagne, and I watched her remember something. Nobody has come since. It's very good exercise. And one can't hear anything else in the house while one's playing. Anything at all."
+     ],
+     "en_quarantine_sign": [
+      4,
+      "Nobody comes in. They leave the casseroles on the step and shout 'any news?' through the letterbox. An improvement. I have eleven casseroles."
+     ],
+     "en_f_drums": [
+      4,
+      "Effective by Tuesday lunchtime. Expensive, and I feel it lacks dignity. But I did enjoy the cymbal."
+     ],
+     "en_f_kazoo": [
+      3,
+      "They thought it was sweet. 'She's keeping her spirits up,' I heard one say. They came back with a trifle."
+     ],
+     "en_f_theremin": [
+      4,
+      "They hear it from the road and cross themselves. I think it suits the house."
+     ],
+     "en_nocarol_sign": [
+      2,
+      "'You poor thing,' they said, and came in."
+     ],
+     "en_f_harmonica": [
+      3,
+      "Mournful. It drew a crowd."
+     ]
+    }
+   }
+  ],
+  "missing_fb": "They admired it. They stayed an hour.",
+  "late_fb": "It came after Tuesday. I've had nine more lasagnes and a hug.",
+  "expire_fb": "Nothing arrived. The vicar is in my hall as I write.",
+  "actions": [
+   "decline"
+  ]
+ },
+ "c118": {
+  "number": "0417-118",
+  "customer": "pike",
+  "kind": "routine",
+  "title": "The Steps",
+  "arrive": {
+   "day": 11,
+   "minute": 615
+  },
+  "subject": "10,000",
+  "message": "Hi,\n\nIt's Desmond. I'm up. I'm always up now.\n\nMy doctor wants ten thousand steps a day. I've got a counter on my wrist. I sit at a desk, so by five o'clock I've done about four hundred, and that's mostly the vending machine.\n\nI can't walk at work. Linda counts the chairs. I can't walk at home, Ms. Adebayo's only just forgiven me.\n\nI did notice something. I did nine hundred steps last night brushing my teeth. I hadn't gone anywhere. It's not my feet it's counting.\n\nI'm not proud of this. It's just the number he wants. By Wednesday, he rings on Wednesdays. $50.\n\nDesmond",
+  "budget": 50,
+  "deadline": {
+   "day": 16,
+   "minute": 1200
+  },
+  "ship_to": "Flat 3, 40 Canal Street, Oakhaven",
+  "notes": [
+   "Doctor wants 10,000 steps a day, counted by a band on his wrist",
+   "He can't walk at work or at home",
+   "He did 900 steps brushing his teeth: 'It's not my feet it's counting'",
+   "By Wednesday, $50"
+  ],
+  "slots": [
+   {
+    "id": "main",
+    "label": "Ten thousand steps",
+    "need": 1,
+    "fits": {
+     "wh_metronome": [
+      5,
+      "I strapped the counter to the arm bit and set it to Allegro. Eleven thousand by lunch. The doctor rang and said he was moved. He asked what my secret was and I said 'rhythm.' Ms. Adebayo says the ticking is quite restful, considering. The watch thinks I've walked to Norway."
+     ],
+     "pr_metronome": [
+      5,
+      "It's lovely. It's much too much money for a watch to lie on. But it did ten thousand by teatime, very thoughtfully."
+     ],
+     "en_pedal_desk": [
+      4,
+      "It works, but it's actual exercise. I hit my knees on the desk about nine thousand times. Linda asked if I was knocking."
+     ],
+     "en_waving_cat": [
+      5,
+      "I put the watch on the cat's arm. He did eleven thousand by lunch. The doctor asked what I was doing differently and I said I'd 'found a friend.' He was so happy for me."
+     ],
+     "en_f_hamster": [
+      3,
+      "It fits a hamster. I don't have a hamster. I'm looking into a hamster."
+     ],
+     "en_f_jumprope": [
+      2,
+      "Ms. Adebayo came up. She didn't say anything. She just stood there."
+     ],
+     "en_coach_band": [
+      1,
+      "I've got one. That's the problem. Now I've got two, and they compare notes."
+     ]
+    }
+   }
+  ],
+  "missing_fb": "It's nice. The counter still says four hundred.",
+  "late_fb": "It came after he rang. I said 'four hundred' and he just breathed.",
+  "expire_fb": "Nothing came. I've brushed my teeth eleven times. The dentist's worried now.",
+  "actions": [
+   "decline"
+  ]
+ },
+ "c119": {
+  "number": "0417-119",
+  "customer": "okafor",
+  "kind": "priority",
+  "title": "The Nativity",
+  "arrive": {
+   "day": 11,
+   "minute": 630
+  },
+  "subject": "Tobi is a sheep",
+  "message": "Good morning dear,\n\nIt is Tobi's nativity tonight, and he has been cast as a sheep. He has one line. The line is \"Baa.\"\n\nHe won't say it. He roars. At every rehearsal: shepherds, star, baby, ROAR. Miss Ames has been very patient. She said perhaps he could be a tree. He roared as a tree.\n\nHis mother is in tears. I said, leave the boy alone, there's more than one animal in the Bible. I looked it up. The vicar agrees with me. It's in Isaiah, and it is lying down with the lamb.\n\nHe can't go on as a sheep. Curtain is at nine-thirty, they are doing it by candlelight. $45.\n\nWith love,\nAdaeze",
+  "budget": 45,
+  "deadline": {
+   "day": 11,
+   "minute": 1290
+  },
+  "ship_to": "4B Fenner Court, Oakhaven",
+  "notes": [
+   "Tobi (4) is a sheep in tonight's nativity. He won't say 'Baa', he roars",
+   "He roared as a tree, too",
+   "'There's more than one animal in the Bible': Isaiah, 'lying down with the lamb'",
+   "Before 9:30 tonight, $45"
+  ],
+  "slots": [
+   {
+    "id": "main",
+    "label": "A part for Tobi",
+    "need": 1,
+    "fits": {
+     "en_lion_costume": [
+      5,
+      "Shepherds, star, baby, and then from the back: ROAR. Two hundred people jumped out of their skins. He walked down the middle, very slowly, and lay down next to the sheep. You could have heard a pin. The vicar said, 'And a little child shall lead them,' and I am sorry, dear, I am still crying. Even his mother. Ifeoma's grandson was a door."
+     ],
+     "en_sheep_costume": [
+      4,
+      "The fluffiest sheep Oakhaven has ever seen, and it roared at the Three Kings. The audience loved it. Miss Ames has gone home early."
+     ],
+     "en_dino_costume": [
+      3,
+      "It is adult size, dear. The front row saw a deflated dinosaur eat the manger."
+     ],
+     "en_f_teddy": [
+      2,
+      "He roared at it."
+     ]
+    }
+   }
+  ],
+  "missing_fb": "He roared at it. Then he went on as a sheep and roared at everybody.",
+  "late_fb": "It came after the curtain. He had already roared.",
+  "expire_fb": "Nothing came. He went on in a pillowcase, as 'a cloud,' and roared.",
+  "actions": [
+   "decline"
+  ]
+ },
+ "c120": {
+  "number": "CC-2326",
+  "customer": "continuity",
+  "kind": "continuity",
+  "title": "Requisition CC-2326",
+  "arrive": {
+   "day": 11,
+   "minute": 720
+  },
+  "subject": "Requisition CC-2326",
+  "message": "REQUISITION CC-2326\nClient: Provision Services (Annex B, seasonal)\nAssigned: 0417\n\nProcure fourteen (14) wreaths. One per lid.\n\nDiameter: no more than 16 inches.\nBack: flat. The lids must open.\nScent: none.\nBells: none. Bells have been tried.\n\nShip to: Annex B, 1 Provision Way.\nDeliver no later than Thursday.\n\nIt is a time of year when people like to feel remembered.\n\n— C.",
+  "budget": 110,
+  "deadline": {
+   "day": 17,
+   "minute": 1200
+  },
+  "ship_to": "Annex B, 1 Provision Way",
+  "notes": [
+   "14 wreaths, one per lid",
+   "16 inches or less, flat back, no scent",
+   "No bells. 'Bells have been tried'",
+   "To Annex B by Thursday. $110"
+  ],
+  "slots": [
+   {
+    "id": "main",
+    "label": "Wreaths",
+    "need": 14,
+    "fits": {
+     "en_wreath_plain": [
+      5,
+      "Received. Fourteen. One on each lid. It looks like a garden. One of the wreaths was on the floor this morning, on the inside. — C."
+     ],
+     "en_wreath_bells": [
+      1,
+      "Received. They have bells. In the night all of them rang, and then none of them did. — C."
+     ]
+    },
+    "short_fb": "There are not fourteen. Some of them noticed."
+   }
+  ],
+  "missing_fb": "This is not a wreath. — C.",
+  "late_fb": "Delivery was late. The lids looked bare. Somebody drew on them. — C.",
+  "expire_fb": "Requisition not fulfilled. We used tinsel. It was not dignified. — C.",
+  "actions": [
+   "decline"
+  ],
+  "company": true
+ },
+ "c201": {
+  "number": "0417-201",
+  "customer": "gary",
+  "kind": "routine",
+  "title": "The Lights",
+  "arrive": {
+   "day": 14,
+   "minute": 570
+  },
+  "subject": "Best Dressed Garden",
+  "message": "Hello again,\n\nIt's the Larch Lane lights competition, judging tonight at half past nine. Number 26 has eleven thousand bulbs and a reindeer that nods.\n\nI've got nothing up. Margaret always did it. And I can't put anything in the front garden, because Dale's in it.\n\nHe came round through the hedge on Saturday and he's stopped there ever since. Right in the middle of the lawn, arms out a bit. He doesn't mind. A robin's been on him. Honestly, from the road, in the dark, you'd take him for something else.\n\nHe's still cold. He perks up if there's a bit of warmth on him.\n\nThere's no socket out front. $45.\n\nGary",
+  "budget": 45,
+  "deadline": {
+   "day": 14,
+   "minute": 1290
+  },
+  "ship_to": "20 Larch Lane, Oakhaven",
+  "notes": [
+   "Larch Lane lights competition, judged tonight at 9:30",
+   "Gary's front garden has nothing in it but Dale, arms out, very still",
+   "'From the road, in the dark, you'd take him for something else'",
+   "Dale perks up with a bit of warmth",
+   "No outdoor socket. $45"
+  ],
+  "slots": [
+   {
+    "id": "main",
+    "label": "An entry",
+    "need": 1,
+    "fits": {
+     "en_fairy_batt": [
+      5,
+      "I wound them round him from the ankles up. He put his arms out further so I could get under. When I switched him on he went a lovely color, and he smiled. The judges stood there for ten minutes. One of them took her hat off. We won. The card says BEST TREE. I've not corrected them. He's asked me, sort of, if he can keep them on."
+     ],
+     "en_inflatable_santa": [
+      3,
+      "There's no socket, so he's lying down. It looks like Dale's done something to him."
+     ],
+     "en_wreath_plain": [
+      4,
+      "I hung one on each of his arms and one on his head. Second place. 'Rustic,' they put."
+     ],
+     "en_f_solarlights": [
+      4,
+      "I put them round him in a ring. It looked like a very small airport, or a shrine. Third place, and somebody's left flowers."
+     ],
+     "en_nl_warm": [
+      1,
+      "They need a socket. I held one up."
+     ],
+     "en_space_heater": [
+      2,
+      "He's very comfortable. We came last."
+     ]
+    }
+   }
+  ],
+  "missing_fb": "I stood it next to Dale. It didn't win.",
+  "late_fb": "It came after the judges had been. They'd put 'n/a.'",
+  "expire_fb": "Nothing came. The judge shone a torch at Dale and wrote down 'minimalist.'",
+  "actions": [
+   "decline"
+  ]
+ },
+ "c202": {
+  "number": "0417-202",
+  "customer": "agnes",
+  "kind": "standing",
+  "title": "The Stall, the Cold",
+  "arrive": {
+   "day": 14,
+   "minute": 585
+  },
+  "subject": "Standing order (6)",
+  "message": "Standing order.\n\nThe hens have stopped. They do, in the cold. So there's no eggs, and it's an egg stall.\n\nFolk still come, for Gertrude. They stand there with the money out, wanting something to take away. I've nothing to give them. I gave one a stone.\n\nOn Saturday a little girl asked could she have Gertrude's autograph. I said she's a goat. Then I thought about it. She'd trodden in the creosote once and walked across the vicar's letter, and it was as clear as you like. He's had it framed.\n\nI've plenty of paper. By Wednesday. $20.\n\nA. Thrupp",
+  "budget": 20,
+  "deadline": {
+   "day": 16,
+   "minute": 1200
+  },
+  "ship_to": "Thrupp's Stall, Hollow Lane, Oakhaven",
+  "notes": [
+   "The hens have stopped laying, so the egg stall has nothing to sell",
+   "People come for Gertrude and want something to take away",
+   "A girl asked for Gertrude's autograph",
+   "She once trod in creosote and walked across the vicar's letter. He framed it",
+   "Agnes has paper. By Wednesday, $20"
+  ],
+  "slots": [
+   {
+    "id": "main",
+    "label": "Something to sell",
+    "need": 1,
+    "fits": {
+     "wh_inkpad": [
+      5,
+      "It's big enough for the whole foot. She signs them herself. She'll do forty in a morning if there's a carrot. Three dollars each, four with a hoofprint and a chew. I've taken more than I did in eggs all year. The hens have seen it and two of them have started laying."
+     ],
+     "en_ink_pad": [
+      4,
+      "It's a small pad and she's a big foot. You get two toes and an edge. Folk say it's 'like a signature.' They're paying."
+     ],
+     "en_f_acrylics": [
+      4,
+      "She did one in every colour. A man from the city gave me sixty dollars for a brown one."
+     ],
+     "en_f_fakeplantsm": [
+      2,
+      "Gertrude's had them."
+     ],
+     "en_stamp_needs": [
+      3,
+      "NEEDS IMPROVEMENT, it says. I've put it on nine of them. They laughed. I wasn't joking."
+     ]
+    }
+   }
+  ],
+  "missing_fb": "I put it on the stall. They asked if Gertrude had made it.",
+  "late_fb": "It came after Wednesday. I'd run out of stones.",
+  "expire_fb": "Nothing came. I'm selling stones.",
+  "actions": [
+   "decline"
+  ],
+  "standing": true
+ },
+ "c203": {
+  "number": "0417-203",
+  "customer": "ashby",
+  "kind": "routine",
+  "title": "The Chimney",
+  "arrive": {
+   "day": 14,
+   "minute": 690
+  },
+  "subject": "The Old Rectory",
+  "message": "Hi there,\n\nCorinne. The Old Rectory. Four beds, period fireplace, and there's a voice in the chimney.\n\nIt's not saying anything dreadful. It says \"nearly,\" mostly, and \"hold on.\"\n\nA family's coming tomorrow at half past eight with a six-year-old, Poppy. She came last week too. She put her head in the fireplace and asked it, very politely, \"Who's in there?\" And it went quiet, and her mother went white, and I said \"wind.\"\n\nPoppy said, \"Wind doesn't say hold on.\"\n\nShe's right. She wasn't scared, mind. It's the parents. If somebody could answer that child's question, just by LOOKING at the fireplace, I'd sell this house. It's the week for it.\n\n$35.\n\nCorinne",
+  "budget": 35,
+  "deadline": {
+   "day": 15,
+   "minute": 1230
+  },
+  "ship_to": "The Old Rectory, Church Lane, Oakhaven",
+  "notes": [
+   "A voice in the chimney says 'nearly' and 'hold on'",
+   "Poppy (6) asked it, 'Who's in there?' Her mother went white",
+   "Corinne wants the question answered 'just by looking at the fireplace'",
+   "'It's the week for it'",
+   "Tomorrow before 8:30 PM, $35"
+  ],
+  "slots": [
+   {
+    "id": "main",
+    "label": "Who is in there",
+    "need": 1,
+    "fits": {
+     "wh_santalegs": [
+      5,
+      "I hung them down the flue with the boots just showing. Poppy walked in, looked at the fireplace, and gasped. 'He's STUCK.' And the chimney said, 'Nearly.' Her mother laughed so hard she had to sit on the hearth. They've bought it. Poppy's asked can he stay. One of the boots moved while I was locking up. I've put that down as a feature."
+     ],
+     "en_chimney_balloon": [
+      4,
+      "That shut it up. Well, it's muffled. It says 'mmnnmm.' They thought it was the neighbours. They've asked about the neighbours."
+     ],
+     "en_santa_loud": [
+      4,
+      "I stuffed the trousers and hung them down. It looked like somebody had been hurt. But Poppy was thrilled."
+     ],
+     "en_santa_slim": [
+      4,
+      "I hung the trousers in the flue. A bit flat. 'He's very thin,' Poppy said. 'He's been in there ages.' They're thinking about it."
+     ],
+     "en_inflatable_santa": [
+      3,
+      "He's eight foot. He filled the entire room. They couldn't get in to view it."
+     ],
+     "en_fake_snow": [
+      3,
+      "There are little bootprints on the hearth now. Poppy followed them. They go in, and they don't come out."
+     ]
+    }
+   }
+  ],
+  "missing_fb": "Poppy looked at it, then at the chimney. 'But who IS it?' she said.",
+  "late_fb": "It came after they'd been. Poppy had asked again. It told her.",
+  "expire_fb": "Nothing arrived. I said 'wind.' It said 'hold on.'",
+  "actions": [
+   "decline"
+  ]
+ },
+ "c204": {
+  "number": "CC-2331",
+  "customer": "continuity",
+  "kind": "continuity",
+  "title": "Requisition CC-2331",
+  "arrive": {
+   "day": 14,
+   "minute": 750
+  },
+  "subject": "Requisition CC-2331",
+  "message": "REQUISITION CC-2331\nClient: Provision Services (Client Gifts)\nAssigned: 0417\n\nProcure wrapping paper sufficient to cover one (1) item.\n\nItem: 72 x 30 x 28 inches.\nAllow a minimum of 60 square feet, single thickness.\nPaper must be opaque. The recipient should not see what it is.\nNo tags. The recipient knows who it is from.\n\nShip to: Annex B, 1 Provision Way.\nDeliver no later than Wednesday.\n\n— C.",
+  "budget": 45,
+  "deadline": {
+   "day": 16,
+   "minute": 1200
+  },
+  "ship_to": "Annex B, 1 Provision Way",
+  "notes": [
+   "Wrap one item, 72 x 30 x 28 inches",
+   "At least 60 sq ft of paper",
+   "Opaque: 'the recipient should not see what it is'",
+   "To Annex B by Wednesday. $45"
+  ],
+  "slots": [
+   {
+    "id": "main",
+    "label": "Wrapping paper",
+    "need": 1,
+    "fits": {
+     "en_wrap_kraft": [
+      5,
+      "Received. The item is wrapped. The corners are very neat. It was delivered at eleven and they had it open by five past. — C."
+     ],
+     "en_wrap_jumbo": [
+      2,
+      "Received. 'Jumbo' is twenty square feet. The lid is wrapped. The snowmen appear to be looking down into it. — C."
+     ],
+     "en_tissue_wrap": [
+      2,
+      "Received. Paper is translucent. The recipient saw what it was from the path. He went back in. — C."
+     ],
+     "bb_tablecloth": [
+      3,
+      "Received. Plastic. It crackles. It has been wrapped, and it can be heard thinking about it. — C."
+     ]
+    }
+   }
+  ],
+  "missing_fb": "The item cannot be wrapped in this. — C.",
+  "late_fb": "Delivery was late. The item was presented as it was. There was no surprise. — C.",
+  "expire_fb": "Requisition not fulfilled. A bow was used. — C.",
+  "actions": [
+   "decline"
+  ],
+  "company": true
+ },
+ "c205": {
+  "number": "0417-205",
+  "customer": "okafor",
+  "kind": "priority",
+  "title": "The Inspection",
+  "arrive": {
+   "day": 15,
+   "minute": 555
+  },
+  "subject": "Ifeoma is coming",
+  "message": "Good morning dear,\n\nMy sister Ifeoma arrives tomorrow at six for Christmas.\n\nShe inspects. She'll walk through my flat with one finger out. And she will find something. If I clean for a week, she'll find something the size of a crumb, and she'll be disappointed in it, and she'll keep looking. In 2014 she took down a lampshade.\n\nThe year the cat was sick on the rug, she found it in the first minute. She said, \"Oh, Adaeze.\" She cleaned it up herself, she sat down, and we had the loveliest Christmas. She was so HAPPY.\n\nI don't have a cat any more. And I'm not going to put anything real on that rug, I have only just got it clean.\n\n$45.\n\nWith love,\nAdaeze",
+  "budget": 45,
+  "deadline": {
+   "day": 16,
+   "minute": 1080
+  },
+  "ship_to": "4B Fenner Court, Oakhaven",
+  "notes": [
+   "Her sister inspects the flat and won't stop until she finds something wrong",
+   "If it's spotless, she looks harder",
+   "The year the cat was sick on the rug, she found it at once and was happy all Christmas",
+   "No cat now, and nothing real is going on that rug",
+   "Tomorrow before 6 PM, $45"
+  ],
+  "slots": [
+   {
+    "id": "main",
+    "label": "Something for Ifeoma",
+    "need": 1,
+    "fits": {
+     "wh_spill": [
+      5,
+      "I put it in the middle of the rug, with the cup on its side. She was through the door eleven seconds. 'Oh, ADAEZE.' She went for a cloth. She bent down to wipe it and it slid. She looked at it. She looked at me. And then, dear, we laughed until Tobi came in to see who was hurt. She has asked can she take it home, for her daughter-in-law."
+     ],
+     "en_duster_kit": [
+      4,
+      "There was nothing to find. NOTHING. She did the tops of the doors. She sat down very slowly, and she said, 'Well.' It was a quiet Christmas. But I won."
+     ],
+     "en_f_petrock": [
+      3,
+      "She said, 'What is that?' I said, 'That is Gary.' She has not mentioned it since, but she turned him to face the wall."
+     ],
+     "en_cat_bowl": [
+      4,
+      "She found the bowl. 'You have a CAT?' She has been looking for Mr. Biscuit for two days. She's never been so busy. There is no Mr. Biscuit."
+     ],
+     "en_rug": [
+      3,
+      "A new rug. She lifted it up."
+     ]
+    }
+   }
+  ],
+  "missing_fb": "She found it, picked it up, and carried on looking.",
+  "late_fb": "It came after her. She'd got as far as the lampshade.",
+  "expire_fb": "Nothing came. She found a crumb. We are still discussing the crumb.",
+  "actions": [
+   "decline"
+  ]
+ },
+ "c206": {
+  "number": "0417-206",
+  "customer": "rudd",
+  "kind": "routine",
+  "title": "The Carols",
+  "arrive": {
+   "day": 15,
+   "minute": 600
+  },
+  "subject": "A matter of public order",
+  "message": "Associate,\n\nCouncilman Rudd. You'll know my work.\n\nI've carol singers. Every night, same ones. I've been on record since 2011 against amplified sound, but they're not amplified, they're just near.\n\nI can't tell them to go. I'm up in the spring, and one of them's the Ledger's photographer.\n\nIt did stop, once. Last Thursday they were on the second verse and Mrs. Pell, from next door, came out and joined in. All the verses. She does a descant. They thanked her, and they picked up their lantern, and they WENT. You could see them walking faster at the corner.\n\nMrs. Pell's at her daughter's till New Year.\n\nThey're here about nine-fifteen. $45.\n\nCllr. D. Rudd",
+  "budget": 45,
+  "deadline": {
+   "day": 15,
+   "minute": 1270
+  },
+  "ship_to": "1 Civic Rise, Oakhaven",
+  "notes": [
+   "Carol singers at Councilman Rudd's door every night",
+   "He can't ask them to leave: an election's coming",
+   "They left fast the night Mrs. Pell came out and joined in, with a descant",
+   "Mrs. Pell's away till New Year",
+   "Tonight, before 9:15. $45"
+  ],
+  "slots": [
+   {
+    "id": "main",
+    "label": "An end to carols",
+    "need": 1,
+    "fits": {
+     "en_karaoke_mic": [
+      5,
+      "I opened the door and I JOINED IN. All five verses of 'Good King Wenceslas.' I did the page AND the king. On CATHEDRAL. By 'Mark my footsteps' they'd reached the corner. I'm told you could hear me at the depot. The photographer's put me on page three: RUDD FINDS HIS VOICE. I'm up four points. I'm doing it again tomorrow, whether they come or not."
+     ],
+     "en_nocarol_sign": [
+      4,
+      "They read it. They sang something shorter. I count that as a compromise."
+     ],
+     "en_f_carhorn": [
+      3,
+      "AOOGA, I said. They thought it was percussion."
+     ],
+     "en_airhorn": [
+      2,
+      "They've gone. So's my majority."
+     ],
+     "en_f_earbuds": [
+      3,
+      "I couldn't hear them. I stood in the doorway smiling at nothing, and they took that as a yes, and did six more."
+     ],
+     "en_anc_phones": [
+      3,
+      "I stood there in headphones, nodding. They did requests."
+     ],
+     "en_f_harmonica": [
+      4,
+      "I accompanied them. They lasted a verse and a half."
+     ]
+    }
+   }
+  ],
+  "missing_fb": "They sang to it.",
+  "late_fb": "It came after they'd been. They did 'Silent Night.' Twice.",
+  "expire_fb": "Nothing came. They've learned the harmonies now.",
+  "actions": [
+   "decline"
+  ]
+ },
+ "c207": {
+  "number": "0417-207",
+  "customer": "priya",
+  "kind": "routine",
+  "title": "The Secret Santa",
+  "arrive": {
+   "day": 15,
+   "minute": 690
+  },
+  "subject": "I got Bram",
+  "message": "Hi, it's Priya,\n\nI pulled Bram in Secret Santa. $15 limit. I'd like it to say something. I'd also like to keep my job.\n\nHe has this thing he does. Whenever something goes wrong, he comes out of his office and asks, very warmly, \"Who do we think is responsible for this?\" He really wants to know. He'll go round the room. The lights, Doug's ear, the three-hour meetings.\n\nNobody's ever told him. We all just look at our shoes.\n\nI don't want to say it. I'd like it if he could work it out by himself, at his desk, in his own time.\n\nBy Thursday. $25 with the shipping.\n\nPriya",
+  "budget": 25,
+  "deadline": {
+   "day": 17,
+   "minute": 1200
+  },
+  "ship_to": "Unit 3, Mill Yard, Oakhaven (attn: Priya)",
+  "notes": [
+   "Secret Santa gift for Bram, from his employee",
+   "Whenever things go wrong he asks, 'Who do we think is responsible for this?' and means it",
+   "Nobody's ever told him",
+   "He should work it out by himself, at his desk",
+   "By Thursday, $25 including shipping"
+  ],
+  "slots": [
+   {
+    "id": "main",
+    "label": "An answer for Bram",
+    "need": 1,
+    "fits": {
+     "en_desk_mirror": [
+      5,
+      "He put it on his desk. The next morning the printer went, and he came out and said, 'Who do we think,' and then he stopped, because he'd still got it in his hand. He went back in. The door was shut for an hour. Then he came out and said, 'I think it might be me.' Doug cried. We've got Thursday off."
+     ],
+     "en_suggestion_box": [
+      4,
+      "It was full by lunch. He's read them all out, very warmly, and asked who's responsible for them."
+     ],
+     "pr_mirror_dim": [
+      4,
+      "It cost seven times the limit and he thinks it's a painting of his father. He says he's never felt so seen."
+     ],
+     "en_stamp_needs": [
+      3,
+      "He loves it. He's done all of us."
+     ],
+     "en_f_selfhelp": [
+      3,
+      "He got to page 31 and put us in groups."
+     ],
+     "en_mugs": [
+      2,
+      "He gave us one each. World's Okayest Employee. He kept the sixth, and put a sticker over 'Employee.'"
+     ]
+    }
+   }
+  ],
+  "missing_fb": "He said thank you, and asked who was responsible for it.",
+  "late_fb": "It came after the swap. I gave him a satsuma. He asked who was responsible.",
+  "expire_fb": "Nothing came. I gave him a card with nothing in it. He says it's 'powerful.'",
+  "actions": [
+   "decline"
+  ]
+ },
+ "c208": {
+  "number": "0417-208",
+  "customer": "walt",
+  "kind": "routine",
+  "title": "The Grotto",
+  "arrive": {
+   "day": 15,
+   "minute": 780
+  },
+  "subject": "They all cry",
+  "message": "Ho ho. Walt Brannigan. I'm the Santa at Fenner's department store. Eleven years.\n\nThey cry. All of them. The parents carry them in, they see my face, and off they go. I've had it looked at. The doctor said there's nothing wrong with it, it's just \"a lot of face.\"\n\nThey don't cry in the queue. In the queue there's a wooden reindeer with half an ear off, and they love him. One lad kissed him. They tell HIM what they want. I can hear them from the chair. Then they come round the corner and it's me.\n\nI don't mind who they tell. I only need the list.\n\nLast big day's Thursday. $40, my own money.\n\nWalt",
+  "budget": 40,
+  "deadline": {
+   "day": 16,
+   "minute": 1260
+  },
+  "ship_to": "Fenner's Department Store, 3rd Floor, Oakhaven",
+  "notes": [
+   "Store Santa: every child cries at Walt's face",
+   "None of them cry at the wooden reindeer in the queue. They tell him what they want",
+   "'I don't mind who they tell. I only need the list'",
+   "By Wednesday night, $40"
+  ],
+  "slots": [
+   {
+    "id": "main",
+    "label": "Fewer tears",
+    "need": 1,
+    "fits": {
+     "wh_reindeer": [
+      5,
+      "I left the red suit on the chair and went and stood in the queue. Not one tear. They hugged my legs. A little girl whispered in my ear for four minutes, and I'd forgotten what that's like. I got every list. One of them looked at the empty chair and said, 'Where's Santa?' and I said, 'He's shy.' 'I'm shy,' she said. Eleven years. I should've been the reindeer."
+     ],
+     "en_beard_soft": [
+      4,
+      "It covers a good bit more. Down to about one in three. They still cry, but they hold on to the beard while they do it."
+     ],
+     "en_clay_mask": [
+      2,
+      "Now it was a lot of face, and none of it moved."
+     ],
+     "en_f_teddy": [
+      4,
+      "I held him in front of my face and did a voice. They told the bear. My arms are killing me."
+     ],
+     "en_dummy": [
+      2,
+      "Now there were two of us."
+     ],
+     "en_donkey_standee": [
+      4,
+      "I got behind it. They told the donkey. One lad asked why the donkey had a cough."
+     ]
+    }
+   }
+  ],
+  "missing_fb": "They cried at that as well.",
+  "late_fb": "It came after the last big day. Forty-one criers. A record.",
+  "expire_fb": "Nothing came. I put a bag on. They cried at the bag.",
+  "actions": [
+   "decline"
+  ]
+ },
+ "c209": {
+  "number": "0417-209",
+  "customer": "halvorsen",
+  "kind": "priority",
+  "title": "The Handshake",
+  "arrive": {
+   "day": 16,
+   "minute": 555
+  },
+  "subject": "Discharge ceremony",
+  "message": "Associate,\n\nWe discharge forty tomorrow. It's a record. There'll be a small ceremony at the door, with families, and somebody from the council.\n\nThe families are pleased. Then they shake hands.\n\nIt's always the same. They shake hands, and the smile goes on a moment too long, and they look down at the hand. One wife said \"Oh.\" Only that. \"Oh.\" She took him home. She rings us every day and doesn't say anything.\n\nNothing's wrong with them. They're simply still coming up to room temperature. It takes a week or so, and the ceremony's at six.\n\nIt needs only to last the length of a goodbye. Forty of them. Twenty pairs would do, they shake with the right. $55.\n\nI.H.",
+  "budget": 55,
+  "deadline": {
+   "day": 17,
+   "minute": 1080
+  },
+  "ship_to": "Annex B, 1 Provision Way",
+  "notes": [
+   "40 people discharged tomorrow. Families shake their hands, then look down at the hand",
+   "'Still coming up to room temperature'",
+   "It only needs to last the length of a goodbye",
+   "20 pairs would do",
+   "Tomorrow before 6 PM, $55"
+  ],
+  "slots": [
+   {
+    "id": "main",
+    "label": "Forty handshakes",
+    "need": 20,
+    "fits": {
+     "en_hand_warmers": [
+      5,
+      "One in each right palm. I stood at the door. 'Oh,' said the first wife. 'Oh, you're WARM.' She wouldn't let go of it. They all cried, all forty families, and the man from the council cried. One of the discharged asked if he might keep his. They'll be cold again by midnight, of course. But it was a very good goodbye."
+     ],
+     "en_gloves_knit": [
+      4,
+      "Gloves. Nobody noticed, though they remarked that it was 'like shaking hands with a mitten in a fridge.' That's within tolerance."
+     ],
+     "pr_gloves_leather": [
+      3,
+      "One pair. We passed it along the line. Families at the back saw."
+     ],
+     "en_f_heatpad": [
+      3,
+      "We warmed them one at a time. The queue became aware of it."
+     ]
+    },
+    "short_fb": "There weren't enough to go round. The ones at the back said 'Oh.'"
+   }
+  ],
+  "missing_fb": "It didn't make them any warmer.",
+  "late_fb": "It came after the ceremony. Forty families said 'Oh.'",
+  "expire_fb": "Nothing came. We asked them to wave.",
+  "actions": [
+   "decline"
+  ]
+ },
+ "c210": {
+  "number": "0417-210",
+  "customer": "adebayo",
+  "kind": "routine",
+  "title": "The Parcels",
+  "arrive": {
+   "day": 16,
+   "minute": 600
+  },
+  "subject": "My doorstep",
+  "message": "Good morning,\n\nFolake Adebayo, Flat 4. I am sleeping very well now, thank you. That is how it's happening.\n\nSomebody is taking my parcels from the front step. All of them since the first of December. A coat. Books. My sister's jollof spice.\n\nHe leaves some, though. That's what is interesting. He left Desmond's orthopaedic socks. He left the one from the clinic with the yellow sticker, that was a sample, he put that one BACK. He reads the boxes. He is choosing.\n\nI've a big one going out on that step tomorrow night, for my nephew, and I can't stay in for it. I have boxes. I'd be glad of something for the outside.\n\n$35.\n\nF. Adebayo",
+  "budget": 35,
+  "deadline": {
+   "day": 17,
+   "minute": 1260
+  },
+  "ship_to": "Flat 4, 40 Canal Street, Oakhaven",
+  "notes": [
+   "Someone is stealing Folake's parcels from the step",
+   "He reads the boxes and chooses. He left orthopaedic socks. He put a clinic sample back",
+   "Her nephew's present goes out on the step tomorrow night",
+   "'I'd be glad of something for the outside'",
+   "By tomorrow night, $35"
+  ],
+  "slots": [
+   {
+    "id": "main",
+    "label": "A safer parcel",
+    "need": 1,
+    "fits": {
+     "wh_boxes": [
+      5,
+      "I put my nephew's train set in the one marked HUMAN TEETH (SORTED). I watched from the landing. He came up the steps, he picked it up, he turned it round. He put it down again so gently. Then he wiped his hands on the hedge. He has not been back. There are nineteen left. Desmond's asked for WASPS (MIXED)."
+     ],
+     "en_parcel_box": [
+      4,
+      "It is very secure. It cost far more than the budget. The courier could not be bothered with the PIN, and left the train set on top of it."
+     ],
+     "isd_labels_fragile": [
+      2,
+      "He carried it away very carefully."
+     ],
+     "en_dummy_cam": [
+      3,
+      "He waved at it. He did his hair."
+     ],
+     "en_quarantine_sign": [
+      4,
+      "I taped QUARANTINE on the box. He left it alone. So did the courier. It's still there. It's had soup left beside it."
+     ],
+     "isd_boxes": [
+      3,
+      "Twenty-five plain boxes. He took nine of the empty ones. That's something, I suppose, he was very busy."
+     ]
+    }
+   }
+  ],
+  "missing_fb": "He took that too.",
+  "late_fb": "It came after. He'd had the train set by then. I hope he likes trains.",
+  "expire_fb": "Nothing came. Or it did, and he has it.",
+  "actions": [
+   "decline"
+  ]
+ },
+ "c211": {
+  "number": "0417-211",
+  "customer": "linda",
+  "kind": "routine",
+  "title": "The Office Party",
+  "arrive": {
+   "day": 16,
+   "minute": 690
+  },
+  "subject": "Regarding Friday",
+  "message": "To whom it may concern,\n\nLinda Crabbe, day shift. The jacket is doing very well.\n\nIt's the depot party on Friday. I'll stand by the crisps. I'm the supervisor, so nobody comes over. They raise their cups at me from where they are.\n\nI'm not unlikeable. In 2019 I came off a kerb and I had my ankle in plaster for the party. I couldn't get rid of them. They'd cross the whole room. \"What happened to YOU?\" they'd say. I told that kerb story eleven times. Somebody drew a snail on it.\n\nIt healed. I was quite put out.\n\nI'm not going to go and stand near a kerb again. $50, by Friday night.\n\nLinda Crabbe",
+  "budget": 50,
+  "deadline": {
+   "day": 18,
+   "minute": 1290
+  },
+  "ship_to": "Day Shift Office, Lowfield Depot",
+  "notes": [
+   "Nobody talks to Linda at parties: she's the supervisor",
+   "In 2019 her ankle was in plaster, and they crossed the room to ask 'What happened to YOU?'",
+   "'It healed. I was quite put out'",
+   "She's not going to hurt herself on purpose",
+   "By Friday night, $50"
+  ],
+  "slots": [
+   {
+    "id": "main",
+    "label": "Something to talk about",
+    "need": 1,
+    "fits": {
+     "wh_cast": [
+      5,
+      "I told them it was a shark. In Lowfield. By nine o'clock there was a queue, and I'd lost the leg twice. I've got fourteen signatures and a drawing of the shark. Desmond danced with my crutch. At midnight I took it off to go home and somebody shouted 'IT'S A MIRACLE,' and I got a round of applause. I'm wearing the other leg next year."
+     ],
+     "en_snack_crate": [
+      4,
+      "They crossed the room for the crisps. I was next to the crisps. It counts."
+     ],
+     "en_choc_fountain": [
+      4,
+      "Everybody came over. To the fountain. I handed out strawberries for three hours. Four people asked who I was."
+     ],
+     "en_f_bandaids": [
+      3,
+      "I put one on my forehead. Two people said, 'You've got something on your forehead.'"
+     ],
+     "en_convo_cards": [
+      3,
+      "I read one out. 'What did you mean by that?' The room went very quiet."
+     ],
+     "en_karaoke_mic": [
+      3,
+      "They all came over to ask me to stop."
+     ]
+    }
+   }
+  ],
+  "missing_fb": "I held it by the crisps. They raised their cups.",
+  "late_fb": "It came after the party. I'd stood by the crisps.",
+  "expire_fb": "Nothing came. I told the kerb story to a coat.",
+  "actions": [
+   "decline"
+  ]
+ },
+ "c212": {
+  "number": "0417-212",
+  "customer": "voss",
+  "kind": "priority",
+  "title": "The Christmas Card",
+  "arrive": {
+   "day": 16,
+   "minute": 750
+  },
+  "subject": "The family photograph",
+  "message": "Good afternoon.\n\nEvery year I send a photograph to a hundred and forty people. If I don't, they'll wonder. If I do, they'll look for Gerald.\n\nGerald isn't available.\n\nI went through the old ones this morning, to see what could be done. 2019: he's behind the tree. 2020: behind the tree, but you can see the elbow. 2021 he's holding the dog, and the dog has moved. I put a hand on his shoulder in 2022, and it's just a sleeve, really. In twelve years I don't believe there's one with a face in it. Nobody's ever remarked on that.\n\nThe photographer comes tonight at nine-fifteen. I have his cardigan.\n\n$45.\n\nRenata Voss",
+  "budget": 45,
+  "deadline": {
+   "day": 16,
+   "minute": 1270
+  },
+  "ship_to": "9 Orchard Bend, Oakhaven",
+  "notes": [
+   "Annual Christmas photo to 140 people. They'll look for Gerald",
+   "'Gerald isn't available'",
+   "In twelve years of photos he's only an elbow or a sleeve, behind the tree",
+   "She has his cardigan",
+   "Tonight before 9:15 PM, $45"
+  ],
+  "slots": [
+   {
+    "id": "main",
+    "label": "Gerald, for a photograph",
+    "need": 1,
+    "fits": {
+     "en_mannequin_arm": [
+      5,
+      "In the cardigan, coming out from behind the tree, with a glass of sherry in its hand. The photographer said, 'Lovely, and Gerald, if you could relax.' I've had thirty calls already. They all say how well he looks. My sister said he seems 'more himself.' I've left it up. It's rather good company. It's stopped shaking, at any rate."
+     ],
+     "en_photo_retouch": [
+      4,
+      "They added a man. He's in the middle, he's smiling, he's looking right at the camera. It's very well done. Everyone who's seen it has said, 'Who's that?'"
+     ],
+     "en_silhouette": [
+      4,
+      "I put it in the window behind me. One sees a man standing outside, looking in. I thought it was honest."
+     ],
+     "pr_mannequin": [
+      4,
+      "He stood too straight. Gerald would never. But he does do something for a cardigan."
+     ],
+     "en_dummy": [
+      2,
+      "It's a face. Nobody's used to there being a face."
+     ],
+     "pr_sculpture_hand": [
+      3,
+      "It's a hand, on my shoulder. White. Several people have asked who died."
+     ]
+    }
+   }
+  ],
+  "missing_fb": "The photographer asked where Gerald was. I said, 'Behind you.' It was the best I could do.",
+  "late_fb": "It came after the photographer. In the picture there's a gap, and I'm looking at it.",
+  "expire_fb": "Nothing came. I've sent out a photograph of the tree.",
+  "actions": [
+   "decline"
+  ]
+ },
+ "c213": {
+  "number": "0417-213",
+  "customer": "okafor",
+  "kind": "priority",
+  "title": "The Evidence",
+  "arrive": {
+   "day": 17,
+   "minute": 555
+  },
+  "subject": "Tobi has questions",
+  "message": "Good morning dear,\n\nA boy at Tobi's school has told him there is no Father Christmas. The boy is five and I know his mother.\n\nTobi did not cry. He folded his arms. He said, \"Show me.\"\n\nWe showed him the mince pie with the bite out. \"That's Grandma's teeth.\" We showed him the letter. \"That's Grandma's writing.\" He's right. The only thing that child has ever believed without an argument is dinosaurs. \"Because there's FOOTPRINTS,\" he said.\n\nI don't mind what he believes was here, as long as SOMETHING was here.\n\nI can do it tonight, when he's asleep, if I have it by half past nine. $40.\n\nWith love,\nAdaeze",
+  "budget": 40,
+  "deadline": {
+   "day": 17,
+   "minute": 1290
+  },
+  "ship_to": "4B Fenner Court, Oakhaven",
+  "notes": [
+   "Tobi (4) no longer believes in Father Christmas: 'Show me'",
+   "A bitten mince pie and a letter didn't fool him",
+   "He believes in dinosaurs without argument: 'Because there's FOOTPRINTS'",
+   "'I don't mind what he believes was here, as long as SOMETHING was here'",
+   "Tonight before 9:30, $40"
+  ],
+  "slots": [
+   {
+    "id": "main",
+    "label": "Evidence",
+    "need": 1,
+    "fits": {
+     "wh_stompers": [
+      5,
+      "I did the whole hall in flour, dear. In the dark, at seventy-three, in dinosaur feet. Up to the tree, twice round it, and out through the kitchen. He came out in his pyjamas and he saw them. He got down on his hands and knees. He measured one. Then he looked up at me and he whispered, 'He's got a T. REX.' He has told the five-year-old. The five-year-old is coming to see."
+     ],
+     "en_fake_snow": [
+      4,
+      "Boot prints to the tree. He examined them and said, 'Size ten. Daddy's a ten.' But there were HOOF ones too, and nobody we know has those. He is thinking about it."
+     ],
+     "en_dino_boots": [
+      4,
+      "I stamped them all up the hall. 'A small one,' he said. He has decided Father Christmas keeps a baby one in his pocket."
+     ],
+     "en_dig_kit": [
+      3,
+      "He dug until bedtime. No sign of Father Christmas at that level."
+     ],
+     "en_trailcam": [
+      2,
+      "It got a very clear picture of me with the mince pie."
+     ],
+     "en_santa_quiet": [
+      3,
+      "I put it on. 'Hello Grandma,' he said."
+     ]
+    }
+   }
+  ],
+  "missing_fb": "'That's from Grandma,' he said.",
+  "late_fb": "It came after Christmas morning. He'd written up his findings.",
+  "expire_fb": "Nothing came. He's told the whole class. There've been calls.",
+  "actions": [
+   "decline"
+  ]
+ },
+ "c214": {
+  "number": "CC-2335",
+  "customer": "continuity",
+  "kind": "continuity",
+  "title": "Requisition CC-2335",
+  "arrive": {
+   "day": 17,
+   "minute": 600
+  },
+  "subject": "Requisition CC-2335",
+  "message": "REQUISITION CC-2335\nClient: Provision Services (Evening Collections)\nAssigned: 0417\n\nProcure one (1) Santa Claus suit.\n\nSize: XL.\nBells: none. The wearer must not be heard.\nPockets: at least one, internal, to hold a clipboard.\n\nResidents open the door for it. This was discovered by accident.\n\nShip to: Annex B, 1 Provision Way.\nDeliver tonight, before 9:30 PM.\n\n— C.",
+  "budget": 90,
+  "deadline": {
+   "day": 17,
+   "minute": 1290
+  },
+  "ship_to": "Annex B, 1 Provision Way",
+  "notes": [
+   "One Santa suit, size XL",
+   "No bells: 'the wearer must not be heard'",
+   "An inside pocket that holds a clipboard",
+   "'Residents open the door for it'",
+   "To Annex B tonight before 9:30. $90"
+  ],
+  "slots": [
+   {
+    "id": "main",
+    "label": "Santa suit",
+    "need": 1,
+    "fits": {
+     "en_santa_quiet": [
+      5,
+      "Received. The clipboard fits. Eleven doors were opened. Nobody asked for identification. Two of them offered milk. — C."
+     ],
+     "en_santa_loud": [
+      2,
+      "Received. It has forty bells. The street was awake by the second house. Several children followed him back. — C."
+     ],
+     "en_santa_slim": [
+      1,
+      "Received. The pocket is a drawing of a pocket. The clipboard was visible. One child asked to see his list. — C."
+     ],
+     "en_beard_soft": [
+      2,
+      "Received. This is a beard. He went out in the beard. It was a cold evening, for everyone. — C."
+     ]
+    }
+   }
+  ],
+  "missing_fb": "This is not a Santa suit. — C.",
+  "late_fb": "Delivery was late. The lights in the street had gone out. — C.",
+  "expire_fb": "Requisition not fulfilled. The assessors went in grey. Nobody was in. — C.",
+  "actions": [
+   "decline"
+  ],
+  "company": true
+ },
+ "c215": {
+  "number": "0417-215",
+  "customer": "vicar",
+  "kind": "routine",
+  "title": "The Donkey",
+  "arrive": {
+   "day": 17,
+   "minute": 690
+  },
+  "subject": "We have half of it",
+  "message": "Dear Associate,\n\nAlan Tipping, St. Olave's. The wasp was magnificent.\n\nWe do the Christmas Eve procession through the town with Mary on a donkey. I've been in the cupboard. We have the front half.\n\nIt's a two-man costume. Head, neck, forelegs. It's in very good order. The back half was lent to Lowfield Methodist in 1994, and they maintain they returned it.\n\nIt can't go out as it is. We tried. Mrs. Pell got behind in a brown blanket, and a child screamed.\n\nI don't need another front. If anything it would make matters worse. $50 from the flower fund. The procession's tonight at half past nine.\n\nRev. Alan Tipping",
+  "budget": 50,
+  "deadline": {
+   "day": 17,
+   "minute": 1290
+  },
+  "ship_to": "St. Olave's Vicarage, Church Lane, Oakhaven",
+  "notes": [
+   "Christmas procession needs a donkey",
+   "St. Olave's has the front half of a two-man donkey costume",
+   "The back half was lent to Lowfield in 1994",
+   "'I don't need another front'",
+   "Tonight before 9:30, $50"
+  ],
+  "slots": [
+   {
+    "id": "main",
+    "label": "The rest of a donkey",
+    "need": 1,
+    "fits": {
+     "wh_horserear": [
+      5,
+      "It's from a horse, strictly. The front's grey and the back's chestnut. Desmond took the rear, since he needs the steps. We went from the church to the precinct with Mary on top. The whole town lined the road. At Mill Yard the back half overtook the front. I've never heard people laugh and sing 'Little Donkey' at the same time. Lowfield have rung to ask where we got it. I told them nothing."
+     ],
+     "en_donkey_standee": [
+      4,
+      "Life-size, very handsome, and it can't walk. So the donkey stayed where it was and the town processed past him. Several people bowed. It worked rather better than the walking."
+     ],
+     "en_f_pinata": [
+      3,
+      "He's twenty inches high. Mary held him. A boy found a stick."
+     ],
+     "en_sheep_costume": [
+      2,
+      "It's a child's sheep. We put it on the back. I can't describe it."
+     ]
+    }
+   }
+  ],
+  "missing_fb": "It isn't half a donkey.",
+  "late_fb": "It came after Christmas Eve. We went with a wheelbarrow.",
+  "expire_fb": "Nothing came. Mary walked. She was very good about it.",
+  "actions": [
+   "decline"
+  ]
+ },
+ "c216": {
+  "number": "0417-216",
+  "customer": "morris",
+  "kind": "routine",
+  "title": "The Knocking",
+  "arrive": {
+   "day": 17,
+   "minute": 780
+  },
+  "subject": "It knocks",
+  "message": "Evening.\n\nMorris Tull again, nights. I've sung every carol there is. Now there's a knocking.\n\nAbout three o'clock. Always the same. Three knocks, from down the end, where the freezers are. Very polite. Then it stops. Then half an hour later, three knocks.\n\nI'm not a nervous man. But you can't just sit there with it, can you? It's rude. Somebody knocks, you've got to say something. Last night I said, \"Who's there?\"\n\nIt went dead quiet. For ages. Like I'd said the right thing and then not gone on with it.\n\nI don't know what comes next. By tomorrow night. $35.\n\nM. Tull",
+  "budget": 35,
+  "deadline": {
+   "day": 18,
+   "minute": 1290
+  },
+  "ship_to": "Security Desk, Annex B, 1 Provision Way",
+  "notes": [
+   "Three polite knocks from the freezers, every night at three",
+   "Morris said 'Who's there?'",
+   "It went quiet, 'like I'd said the right thing and then not gone on with it'",
+   "'I don't know what comes next'",
+   "By tomorrow night, $35"
+  ],
+  "slots": [
+   {
+    "id": "main",
+    "label": "What comes next",
+    "need": 1,
+    "fits": {
+     "en_knock_jokes": [
+      5,
+      "Three knocks. I said, 'Who's there?' and I did both parts out of the book. 'Lettuce.' 'Lettuce who?' 'Lettuce in, it's cold out here.' And there was this noise. I thought it was the compressor. It was laughing. We did forty. By the end it was knocking before I'd turned the page. I've not enjoyed a shift so much since the wife was on days. It likes the one about the owl."
+     ],
+     "en_anc_phones": [
+      4,
+      "Well over budget, and I couldn't hear a thing. I could feel it in the chair. Three. Then a wait. Then three. It's not the knocking that bothers me now, it's the waiting."
+     ],
+     "en_f_earbuds": [
+      4,
+      "Can't hear it. I leave the one out, though. In case."
+     ],
+     "isd_release": [
+      3,
+      "I read the instructions. It goes on the inside. I've put it in the drawer while I think about that."
+     ],
+     "en_convo_cards": [
+      4,
+      "I read it a question. 'What's your favourite soup?' Two knocks. I don't know what's two knocks. Leek, maybe."
+     ],
+     "en_hasp": [
+      1,
+      "I'm not putting a lock on something that knocks."
+     ]
+    }
+   }
+  ],
+  "missing_fb": "I showed it. It knocked.",
+  "late_fb": "It came after my shift. Three knocks. I said, 'Hold on.'",
+  "expire_fb": "Nothing came. I said 'Who's there?' and nothing else, again. I heard it sigh.",
+  "actions": [
+   "decline"
+  ]
+ },
+ "c217": {
+  "number": "0417-217",
+  "customer": "gary",
+  "kind": "routine",
+  "title": "Christmas Dinner",
+  "arrive": {
+   "day": 18,
+   "minute": 555
+  },
+  "subject": "A place for Dale",
+  "message": "Hello, and Merry Christmas,\n\nI've asked Dale for his Christmas dinner. It'd be just the two of us. I've got crackers in.\n\nThe trouble is he won't take anything hot. I did him a cup of tea on Tuesday and he held it until it was cold and then he drank it. I did him sausages and he put them in the bird bath. The only thing he's ever finished in front of me was an ice pop. He had the whole box. He made a little noise.\n\nI'd like him to have what I'm having. I'd like it to LOOK like Christmas, on the plate. I just don't know how you'd do that so he'd eat it.\n\nWe're sitting down late, about nine-thirty. $45.\n\nGary",
+  "budget": 45,
+  "deadline": {
+   "day": 18,
+   "minute": 1290
+  },
+  "ship_to": "20 Larch Lane, Oakhaven",
+  "notes": [
+   "Gary's having Dale for Christmas dinner, tonight at 9:30",
+   "Dale won't take anything hot. He finished a whole box of ice pops",
+   "Gary wants him to have 'what I'm having'",
+   "It should LOOK like Christmas on the plate",
+   "Tonight, $45"
+  ],
+  "slots": [
+   {
+    "id": "main",
+    "label": "Dinner for Dale",
+    "need": 1,
+    "fits": {
+     "wh_turkeymould": [
+      5,
+      "I filled it with orange squash and stood it in his freezer. There's plenty of room, there's only the one shape in there. Out it came, a whole turkey, clear as glass, with the legs and everything. I put sprouts round it. I carved mine and he carved his. He had both legs. He made the little noise. Then he pulled a cracker with me, and he kept the hat on. I've not had a Christmas dinner across from anybody in three years."
+     ],
+     "en_cold_cuts": [
+      4,
+      "It was all cold, so he ate it. Ham, turkey, the pickle. It looked a bit like a buffet at a funeral, but he had seconds, and we both had hats on."
+     ],
+     "en_f_icecream": [
+      4,
+      "I did him turkey flavour. I'd not recommend it. He did."
+     ],
+     "en_dryice": [
+      1,
+      "He looked at it with great interest and I put it straight back in the box."
+     ],
+     "en_f_pickles": [
+      3,
+      "A gallon of pickles. He had nine. It's not very festive, a pickle."
+     ],
+     "en_toastie_bags": [
+      2,
+      "They're for hot things. He put his in the bird bath."
+     ]
+    }
+   }
+  ],
+  "missing_fb": "He put it in the bird bath, very politely.",
+  "late_fb": "It came after dinner. He'd had ice from the tray. I told him it was turkey.",
+  "expire_fb": "Nothing came. He had a bowl of ice with a sprout on it.",
+  "actions": [
+   "decline"
+  ]
+ },
+ "c218": {
+  "number": "0417-218",
+  "customer": "kettering",
+  "kind": "routine",
+  "title": "The Quiet",
+  "arrive": {
+   "day": 18,
+   "minute": 600
+  },
+  "subject": "Is it always like this",
+  "message": "Hi,\n\nI'm in the office. It's Christmas Day. Everyone else has gone home, I insisted, it's in the values.\n\nI can't work. It's too quiet. I didn't know it was going to be this quiet. I thought I worked best alone.\n\nI put on music, and that's just music. I put on the radio, and he's TALKING to me. It turns out what I like is Priya typing. Doug sighing. Somebody getting up to make a tea and not asking if I want one. I've never once noticed it. I noticed when it stopped.\n\nI'm not going to ring them. It's Christmas.\n\nI'll be here till ten. $40.\n\nBram",
+  "budget": 40,
+  "deadline": {
+   "day": 18,
+   "minute": 1290
+  },
+  "ship_to": "Unit 3, Mill Yard, Oakhaven",
+  "notes": [
+   "Bram's alone in the office on Christmas Day and it's too quiet to work",
+   "Music and radio don't help",
+   "He misses typing, sighing, someone making a tea and not asking him",
+   "He won't ring them. It's Christmas",
+   "Tonight before 10, $40"
+  ],
+  "slots": [
+   {
+    "id": "main",
+    "label": "Company, sort of",
+    "need": 1,
+    "fits": {
+     "wh_officerecord": [
+      5,
+      "Side one, track one: 'Typing (Several People).' I put my head down on the desk. There's a sigh at four minutes that's Doug. It isn't Doug, but it's DOUG. On side two somebody makes a tea and says, 'Anyone want one?' and nobody answers, so I said, 'Yes please.' To a record. I've written them all a card. By hand. I've given them the week."
+     ],
+     "en_clicky_keys": [
+      4,
+      "It's extremely loud. When I type, it sounds like four people working. When I stop, it sounds like four people looking at me."
+     ],
+     "en_white_noise": [
+      4,
+      "Setting 27 is 'Busy Café.' It's nice. Nobody in it knows me."
+     ],
+     "en_f_goatrental": [
+      3,
+      "I had ten minutes with Bernadette. She's very direct. She asked where everyone was. She didn't, she's a goat."
+     ],
+     "en_f_speaker": [
+      3,
+      "It's a very good speaker. I played music. It was just louder music."
+     ],
+     "en_anc_phones": [
+      1,
+      "It's quieter now. You've made it QUIETER."
+     ]
+    }
+   }
+  ],
+  "missing_fb": "It's still very quiet. Now there's a thing here too.",
+  "late_fb": "It came after ten. The cleaner came in at nine. She didn't ask if I wanted a tea. It was wonderful.",
+  "expire_fb": "Nothing came. I typed on Priya's keyboard for a bit.",
+  "actions": [
+   "decline"
+  ]
+ },
+ "c219": {
+  "number": "0417-219",
+  "customer": "pike",
+  "kind": "routine",
+  "title": "The Dinner Guest",
+  "arrive": {
+   "day": 18,
+   "minute": 630
+  },
+  "subject": "She's coming at 9:30",
+  "message": "Hi,\n\nDesmond. I've done something. I've invited Ms. Adebayo down for Christmas supper, to say sorry about the marching. She said yes. She's bringing a pudding.\n\nI haven't got a cooker. It went in October. I've been living on cereal and I didn't think it through.\n\nI've looked at everything in the flat to see what still gets hot. The radiator does, but only to about elbow. The kettle's gone. The iron works. The iron's the only thing in here that gets properly hot, and I've got cheese, and I've got bread.\n\nI'm not going to ruin a shirt. $40, and she's here at nine-thirty.\n\nDesmond",
+  "budget": 40,
+  "deadline": {
+   "day": 18,
+   "minute": 1290
+  },
+  "ship_to": "Flat 3, 40 Canal Street, Oakhaven",
+  "notes": [
+   "Ms. Adebayo's coming for supper tonight at 9:30",
+   "Desmond's got no cooker, no kettle",
+   "'The iron's the only thing in here that gets properly hot'",
+   "He has bread and cheese",
+   "Tonight before 9:30, $40"
+  ],
+  "slots": [
+   {
+    "id": "main",
+    "label": "Supper",
+    "need": 1,
+    "fits": {
+     "en_toastie_bags": [
+      5,
+      "I set up the board in the front room with a tablecloth on it. I said, 'How would you like it?' and she said, 'How can one have it?' and I said, 'Cotton or linen.' She laughed so much she had to hold the board. Two minutes a side. She said it was the best toasted sandwich of her life, and she's sixty-eight. She'd like me to come up on Sunday. She's got a trouser press."
+     ],
+     "en_hot_plate": [
+      4,
+      "One ring. I did the cheese, then the bread, then the other bread. We ate in shifts. She said it was 'like a café in a very small country.'"
+     ],
+     "en_cold_cuts": [
+      3,
+      "It was fine. We ate ham off the ironing board. She asked what the ironing board was for."
+     ],
+     "en_f_popcorn": [
+      2,
+      "I haven't got a microwave. I ironed it."
+     ],
+     "en_f_cookbook": [
+      3,
+      "Chapter 9, 'Cheese, Standing.' She was very nice about it."
+     ],
+     "en_f_heatpad": [
+      1,
+      "I tried to do the cheese on it. The flat smells of lavender and it's never going to stop."
+     ]
+    }
+   }
+  ],
+  "missing_fb": "I served it with bread and cheese. The cheese was cold. So was the bread.",
+  "late_fb": "It came after supper. We'd had cereal. She had two bowls. She's too kind.",
+  "expire_fb": "Nothing came. I gave her cereal in a wine glass.",
+  "actions": [
+   "decline"
+  ]
+ },
+ "c220": {
+  "number": "CC-2340",
+  "customer": "continuity",
+  "kind": "continuity",
+  "title": "Requisition CC-2340",
+  "arrive": {
+   "day": 18,
+   "minute": 690
+  },
+  "subject": "Requisition CC-2340",
+  "message": "REQUISITION CC-2340\nClient: Provision Services (Annex B, seasonal)\nAssigned: 0417\n\nProcure Christmas crackers. Fourteen (14) places.\n\nSnap: none. A loud noise will wake them.\nJokes: none. They will ask each other what it means.\nHats: yes.\n\nShip to: Annex B, 1 Provision Way.\nDeliver no later than Tuesday.\n\nWe are doing Christmas a little late. They don't know.\n\n— C.",
+  "budget": 45,
+  "deadline": {
+   "day": 22,
+   "minute": 1200
+  },
+  "ship_to": "Annex B, 1 Provision Way",
+  "notes": [
+   "Christmas crackers for 14 places",
+   "No snap: 'a loud noise will wake them'",
+   "No jokes. Hats: yes",
+   "To Annex B by Tuesday. $45"
+  ],
+  "slots": [
+   {
+    "id": "main",
+    "label": "Crackers",
+    "need": 14,
+    "fits": {
+     "en_crackers_silent": [
+      5,
+      "Received. Fourteen were pulled. There was no sound at all. When we looked again they were all wearing the hats. — C."
+     ],
+     "en_crackers_party": [
+      1,
+      "Received. They went BANG. Fourteen lids lifted by about an inch. — C."
+     ],
+     "en_paper_crowns": [
+      3,
+      "Received. Crowns only. Somebody has organised them into a succession. — C."
+     ],
+     "bb_party_hats": [
+      3,
+      "Received. Hats only. The elastic was noticed. — C."
+     ]
+    },
+    "short_fb": "There are not fourteen. One of them has been told he's 'on hats next year.'"
+   }
+  ],
+  "missing_fb": "This is not a cracker. — C.",
+  "late_fb": "Delivery was late. They had started to suspect the date. — C.",
+  "expire_fb": "Requisition not fulfilled. An orderly said 'bang' very quietly, fourteen times. — C.",
+  "actions": [
+   "decline"
+  ],
+  "company": true
+ },
+ "c301": {
+  "number": "0417-301",
+  "customer": "agnes",
+  "kind": "standing",
+  "title": "The Stall, the Council",
+  "arrive": {
+   "day": 21,
+   "minute": 570
+  },
+  "subject": "Standing order (7)",
+  "message": "Standing order.\n\nI've had a letter from the council. My stall is an \"unlicensed permanent structure.\" It's to come down by Thursday. It's been up forty years. I told the lad that. He said that's what permanent means.\n\nHe was civil enough. He'd come up in the ice-cream van's old pitch, so I asked how HE gets away with it, him in the van. The lad said that's a vehicle. A vehicle's only stopping.\n\nI said it's a table with a jar on. He said, \"I'm just telling you what the form says, Mrs. Thrupp. It's a structure if it can't go anywhere.\"\n\nI'm not going anywhere. But the stall could.\n\nBy Wednesday. $50.\n\nA. Thrupp",
+  "budget": 50,
+  "deadline": {
+   "day": 23,
+   "minute": 1200
+  },
+  "ship_to": "Thrupp's Stall, Hollow Lane, Oakhaven",
+  "notes": [
+   "Council says the stall is a 'permanent structure' and must come down Thursday",
+   "The ice-cream van is allowed: 'A vehicle's only stopping'",
+   "'It's a structure if it can't go anywhere'",
+   "By Wednesday, $50"
+  ],
+  "slots": [
+   {
+    "id": "main",
+    "label": "Something for the council",
+    "need": 1,
+    "fits": {
+     "wh_pramwheels": [
+      5,
+      "Four wheels, white tyres, a bit of a squeak. The lad came with his form and I gave the stall a push. It went about a foot. He looked at it a good while. He said, 'It's a pram, Mrs. Thrupp.' I said it was only stopping. He bought a hoofprint. I've had to put a brick under it because of the hill, but he didn't look at the brick."
+     ],
+     "isd_casters": [
+      5,
+      "They go on with a spanner. The lad came with his form and I moved the stall over to the other side of him. He crossed something out. It's a vehicle now. Gertrude pulls it up in the mornings, and I sit on the back with the jar."
+     ],
+     "isd_handtruck": [
+      4,
+      "I stood the stall on the trolley. It leans. The lad said it was 'arguably a delivery.' I'll take arguably."
+     ],
+     "en_f_skateboard": [
+      4,
+      "It's on a skateboard. It's a vehicle, he can't deny it. It's also been to the bottom of the hill. The jar was on it."
+     ],
+     "en_f_wheelbarrow": [
+      4,
+      "The stall's a wheelbarrow now. It cost too much, and it's a good wheelbarrow. He said, 'Is that a wheelbarrow?' I said, 'It is today.'"
+     ],
+     "en_wet_paint": [
+      3,
+      "He didn't touch it. He took a photograph of it from the lane."
+     ]
+    }
+   }
+  ],
+  "missing_fb": "The lad looked at it and carried on writing.",
+  "late_fb": "It came after they'd been. They took the table. They left the jar.",
+  "expire_fb": "Nothing came. They've had the stall down. I'm sat where it was, with the jar. They've not got a form for that yet.",
+  "actions": [
+   "decline"
+  ],
+  "standing": true
+ },
+ "c302": {
+  "number": "0417-302",
+  "customer": "ofori",
+  "kind": "routine",
+  "title": "The Portrait",
+  "arrive": {
+   "day": 21,
+   "minute": 630
+  },
+  "subject": "A gift from Adaeze",
+  "message": "Good morning,\n\nComfort Ofori. Adaeze has had my portrait painted. It was a surprise. She did it herself. She has taken classes.\n\nIt's four feet high. I have been given somebody else's teeth.\n\nShe comes on Wednesdays for cards, and it has to be up, or she'll ask. But then it is up on Thursdays too. I eat my dinner under it. I've thought about turning it to the wall, but she always arrives early.\n\nI was an usherette at the Regal for eleven years, before it closed. You never once walked in and saw a bare screen, or a film you weren't ready for. It was all in how you were SHOWN a thing. You saw it when they wanted you to, and not before, and when it was over it was over.\n\nBy Wednesday, please. $45.\n\nComfort Ofori",
+  "budget": 45,
+  "deadline": {
+   "day": 23,
+   "minute": 1260
+  },
+  "ship_to": "2A Fenner Court, Oakhaven",
+  "notes": [
+   "Adaeze painted Comfort's portrait. It's dreadful and four feet high",
+   "It has to be up on Wednesdays when she visits, and Comfort can't bear it otherwise",
+   "She was an usherette at the Regal: 'You saw it when they wanted you to, and not before'",
+   "By Wednesday, $45"
+  ],
+  "slots": [
+   {
+    "id": "main",
+    "label": "Something for the portrait",
+    "need": 1,
+    "fits": {
+     "wh_curtains": [
+      5,
+      "Red velvet, on a cord, with a gold fringe. On Wednesday I sat Adaeze down with a choc ice, dimmed the lamp, and I PULLED THE CORD. She wept. She said nobody had ever shown her work properly before. She applauded herself. Then I closed them. I've had my dinner in peace since. On Friday I looked behind the curtain, just for a minute. It's growing on me. I closed it again."
+     ],
+     "en_plant_tall": [
+      4,
+      "It was too dear, but it covers all of me but one ear. When Adaeze comes I move it. She thinks I'm fond of gardening."
+     ],
+     "en_f_curtains": [
+      4,
+      "Bedroom curtains. They close. It looks like there's a window behind it, and that somebody's at the window. But they close."
+     ],
+     "pr_screen_fold": [
+      4,
+      "Very elegant and shockingly dear. I dress behind it now. So does the portrait."
+     ],
+     "en_f_photoframe": [
+      2,
+      "You've framed it. It looks like I MEANT it."
+     ],
+     "en_clay_mask": [
+      2,
+      "I put it on the painting. The teeth came through."
+     ]
+    }
+   }
+  ],
+  "missing_fb": "It's still looking at me.",
+  "late_fb": "It came after Wednesday. I'd had a tea towel over it. She said, 'Is she cold?'",
+  "expire_fb": "Nothing came. I ate in the hall.",
+  "actions": [
+   "decline"
+  ]
+ },
+ "c303": {
+  "number": "0417-303",
+  "customer": "rudd",
+  "kind": "routine",
+  "title": "The Vote",
+  "arrive": {
+   "day": 21,
+   "minute": 690
+  },
+  "subject": "Year-end session",
+  "message": "Associate,\n\nCllr. Rudd. The carols matter was handled very well.\n\nThe year-end council session is tomorrow night. It's the leaf-blowers. We've been on the leaf-blowers for fourteen months. Last month's session was five hours. Nobody's changed their mind. They're just comfortable.\n\nI've got the votes. I can't get them to VOTE.\n\nWhen I started, we met in the old depot, and there was nothing in it but a table. Nine minutes, most weeks. We did the whole ring road in nine minutes. You'd have your coat on. Then we got the chamber, with the seats, and the arms on the seats.\n\nI can't take the seats out. I asked. It'd have to go to a vote.\n\n$35.\n\nCllr. D. Rudd",
+  "budget": 35,
+  "deadline": {
+   "day": 22,
+   "minute": 1260
+  },
+  "ship_to": "Council Chamber, 1 Civic Rise, Oakhaven",
+  "notes": [
+   "Council sessions run five hours. Rudd needs them to vote tomorrow night",
+   "At the old depot, with nowhere to sit, everything took nine minutes",
+   "The new chamber has comfortable seats",
+   "He can't have the seats removed",
+   "By tomorrow night, $35"
+  ],
+  "slots": [
+   {
+    "id": "main",
+    "label": "A quicker vote",
+    "need": 1,
+    "fits": {
+     "en_wet_paint": [
+      5,
+      "One on every seat. They came in, they looked, and they stood there with their coats on. Not one of them touched a chair. I moved the motion, it was seconded by a man leaning on a radiator, and we had leaf-blowers done in SEVEN MINUTES. Nine a.m. to five. We did the ring road again while we were up. The caretaker wants to know who painted the chairs. I've proposed a committee."
+     ],
+     "en_gavel": [
+      4,
+      "I banged it. It cut about an hour off. By ten they'd started saying 'ooh' when I did it."
+     ],
+     "isd_wetfloor": [
+      3,
+      "I put it at the door. Nobody came in. We weren't quorate."
+     ],
+     "bb_whoopee": [
+      4,
+      "I put them on the seats. The first six sat down. The other nine preferred to stand. It took twenty minutes, and most of that was laughing. Leaf-blowers passed. I'm told I looked statesmanlike."
+     ],
+     "en_countdown_timer": [
+      3,
+      "They watched it run down. Then they debated whether it was right."
+     ],
+     "en_quarantine_sign": [
+      2,
+      "They all went home. So did my majority."
+     ]
+    }
+   }
+  ],
+  "missing_fb": "They sat down and discussed it.",
+  "late_fb": "It came after the vote. There wasn't one. We're now looking at March.",
+  "expire_fb": "Nothing came. Five hours forty. Somebody brought a cushion.",
+  "actions": [
+   "decline"
+  ]
+ },
+ "c304": {
+  "number": "CC-2347",
+  "customer": "continuity",
+  "kind": "continuity",
+  "title": "Requisition CC-2347",
+  "arrive": {
+   "day": 21,
+   "minute": 750
+  },
+  "subject": "Requisition CC-2347",
+  "message": "REQUISITION CC-2347\nClient: Provision Services (Annex B)\nAssigned: 0417\n\nProcure numbered equipment labels. One set.\n\nRange: 1 to 15.\nRating: -40 or below. The current ones are peeling.\n\nThere are 14 units. We require 15.\n\nShip to: Annex B, 1 Provision Way.\nDeliver no later than Thursday.\n\n— C.",
+  "budget": 75,
+  "deadline": {
+   "day": 24,
+   "minute": 1200
+  },
+  "ship_to": "Annex B, 1 Provision Way",
+  "notes": [
+   "One set of numbered labels, 1 to 15",
+   "Rated to -40",
+   "'There are 14 units. We require 15'",
+   "To Annex B by Thursday. $75"
+  ],
+  "slots": [
+   {
+    "id": "main",
+    "label": "Labels",
+    "need": 1,
+    "fits": {
+     "isd_num_15": [
+      5,
+      "Received. Fourteen have been applied. The fifteenth is in your file, for now. — C."
+     ],
+     "isd_num_14": [
+      2,
+      "Received. It stops at fourteen. You must have thought we'd miscounted. We don't. — C."
+     ],
+     "en_num_10": [
+      2,
+      "Received. They were rated to freezing. By morning all the numbers were on the floor, and we had to ask them who was who. — C."
+     ]
+    }
+   }
+  ],
+  "missing_fb": "This is not a label. — C.",
+  "late_fb": "Delivery was late. The units were addressed by name, which upset the staff. — C.",
+  "expire_fb": "Requisition not fulfilled. Someone has written '15' on a piece of tape. It looks like your handwriting. — C.",
+  "actions": [
+   "decline"
+  ],
+  "company": true
+ },
+ "c305": {
+  "number": "0417-305",
+  "customer": "gary",
+  "kind": "routine",
+  "title": "The Digging",
+  "arrive": {
+   "day": 22,
+   "minute": 555
+  },
+  "subject": "He copies me",
+  "message": "Hello again,\n\nDale's got into copying. If I bend down, he bends down. If I scratch my nose, up goes his hand. He still doesn't open his eyes much, but he's always about half a second behind.\n\nIt was all right until I dug the potatoes. He's been digging ever since. He's got no potatoes. He's in up to his waist. He did it all night. I've been out and tried to take the spade, so then he tried to take a spade off ME.\n\nI can't tell him to stop, he doesn't do telling. He only does what I do.\n\nHe does look tired, though. So am I, if I'm honest. I don't think I've sat down out there since Margaret.\n\nTonight, please. $55.\n\nGary",
+  "budget": 55,
+  "deadline": {
+   "day": 22,
+   "minute": 1290
+  },
+  "ship_to": "20 Larch Lane, Oakhaven",
+  "notes": [
+   "Dale copies whatever Gary does, half a second behind",
+   "Gary dug potatoes. Dale hasn't stopped digging: he's in up to his waist",
+   "He doesn't respond to being told. 'He only does what I do'",
+   "He looks tired. Gary hasn't sat down out there since Margaret",
+   "Tonight, $55"
+  ],
+  "slots": [
+   {
+    "id": "main",
+    "label": "A way to stop Dale digging",
+    "need": 1,
+    "fits": {
+     "en_deckchairs": [
+      5,
+      "I put the two of them out side by side on the lawn. Then I sat down in mine. Half a second later, he got out of the hole and he sat down in his. I put my feet out. He put his feet out. It was four degrees. We were there until it got dark, and then a bit after. I said, 'Well, Dale,' and I'm nearly sure his mouth moved. Best afternoon I've had out there in three years. The hole's going to be a pond."
+     ],
+     "isd_bench": [
+      4,
+      "It was too dear and there's bolts. But it's a bench. I sat, he sat. He's very upright on it. It looked like we were waiting for a bus."
+     ],
+     "en_f_hammock": [
+      4,
+      "I got in. He got in on the other side. I'm sixty-seven. We were in there a good while, neither of us could do anything about it."
+     ],
+     "bb_stool": [
+      4,
+      "It came as one stool. I sat on it. He sat on nothing. He was very good at it."
+     ],
+     "en_f_gardengloves": [
+      1,
+      "He's got claws now. He's FASTER."
+     ],
+     "en_f_yogamat": [
+      3,
+      "I lay down. He lay down, in the hole. It gave Mrs. Pell a terrible turn."
+     ]
+    }
+   }
+  ],
+  "missing_fb": "I held it up. He held up the spade.",
+  "late_fb": "It came after dark. I'd lain down on the lawn by then. So had he.",
+  "expire_fb": "Nothing came. He's struck water.",
+  "actions": [
+   "decline"
+  ]
+ },
+ "c306": {
+  "number": "0417-306",
+  "customer": "sorrel",
+  "kind": "routine",
+  "title": "The Fireworks",
+  "arrive": {
+   "day": 22,
+   "minute": 600
+  },
+  "subject": "Biscuit",
+  "message": "Hi,\n\nIt's about my dog. He's a big soft idiot called Biscuit and he's frightened of bangs. New Year's Eve he spends in the bath, shaking, with his head behind the taps.\n\nI've tried closing the curtains. I've tried classical. The vet gave him a tablet and he shook slower.\n\nBut here's the thing. He's not scared of noise. He treads on the squeaky stair on purpose. He knocks the bin lid off, and it makes a hell of a clang, and he stands there looking so proud. If HE did it, it's marvellous. He goes back and does it again.\n\nIt's only when it comes from nowhere that he can't bear it. He thinks somebody else has got control of it, and they have.\n\nFireworks are Thursday. $40, by Wednesday.\n\nSorrel Maddox",
+  "budget": 40,
+  "deadline": {
+   "day": 23,
+   "minute": 1260
+  },
+  "ship_to": "6 Orchard Bend, Oakhaven",
+  "notes": [
+   "Biscuit (dog) is terrified of fireworks on New Year's Eve",
+   "He loves noise when he's the one making it: the bin lid, the squeaky stair",
+   "'He thinks somebody else has got control of it'",
+   "Curtains, music and tablets didn't help",
+   "By Wednesday, $40"
+  ],
+  "slots": [
+   {
+    "id": "main",
+    "label": "Help for Biscuit",
+    "need": 1,
+    "fits": {
+     "wh_bangbutton": [
+      5,
+      "It took him ten minutes to work it out. BANG. He looked at the button. He looked at me. BANG. Then the real ones started, and I thought, here we go. And he pressed it. And there was a bang outside. And he pressed it again, and there was ANOTHER one. He thinks he did it. He thinks he did ALL of it. He did the whole of New Year's Eve from the hall carpet, forty minutes, like a conductor. He's been asleep for two days."
+     ],
+     "en_dog_wrap": [
+      4,
+      "He was calmer. He shook a bit, but he did it on the sofa, with his head on my foot, and not in the bath. That's a good New Year for us."
+     ],
+     "bb_dogtoy": [
+      4,
+      "It screams when he bites it. Every time there was a bang outside, he bit it. I think he thought he was winning."
+     ],
+     "en_anc_phones": [
+      3,
+      "He wore them for eleven seconds. I've worn them since."
+     ],
+     "isd_earmuffs": [
+      3,
+      "They're yellow. They come in tens. He ate one. I've got nine."
+     ],
+     "en_white_noise": [
+      3,
+      "Rain. He's not keen on rain either."
+     ]
+    }
+   }
+  ],
+  "missing_fb": "He took it into the bath with him.",
+  "late_fb": "It came after the fireworks. He'd gone behind the taps.",
+  "expire_fb": "Nothing came. I got in the bath with him in the end.",
+  "actions": [
+   "decline"
+  ]
+ },
+ "c307": {
+  "number": "0417-307",
+  "customer": "linda",
+  "kind": "routine",
+  "title": "The Appraisals",
+  "arrive": {
+   "day": 22,
+   "minute": 690
+  },
+  "subject": "Regarding the numbers",
+  "message": "To whom it may concern,\n\nLinda Crabbe. I've nine people on my shift and their appraisals are due tomorrow night.\n\nHead office says it can't be all fours and fives. It's a curve. Somebody on the shift must be a 2.\n\nI've been through them. They're all perfectly nice. Desmond's here at 5:40. I can't look any of those people in the face and give them a 2.\n\nThe form only says \"all staff at a desk with a name displayed.\" It's very badly drafted.\n\nI looked round the office for a long time last night. In the corner there's the ficus. It's on its own desk. It's contributed nothing since 2019. It's lost most of its leaves and it's never once been to a meeting.\n\n$30.\n\nLinda Crabbe",
+  "budget": 30,
+  "deadline": {
+   "day": 23,
+   "minute": 1290
+  },
+  "ship_to": "Day Shift Office, Lowfield Depot",
+  "notes": [
+   "Someone on Linda's shift must be rated a 2, and she can't do it to anyone",
+   "The form covers 'all staff at a desk with a name displayed'",
+   "The office ficus has its own desk. 'It's contributed nothing since 2019'",
+   "By tomorrow night, $30"
+  ],
+  "slots": [
+   {
+    "id": "main",
+    "label": "A solution for the curve",
+    "need": 1,
+    "fits": {
+     "wh_kevin": [
+      5,
+      "HELLO MY NAME IS KEVIN. I pinned it to the pot. 'Kevin has struggled to grow in his role. Kevin does not respond well to change. Kevin was observed leaning.' A 2. I sent it in and head office replied within the hour. They'd like to put him on a performance plan. They've sent him a mug. Everybody else got a 5, and we've watered Kevin, and there's a new leaf."
+     ],
+     "en_lanyard": [
+      4,
+      "I wrote 'F. Plant' on one and hung it on him. He got his 2. Head office want to know what the F stands for."
+     ],
+     "en_stamp_needs": [
+      4,
+      "I stamped the pot. I don't think it counts as an appraisal, but I felt better, and head office accepted the photograph."
+     ],
+     "en_f_fakeplantsm": [
+      2,
+      "Now there's thirteen of them not doing anything."
+     ],
+     "en_convo_cards": [
+      1,
+      "I read it one. It didn't expand."
+     ]
+    }
+   }
+  ],
+  "missing_fb": "I still haven't got a 2.",
+  "late_fb": "It came after the deadline. I gave the 2 to myself.",
+  "expire_fb": "Nothing came. I gave the 2 to myself. Head office said it was 'very self-aware' and made it a 4. Now I still need a 2.",
+  "actions": [
+   "decline"
+  ]
+ },
+ "c308": {
+  "number": "0417-308",
+  "customer": "halvorsen",
+  "kind": "priority",
+  "title": "The Wall",
+  "arrive": {
+   "day": 22,
+   "minute": 780
+  },
+  "subject": "Which way they face",
+  "message": "Associate,\n\nThe discharged are doing well in the community. They stand in gardens. You'll have seen them.\n\nWe have a difficulty with those still in the ward. Every one of them gets up before six and stands facing the same wall. It isn't an interesting wall. They stand very close to it with their eyes shut.\n\nI had the plans sent up. It's the east wall.\n\nThey're waiting for something, and there are no windows in Annex B, and it's not going to come. They wait until about ten, and then they lie down, and I'm told that some of them say \"Perhaps tomorrow.\"\n\nI'd like it to come. Once a day, before they lie down again. Not all at once. It mustn't startle them.\n\nBy Thursday morning at eleven. $220.\n\nI.H.",
+  "budget": 220,
+  "deadline": {
+   "day": 24,
+   "minute": 660
+  },
+  "ship_to": "Annex B, 1 Provision Way",
+  "notes": [
+   "Patients stand facing the east wall before dawn, eyes shut, waiting",
+   "Annex B has no windows. 'Perhaps tomorrow,' they say",
+   "Dr. Halvorsen would like it to come, once a day",
+   "'Not all at once. It mustn't startle them'",
+   "By Thursday 11 AM, $220"
+  ],
+  "slots": [
+   {
+    "id": "main",
+    "label": "Something for the east wall",
+    "need": 1,
+    "fits": {
+     "pr_dawn_lamp": [
+      5,
+      "I set it on a trolley against the east wall and told no one. At six it began. Red, then orange. It took thirty minutes. Fourteen people opened their eyes. No one spoke. When it was fully light one of them said, 'There it is,' and they all went and sat down to breakfast. They have never eaten breakfast. I've asked for the trolley to be left where it is. I've started coming in at six."
+     ],
+     "isd_floodlight": [
+      4,
+      "On, or off. At six o'clock it was on. They opened their eyes, and then they shut them again rather quickly. But they felt the heat on their faces and they stayed there all day. One has a tan."
+     ],
+     "en_f_poster_night": [
+      2,
+      "It is a night sky with a dinosaur in it. They're now facing the other wall."
+     ],
+     "en_nl_warm": [
+      3,
+      "It's a small light. They took turns."
+     ],
+     "en_space_heater": [
+      3,
+      "They felt it was warm. They said it was 'a cloudy one.'"
+     ],
+     "pr_lamp_paper": [
+      4,
+      "It is very gentle. They stood closer to it than I'd like. One of them breathed on it."
+     ]
+    }
+   }
+  ],
+  "missing_fb": "They faced the wall. Nothing came.",
+  "late_fb": "It came late. 'Perhaps tomorrow,' they said, and lay down.",
+  "expire_fb": "Nothing came. That's rather what they'd come to expect.",
+  "actions": [
+   "decline"
+  ]
+ },
+ "c309": {
+  "number": "0417-309",
+  "customer": "ashby",
+  "kind": "routine",
+  "title": "The Slope",
+  "arrive": {
+   "day": 23,
+   "minute": 555
+  },
+  "subject": "3 Quarry View",
+  "message": "Hi there,\n\nCorinne. 3 Quarry View. Two beds, conservatory, and everything in it rolls.\n\nPut anything down on the sitting-room floor and off it goes. Oranges, pens, a toddler. Straight across the boards, round the corner, and it stops dead in the same place every time, in front of the cellar door. I've had it surveyed. The floor's level. The surveyor showed me the bubble. Then his pencil went.\n\nI've a man coming tomorrow night, a Mr. Fairley. Retired. Lovely blazer. He was fifteen minutes late to the last viewing because he \"couldn't leave the eighteenth.\"\n\nI can't stop things rolling. I've tried, it seems to make them roll faster. So I'd like it to look like that's what it's for.\n\n$40.\n\nCorinne",
+  "budget": 40,
+  "deadline": {
+   "day": 24,
+   "minute": 1260
+  },
+  "ship_to": "3 Quarry View, Oakhaven",
+  "notes": [
+   "Everything rolls across the floor and stops at the same spot, by the cellar door",
+   "The floor is level. Trying to stop it makes it worse",
+   "The buyer, Mr. Fairley, was late because he 'couldn't leave the eighteenth'",
+   "'I'd like it to look like that's what it's for'",
+   "By tomorrow night, $40"
+  ],
+  "slots": [
+   {
+    "id": "main",
+    "label": "A use for the slope",
+    "need": 1,
+    "fits": {
+     "wh_golfcup": [
+      5,
+      "I set the cup down where things stop and stuck the flag in. I'd left a ball by the window. Mr. Fairley picked up his umbrella and gave it a tap. It went across the room, round the corner, and IN. He stood there. He did it again from the kitchen. He did it from UPSTAIRS. He's paid the asking price. He says he's never read a green so well in his life. Something behind the cellar door has started clapping."
+     ],
+     "en_rug": [
+      4,
+      "A big shaggy rug. Things still roll, but slower, and you can't see where they're off to. He said it was 'cosy.' He's thinking about it. His pen's under there somewhere."
+     ],
+     "en_f_golfballs": [
+      4,
+      "Forty-eight orange balls. I put one down and it rolled, and he said, 'Good Lord,' and we did all forty-eight. He's making an offer. They're all still by the cellar door. There's forty-nine."
+     ],
+     "bb_marbles": [
+      2,
+      "Five hundred of them. He did very well to stay up as long as he did."
+     ],
+     "en_door_stopper": [
+      2,
+      "I wedged an orange. The wedge went too."
+     ],
+     "en_f_catlaser": [
+      3,
+      "He chased it, for a bit."
+     ]
+    }
+   }
+  ],
+  "missing_fb": "I put it down. It rolled to the cellar door.",
+  "late_fb": "It came after he'd been. He'd put his umbrella down. He'd like it back.",
+  "expire_fb": "Nothing came. His hat went.",
+  "actions": [
+   "decline"
+  ]
+ },
+ "c310": {
+  "number": "0417-310",
+  "customer": "vicar",
+  "kind": "routine",
+  "title": "Twelve Strokes",
+  "arrive": {
+   "day": 23,
+   "minute": 630
+  },
+  "subject": "They won't stop talking",
+  "message": "Dear Associate,\n\nAlan Tipping. New Year's Eve, tomorrow. We do the watchnight, and then we all stand together and listen to the clock strike twelve. That's the idea.\n\nIn practice, somebody says \"Is that it?\" at about four. Somebody else says \"I think it's slow.\" By nine they're kissing. I've never in my life heard the last three.\n\nShushing them doesn't work. People will shush, but they'll do it out loud.\n\nMrs. Ortega, who does the flowers, says it was never any trouble at home in Seville. Her grandmother kept eleven grandchildren silent through all twelve, every year. No one said a word. She says they physically couldn't. She went off to find a photograph, and didn't come back, so I don't know how it was done, except that it involved the greengrocer.\n\nThere'll be about sixty. $45, by tomorrow at nine-thirty.\n\nRev. Alan Tipping",
+  "budget": 45,
+  "deadline": {
+   "day": 24,
+   "minute": 1290
+  },
+  "ship_to": "St. Olave's, Church Lane, Oakhaven",
+  "notes": [
+   "The congregation talks over the twelve strokes of midnight",
+   "Shushing doesn't work",
+   "Mrs. Ortega's grandmother in Seville kept eleven children silent through all twelve. 'They physically couldn't' talk",
+   "It 'involved the greengrocer'",
+   "About sixty people. By tomorrow at 9:30, $45"
+  ],
+  "slots": [
+   {
+    "id": "main",
+    "label": "Twelve quiet strokes",
+    "need": 1,
+    "fits": {
+     "en_grapes": [
+      5,
+      "One grape to a stroke. By 'three' every cheek in the place was full. By 'seven' the choir looked like hamsters. Nobody said one word. I heard ten, and eleven, and I heard TWELVE. It's a lovely note. I'd no idea. Then there was a sort of pause, while sixty people swallowed, and Mrs. Ortega burst into tears and kissed the organist. It's going in the service book."
+     ],
+     "en_tally": [
+      4,
+      "I gave it to Mrs. Pell, to keep the count. Everybody watched her thumb. They were quiet up to eleven, and then she said, 'Eleven,' very clearly."
+     ],
+     "en_f_candy": [
+      4,
+      "Giant ones. Nobody spoke through the twelve strokes. Nobody's spoken since, it's been two days."
+     ],
+     "en_f_cakemix": [
+      2,
+      "Raw?"
+     ],
+     "bb_candy_mix": [
+      4,
+      "One each per stroke. They were silent. The blue ones really are soap. There were bubbles in the front pew."
+     ],
+     "en_f_popcorn": [
+      3,
+      "They were silent. The popcorn wasn't."
+     ]
+    }
+   }
+  ],
+  "missing_fb": "They talked about it, all the way through.",
+  "late_fb": "It came after midnight. 'Is that it?' somebody said, at four.",
+  "expire_fb": "Nothing came. 'I think it's slow,' somebody said. It was me.",
+  "actions": [
+   "decline"
+  ]
+ },
+ "c311": {
+  "number": "0417-311",
+  "customer": "adebayo",
+  "kind": "routine",
+  "title": "Too Quiet",
+  "arrive": {
+   "day": 23,
+   "minute": 690
+  },
+  "subject": "Flat 3 is away",
+  "message": "Good morning,\n\nFolake Adebayo. Desmond has gone to his cousin's until the new year. He told me himself, he was so worried I'd be worried.\n\nI thought I would sleep like a stone. I have not slept since Saturday.\n\nI lie there and at four in the morning I am awake, waiting. Nothing. No boots. He used to go round and round, left, right, left, right, you could have set a watch by him, and I would lie there and think, there he goes. I was so cross. I'd be asleep again before he had finished.\n\nI don't want a radio. It isn't the company. It's the marching.\n\nHe mustn't know. By tomorrow night. $40.\n\nF. Adebayo",
+  "budget": 40,
+  "deadline": {
+   "day": 24,
+   "minute": 1260
+  },
+  "ship_to": "Flat 4, 40 Canal Street, Oakhaven",
+  "notes": [
+   "Desmond (Flat 3) is away and Folake can't sleep without him",
+   "She wakes at four and there's nothing. 'No boots'",
+   "'I don't want a radio. It isn't the company. It's the marching'",
+   "By tomorrow night, $40. He mustn't know"
+  ],
+  "slots": [
+   {
+    "id": "main",
+    "label": "Something that marches",
+    "need": 1,
+    "fits": {
+     "wh_soldier": [
+      5,
+      "I wound him up and put him on the wardrobe. Left, right, left, right, round and round, with his little boots. I heard him go past twice. I don't remember a third. I slept till nine. Desmond came home early, and he stood on my landing and heard it through the door. He knocked and said, 'Is that ME?' I have never been so embarrassed. He's asked if he can wind it."
+     ],
+     "en_white_noise": [
+      4,
+      "Setting 30, 'Footsteps Upstairs.' It's the wrong way up, he's DOWNstairs, but I've put it under the bed. It's a woman, I think. In heels. But she's very regular."
+     ],
+     "pr_metronome": [
+      4,
+      "Very fine and much too dear. Left, right. But it has no feet. You can tell."
+     ],
+     "bb_garden_gnome_army": [
+      2,
+      "They don't march. They just stood there. I counted them, though, and I got to twenty-one."
+     ],
+     "en_f_drums": [
+      1,
+      "I have neighbours."
+     ],
+     "en_f_earbuds": [
+      2,
+      "I listened to nothing, more closely."
+     ]
+    }
+   }
+  ],
+  "missing_fb": "It's a kind thought. It doesn't march.",
+  "late_fb": "It came after the new year. He's back. I heard him at four. I was asleep by ten past.",
+  "expire_fb": "Nothing came. I got up at four and marched a bit myself. It helped, but now I'm up.",
+  "actions": [
+   "decline"
+  ]
+ },
+ "c312": {
+  "number": "CC-2352",
+  "customer": "continuity",
+  "kind": "continuity",
+  "title": "Requisition CC-2352",
+  "arrive": {
+   "day": 23,
+   "minute": 750
+  },
+  "subject": "Requisition CC-2352",
+  "message": "REQUISITION CC-2352\nClient: Provision Services (Annex B)\nAssigned: 0417\n\nProcure fifteen (15) pens.\n\nInk: permanent.\nOperating temperature: must write at -20 C.\n\nThey have asked to sign things. We see no harm in it. The last pens stopped, and what they'd written so far was \"I would like\".\n\nShip to: Annex B, 1 Provision Way.\nDeliver no later than Friday.\n\n— C.",
+  "budget": 90,
+  "deadline": {
+   "day": 25,
+   "minute": 1200
+  },
+  "ship_to": "Annex B, 1 Provision Way",
+  "notes": [
+   "15 pens",
+   "Permanent ink",
+   "Must write at -20 C",
+   "'What they'd written so far was: I would like'",
+   "To Annex B by Friday. $90"
+  ],
+  "slots": [
+   {
+    "id": "main",
+    "label": "Pens",
+    "need": 15,
+    "fits": {
+     "isd_pen_cold": [
+      5,
+      "Received. Fifteen. They wrote. We've read it. We're not going to share it, but one of them has very good handwriting, and she asked after you. — C."
+     ],
+     "isd_pen_std": [
+      2,
+      "Received. Stopped at the door. The same three words. — C."
+     ],
+     "en_pens_ballpoint": [
+      2,
+      "Received. Sixty. All sixty froze. Someone has arranged them into an arrow. — C."
+     ],
+     "en_pens_erasable": [
+      1,
+      "Received. Erasable. It was all there in the evening, and in the morning it was gone. They think we did it. — C."
+     ]
+    },
+    "short_fb": "There aren't fifteen. They're sharing. They've started finishing each other's sentences."
+   }
+  ],
+  "missing_fb": "This is not a pen. — C.",
+  "late_fb": "Delivery was late. They'd started scratching it into the frost. — C.",
+  "expire_fb": "Requisition not fulfilled. They've been using their fingers. The lids need wiping. — C.",
+  "actions": [
+   "decline"
+  ],
+  "company": true
+ },
+ "c313": {
+  "number": "0417-313",
+  "customer": "okafor",
+  "kind": "priority",
+  "title": "The Head of the Table",
+  "arrive": {
+   "day": 24,
+   "minute": 555
+  },
+  "subject": "Three queens",
+  "message": "Good morning dear, and Happy New Year for tonight,\n\nIfeoma is still here. Now Comfort is coming to dinner too, and we'll be three.\n\nI have a table. A table has a head. I sit there because it is my flat. Ifeoma sits there because she is the eldest. Comfort sits there because, she says, that's just where she ended up.\n\nOn Boxing Day we ate standing. All three of us. Nobody would sit down first.\n\nI have tried it against the wall. Now there is a head and it is the WALL, and Ifeoma asked what it had done to deserve it.\n\nThere must be a table where nobody can say who's at the top. Dinner's at half past nine. $50.\n\nWith love,\nAdaeze",
+  "budget": 50,
+  "deadline": {
+   "day": 24,
+   "minute": 1290
+  },
+  "ship_to": "4B Fenner Court, Oakhaven",
+  "notes": [
+   "Dinner for three: Adaeze, Ifeoma and Comfort all insist on the head of the table",
+   "They ate standing rather than sit first",
+   "Pushed against a wall, 'now there is a head and it is the WALL'",
+   "'There must be a table where nobody can say who's at the top'",
+   "Tonight before 9:30, $50"
+  ],
+  "slots": [
+   {
+    "id": "main",
+    "label": "Seating for three queens",
+    "need": 1,
+    "fits": {
+     "wh_spool": [
+      5,
+      "It says HIGH VOLTAGE on the side. I put my good cloth on it. We walked round it. All the way round, dear, twice, looking for the top. Comfort stopped first, and we all sat down in the same moment, and nobody was anywhere. Ifeoma passed me the rice without being asked. At midnight we rolled it out on to the landing and we danced where it had been."
+     ],
+     "en_round_table": [
+      5,
+      "A round one. It was dearer than I said, but we went round it twice and there's no top to it at all. We all sat down in the same moment. Ifeoma passed me the rice without being asked."
+     ],
+     "en_paper_crowns": [
+      4,
+      "One each. We were all three of us the head of the table, wherever we sat. We've each given eleven orders. Nobody's obeyed one. It was a wonderful evening."
+     ],
+     "en_f_throwrug": [
+      4,
+      "We sat on the floor. In our good dresses. At seventy-three. There is no head of a rug. It took Tobi's father to get us up again, but there was no argument."
+     ],
+     "en_queue_tickets": [
+      3,
+      "Comfort drew 1. She has had it laminated."
+     ],
+     "pr_chair_no_arms": [
+      2,
+      "Now there's a BEST chair."
+     ]
+    }
+   }
+  ],
+  "missing_fb": "We ate standing. Comfort leaned on it.",
+  "late_fb": "It came after dinner. We'd eaten in the hall, in a line. Then there was the question of who was first.",
+  "expire_fb": "Nothing came. We ate standing. Ifeoma says she sat first. She did NOT.",
+  "actions": [
+   "decline"
+  ]
+ },
+ "c314": {
+  "number": "0417-314",
+  "customer": "pike",
+  "kind": "routine",
+  "title": "Midnight",
+  "arrive": {
+   "day": 24,
+   "minute": 615
+  },
+  "subject": "I can't stay up",
+  "message": "Hi,\n\nDesmond. I'm at my cousin's place. There's a party tonight. I want to do the countdown. I've never been awake for one.\n\nIt's the getting up. I'm asleep by ten now, wherever I am, and that's with a wet flannel. Yesterday I went in the soup.\n\nI've tried naps. If I nap, I wake up at four, ready to go.\n\nMy cousin's sister rang from Sydney this morning, while I was having my breakfast. She was at a party. They were all shouting \"TEN, NINE, EIGHT.\" I could hear the fireworks and everything. It was seven o'clock. I had toast. It was the best New Year I've ever had, and I wasn't even there.\n\nThe others say they'll do whatever, they'd just like me not to be face down for it. I've got to have it by nine-thirty, after that I'm no use. $35.\n\nDesmond",
+  "budget": 35,
+  "deadline": {
+   "day": 24,
+   "minute": 1290
+  },
+  "ship_to": "c/o Pike, 11 Lowfield Road, Lowfield",
+  "notes": [
+   "Desmond's asleep by ten and has never seen in a New Year",
+   "Naps don't work",
+   "His relative rang from a party in Sydney at breakfast time: countdown, fireworks, the lot",
+   "The others will 'do whatever'",
+   "Tonight before 9:30, $35"
+  ],
+  "slots": [
+   {
+    "id": "main",
+    "label": "A midnight for Desmond",
+    "need": 1,
+    "fits": {
+     "wh_sydneyhats": [
+      5,
+      "HAPPY NEW YEAR SYDNEY. Everybody put one on. We did the countdown off the recording, at ten to ten, with a pan lid. TEN, NINE, EIGHT. I was THERE. I was upright for all of it. We sang. I kissed somebody's aunt. I was asleep by ten, and they all did it again at midnight and they said it wasn't as good. I got up at four and washed up."
+     ],
+     "en_espresso_chews": [
+      4,
+      "I saw midnight. I saw one, two, three and four as well. I saw some things that weren't there. But I was awake."
+     ],
+     "en_clock_five": [
+      4,
+      "We hung it up. 'It's five o'clock,' said everybody, all evening. I lost track completely and I made it to eleven. That's a record."
+     ],
+     "bb_party_hats": [
+      4,
+      "A hundred hats. We decided it was midnight at half past nine. Nobody could tell us it wasn't. The elastic kept me awake."
+     ],
+     "en_coffee_urn": [
+      3,
+      "Fifty cups. I had eleven. I'm typing this very fast. I've cleaned the cooker. It isn't my cooker."
+     ],
+     "en_alarm_loud": [
+      3,
+      "It went off at midnight. I got up and went to work. It's a bank holiday."
+     ],
+     "bb_runaway_clock": [
+      3,
+      "I chased it at midnight. I missed the countdown. I was under a table."
+     ]
+    }
+   }
+  ],
+  "missing_fb": "I held it while I fell asleep. There's a photo.",
+  "late_fb": "It came after. I went in the trifle.",
+  "expire_fb": "Nothing came. I went in the trifle.",
+  "actions": [
+   "decline"
+  ]
+ },
+ "c315": {
+  "number": "0417-315",
+  "customer": "kettering",
+  "kind": "routine",
+  "title": "The Resolutions",
+  "arrive": {
+   "day": 24,
+   "minute": 675
+  },
+  "subject": "Team",
+  "message": "Hi,\n\nI've given everyone the afternoon off and nobody's gone. I think they think it's a test.\n\nI've been reading my notes from this year. There's a lot of \"engagement.\" There's one good day in there. It was in March. The lift stuck. All six of us, ninety minutes, between floors. I'd have said it was a disaster. But Alan drew a map on the wall. Priya did the talking to the man. Doug turned out to be able to juggle. Nobody asked who was responsible. When the doors opened we just sort of stood there.\n\nThey fixed the lift. I asked if they could un-fix it, and there's a form.\n\nThere's no box to tick for what I want. I'd like to be stuck with them again. Just for a bit. On purpose, but not so it looks like it's on purpose.\n\nThey're staying till ten, apparently. $60, by half nine.\n\nBram",
+  "budget": 60,
+  "deadline": {
+   "day": 24,
+   "minute": 1290
+  },
+  "ship_to": "Unit 3, Mill Yard, Oakhaven",
+  "notes": [
+   "Bram's best day with the team: the six of them stuck in a lift for ninety minutes",
+   "They had to work it out together. Nobody asked who was responsible",
+   "'I'd like to be stuck with them again. Just for a bit'",
+   "It's got to be tonight before 9:30, $60"
+  ],
+  "slots": [
+   {
+    "id": "main",
+    "label": "Being stuck, on purpose",
+    "need": 1,
+    "fits": {
+     "en_escape_kit": [
+      5,
+      "It said ninety minutes. It took us two hours forty. Doug ate one of the clues. Alan SPEAKS GREEK. We'd have been in there for ever without that, there's a bit in Greek. I didn't lead anything. I held the torch. At five to midnight the box clicked open and there was nothing in it but a card that said WELL DONE, and nobody got up. We heard the fireworks from the floor. Priya said, 'Same again next year?' I've written that down. Not under 'engagement.' Just written it down."
+     ],
+     "en_snack_crate": [
+      4,
+      "We ate it all on the floor by the lift. It's a nice floor. Nobody was stuck, but nobody left."
+     ],
+     "en_f_boardgame": [
+      4,
+      "Four hours. We objected to each other's fences. Doug's got planning permission for a moat."
+     ],
+     "en_f_puzzle": [
+      4,
+      "It's gravel. We're all still here. Nobody's found an edge."
+     ],
+     "en_hasp": [
+      1,
+      "I locked the door. In hindsight, the way I did it was not good. There's a new committee."
+     ],
+     "en_convo_cards": [
+      3,
+      "We skipped to 'Permanent.' We shouldn't have."
+     ]
+    }
+   }
+  ],
+  "missing_fb": "I showed them. They asked if it was a test.",
+  "late_fb": "It came after ten. They'd gone. Not a test, then.",
+  "expire_fb": "Nothing came. I got in the lift by myself. It worked perfectly.",
+  "actions": [
+   "decline"
+  ]
+ },
+ "c316": {
+  "number": "UNVERIFIED",
+  "customer": "0388",
+  "kind": "unverified",
+  "title": "The Handle",
+  "arrive": {
+   "day": 24,
+   "minute": 765
+  },
+  "subject": "from down the corridor",
+  "message": "0417,\n\nI've read your file. It's my job to. I'm Associate 0388, I work in Fulfilment. When one of you declines a requisition, or lets one lapse, it says \"fulfilled by another associate.\" That's me. I've been here nine years, and I've never once declined.\n\nI'd like to decline.\n\nThere's a cold room at the end of the Annex. It's got a door. On the outside of the door there's a handle. On the inside of the door there isn't. I've been in there with a clipboard and I noticed that. I can't stop noticing it.\n\nI can't order it myself. They read my orders. They'll read yours too, but later.\n\n1. Something for the inside of that door.\n2. Something so that whoever's in there can wait.\n\nBy half past nine tonight, will-call's fine, I'll be at the desk with Morris. $130.\n\nReport me if you have to. I'd have had to report you.\n\n— 0388",
+  "budget": 130,
+  "deadline": {
+   "day": 24,
+   "minute": 1290
+  },
+  "ship_to": "Security Desk, Annex B, 1 Provision Way (hold for 0388)",
+  "notes": [
+   "NOT a client: unauthorized spend, by an associate",
+   "The cold room door has a handle outside and none inside",
+   "1. Something for the inside of that door",
+   "2. Something so whoever's in there can wait: it's cold",
+   "Tonight by 9:30, $130. You could also report it"
+  ],
+  "slots": [
+   {
+    "id": "door",
+    "label": "The inside of the door",
+    "need": 1,
+    "missing_fb": "There's still nothing on the inside of the door.",
+    "fits": {
+     "isd_release": [
+      5,
+      "Two bolts. Morris held the torch. It glows. I stood in there with the door shut and the light off and I pushed it, and it opened. I did it four times. Then Morris did."
+     ],
+     "isd_boltcutter": [
+      3,
+      "For a door without a chain. I've left them inside, on the shelf. At least it's something to hit it with."
+     ],
+     "isd_hasp": [
+      1,
+      "It's for the outside. It already has an outside."
+     ],
+     "en_hasp": [
+      1,
+      "It's a lock. It has a lock."
+     ],
+     "en_door_stopper": [
+      4,
+      "I've wedged it. Four wedges. It'll do until somebody tidies up. Somebody always tidies up."
+     ]
+    }
+   },
+   {
+    "id": "warm",
+    "label": "Something for the cold",
+    "need": 1,
+    "missing_fb": "And it's still very cold in there.",
+    "fits": {
+     "en_heated_vest": [
+      5,
+      "I've hung the vest on the hook behind the door. Ten hours. I thought about who it's for, and then I thought, it doesn't matter who it's for."
+     ],
+     "pr_wool_throw": [
+      5,
+      "I've folded the blanket on the shelf. It's the nicest thing that's ever been in that building."
+     ],
+     "bb_wool_throw": [
+      4,
+      "The blanket's on the shelf. It itches. You'd be glad of it."
+     ],
+     "pr_blanket_grey": [
+      5,
+      "I've folded the blanket on the shelf. It's the nicest thing that's ever been in that building."
+     ],
+     "isd_coldcoat": [
+      5,
+      "I've hung the jacket on the hook behind the door. Fifty below. There was a pen in the pocket already, I don't know how."
+     ],
+     "en_hand_warmers": [
+      4,
+      "The hand warmers are on the shelf, ten pairs. Somebody could wait a while with those."
+     ],
+     "en_space_heater": [
+      3,
+      "There's no socket in there. I stood holding the plug."
+     ],
+     "en_f_heatpad": [
+      2,
+      "There's no microwave in there either."
+     ]
+    }
+   }
+  ],
+  "missing_fb": "I don't think this helps. But thank you for sending something.",
+  "late_fb": "It came after half nine. I'd been sent home. There's another shift.",
+  "expire_fb": "Nothing came. It's all right. I didn't decline either.",
+  "actions": [
+   "decline",
+   "report"
+  ],
+  "unauthorized": true
+ },
+ "c317": {
+  "number": "0417-317",
+  "customer": "gary",
+  "kind": "routine",
+  "title": "The Renewal",
+  "arrive": {
+   "day": 25,
+   "minute": 555
+  },
+  "subject": "A letter for Dale",
+  "message": "Hello, and Happy New Year,\n\nThere's been a letter for Dale, and I've opened it, God forgive me. It's from your people. \"Annual renewal. A representative will confirm that the client remains satisfied. No action is needed. Please ensure client is visible from the road.\"\n\nNow, he's been coming on. We've sat out every day since Tuesday. He opened both eyes yesterday, and he said \"Potatoes.\" He's WARM, nearly. If they get a proper look at him they'll want to have him back in.\n\nI've had a word with him and he's willing to stop in my kitchen with the curtains drawn. But they'll be looking for him.\n\nThey never get out of the van. I've watched them. They slow down, they look to see if there's a man in the garden with his eyes shut, and somebody ticks something.\n\nIt's this evening, about half past nine, they say. $45.\n\nGary",
+  "budget": 45,
+  "deadline": {
+   "day": 25,
+   "minute": 1290
+  },
+  "ship_to": "20 Larch Lane, Oakhaven",
+  "notes": [
+   "Continuity is checking on Dale tonight. He's thawing: he said 'Potatoes'",
+   "If they see him properly, they'll take him back",
+   "'They never get out of the van.' They look for a man in the garden with his eyes shut, and tick",
+   "Dale will hide in Gary's kitchen",
+   "Tonight before 9:30, $45"
+  ],
+  "slots": [
+   {
+    "id": "main",
+    "label": "A man in the garden",
+    "need": 1,
+    "fits": {
+     "wh_shopdummy": [
+      5,
+      "His eyes are painted shut. He's got the moustache and everything. I put Dale's coat on him and stood him on the lawn. The van came round at twenty-five past. It slowed down. Somebody ticked something. It was off again in under a minute. Dale and I watched from behind the curtain with a cup of tea. He held his cup. It was hot. He said, 'He's good.' I said, 'He's very good, Dale.' We're leaving him out there. He's no trouble."
+     ],
+     "en_scarecrow": [
+      4,
+      "In Dale's coat, with the hat pulled down. The van slowed right down. They were there four minutes. Then they ticked it. I think it was raining and they wanted their tea. The robin's pleased."
+     ],
+     "en_mannequin_arm": [
+      2,
+      "I stuck it out of the hedge. They waved."
+     ],
+     "wh_cutout": [
+      4,
+      "The big man in the cardigan. He's a bit flat, but so's Dale. They ticked it."
+     ],
+     "pr_mannequin": [
+      4,
+      "A great deal of money, and he hasn't got a head. I gave him a cabbage. They ticked it."
+     ],
+     "en_silhouette": [
+      3,
+      "I put it up in Dale's window. They got as far as the gate, looking for the rest of him."
+     ],
+     "en_airdancer": [
+      1,
+      "They have written 'client very satisfied' and they're sending somebody."
+     ]
+    }
+   }
+  ],
+  "missing_fb": "It didn't look like Dale. The van slowed down and it stopped.",
+  "late_fb": "It came after the van. I stood out there in his coat with my eyes shut. They ticked me.",
+  "expire_fb": "Nothing came. I stood out there in his coat with my eyes shut. They ticked me. I'm not sure what I've signed up for.",
+  "actions": [
+   "decline"
+  ]
+ },
+ "c318": {
+  "number": "0417-318",
+  "customer": "agnes",
+  "kind": "standing",
+  "title": "The Stall, by Post",
+  "arrive": {
+   "day": 25,
+   "minute": 585
+  },
+  "subject": "Standing order (8)",
+  "message": "Standing order.\n\nThe hens are laying again.\n\nI want to send you some. Six eggs, to that desk of yours. You've done right by me and I don't like owing.\n\nI tried it Monday. I put them in a box with straw and I wrote EGGS on it. The postman handed it back over the gate. It was dripping. I'll not be beat by a postman.\n\nMy Albert carried an egg in his jacket pocket every day for thirty years. He worked at the quarry. He was blown off a ladder twice and it never broke. I asked him about it once, and he said, \"Well, it's not the pocket, Agnes. It's what you do to the egg.\"\n\nI've only the open fire, and I've cracked the good pan.\n\nBy Tuesday. $40.\n\nA. Thrupp",
+  "budget": 40,
+  "deadline": {
+   "day": 29,
+   "minute": 1200
+  },
+  "ship_to": "Thrupp's Stall, Hollow Lane, Oakhaven",
+  "notes": [
+   "Agnes wants to post eggs to you, at Desk 4. Raw ones arrived as liquid",
+   "Albert carried an egg in his pocket for thirty years at the quarry and it never broke",
+   "'It's not the pocket, Agnes. It's what you do to the egg'",
+   "She's only got an open fire and a cracked pan",
+   "By Tuesday, $40"
+  ],
+  "slots": [
+   {
+    "id": "main",
+    "label": "Eggs that travel",
+    "need": 1,
+    "fits": {
+     "en_egg_cooker": [
+      5,
+      "Hard as a doorknob. I dropped one down the well and it came up fine. I've sent you six. There's salt in a twist of paper. Eat them at your desk and don't let anybody tell you that you can't. Gertrude's signed the box."
+     ],
+     "en_egg_mailer": [
+      4,
+      "I put a dozen in and wrote FRAGILE. Eleven got as far as the sorting office. I've sent you the best six. They're raw, mind. Don't sit on them."
+     ],
+     "en_f_kettle": [
+      4,
+      "I boiled them in the kettle. You're not meant to, are you? It's not a kettle now. But they're hard, and I've sent you six."
+     ],
+     "isd_bubblewrap": [
+      3,
+      "There's three hundred foot of it. I used it all. The postman couldn't get it over the gate."
+     ],
+     "isd_labels_fragile": [
+      1,
+      "He read it out loud and then he dropped it."
+     ],
+     "en_hot_plate": [
+      4,
+      "It wants a pan, and I've only the cracked one, but I did them two at a time. I've sent you six."
+     ]
+    }
+   }
+  ],
+  "missing_fb": "I don't see how this helps an egg.",
+  "late_fb": "It came after Tuesday. The postman's had two dozen off me by now, one way and another.",
+  "expire_fb": "Nothing came. I'm sending you Gertrude's signature instead. It doesn't break.",
+  "actions": [
+   "decline"
+  ],
+  "standing": true
+ },
+ "c319": {
+  "number": "0417-319",
+  "customer": "okafor",
+  "kind": "priority",
+  "title": "Big School",
+  "arrive": {
+   "day": 25,
+   "minute": 630
+  },
+  "subject": "Tobi starts Monday",
+  "message": "Good morning dear,\n\nTobi moves up to Big School on Monday. He is four and a quarter, but he is advanced.\n\nThey've sent a list. No toys. No costumes. No \"novelty bags.\" No pictures on the jumper. \"Plain black footwear.\" It's three pages, and somebody has underlined things.\n\nHe's been told he can't bring anything. He went very quiet and he took off the lion. He said, \"Then how will they know I'm coming?\"\n\nOh, dear. I had to go and stand in the kitchen.\n\nI've read all three pages twice. It's what they can SEE that they mind about. Nobody's written a word about what he leaves behind him.\n\nWe're trying everything on tonight after his bath, he goes to bed late in the holidays. $45.\n\nWith love,\nAdaeze",
+  "budget": 45,
+  "deadline": {
+   "day": 25,
+   "minute": 1290
+  },
+  "ship_to": "4B Fenner Court, Oakhaven",
+  "notes": [
+   "Tobi (4) starts Big School on Monday. No toys, costumes, novelty bags or pictures",
+   "'Plain black footwear'",
+   "'Then how will they know I'm coming?'",
+   "'Nobody's written a word about what he leaves behind him'",
+   "Tonight before 9:30, $45"
+  ],
+  "slots": [
+   {
+    "id": "main",
+    "label": "Something for Tobi",
+    "need": 1,
+    "fits": {
+     "en_dino_boots": [
+      5,
+      "Plain black boots. I showed the headmaster the top, the sides, and the toe, and he said, 'Very smart.' Then Tobi walked across the wet playground by himself. He didn't look back. He didn't need to. There were footprints, dear. Three toes, all the way from the gate to the door. By playtime there were nineteen children following them. He has eleven friends. The headmaster's asked where he can get them in a ten."
+     ],
+     "en_dino_backpack": [
+      3,
+      "It's a 'novelty bag.' It got as far as the gate. He wore it home, and he told it about his day."
+     ],
+     "en_f_lunchbox": [
+      4,
+      "It's plain. It's got five parts. I cut his sandwiches into dinosaurs, and nobody's allowed to inspect a sandwich. He made two friends at lunch."
+     ],
+     "en_plush_stego": [
+      2,
+      "No toys. They're holding it until July."
+     ],
+     "en_lion_costume": [
+      2,
+      "It's on the list. Somebody's underlined it. I think they'd heard."
+     ],
+     "en_f_invisink": [
+      4,
+      "I've drawn a T. rex on the inside of his arm. Nobody can see it. He knows it's there. He's shown four people with the little light."
+     ]
+    }
+   }
+  ],
+  "missing_fb": "It's on the list, dear. Page two.",
+  "late_fb": "It came after his bath. He's gone in ordinary shoes. He walked very slowly.",
+  "expire_fb": "Nothing came. He roared at the gate. They've sent a fourth page.",
+  "actions": [
+   "decline"
+  ]
+ },
+ "c320": {
+  "number": "CC-2360",
+  "customer": "continuity",
+  "kind": "continuity",
+  "title": "Requisition CC-2360",
+  "arrive": {
+   "day": 25,
+   "minute": 690
+  },
+  "subject": "Requisition CC-2360",
+  "message": "REQUISITION CC-2360\nClient: Provision Services (internal)\nAssigned: 0417\n\nProcure one (1) desk, for Desk 6.\nIt must match Desk 4 exactly. You are sitting at Desk 4.\n\nWidth: 48 inches.\nColour: beige.\nDrawers: one. It does not lock. You will have noticed that.\n\nShip to: Desk 6, Provision House.\nDeliver no later than Wednesday.\n\nIt is for Associate 0418, who starts soon. They'll have a lovely view of you.\n\n— C.",
+  "budget": 210,
+  "deadline": {
+   "day": 30,
+   "minute": 1200
+  },
+  "ship_to": "Desk 6, Provision House",
+  "notes": [
+   "One desk, to match Desk 4 (yours) exactly",
+   "48 inches, beige",
+   "One drawer. It doesn't lock",
+   "For Associate 0418. To Desk 6 by Wednesday, $210"
+  ],
+  "slots": [
+   {
+    "id": "main",
+    "label": "A desk",
+    "need": 1,
+    "fits": {
+     "isd_desk_beige": [
+      5,
+      "Received. Desk 6 is in place. Side by side we could not tell which was yours, until we opened the drawer. — C."
+     ],
+     "isd_desk_lock": [
+      2,
+      "Received. The drawer locks. 0418 will wonder what it's for. You never got to wonder. — C."
+     ],
+     "isd_desk_60": [
+      2,
+      "Received. It is twelve inches too wide. 0418 will think they've been promoted, and we'll have to have that conversation. — C."
+     ]
+    }
+   }
+  ],
+  "missing_fb": "This is not a desk. — C.",
+  "late_fb": "Delivery was late. 0418 stood for two days and thanked us for the opportunity. — C.",
+  "expire_fb": "Requisition not fulfilled. 0418 will be sharing yours. — C.",
+  "actions": [
+   "decline"
+  ],
+  "company": true
  }
 }

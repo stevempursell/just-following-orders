@@ -1,0 +1,1386 @@
+{
+ "wh_wavecat": {
+  "name": "3 ft Solar Waving Cat, Restaurant Size (Restaurant Closed)",
+  "category": "Deals",
+  "price": 9.0,
+  "was": 149.0,
+  "seller": "WHAAT?",
+  "rating": 3.6,
+  "review_count": 8,
+  "keywords": "waving cat lucky solar gold",
+  "units": 1,
+  "moq": 1,
+  "stock": 1,
+  "desc": "Three feet of gold cat with one arm that goes up and down for as long as there's light, including a porch light. From the window of a noodle bar that shut in October. The cat didn't stop when the restaurant did. Nobody had the heart.",
+  "specs": {
+   "Height": "3 ft",
+   "Power": "Solar",
+   "Waves": "Yes. Still."
+  },
+  "art": {
+   "kind": "cat",
+   "color": "#E9B949",
+   "color2": "#C0392B",
+   "label": "3 FT"
+  },
+  "ship": [
+   "wh_locker"
+  ],
+  "sponsored": false,
+  "featured": false,
+  "reviews": []
+ },
+ "wh_chimes": {
+  "name": "Genuine Ice-Cream Van Chime Box, 80 dB (Van Not Included)",
+  "category": "Deals",
+  "price": 12.0,
+  "was": 210.0,
+  "seller": "WHAAT?",
+  "rating": 3.9,
+  "review_count": 15,
+  "keywords": "ice cream van chime music box",
+  "units": 1,
+  "moq": 1,
+  "stock": 1,
+  "desc": "One button, one tune, eighty decibels of 'Greensleeves', slightly flat. Removed from a van in good working order. The van is fine. The driver says he can still hear it.",
+  "specs": {
+   "Volume": "80 dB",
+   "Tunes": "1",
+   "Power": "Battery"
+  },
+  "art": {
+   "kind": "speaker",
+   "color": "#F4C6D6",
+   "color2": "#6EC6E8",
+   "label": "♪"
+  },
+  "ship": [
+   "wh_locker"
+  ],
+  "sponsored": false,
+  "featured": false,
+  "reviews": []
+ },
+ "wh_wasp": {
+  "name": "Remote-Control Wasp, 4 inch (Too Realistic, Recalled From Toy Shops)",
+  "category": "Deals",
+  "price": 6.0,
+  "was": 39.0,
+  "seller": "WHAAT?",
+  "rating": 4.1,
+  "review_count": 22,
+  "keywords": "rc wasp flying toy",
+  "units": 1,
+  "moq": 1,
+  "stock": 1,
+  "desc": "It hovers. It buzzes. It holds still, about a foot away, as if it's thinking about you. Recalled by eleven toy shops after what the manufacturer calls 'an excellent reaction.'",
+  "specs": {
+   "Range": "60 ft",
+   "Flight time": "14 min",
+   "Sting": "No. We keep having to say so"
+  },
+  "art": {
+   "kind": "wasp",
+   "color": "#F2C230",
+   "color2": "#1E1E1E",
+   "label": ""
+  },
+  "ship": [
+   "wh_locker"
+  ],
+  "sponsored": false,
+  "featured": false,
+  "reviews": []
+ },
+ "wh_birds": {
+  "name": "Drinking Bird Desk Toys, 6-Pack (One's a Bit Slow)",
+  "category": "Deals",
+  "price": 5.0,
+  "was": 48.0,
+  "seller": "WHAAT?",
+  "rating": 4.3,
+  "review_count": 29,
+  "keywords": "drinking bird desk toy",
+  "units": 1,
+  "moq": 1,
+  "stock": 1,
+  "desc": "Fill a glass of water, stand a bird in front of it, and it'll bend down, drink, straighten up and think it over, all day, never quite the same way twice. Six birds. One of them's a bit slow. You'll like him best.",
+  "specs": {
+   "Count": "6",
+   "Power": "Water and disappointment",
+   "Batteries": "None"
+  },
+  "art": {
+   "kind": "bird",
+   "color": "#C0392B",
+   "color2": "#6EC6E8",
+   "label": "x6"
+  },
+  "ship": [
+   "wh_locker"
+  ],
+  "sponsored": false,
+  "featured": false,
+  "reviews": []
+ },
+ "wh_survey": {
+  "name": "Customer Satisfaction Survey Pads, 200 Questions, 10 Pads (Bank Merged)",
+  "category": "Deals",
+  "price": 4.0,
+  "was": 70.0,
+  "seller": "WHAAT?",
+  "rating": 4.6,
+  "review_count": 36,
+  "keywords": "survey pads questionnaire",
+  "units": 1,
+  "moq": 1,
+  "stock": 1,
+  "desc": "'On a scale of 1 to 5, how satisfied are you today?' Ten thick pads of tick-box questions, printed for a bank that doesn't exist any more. It has a comments box at the end that nobody ever filled in.",
+  "specs": {
+   "Pads": "10",
+   "Questions": "200 each",
+   "Scale": "1 to 5"
+  },
+  "art": {
+   "kind": "clipboard",
+   "color": "#2F6FB0",
+   "color2": "#F4F1EA",
+   "label": "1-5"
+  },
+  "ship": [
+   "wh_locker"
+  ],
+  "sponsored": false,
+  "featured": false,
+  "reviews": []
+ },
+ "wh_drone": {
+  "name": "Shruti Drone Box, Electric (Stuck on One Note)",
+  "category": "Deals",
+  "price": 8.0,
+  "was": 120.0,
+  "seller": "WHAAT?",
+  "rating": 3.6,
+  "review_count": 43,
+  "keywords": "drone box instrument hum note",
+  "units": 1,
+  "moq": 1,
+  "stock": 1,
+  "desc": "An electric drone box for accompanying singers. It's supposed to do twelve notes. This one does low G. It does it beautifully, for as long as it's plugged in, and it can't be persuaded to do anything else.",
+  "specs": {
+   "Notes": "1 (low G)",
+   "Power": "Mains",
+   "Off switch": "Yes, thankfully"
+  },
+  "art": {
+   "kind": "device",
+   "color": "#8A5A3A",
+   "color2": "#C9A227",
+   "label": "G"
+  },
+  "ship": [
+   "wh_locker"
+  ],
+  "sponsored": false,
+  "featured": false,
+  "reviews": []
+ },
+ "wh_bagpipes": {
+  "name": "Beginner's Bagpipes, Full Size, No Instructions (Returned by Neighbours)",
+  "category": "Deals",
+  "price": 14.0,
+  "was": 260.0,
+  "seller": "WHAAT?",
+  "rating": 3.9,
+  "review_count": 50,
+  "keywords": "bagpipes music loud",
+  "units": 1,
+  "moq": 1,
+  "stock": 1,
+  "desc": "A full set of pipes for the complete beginner. It was returned to us, very politely, by some people who live near the person who bought it. We haven't been able to reach the person.",
+  "specs": {
+   "Drones": "3",
+   "Skill needed": "More",
+   "Range": "Three streets"
+  },
+  "art": {
+   "kind": "bagpipes",
+   "color": "#8E1F1F",
+   "color2": "#1E1E1E",
+   "label": ""
+  },
+  "ship": [
+   "wh_locker"
+  ],
+  "sponsored": false,
+  "featured": false,
+  "reviews": []
+ },
+ "wh_metronome": {
+  "name": "Industrial Metronome, 2 ft, Will Not Stop (Conservatoire Clearance)",
+  "category": "Deals",
+  "price": 7.0,
+  "was": 180.0,
+  "seller": "WHAAT?",
+  "rating": 4.1,
+  "review_count": 57,
+  "keywords": "metronome swing arm",
+  "units": 1,
+  "moq": 1,
+  "stock": 1,
+  "desc": "Two feet tall, with a good strong arm that swings left, right, left, right, at anything up to 208 beats a minute. It'll carry a bit of weight on it. It ran for six weeks in our warehouse before we found it.",
+  "specs": {
+   "Height": "2 ft",
+   "Tempo": "40-208 bpm",
+   "Stops": "Eventually"
+  },
+  "art": {
+   "kind": "cone",
+   "color": "#5B3A1E",
+   "color2": "#C9A227",
+   "label": "TICK"
+  },
+  "ship": [
+   "wh_locker"
+  ],
+  "sponsored": false,
+  "featured": false,
+  "reviews": []
+ },
+ "wh_inkpad": {
+  "name": "JUMBO Ink Pad, 14 x 14 inch, Washable Black (Misprint: Ordered in cm)",
+  "category": "Deals",
+  "price": 5.0,
+  "was": 55.0,
+  "seller": "WHAAT?",
+  "rating": 4.3,
+  "review_count": 64,
+  "keywords": "ink pad jumbo stamp large",
+  "units": 1,
+  "moq": 1,
+  "stock": 1,
+  "desc": "Somebody at a stationery firm wrote 14 and forgot to write centimetres. The result is an ink pad the size of a paving slab. Washable, non-toxic, and too big for any stamp we've ever seen.",
+  "specs": {
+   "Pad": "14 x 14 in",
+   "Ink": "Washable, non-toxic",
+   "Fits": "Nothing"
+  },
+  "art": {
+   "kind": "inkpad",
+   "color": "#1E1E1E",
+   "color2": "#C0C6CC",
+   "label": "14 IN"
+  },
+  "ship": [
+   "wh_locker"
+  ],
+  "sponsored": false,
+  "featured": false,
+  "reviews": []
+ },
+ "wh_santalegs": {
+  "name": "Pair of Santa Legs, Stuffed, Boots On (Top Half Discontinued)",
+  "category": "Deals",
+  "price": 6.0,
+  "was": 65.0,
+  "seller": "WHAAT?",
+  "rating": 4.6,
+  "review_count": 11,
+  "keywords": "santa legs decoration",
+  "units": 1,
+  "moq": 1,
+  "stock": 1,
+  "desc": "Two red trouser legs, stuffed, with black boots on the end and a loop to hang them from. There used to be a top half. It was discontinued after a disagreement about the face.",
+  "specs": {
+   "Length": "34 in",
+   "Boots": "On",
+   "Rest of him": "No longer made"
+  },
+  "art": {
+   "kind": "legs",
+   "color": "#C0392B",
+   "color2": "#1E1E1E",
+   "label": ""
+  },
+  "ship": [
+   "wh_locker"
+  ],
+  "sponsored": false,
+  "featured": false,
+  "reviews": []
+ },
+ "wh_spill": {
+  "name": "Realistic Fake Spill: Cup of Coffee, Tipped (Joke Shop Closing)",
+  "category": "Deals",
+  "price": 3.0,
+  "was": 18.0,
+  "seller": "WHAAT?",
+  "rating": 3.6,
+  "review_count": 18,
+  "keywords": "fake spill coffee prank",
+  "units": 1,
+  "moq": 1,
+  "stock": 1,
+  "desc": "A resin puddle of milky coffee, with the cup lying on its side. It peels up in one piece and leaves nothing behind. From a joke shop that's closing after sixty years. They say it's nobody's fault.",
+  "specs": {
+   "Size": "11 in puddle",
+   "Leaves a mark": "No",
+   "Looks like it does": "Yes"
+  },
+  "art": {
+   "kind": "mug",
+   "color": "#F4F1EA",
+   "color2": "#5B3A1E",
+   "label": "OOPS"
+  },
+  "ship": [
+   "wh_locker"
+  ],
+  "sponsored": false,
+  "featured": false,
+  "reviews": []
+ },
+ "wh_reindeer": {
+  "name": "Adult Reindeer Costume, Full Head, One Size (Worn Once, Cried In)",
+  "category": "Deals",
+  "price": 8.0,
+  "was": 95.0,
+  "seller": "WHAAT?",
+  "rating": 3.9,
+  "review_count": 25,
+  "keywords": "reindeer costume adult suit",
+  "units": 1,
+  "moq": 1,
+  "stock": 1,
+  "desc": "A full reindeer suit with a big soft head, felt antlers and very kind eyes. You can see out, and nobody can see in. Worn once, to an office party. There's some dampness in the head. It's dried.",
+  "specs": {
+   "Head": "Full, padded",
+   "Eyes": "Kind",
+   "Size": "One"
+  },
+  "art": {
+   "kind": "antlers",
+   "color": "#8A5A3A",
+   "color2": "#5B3A1E",
+   "label": ""
+  },
+  "ship": [
+   "wh_locker"
+  ],
+  "sponsored": false,
+  "featured": false,
+  "reviews": []
+ },
+ "wh_boxes": {
+  "name": "Misprinted Cardboard Boxes, 20-Pack ('HUMAN TEETH (SORTED)' and Others)",
+  "category": "Deals",
+  "price": 4.0,
+  "was": 44.0,
+  "seller": "WHAAT?",
+  "rating": 4.1,
+  "review_count": 32,
+  "keywords": "cardboard boxes printed",
+  "units": 1,
+  "moq": 1,
+  "stock": 1,
+  "desc": "Twenty stout cardboard boxes, printed on all sides by a company that then went very quiet. Ten say HUMAN TEETH (SORTED). Five say WASPS (MIXED). Five say RETURN OF SAMPLE. All of them were empty when they came to us.",
+  "specs": {
+   "Count": "20",
+   "Strength": "Double wall",
+   "Teeth": "None"
+  },
+  "art": {
+   "kind": "box",
+   "color": "#C98B5A",
+   "color2": "#C0392B",
+   "label": "TEETH"
+  },
+  "ship": [
+   "wh_locker"
+  ],
+  "sponsored": false,
+  "featured": false,
+  "reviews": []
+ },
+ "wh_cast": {
+  "name": "Comedy Leg Cast with Crutch, Slip-On (Drama School Surplus)",
+  "category": "Deals",
+  "price": 6.0,
+  "was": 72.0,
+  "seller": "WHAAT?",
+  "rating": 4.3,
+  "review_count": 39,
+  "keywords": "leg cast fake crutch prop",
+  "units": 1,
+  "moq": 1,
+  "stock": 1,
+  "desc": "A lightweight plaster-look cast, foot to knee, with a zip up the back and one crutch. It takes pen very well. From a drama school, where it played a broken leg in nine productions and was twice reviewed.",
+  "specs": {
+   "Fits": "Either leg",
+   "Zip": "At the back",
+   "Pain": "None"
+  },
+  "art": {
+   "kind": "cast",
+   "color": "#F4F1EA",
+   "color2": "#C9D1D9",
+   "label": "ACK!"
+  },
+  "ship": [
+   "wh_locker"
+  ],
+  "sponsored": false,
+  "featured": false,
+  "reviews": []
+ },
+ "wh_stompers": {
+  "name": "Dinosaur Foot Stompers, Adult, Leaves 3-Toed Prints (Museum Shop Overstock)",
+  "category": "Deals",
+  "price": 5.0,
+  "was": 38.0,
+  "seller": "WHAAT?",
+  "rating": 4.6,
+  "review_count": 46,
+  "keywords": "dinosaur feet footprints foam",
+  "units": 1,
+  "moq": 1,
+  "stock": 1,
+  "desc": "Two big foam feet on straps. Wherever you walk, something with three toes has walked. Made for a museum, who found that visitors followed the tracks into a staff toilet.",
+  "specs": {
+   "Fits": "Any shoe",
+   "Toes": "3 per foot",
+   "Print": "14 in"
+  },
+  "art": {
+   "kind": "footprint",
+   "color": "#6CC24A",
+   "color2": "#3F7D3A",
+   "label": "3 TOE"
+  },
+  "ship": [
+   "wh_locker"
+  ],
+  "sponsored": false,
+  "featured": false,
+  "reviews": []
+ },
+ "wh_horserear": {
+  "name": "Pantomime Horse, Rear Half Only (Front Half Left the Company)",
+  "category": "Deals",
+  "price": 7.0,
+  "was": 110.0,
+  "seller": "WHAAT?",
+  "rating": 3.6,
+  "review_count": 53,
+  "keywords": "pantomime horse costume half",
+  "units": 1,
+  "moq": 1,
+  "stock": 1,
+  "desc": "The back end of a two-man horse costume: hind legs, hooves and a swishing tail. The front half got a better offer. Fastens to any other half with six big press studs.",
+  "specs": {
+   "Half": "Rear",
+   "Tail": "Swishes",
+   "Performer": "Needs to be a good sport"
+  },
+  "art": {
+   "kind": "halfhorse",
+   "color": "#8A4B1F",
+   "color2": "#3A2010",
+   "label": "BACK"
+  },
+  "ship": [
+   "wh_locker"
+  ],
+  "sponsored": false,
+  "featured": false,
+  "reviews": []
+ },
+ "wh_turkeymould": {
+  "name": "Life-Size Turkey Ice Mould, Silicone (Caterer Lost the Bet)",
+  "category": "Deals",
+  "price": 5.0,
+  "was": 60.0,
+  "seller": "WHAAT?",
+  "rating": 3.9,
+  "review_count": 60,
+  "keywords": "turkey ice mould jelly silicone",
+  "units": 1,
+  "moq": 1,
+  "stock": 1,
+  "desc": "Fill with anything that freezes, wait, and turn out a full-size roast turkey with legs, wings and a certain expression. A caterer ordered it for a bet, and he won't tell us what the bet was. He lost.",
+  "specs": {
+   "Makes": "12 lb of turkey shape",
+   "Material": "Silicone",
+   "Turkey": "None"
+  },
+  "art": {
+   "kind": "mould",
+   "color": "#6EC6E8",
+   "color2": "#C9D1D9",
+   "label": "GOBBLE"
+  },
+  "ship": [
+   "wh_locker"
+  ],
+  "sponsored": false,
+  "featured": false,
+  "reviews": []
+ },
+ "wh_officerecord": {
+  "name": "'Sounds of a Busy Office' (Vinyl LP, 1974, Two Sides of Typing)",
+  "category": "Deals",
+  "price": 4.0,
+  "was": 45.0,
+  "seller": "WHAAT?",
+  "rating": 4.1,
+  "review_count": 67,
+  "keywords": "vinyl record office sounds",
+  "units": 1,
+  "moq": 1,
+  "stock": 1,
+  "desc": "Recorded for people who'd retired and couldn't settle. Side one: typing, sighing, a drawer. Side two: somebody makes a tea. It comes with a small plastic player, because we found one in the box.",
+  "specs": {
+   "Side one": "Typing (Several People)",
+   "Side two": "Tea",
+   "Player": "Included"
+  },
+  "art": {
+   "kind": "record",
+   "color": "#1E1E1E",
+   "color2": "#C9A227",
+   "label": "TYPE"
+  },
+  "ship": [
+   "wh_locker"
+  ],
+  "sponsored": false,
+  "featured": false,
+  "reviews": []
+ },
+ "wh_pramwheels": {
+  "name": "Vintage Pram Wheels, Set of 4 with Axles (Pram Sold to a Museum)",
+  "category": "Deals",
+  "price": 8.0,
+  "was": 85.0,
+  "seller": "WHAAT?",
+  "rating": 4.3,
+  "review_count": 14,
+  "keywords": "pram wheels axles set",
+  "units": 1,
+  "moq": 1,
+  "stock": 1,
+  "desc": "Four large sprung wheels on two axles, with white tyres and a gentle squeak. The museum only wanted the body. They bolt on to anything flat, and then it's not flat any more, it's off down the road.",
+  "specs": {
+   "Wheels": "4, 16 in",
+   "Axles": "2, with brackets",
+   "Brakes": "Optimism"
+  },
+  "art": {
+   "kind": "wheel",
+   "color": "#C0C6CC",
+   "color2": "#1E1E1E",
+   "label": "x4"
+  },
+  "ship": [
+   "wh_locker"
+  ],
+  "sponsored": false,
+  "featured": false,
+  "reviews": []
+ },
+ "wh_curtains": {
+  "name": "Miniature Theatre Curtains, Red Velvet, 5 ft, Working Cord (Puppet Tour Cancelled)",
+  "category": "Deals",
+  "price": 9.0,
+  "was": 130.0,
+  "seller": "WHAAT?",
+  "rating": 4.6,
+  "review_count": 21,
+  "keywords": "theatre curtains red velvet cord",
+  "units": 1,
+  "moq": 1,
+  "stock": 1,
+  "desc": "Red velvet curtains with a gold fringe on a five-foot rail. Pull the cord and they sweep open. Pull it again and it's over. From a touring puppet theatre. The puppets have asked for privacy.",
+  "specs": {
+   "Width": "5 ft",
+   "Drop": "5 ft",
+   "Cord": "Works. Very satisfying"
+  },
+  "art": {
+   "kind": "curtain",
+   "color": "#8E1F1F",
+   "color2": "#C9A227",
+   "label": "ACT I"
+  },
+  "ship": [
+   "wh_locker"
+  ],
+  "sponsored": false,
+  "featured": false,
+  "reviews": []
+ },
+ "wh_bangbutton": {
+  "name": "Giant Sound-Effect Button: 'BANG' (Radio Station Clear-Out)",
+  "category": "Deals",
+  "price": 5.0,
+  "was": 49.0,
+  "seller": "WHAAT?",
+  "rating": 3.6,
+  "review_count": 28,
+  "keywords": "sound button bang large",
+  "units": 1,
+  "moq": 1,
+  "stock": 1,
+  "desc": "A big soft red button, a foot across and low to the floor. Lean on it and it goes BANG, very loudly indeed. It doesn't do anything else. The station had one for DOOR and one for DUCK, but they've gone.",
+  "specs": {
+   "Diameter": "12 in",
+   "Sounds": "1",
+   "Pressing force": "Light. A nose would do it"
+  },
+  "art": {
+   "kind": "button",
+   "color": "#E2574C",
+   "color2": "#1E1E1E",
+   "label": "BANG"
+  },
+  "ship": [
+   "wh_locker"
+  ],
+  "sponsored": false,
+  "featured": false,
+  "reviews": []
+ },
+ "wh_kevin": {
+  "name": "'HELLO MY NAME IS KEVIN' Badges, 100-Pack (Conference Had One Kevin)",
+  "category": "Deals",
+  "price": 2.0,
+  "was": 25.0,
+  "seller": "WHAAT?",
+  "rating": 3.9,
+  "review_count": 35,
+  "keywords": "name badge kevin badges",
+  "units": 1,
+  "moq": 1,
+  "stock": 1,
+  "desc": "One hundred pre-printed name badges with a strong pin on the back. The conference needed one. He didn't come.",
+  "specs": {
+   "Count": "100",
+   "Name": "Kevin",
+   "Pin": "Strong"
+  },
+  "art": {
+   "kind": "badge",
+   "color": "#2F6FB0",
+   "color2": "#FFFFFF",
+   "label": "KEVIN"
+  },
+  "ship": [
+   "wh_locker"
+  ],
+  "sponsored": false,
+  "featured": false,
+  "reviews": []
+ },
+ "wh_golfcup": {
+  "name": "Golf Hole Cup and Flag, Number 18 (Course Is Now a Car Park)",
+  "category": "Deals",
+  "price": 6.0,
+  "was": 58.0,
+  "seller": "WHAAT?",
+  "rating": 4.1,
+  "review_count": 42,
+  "keywords": "golf cup flag hole",
+  "units": 1,
+  "moq": 1,
+  "stock": 1,
+  "desc": "A regulation cup and a five-foot flagstick with the number 18 on it. It stands up on its own, on a flat weighted ring. The course is a car park now. People still go quiet when they walk past the spot.",
+  "specs": {
+   "Cup": "4.25 in",
+   "Flag": "No. 18",
+   "Base": "Weighted ring, sits on any floor"
+  },
+  "art": {
+   "kind": "golf",
+   "color": "#FFFFFF",
+   "color2": "#C0392B",
+   "label": "18"
+  },
+  "ship": [
+   "wh_locker"
+  ],
+  "sponsored": false,
+  "featured": false,
+  "reviews": []
+ },
+ "wh_soldier": {
+  "name": "Wind-Up Marching Soldier, Tin, 14 inch, Metal Boots (Marches in Circles)",
+  "category": "Deals",
+  "price": 7.0,
+  "was": 66.0,
+  "seller": "WHAAT?",
+  "rating": 4.3,
+  "review_count": 49,
+  "keywords": "tin soldier wind up marching toy",
+  "units": 1,
+  "moq": 1,
+  "stock": 1,
+  "desc": "Fourteen inches of tin guardsman, with proper metal boots. Wind him up and he goes left, right, left, right, round and round, for fifty minutes. He should go in a straight line. He's never been told.",
+  "specs": {
+   "Height": "14 in",
+   "Runs": "50 min per wind",
+   "Direction": "Round"
+  },
+  "art": {
+   "kind": "soldier",
+   "color": "#C0392B",
+   "color2": "#22304F",
+   "label": ""
+  },
+  "ship": [
+   "wh_locker"
+  ],
+  "sponsored": false,
+  "featured": false,
+  "reviews": []
+ },
+ "wh_spool": {
+  "name": "Giant Wooden Cable Reel, 5 ft Across (Power Company Won't Collect It)",
+  "category": "Deals",
+  "price": 8.0,
+  "was": 90.0,
+  "seller": "WHAAT?",
+  "rating": 4.6,
+  "review_count": 56,
+  "keywords": "cable reel spool wooden drum",
+  "units": 1,
+  "moq": 1,
+  "stock": 1,
+  "desc": "A great big wooden drum that used to have cable on it. On its side it stands about table height and five feet across. It's perfectly round. It says HIGH VOLTAGE. It isn't, any more.",
+  "specs": {
+   "Diameter": "5 ft",
+   "Height on its side": "29 in",
+   "Voltage": "None now"
+  },
+  "art": {
+   "kind": "spool",
+   "color": "#C98B4F",
+   "color2": "#8A5A3A",
+   "label": "5 FT"
+  },
+  "ship": [
+   "wh_locker"
+  ],
+  "sponsored": false,
+  "featured": false,
+  "reviews": []
+ },
+ "wh_sydneyhats": {
+  "name": "'HAPPY NEW YEAR SYDNEY' Party Hats, 50-Pack with Countdown CD (Wrong Hemisphere)",
+  "category": "Deals",
+  "price": 3.0,
+  "was": 40.0,
+  "seller": "WHAAT?",
+  "rating": 3.6,
+  "review_count": 63,
+  "keywords": "party hats sydney new year",
+  "units": 1,
+  "moq": 1,
+  "stock": 1,
+  "desc": "Fifty glittery hats and a recording of ten thousand people counting backwards. They were meant to be in Sydney. They came here. By the time anybody noticed, it had already been midnight there for a week.",
+  "specs": {
+   "Count": "50",
+   "Countdown": "On CD, with fireworks",
+   "Time zone": "UTC+11"
+  },
+  "art": {
+   "kind": "hat",
+   "color": "#C2577A",
+   "color2": "#F2C230",
+   "label": "SYDNEY"
+  },
+  "ship": [
+   "wh_locker"
+  ],
+  "sponsored": false,
+  "featured": false,
+  "reviews": []
+ },
+ "wh_shopdummy": {
+  "name": "Gentleman's Outfitters Display Dummy, Moustache, Eyes Closed (Shop Haunted, They Say)",
+  "category": "Deals",
+  "price": 13.0,
+  "was": 220.0,
+  "seller": "WHAAT?",
+  "rating": 3.9,
+  "review_count": 10,
+  "keywords": "shop dummy mannequin man",
+  "units": 1,
+  "moq": 1,
+  "stock": 1,
+  "desc": "A full-size painted shop gentleman with a neat moustache. He stands up on his own in all weathers. The painter gave him closed eyes, because the staff didn't like the other ones. He's very calm.",
+  "specs": {
+   "Height": "5 ft 10 in",
+   "Eyes": "Closed, painted",
+   "Moustache": "His own"
+  },
+  "art": {
+   "kind": "figure",
+   "color": "#8A5A3A",
+   "color2": "#3A2010",
+   "label": "SIR"
+  },
+  "ship": [
+   "wh_locker"
+  ],
+  "sponsored": false,
+  "featured": false,
+  "reviews": []
+ },
+ "wh_harpsichord": {
+  "name": "Three-Quarters of a Harpsichord (Collection Only) (Delivered Anyway)",
+  "category": "Deals",
+  "price": 11.0,
+  "was": 900.0,
+  "seller": "WHAAT?",
+  "rating": 4.1,
+  "review_count": 17,
+  "keywords": "harpsichord piano",
+  "units": 1,
+  "moq": 1,
+  "stock": 1,
+  "desc": "It's missing the top octave and some of the middle. What's left is very well made. If you only know the lower three-quarters of a tune, this is the one for you.",
+  "specs": {
+   "Octaves": "3 of 4",
+   "Tuned": "Once",
+   "Legs": "Yes"
+  },
+  "art": {
+   "kind": "piano",
+   "color": "#8A5A3A",
+   "color2": "#C9A227",
+   "label": "3/4"
+  },
+  "ship": [
+   "wh_locker"
+  ],
+  "sponsored": false,
+  "featured": false,
+  "reviews": []
+ },
+ "wh_soup": {
+  "name": "Tinned Soup, No Labels, 30 Cans (Could Be Peaches)",
+  "category": "Deals",
+  "price": 5.0,
+  "was": 42.0,
+  "seller": "WHAAT?",
+  "rating": 4.3,
+  "review_count": 24,
+  "keywords": "tins soup peaches",
+  "units": 1,
+  "moq": 1,
+  "stock": 1,
+  "desc": "Thirty cans that got wet. The labels came off. The warehouse says it's soup. One of the warehouse says it's peaches. They've stopped having lunch together.",
+  "specs": {
+   "Cans": "30",
+   "Contents": "Soup or peaches",
+   "Refunds": "If it's peaches, you're welcome"
+  },
+  "art": {
+   "kind": "can",
+   "color": "#C0C6CC",
+   "color2": "#8E97A3",
+   "label": "?"
+  },
+  "ship": [
+   "wh_locker"
+  ],
+  "sponsored": false,
+  "featured": false,
+  "reviews": []
+ },
+ "wh_trophy2": {
+  "name": "Trophy: 'SECOND BEST DAD 1998' (Unclaimed)",
+  "category": "Deals",
+  "price": 2.0,
+  "was": 22.0,
+  "seller": "WHAAT?",
+  "rating": 4.6,
+  "review_count": 31,
+  "keywords": "trophy dad",
+  "units": 1,
+  "moq": 1,
+  "stock": 1,
+  "desc": "Silver finish, marble-ish base. It was engraved, paid for, and never picked up. We've rung.",
+  "specs": {
+   "Height": "9 in",
+   "Year": "1998",
+   "Best Dad": "Not known to us"
+  },
+  "art": {
+   "kind": "trophy",
+   "color": "#C0C6CC",
+   "color2": "#8E97A3",
+   "label": "2ND"
+  },
+  "ship": [
+   "wh_locker"
+  ],
+  "sponsored": false,
+  "featured": false,
+  "reviews": []
+ },
+ "wh_globehalf": {
+  "name": "Globe, Northern Hemisphere Only (Shelf Friendly)",
+  "category": "Deals",
+  "price": 4.0,
+  "was": 60.0,
+  "seller": "WHAAT?",
+  "rating": 3.6,
+  "review_count": 38,
+  "keywords": "globe half",
+  "units": 1,
+  "moq": 1,
+  "stock": 1,
+  "desc": "It sits flat. That's the advantage. If you need anything below the equator, there's a phone number.",
+  "specs": {
+   "Hemispheres": "1",
+   "Stands": "Very well",
+   "Australia": "No"
+  },
+  "art": {
+   "kind": "globe",
+   "color": "#2F8FCE",
+   "color2": "#6CC24A",
+   "label": "N"
+  },
+  "ship": [
+   "wh_locker"
+  ],
+  "sponsored": false,
+  "featured": false,
+  "reviews": []
+ },
+ "wh_calendar": {
+  "name": "2026 Desk Calendar, Unopened, Mint (Last Few Hours)",
+  "category": "Deals",
+  "price": 1.0,
+  "was": 15.0,
+  "seller": "WHAAT?",
+  "rating": 3.9,
+  "review_count": 45,
+  "keywords": "calendar 2026",
+  "units": 1,
+  "moq": 1,
+  "stock": 1,
+  "desc": "Brand new, still wrapped, all three hundred and sixty-five days. Good until midnight. We've priced it accordingly.",
+  "specs": {
+   "Year": "2026",
+   "Days left": "0.3",
+   "Condition": "Mint"
+  },
+  "art": {
+   "kind": "calendar",
+   "color": "#C0392B",
+   "color2": "#F4F1EA",
+   "label": "2026"
+  },
+  "ship": [
+   "wh_locker"
+  ],
+  "sponsored": false,
+  "featured": false,
+  "reviews": []
+ },
+ "wh_regret2": {
+  "name": "WHAAT? Box of Regret™: New Year, Same Box (Contents: Also Yes)",
+  "category": "Deals",
+  "price": 5.0,
+  "was": 5.0,
+  "seller": "WHAAT?",
+  "rating": 4.1,
+  "review_count": 52,
+  "keywords": "box of regret",
+  "units": 1,
+  "moq": 1,
+  "stock": 1,
+  "desc": "You remember the first one. Or you don't, and that's between you and it.",
+  "specs": {
+   "Contents": "Also yes",
+   "Weight": "More than last time",
+   "Ticking": "That's normal"
+  },
+  "art": {
+   "kind": "box",
+   "color": "#5B2B8C",
+   "color2": "#F2B705",
+   "label": "YES"
+  },
+  "ship": [
+   "wh_locker"
+  ],
+  "sponsored": false,
+  "featured": false,
+  "reviews": []
+ },
+ "wh_gravy": {
+  "name": "Commemorative Gravy Boat, Wedding of 'Alan & Denise' (It's Complicated)",
+  "category": "Deals",
+  "price": 2.0,
+  "was": 30.0,
+  "seller": "WHAAT?",
+  "rating": 4.3,
+  "review_count": 59,
+  "keywords": "gravy boat china",
+  "units": 1,
+  "moq": 1,
+  "stock": 1,
+  "desc": "Bone china, gold rim, two names and a date. We've got four hundred. Nobody's told us what happened, but we've got four hundred.",
+  "specs": {
+   "Capacity": "12 oz",
+   "Names": "Alan, Denise",
+   "Status": "It's complicated"
+  },
+  "art": {
+   "kind": "jug",
+   "color": "#F4F1EA",
+   "color2": "#C9A227",
+   "label": "A & D"
+  },
+  "ship": [
+   "wh_locker"
+  ],
+  "sponsored": false,
+  "featured": false,
+  "reviews": []
+ },
+ "wh_bud_printer_penguin": {
+  "name": "DESK BUDDIES Series 2: Printer Penguin (1 of 5)",
+  "category": "Collectibles",
+  "price": 9.0,
+  "was": 36.0,
+  "seller": "WHAAT?",
+  "rating": 5.0,
+  "review_count": 212,
+  "keywords": "desk buddies figure collectible",
+  "units": 1,
+  "moq": 1,
+  "stock": 1,
+  "desc": "A small penguin holding a very long piece of paper. He says PC LOAD LETTER if you squeeze him. He doesn't. It's just printed on him.",
+  "specs": {
+   "Height": "3 in",
+   "Series": "Series 2",
+   "Figure": "1 of 5",
+   "Rarity": "Common"
+  },
+  "art": {
+   "kind": "figure",
+   "color": "#1E1E1E",
+   "color2": "#FFFFFF",
+   "label": "1/5"
+  },
+  "ship": [
+   "wh_locker"
+  ],
+  "sponsored": false,
+  "featured": false,
+  "reviews": [],
+  "collectible": "desk_buddies_2"
+ },
+ "wh_bud_meeting_moose": {
+  "name": "DESK BUDDIES Series 2: Meeting Moose (2 of 5)",
+  "category": "Collectibles",
+  "price": 9.0,
+  "was": 36.0,
+  "seller": "WHAAT?",
+  "rating": 5.0,
+  "review_count": 249,
+  "keywords": "desk buddies figure collectible",
+  "units": 1,
+  "moq": 1,
+  "stock": 1,
+  "desc": "He could have been an email. His antlers hold two pens and one grudge.",
+  "specs": {
+   "Height": "3 in",
+   "Series": "Series 2",
+   "Figure": "2 of 5",
+   "Rarity": "Common"
+  },
+  "art": {
+   "kind": "figure",
+   "color": "#8A5A3A",
+   "color2": "#FFFFFF",
+   "label": "2/5"
+  },
+  "ship": [
+   "wh_locker"
+  ],
+  "sponsored": false,
+  "featured": false,
+  "reviews": [],
+  "collectible": "desk_buddies_2"
+ },
+ "wh_bud_overtime_otter": {
+  "name": "DESK BUDDIES Series 2: Overtime Otter (3 of 5)",
+  "category": "Collectibles",
+  "price": 10.0,
+  "was": 40.0,
+  "seller": "WHAAT?",
+  "rating": 5.0,
+  "review_count": 286,
+  "keywords": "desk buddies figure collectible",
+  "units": 1,
+  "moq": 1,
+  "stock": 1,
+  "desc": "Floats on his back, looking at his watch. It's ten past seven. It's always ten past seven.",
+  "specs": {
+   "Height": "3 in",
+   "Series": "Series 2",
+   "Figure": "3 of 5",
+   "Rarity": "Common"
+  },
+  "art": {
+   "kind": "figure",
+   "color": "#5B6B82",
+   "color2": "#FFFFFF",
+   "label": "3/5"
+  },
+  "ship": [
+   "wh_locker"
+  ],
+  "sponsored": false,
+  "featured": false,
+  "reviews": [],
+  "collectible": "desk_buddies_2"
+ },
+ "wh_bud_passive_aggressive_panda": {
+  "name": "DESK BUDDIES Series 2: Passive-Aggressive Panda (4 of 5)",
+  "category": "Collectibles",
+  "price": 11.0,
+  "was": 44.0,
+  "seller": "WHAAT?",
+  "rating": 5.0,
+  "review_count": 323,
+  "keywords": "desk buddies figure collectible",
+  "units": 1,
+  "moq": 1,
+  "stock": 1,
+  "desc": "Holding a tiny sign: 'Per my last email.' Turns away slightly when you come in.",
+  "specs": {
+   "Height": "3 in",
+   "Series": "Series 2",
+   "Figure": "4 of 5",
+   "Rarity": "Common"
+  },
+  "art": {
+   "kind": "figure",
+   "color": "#C9D1D9",
+   "color2": "#FFFFFF",
+   "label": "4/5"
+  },
+  "ship": [
+   "wh_locker"
+  ],
+  "sponsored": false,
+  "featured": false,
+  "reviews": [],
+  "collectible": "desk_buddies_2"
+ },
+ "wh_bud_annex_axolotl": {
+  "name": "DESK BUDDIES Series 2: Annex Axolotl (Chase Figure) (5 of 5)",
+  "category": "Collectibles",
+  "price": 24.0,
+  "was": 96.0,
+  "seller": "WHAAT?",
+  "rating": 5.0,
+  "review_count": 360,
+  "keywords": "desk buddies figure collectible",
+  "units": 1,
+  "moq": 1,
+  "stock": 1,
+  "desc": "The chase figure. Pale, smiling, and cold to the touch. It's the vinyl. Completes Series 2.",
+  "specs": {
+   "Height": "3 in",
+   "Series": "Series 2",
+   "Figure": "5 of 5",
+   "Rarity": "Chase"
+  },
+  "art": {
+   "kind": "figure",
+   "color": "#E9A6B8",
+   "color2": "#FFFFFF",
+   "label": "5/5"
+  },
+  "ship": [
+   "wh_locker"
+  ],
+  "sponsored": false,
+  "featured": false,
+  "reviews": [],
+  "collectible": "desk_buddies_2"
+ },
+ "wh_bud_tinsel_tortoise": {
+  "name": "DESK BUDDIES Holiday Edition: Tinsel Tortoise (1 of 5)",
+  "category": "Collectibles",
+  "price": 9.0,
+  "was": 36.0,
+  "seller": "WHAAT?",
+  "rating": 5.0,
+  "review_count": 212,
+  "keywords": "desk buddies figure collectible",
+  "units": 1,
+  "moq": 1,
+  "stock": 1,
+  "desc": "Wrapped in January. Still unwrapping himself.",
+  "specs": {
+   "Height": "3 in",
+   "Series": "Holiday Edition",
+   "Figure": "1 of 5",
+   "Rarity": "Common"
+  },
+  "art": {
+   "kind": "figure",
+   "color": "#3F7D3A",
+   "color2": "#C0392B",
+   "label": "1/5"
+  },
+  "ship": [
+   "wh_locker"
+  ],
+  "sponsored": false,
+  "featured": false,
+  "reviews": [],
+  "collectible": "desk_buddies_h"
+ },
+ "wh_bud_mistletoad": {
+  "name": "DESK BUDDIES Holiday Edition: Mistletoad (2 of 5)",
+  "category": "Collectibles",
+  "price": 9.0,
+  "was": 36.0,
+  "seller": "WHAAT?",
+  "rating": 5.0,
+  "review_count": 249,
+  "keywords": "desk buddies figure collectible",
+  "units": 1,
+  "moq": 1,
+  "stock": 1,
+  "desc": "Waits under the monitor. Nobody has ever come.",
+  "specs": {
+   "Height": "3 in",
+   "Series": "Holiday Edition",
+   "Figure": "2 of 5",
+   "Rarity": "Common"
+  },
+  "art": {
+   "kind": "figure",
+   "color": "#6CC24A",
+   "color2": "#C0392B",
+   "label": "2/5"
+  },
+  "ship": [
+   "wh_locker"
+  ],
+  "sponsored": false,
+  "featured": false,
+  "reviews": [],
+  "collectible": "desk_buddies_h"
+ },
+ "wh_bud_eggnog_hog": {
+  "name": "DESK BUDDIES Holiday Edition: Eggnog Hog (3 of 5)",
+  "category": "Collectibles",
+  "price": 10.0,
+  "was": 40.0,
+  "seller": "WHAAT?",
+  "rating": 5.0,
+  "review_count": 286,
+  "keywords": "desk buddies figure collectible",
+  "units": 1,
+  "moq": 1,
+  "stock": 1,
+  "desc": "Has had four. Wants to tell you something about the merger.",
+  "specs": {
+   "Height": "3 in",
+   "Series": "Holiday Edition",
+   "Figure": "3 of 5",
+   "Rarity": "Common"
+  },
+  "art": {
+   "kind": "figure",
+   "color": "#E9DCC9",
+   "color2": "#C0392B",
+   "label": "3/5"
+  },
+  "ship": [
+   "wh_locker"
+  ],
+  "sponsored": false,
+  "featured": false,
+  "reviews": [],
+  "collectible": "desk_buddies_h"
+ },
+ "wh_bud_resolution_rhino": {
+  "name": "DESK BUDDIES Holiday Edition: Resolution Rhino (4 of 5)",
+  "category": "Collectibles",
+  "price": 11.0,
+  "was": 44.0,
+  "seller": "WHAAT?",
+  "rating": 5.0,
+  "review_count": 323,
+  "keywords": "desk buddies figure collectible",
+  "units": 1,
+  "moq": 1,
+  "stock": 1,
+  "desc": "Going to be a gazelle by March.",
+  "specs": {
+   "Height": "3 in",
+   "Series": "Holiday Edition",
+   "Figure": "4 of 5",
+   "Rarity": "Common"
+  },
+  "art": {
+   "kind": "figure",
+   "color": "#8E97A3",
+   "color2": "#C0392B",
+   "label": "4/5"
+  },
+  "ship": [
+   "wh_locker"
+  ],
+  "sponsored": false,
+  "featured": false,
+  "reviews": [],
+  "collectible": "desk_buddies_h"
+ },
+ "wh_bud_the_night_shift": {
+  "name": "DESK BUDDIES Holiday Edition: The Night Shift (Chase Figure) (5 of 5)",
+  "category": "Collectibles",
+  "price": 24.0,
+  "was": 96.0,
+  "seller": "WHAAT?",
+  "rating": 5.0,
+  "review_count": 360,
+  "keywords": "desk buddies figure collectible",
+  "units": 1,
+  "moq": 1,
+  "stock": 1,
+  "desc": "The chase figure. A small grey man, holding a lantern. He isn't on the box. Completes the Holiday Edition.",
+  "specs": {
+   "Height": "3 in",
+   "Series": "Holiday Edition",
+   "Figure": "5 of 5",
+   "Rarity": "Chase"
+  },
+  "art": {
+   "kind": "figure",
+   "color": "#1F2A44",
+   "color2": "#C0392B",
+   "label": "5/5"
+  },
+  "ship": [
+   "wh_locker"
+  ],
+  "sponsored": false,
+  "featured": false,
+  "reviews": [],
+  "collectible": "desk_buddies_h"
+ }
+}

@@ -1,0 +1,2881 @@
+{
+ "pr_vase_no": {
+  "retailer": "properly",
+  "name": "The Vase that Wants Nothing",
+  "category": "objects",
+  "price": 84.0,
+  "seller": "Quiet Objects",
+  "rating": 4.6,
+  "review_count": 44,
+  "sponsored": false,
+  "featured": true,
+  "keywords": "vase ceramic white object flowers empty",
+  "desc": "a vessel for the idea of flowers. please do not add flowers. it was thrown by one person, once, with regret.",
+  "specs": {
+   "clay": "grey, coastal",
+   "flowers": "no",
+   "height": "9 in"
+  },
+  "ship": [
+   "pr_std",
+   "pr_over"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 15,
+  "art": {
+   "kind": "vase",
+   "color": "#E8E2D8",
+   "color2": "#B8AFA2",
+   "label": ""
+  },
+  "reviews": [
+   {
+    "name": "m.",
+    "stars": 5,
+    "title": "full",
+    "text": "of nothing. finally.",
+    "verified": true
+   }
+  ]
+ },
+ "pr_bowl_wide": {
+  "retailer": "properly",
+  "name": "Wide Bowl, for Keys and Apologies",
+  "category": "objects",
+  "price": 62.0,
+  "seller": "Studio Hesitate",
+  "rating": 4.4,
+  "review_count": 14,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "bowl ceramic wide keys tray dish entrance",
+  "desc": "it lives near a door. so do most goodbyes.",
+  "specs": {
+   "glaze": "ash",
+   "diameter": "11 in",
+   "keys": "up to 3"
+  },
+  "ship": [
+   "pr_std",
+   "pr_over"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 10,
+  "art": {
+   "kind": "bowl",
+   "color": "#C98B6B",
+   "color2": "#E8E2D8",
+   "label": ""
+  },
+  "reviews": [
+   {
+    "name": "ilse",
+    "stars": 4,
+    "title": "keys",
+    "text": "there were four. we chose.",
+    "verified": true
+   }
+  ]
+ },
+ "pr_candle_library": {
+  "retailer": "properly",
+  "name": "Candle no. 7, 'a Library that Burned'",
+  "category": "objects",
+  "price": 54.0,
+  "seller": "Properly Atelier",
+  "rating": 4.7,
+  "review_count": 30,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "candle scent smoke paper wax gift",
+  "desc": "paper, dust, and a warm draught of consequence. burns forty hours. the library took six.",
+  "specs": {
+   "burn": "40 hrs",
+   "wick": "cotton",
+   "notes": "paper, dust, consequence"
+  },
+  "ship": [
+   "pr_std",
+   "pr_over"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 21,
+  "art": {
+   "kind": "candle",
+   "color": "#3A2E22",
+   "color2": "#C98B4F",
+   "label": "7"
+  },
+  "reviews": [
+   {
+    "name": "a former librarian",
+    "stars": 5,
+    "title": "accurate",
+    "text": "i had to sit outside.",
+    "verified": true
+   }
+  ]
+ },
+ "pr_candle_none": {
+  "retailer": "properly",
+  "name": "Candle no. 0, Unscented, Unlit",
+  "category": "objects",
+  "price": 48.0,
+  "seller": "Studio Hesitate",
+  "rating": 4.4,
+  "review_count": 47,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "candle unscented white plain wax minimal",
+  "desc": "we would prefer you didn't light it.",
+  "specs": {
+   "scent": "none",
+   "flame": "discouraged"
+  },
+  "ship": [
+   "pr_std",
+   "pr_over"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 22,
+  "art": {
+   "kind": "candle",
+   "color": "#F4F1EA",
+   "color2": "#C9C2B8",
+   "label": "0"
+  },
+  "reviews": [
+   {
+    "name": "k",
+    "stars": 4,
+    "title": "dark",
+    "text": "as intended.",
+    "verified": true
+   }
+  ]
+ },
+ "pr_matches": {
+  "retailer": "properly",
+  "name": "Matches, for One Evening",
+  "category": "objects",
+  "price": 18.0,
+  "seller": "Quiet Objects",
+  "rating": 4.8,
+  "review_count": 16,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "matches box fire candle long fireplace",
+  "desc": "twelve long matches in a drawer of recycled atlas. choose the evening well.",
+  "specs": {
+   "count": "12",
+   "length": "8 in",
+   "atlas": "the netherlands"
+  },
+  "ship": [
+   "pr_std",
+   "pr_over"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 19,
+  "art": {
+   "kind": "box",
+   "color": "#8E1F1F",
+   "color2": "#F4F1EA",
+   "label": ""
+  },
+  "reviews": [
+   {
+    "name": "r. and p.",
+    "stars": 5,
+    "title": "the ninth",
+    "text": "was the good one.",
+    "verified": true
+   }
+  ]
+ },
+ "pr_soap_stone": {
+  "retailer": "properly",
+  "name": "Soap in the Shape of a Stone in the Shape of Soap",
+  "category": "bathing",
+  "price": 26.0,
+  "seller": "Studio Hesitate",
+  "rating": 4.4,
+  "review_count": 21,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "soap bar bath stone handmade grey",
+  "desc": "we made soap look like a stone that had been worn to look like soap. the circle closes.",
+  "specs": {
+   "weight": "6 oz",
+   "scent": "rain",
+   "floats": "no, philosophically"
+  },
+  "ship": [
+   "pr_std",
+   "pr_over"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 16,
+  "art": {
+   "kind": "egg",
+   "color": "#A7A39B",
+   "color2": "#8E8A82",
+   "label": ""
+  },
+  "reviews": [
+   {
+    "name": "jonas",
+    "stars": 4,
+    "title": "washed",
+    "text": "with, i think, the stone.",
+    "verified": true
+   }
+  ]
+ },
+ "pr_towel_linen": {
+  "retailer": "properly",
+  "name": "A Towel of Unbleached Linen, Slow to Dry",
+  "category": "bathing",
+  "price": 58.0,
+  "seller": "Maison Absence",
+  "rating": 4.4,
+  "review_count": 62,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "towel linen bath natural hand",
+  "desc": "absorbs little. it is not that kind of towel. it is with you while you are wet.",
+  "specs": {
+   "flax": "belgian",
+   "dry time": "two days",
+   "size": "28 x 55 in"
+  },
+  "ship": [
+   "pr_std",
+   "pr_over"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 19,
+  "art": {
+   "kind": "towel",
+   "color": "#D9CBB0",
+   "color2": "#B8A888",
+   "label": ""
+  },
+  "reviews": [
+   {
+    "name": "dripping, basel",
+    "stars": 3,
+    "title": "still wet",
+    "text": "but accompanied.",
+    "verified": false
+   }
+  ]
+ },
+ "pr_robe": {
+  "retailer": "properly",
+  "name": "Robe for the Long Morning",
+  "category": "bathing",
+  "price": 148.0,
+  "seller": "Maison Absence",
+  "rating": 4.7,
+  "review_count": 74,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "robe bathrobe linen dressing gown lounge",
+  "desc": "there is no evening version. by evening you will have decided.",
+  "specs": {
+   "cloth": "waffle cotton",
+   "pocket": "one, for a letter",
+   "belt": "long"
+  },
+  "ship": [
+   "pr_std",
+   "pr_over"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 9,
+  "art": {
+   "kind": "dress",
+   "color": "#B8AFA2",
+   "color2": "#8E8A82",
+   "label": ""
+  },
+  "reviews": [
+   {
+    "name": "t.",
+    "stars": 5,
+    "title": "2 pm",
+    "text": "still morning.",
+    "verified": true
+   }
+  ]
+ },
+ "pr_brush_body": {
+  "retailer": "properly",
+  "name": "Body Brush, Stern",
+  "category": "bathing",
+  "price": 38.0,
+  "seller": "Quiet Objects",
+  "rating": 4.5,
+  "review_count": 38,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "body brush bristle bath back exfoliate",
+  "desc": "made by a cooperative of people who believe you can do better.",
+  "specs": {
+   "bristle": "tampico",
+   "handle": "beech",
+   "tone": "stern"
+  },
+  "ship": [
+   "pr_std",
+   "pr_over"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 13,
+  "art": {
+   "kind": "brush",
+   "color": "#C98B4F",
+   "color2": "#5B3A1E",
+   "label": ""
+  },
+  "reviews": [
+   {
+    "name": "v.",
+    "stars": 5,
+    "title": "corrected",
+    "text": "i stand straighter.",
+    "verified": true
+   }
+  ]
+ },
+ "pr_bathsalt": {
+  "retailer": "properly",
+  "name": "Salt from a Sea we Will not Name",
+  "category": "bathing",
+  "price": 34.0,
+  "seller": "Atelier Lund",
+  "rating": 4.4,
+  "review_count": 23,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "bath salt sea mineral soak",
+  "desc": "if we told you, you would go there, and it would stop.",
+  "specs": {
+   "weight": "500 g",
+   "sea": "withheld",
+   "grain": "coarse"
+  },
+  "ship": [
+   "pr_std",
+   "pr_over"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 12,
+  "art": {
+   "kind": "jar",
+   "color": "#E6EEF2",
+   "color2": "#A7B2BC",
+   "label": ""
+  },
+  "reviews": [
+   {
+    "name": "nadja",
+    "stars": 4,
+    "title": "it's the baltic",
+    "text": "i know that salt.",
+    "verified": true
+   }
+  ]
+ },
+ "pr_blanket_grey": {
+  "retailer": "properly",
+  "name": "Blanket, the Colour of the Sky you Grew Up Under",
+  "category": "textiles",
+  "price": 168.0,
+  "seller": "Studio Hesitate",
+  "rating": 4.5,
+  "review_count": 24,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "blanket wool grey throw heavy bed",
+  "desc": "we asked you nothing. we guessed grey. we have not yet been wrong.",
+  "specs": {
+   "wool": "undyed",
+   "weight": "4 lb",
+   "size": "60 x 80 in"
+  },
+  "ship": [
+   "pr_std",
+   "pr_over"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 8,
+  "art": {
+   "kind": "towel",
+   "color": "#8E97A3",
+   "color2": "#6E7680",
+   "label": ""
+  },
+  "reviews": [
+   {
+    "name": "someone from ohio",
+    "stars": 5,
+    "title": "it was",
+    "text": "grey. how.",
+    "verified": true
+   }
+  ]
+ },
+ "pr_cushion_one": {
+  "retailer": "properly",
+  "name": "One Cushion",
+  "category": "textiles",
+  "price": 72.0,
+  "seller": "Studio Hesitate",
+  "rating": 4.4,
+  "review_count": 11,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "cushion pillow sofa linen square",
+  "desc": "not two. two is a set, and a set is an expectation.",
+  "specs": {
+   "fill": "feather",
+   "size": "20 in",
+   "count": "1"
+  },
+  "ship": [
+   "pr_std",
+   "pr_over"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 18,
+  "art": {
+   "kind": "pillow",
+   "color": "#B5654A",
+   "color2": "#8E4A34",
+   "label": ""
+  },
+  "reviews": [
+   {
+    "name": "elle",
+    "stars": 4,
+    "title": "lonely",
+    "text": "it's better at it than i am.",
+    "verified": false
+   }
+  ]
+ },
+ "pr_curtain_sheer": {
+  "retailer": "properly",
+  "name": "Sheer Curtain, for Being Almost Seen",
+  "category": "textiles",
+  "price": 96.0,
+  "seller": "Studio Hesitate",
+  "rating": 4.4,
+  "review_count": 53,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "curtain sheer linen window light panel",
+  "desc": "it softens the street and the street's opinion of you.",
+  "specs": {
+   "cloth": "gauze",
+   "length": "108 in",
+   "neighbours": "a rumour"
+  },
+  "ship": [
+   "pr_std",
+   "pr_over"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 4,
+  "art": {
+   "kind": "curtain",
+   "color": "#F4F1EA",
+   "color2": "#D9CBB0",
+   "label": ""
+  },
+  "reviews": [
+   {
+    "name": "mrs. a.",
+    "stars": 4,
+    "title": "almost",
+    "text": "they waved, uncertainly.",
+    "verified": true
+   }
+  ]
+ },
+ "pr_rug_undyed": {
+  "retailer": "properly",
+  "name": "Rug from One Patient Sheep",
+  "category": "textiles",
+  "price": 320.0,
+  "seller": "Maison Absence",
+  "rating": 4.7,
+  "review_count": 13,
+  "sponsored": false,
+  "featured": true,
+  "keywords": "rug wool undyed natural floor handwoven",
+  "desc": "her name is Odile. it took her nine years. walk on it lightly, or not at all.",
+  "specs": {
+   "sheep": "odile",
+   "years": "9",
+   "size": "5 x 7 ft"
+  },
+  "ship": [
+   "pr_std",
+   "pr_white"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 7,
+  "art": {
+   "kind": "rug",
+   "color": "#E2D8C4",
+   "color2": "#B8A888",
+   "label": ""
+  },
+  "reviews": [
+   {
+    "name": "h.",
+    "stars": 5,
+    "title": "thank you odile",
+    "text": "we walk around it.",
+    "verified": true
+   }
+  ]
+ },
+ "pr_tea_towel": {
+  "retailer": "properly",
+  "name": "Tea Towel Printed with a List of Things you Meant to Say",
+  "category": "textiles",
+  "price": 24.0,
+  "seller": "Properly Atelier",
+  "rating": 4.7,
+  "review_count": 28,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "tea towel kitchen linen print words",
+  "desc": "fades with washing. most things do.",
+  "specs": {
+   "cloth": "linen",
+   "items": "31",
+   "first to fade": "no. 12"
+  },
+  "ship": [
+   "pr_std",
+   "pr_over"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 8,
+  "art": {
+   "kind": "towel",
+   "color": "#F4F1EA",
+   "color2": "#8E1F1F",
+   "label": ""
+  },
+  "reviews": [
+   {
+    "name": "mum",
+    "stars": 5,
+    "title": "no. 12",
+    "text": "i rang him.",
+    "verified": true
+   }
+  ]
+ },
+ "pr_chair_no_arms": {
+  "retailer": "properly",
+  "name": "Chair, Armless, Facing Away",
+  "category": "furniture",
+  "price": 285.0,
+  "seller": "Studio Hesitate",
+  "rating": 4.4,
+  "review_count": 19,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "chair wooden seat dining armless beech",
+  "desc": "it can be turned round. it will turn back.",
+  "specs": {
+   "wood": "beech",
+   "arms": "none",
+   "faces": "away"
+  },
+  "ship": [
+   "pr_std",
+   "pr_white"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 14,
+  "art": {
+   "kind": "chair",
+   "color": "#C98B4F",
+   "color2": "#5B3A1E",
+   "label": ""
+  },
+  "reviews": [
+   {
+    "name": "guest",
+    "stars": 4,
+    "title": "i sat",
+    "text": "it was thinking of someone else.",
+    "verified": false
+   }
+  ]
+ },
+ "pr_stool_milking": {
+  "retailer": "properly",
+  "name": "Milking Stool, Retired",
+  "category": "furniture",
+  "price": 110.0,
+  "seller": "Properly Atelier",
+  "rating": 4.8,
+  "review_count": 24,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "stool wooden small rustic seat three legs",
+  "desc": "three legs, one century, no further questions.",
+  "specs": {
+   "legs": "3",
+   "age": "about 1920",
+   "cow": "passed"
+  },
+  "ship": [
+   "pr_std",
+   "pr_over"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 11,
+  "art": {
+   "kind": "stool",
+   "color": "#8A5A3A",
+   "color2": "#5B3A1E",
+   "label": ""
+  },
+  "reviews": [
+   {
+    "name": "p.",
+    "stars": 5,
+    "title": "i feel",
+    "text": "that i should apologise to a cow.",
+    "verified": true
+   }
+  ]
+ },
+ "pr_table_side": {
+  "retailer": "properly",
+  "name": "A Small Table for One Large Thought",
+  "category": "furniture",
+  "price": 190.0,
+  "seller": "Properly Atelier",
+  "rating": 4.5,
+  "review_count": 38,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "side table small round oak bedside",
+  "desc": "a second thought will not fit. we tested.",
+  "specs": {
+   "oak": "oiled",
+   "diameter": "14 in",
+   "thoughts": "1"
+  },
+  "ship": [
+   "pr_std",
+   "pr_white"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 21,
+  "art": {
+   "kind": "table",
+   "color": "#C98B4F",
+   "color2": "#8A5A3A",
+   "label": ""
+  },
+  "reviews": [
+   {
+    "name": "oskar",
+    "stars": 5,
+    "title": "one",
+    "text": "it was about lunch.",
+    "verified": true
+   }
+  ]
+ },
+ "pr_shelf_empty": {
+  "retailer": "properly",
+  "name": "Empty Shelf",
+  "category": "furniture",
+  "price": 140.0,
+  "seller": "Studio Hesitate",
+  "rating": 4.4,
+  "review_count": 8,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "shelf wall oak floating minimal wood",
+  "desc": "sold with nothing on it, as it should be kept.",
+  "specs": {
+   "oak": "yes",
+   "length": "36 in",
+   "objects": "0"
+  },
+  "ship": [
+   "pr_std",
+   "pr_over"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 14,
+  "art": {
+   "kind": "shelf",
+   "color": "#C98B4F",
+   "color2": "#B07A4A",
+   "label": ""
+  },
+  "reviews": [
+   {
+    "name": "lars",
+    "stars": 3,
+    "title": "i put a book",
+    "text": "i know. i know.",
+    "verified": true
+   }
+  ]
+ },
+ "pr_mirror_dim": {
+  "retailer": "properly",
+  "name": "Mirror, Slightly Unkind",
+  "category": "furniture",
+  "price": 175.0,
+  "seller": "Quiet Objects",
+  "rating": 4.4,
+  "review_count": 38,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "mirror wall antique glass old round",
+  "desc": "mercury glass, 1890s. it remembers better-looking people.",
+  "specs": {
+   "glass": "foxed",
+   "diameter": "18 in",
+   "kindness": "slight"
+  },
+  "ship": [
+   "pr_std",
+   "pr_over"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 11,
+  "art": {
+   "kind": "mirror",
+   "color": "#C9A227",
+   "color2": "#A7B2BC",
+   "label": ""
+  },
+  "reviews": [
+   {
+    "name": "d.",
+    "stars": 4,
+    "title": "fair",
+    "text": "my grandmother appears in it. i think it's me.",
+    "verified": true
+   }
+  ]
+ },
+ "pr_coat_stand": {
+  "retailer": "properly",
+  "name": "Coat Stand, Holding Out Hope",
+  "category": "furniture",
+  "price": 155.0,
+  "seller": "Quiet Objects",
+  "rating": 4.8,
+  "review_count": 33,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "coat stand rack hall wooden hooks",
+  "desc": "eight arms and no one yet.",
+  "specs": {
+   "arms": "8",
+   "height": "70 in",
+   "wood": "ash"
+  },
+  "ship": [
+   "pr_std",
+   "pr_white"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 19,
+  "art": {
+   "kind": "tree",
+   "color": "#5B3A1E",
+   "color2": "#8A5A3A",
+   "label": ""
+  },
+  "reviews": [
+   {
+    "name": "widow, lyon",
+    "stars": 5,
+    "title": "i left his",
+    "text": "it holds it properly.",
+    "verified": true
+   }
+  ]
+ },
+ "pr_lamp_paper": {
+  "retailer": "properly",
+  "name": "Paper Lamp, One Breath Thick",
+  "category": "furniture",
+  "price": 88.0,
+  "seller": "Properly Atelier",
+  "rating": 4.4,
+  "review_count": 71,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "lamp paper lantern light washi bedside",
+  "desc": "light, considered. do not sneeze.",
+  "specs": {
+   "paper": "washi",
+   "bulb": "2200 k",
+   "sneezes": "1"
+  },
+  "ship": [
+   "pr_std",
+   "pr_over"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 12,
+  "art": {
+   "kind": "lamp",
+   "color": "#F4E9CF",
+   "color2": "#C98B4F",
+   "label": ""
+  },
+  "reviews": [
+   {
+    "name": "yuto",
+    "stars": 4,
+    "title": "i sneezed",
+    "text": "it is a different lamp now.",
+    "verified": true
+   }
+  ]
+ },
+ "pr_screen_fold": {
+  "retailer": "properly",
+  "name": "Folding Screen, for the Argument's Other Side",
+  "category": "furniture",
+  "price": 260.0,
+  "seller": "Quiet Objects",
+  "rating": 4.4,
+  "review_count": 34,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "folding screen room divider panel wood paper",
+  "desc": "three panels. you will both choose the left.",
+  "specs": {
+   "panels": "3",
+   "height": "70 in",
+   "soundproof": "no"
+  },
+  "ship": [
+   "pr_std",
+   "pr_white"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 21,
+  "art": {
+   "kind": "shelf",
+   "color": "#E8E2D8",
+   "color2": "#5B3A1E",
+   "label": ""
+  },
+  "reviews": [
+   {
+    "name": "b. and c.",
+    "stars": 4,
+    "title": "we heard everything",
+    "text": "it helped.",
+    "verified": true
+   }
+  ]
+ },
+ "pr_mug_heavy": {
+  "retailer": "properly",
+  "name": "Mug, Heavier Than Necessary",
+  "category": "kitchen",
+  "price": 42.0,
+  "seller": "Properly Atelier",
+  "rating": 4.5,
+  "review_count": 33,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "mug ceramic coffee cup heavy handmade",
+  "desc": "so that lifting it is a decision.",
+  "specs": {
+   "weight": "1.9 lb",
+   "volume": "9 oz",
+   "handle": "for one finger"
+  },
+  "ship": [
+   "pr_std",
+   "pr_over"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 8,
+  "art": {
+   "kind": "mug",
+   "color": "#5B6B82",
+   "color2": "#E8E2D8",
+   "label": ""
+  },
+  "reviews": [
+   {
+    "name": "tilda",
+    "stars": 5,
+    "title": "i drink less",
+    "text": "but i mean it more.",
+    "verified": true
+   }
+  ]
+ },
+ "pr_spoon_single": {
+  "retailer": "properly",
+  "name": "A Spoon",
+  "category": "kitchen",
+  "price": 36.0,
+  "seller": "Studio Hesitate",
+  "rating": 4.8,
+  "review_count": 31,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "spoon silver wooden cutlery single tasting",
+  "desc": "you have spoons. you do not have a spoon.",
+  "specs": {
+   "steel": "matte",
+   "length": "7 in",
+   "count": "1"
+  },
+  "ship": [
+   "pr_std",
+   "pr_over"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 10,
+  "art": {
+   "kind": "cutlery",
+   "color": "#C0C6CC",
+   "color2": "#8E8A82",
+   "label": ""
+  },
+  "reviews": [
+   {
+    "name": "h.k.",
+    "stars": 5,
+    "title": "i threw out",
+    "text": "the others.",
+    "verified": true
+   }
+  ]
+ },
+ "pr_pepper_mill": {
+  "retailer": "properly",
+  "name": "Pepper Mill, Reluctant",
+  "category": "kitchen",
+  "price": 94.0,
+  "seller": "Atelier Lund",
+  "rating": 4.4,
+  "review_count": 52,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "pepper mill grinder walnut wood kitchen",
+  "desc": "gives a little at a time, like anyone from there.",
+  "specs": {
+   "wood": "walnut",
+   "grind": "ceramic",
+   "turns per dinner": "31"
+  },
+  "ship": [
+   "pr_std",
+   "pr_over"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 6,
+  "art": {
+   "kind": "jug",
+   "color": "#5B3A1E",
+   "color2": "#C9A227",
+   "label": ""
+  },
+  "reviews": [
+   {
+    "name": "sven",
+    "stars": 4,
+    "title": "from there",
+    "text": "confirmed.",
+    "verified": true
+   }
+  ]
+ },
+ "pr_teapot_iron": {
+  "retailer": "properly",
+  "name": "Iron Teapot, Silent",
+  "category": "kitchen",
+  "price": 128.0,
+  "seller": "Properly Atelier",
+  "rating": 4.4,
+  "review_count": 30,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "teapot cast iron tea kettle japanese black",
+  "desc": "it does not whistle. it waits for you to notice.",
+  "specs": {
+   "iron": "cast",
+   "volume": "0.8 l",
+   "whistle": "never"
+  },
+  "ship": [
+   "pr_std",
+   "pr_over"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 11,
+  "art": {
+   "kind": "kettle",
+   "color": "#1E1E1E",
+   "color2": "#3A3F45",
+   "label": ""
+  },
+  "reviews": [
+   {
+    "name": "n.",
+    "stars": 4,
+    "title": "i did not notice",
+    "text": "it's fine. it said it's fine.",
+    "verified": true
+   }
+  ]
+ },
+ "pr_tea_smoke": {
+  "retailer": "properly",
+  "name": "Tea that Tastes of a Departed Train",
+  "category": "pantry",
+  "price": 32.0,
+  "seller": "Quiet Objects",
+  "rating": 4.6,
+  "review_count": 55,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "tea loose leaf smoky lapsang black tin",
+  "desc": "smoke, iron, and someone else's coat.",
+  "specs": {
+   "leaf": "pine-smoked",
+   "weight": "100 g",
+   "platform": "4"
+  },
+  "ship": [
+   "pr_std",
+   "pr_over"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 19,
+  "art": {
+   "kind": "can",
+   "color": "#3A2E22",
+   "color2": "#C9A227",
+   "label": ""
+  },
+  "reviews": [
+   {
+    "name": "e.",
+    "stars": 5,
+    "title": "i waved",
+    "text": "at the wall.",
+    "verified": true
+   }
+  ]
+ },
+ "pr_salt_flake": {
+  "retailer": "properly",
+  "name": "Salt, by the Flake",
+  "category": "pantry",
+  "price": 28.0,
+  "seller": "Atelier Lund",
+  "rating": 4.4,
+  "review_count": 60,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "salt flakes sea finishing cooking gift",
+  "desc": "two hundred flakes, counted by a man called Anders. he has been counted too.",
+  "specs": {
+   "flakes": "200",
+   "anders": "1",
+   "pinch": "forbidden"
+  },
+  "ship": [
+   "pr_std",
+   "pr_over"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 6,
+  "art": {
+   "kind": "jar",
+   "color": "#FFFFFF",
+   "color2": "#A7B2BC",
+   "label": ""
+  },
+  "reviews": [
+   {
+    "name": "chef",
+    "stars": 4,
+    "title": "199",
+    "text": "anders, please.",
+    "verified": true
+   }
+  ]
+ },
+ "pr_oil_ancient": {
+  "retailer": "properly",
+  "name": "Oil from an Olive Tree that Has Seen Things",
+  "category": "pantry",
+  "price": 56.0,
+  "seller": "Properly Atelier",
+  "rating": 4.8,
+  "review_count": 16,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "olive oil extra virgin bottle italian",
+  "desc": "eleven hundred years old, and still not over the romans.",
+  "specs": {
+   "tree": "1,100 yrs",
+   "volume": "500 ml",
+   "notes": "pepper, grudge"
+  },
+  "ship": [
+   "pr_std",
+   "pr_over"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 10,
+  "art": {
+   "kind": "bottle",
+   "color": "#7A8A3A",
+   "color2": "#C9A227",
+   "label": ""
+  },
+  "reviews": [
+   {
+    "name": "livia",
+    "stars": 5,
+    "title": "the grudge",
+    "text": "comes at the end.",
+    "verified": true
+   }
+  ]
+ },
+ "pr_jam_quiet": {
+  "retailer": "properly",
+  "name": "Quince Jam, Made During a Disagreement",
+  "category": "pantry",
+  "price": 22.0,
+  "seller": "Maison Absence",
+  "rating": 4.8,
+  "review_count": 44,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "jam quince preserve jar breakfast sweet",
+  "desc": "you can taste where she stopped stirring.",
+  "specs": {
+   "fruit": "quince",
+   "weight": "200 g",
+   "she was": "right"
+  },
+  "ship": [
+   "pr_std",
+   "pr_over"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 13,
+  "art": {
+   "kind": "jar",
+   "color": "#C9743F",
+   "color2": "#8E4A34",
+   "label": ""
+  },
+  "reviews": [
+   {
+    "name": "toast",
+    "stars": 5,
+    "title": "she was right",
+    "text": "she was right",
+    "verified": true
+   }
+  ]
+ },
+ "pr_chocolate_dark": {
+  "retailer": "properly",
+  "name": "Chocolate, 100%, no",
+  "category": "pantry",
+  "price": 26.0,
+  "seller": "Atelier Lund",
+  "rating": 4.4,
+  "review_count": 46,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "dark chocolate bar bitter cacao gift",
+  "desc": "no sugar, no milk, no.",
+  "specs": {
+   "cacao": "100%",
+   "sugar": "no",
+   "joy": "later"
+  },
+  "ship": [
+   "pr_std",
+   "pr_over"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 18,
+  "art": {
+   "kind": "book",
+   "color": "#3A2010",
+   "color2": "#8E8A82",
+   "label": "100"
+  },
+  "reviews": [
+   {
+    "name": "g.",
+    "stars": 3,
+    "title": "later",
+    "text": "it's been a week.",
+    "verified": true
+   }
+  ]
+ },
+ "pr_honey_night": {
+  "retailer": "properly",
+  "name": "Honey, Gathered at Night",
+  "category": "pantry",
+  "price": 48.0,
+  "seller": "Maison Absence",
+  "rating": 4.5,
+  "review_count": 39,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "honey jar raw dark bee gift",
+  "desc": "the bees were asleep. it's a sort of theft. it's delicious.",
+  "specs": {
+   "weight": "250 g",
+   "moon": "waning",
+   "bees told": "no"
+  },
+  "ship": [
+   "pr_std",
+   "pr_over"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 21,
+  "art": {
+   "kind": "jar",
+   "color": "#8A5A1E",
+   "color2": "#1E1E1E",
+   "label": ""
+  },
+  "reviews": [
+   {
+    "name": "wren",
+    "stars": 5,
+    "title": "i told them",
+    "text": "they were good about it.",
+    "verified": true
+   }
+  ]
+ },
+ "pr_book_blank": {
+  "retailer": "properly",
+  "name": "A Novel, Blank, for the Well Read",
+  "category": "stationery",
+  "price": 44.0,
+  "seller": "Atelier Lund",
+  "rating": 4.4,
+  "review_count": 17,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "notebook blank book novel paper gift",
+  "desc": "320 empty pages, reviewed warmly by people who have not read it either.",
+  "specs": {
+   "pages": "320",
+   "words": "0",
+   "spoilers": "0"
+  },
+  "ship": [
+   "pr_std",
+   "pr_over"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 14,
+  "art": {
+   "kind": "book",
+   "color": "#E8E2D8",
+   "color2": "#8E8A82",
+   "label": ""
+  },
+  "reviews": [
+   {
+    "name": "the paper",
+    "stars": 5,
+    "title": "a triumph",
+    "text": "could not put anything down.",
+    "verified": false
+   }
+  ]
+ },
+ "pr_pen_dip": {
+  "retailer": "properly",
+  "name": "Pen that Must Be Dipped",
+  "category": "stationery",
+  "price": 78.0,
+  "seller": "Properly Atelier",
+  "rating": 4.5,
+  "review_count": 58,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "pen dip nib ink calligraphy writing",
+  "desc": "every nine words you must pause. several marriages have been saved by word eight.",
+  "specs": {
+   "nib": "steel",
+   "ink": "iron gall",
+   "words per dip": "9"
+  },
+  "ship": [
+   "pr_std",
+   "pr_over"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 10,
+  "art": {
+   "kind": "pen",
+   "color": "#1E1E1E",
+   "color2": "#C9A227",
+   "label": ""
+  },
+  "reviews": [
+   {
+    "name": "s.",
+    "stars": 5,
+    "title": "i nearly said",
+    "text": "i nearly said",
+    "verified": true
+   }
+  ]
+ },
+ "pr_paper_letter": {
+  "retailer": "properly",
+  "name": "Letter Paper, for One Person",
+  "category": "stationery",
+  "price": 40.0,
+  "seller": "Quiet Objects",
+  "rating": 4.5,
+  "review_count": 65,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "letter paper stationery writing envelopes cotton",
+  "desc": "ten sheets and one envelope. you'll know by the tenth.",
+  "specs": {
+   "sheets": "10",
+   "envelopes": "1",
+   "cotton": "yes"
+  },
+  "ship": [
+   "pr_std",
+   "pr_over"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 3,
+  "art": {
+   "kind": "envelope",
+   "color": "#F4F1EA",
+   "color2": "#C9A227",
+   "label": ""
+  },
+  "reviews": [
+   {
+    "name": "j.",
+    "stars": 5,
+    "title": "the tenth",
+    "text": "said 'come home.'",
+    "verified": false
+   }
+  ]
+ },
+ "pr_ink_grey": {
+  "retailer": "properly",
+  "name": "Ink, the Grey of a Decision",
+  "category": "stationery",
+  "price": 30.0,
+  "seller": "Atelier Lund",
+  "rating": 4.4,
+  "review_count": 44,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "ink bottle grey fountain pen writing",
+  "desc": "dries slowly, in case.",
+  "specs": {
+   "volume": "50 ml",
+   "dries": "slowly",
+   "shade": "undecided"
+  },
+  "ship": [
+   "pr_std",
+   "pr_over"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 8,
+  "art": {
+   "kind": "bottle",
+   "color": "#6E7680",
+   "color2": "#3A3F45",
+   "label": ""
+  },
+  "reviews": [
+   {
+    "name": "clerk",
+    "stars": 4,
+    "title": "smudged",
+    "text": "so now it's a maybe.",
+    "verified": false
+   }
+  ]
+ },
+ "pr_calendar_moons": {
+  "retailer": "properly",
+  "name": "Calendar of Nights Only",
+  "category": "stationery",
+  "price": 46.0,
+  "seller": "Atelier Lund",
+  "rating": 4.5,
+  "review_count": 27,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "calendar moon wall 2027 year print",
+  "desc": "the days are left out. you know what you did with those.",
+  "specs": {
+   "nights": "365",
+   "days": "0",
+   "year": "2027"
+  },
+  "ship": [
+   "pr_std",
+   "pr_over"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 12,
+  "art": {
+   "kind": "calendar",
+   "color": "#1F2A44",
+   "color2": "#E8E2D8",
+   "label": ""
+  },
+  "reviews": [
+   {
+    "name": "insomniac",
+    "stars": 5,
+    "title": "at last",
+    "text": "something for me.",
+    "verified": true
+   }
+  ]
+ },
+ "pr_scarf_long": {
+  "retailer": "properly",
+  "name": "Scarf, Eleven Feet, for a Dramatic Exit",
+  "category": "wearing",
+  "price": 132.0,
+  "seller": "Quiet Objects",
+  "rating": 4.4,
+  "review_count": 69,
+  "sponsored": false,
+  "featured": true,
+  "keywords": "scarf long wool black fringe wrap",
+  "desc": "part of you will still be in the room for some time.",
+  "specs": {
+   "length": "11 ft",
+   "wool": "merino",
+   "exit": "dramatic"
+  },
+  "ship": [
+   "pr_std",
+   "pr_over"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 3,
+  "art": {
+   "kind": "scarf",
+   "color": "#1E1E1E",
+   "color2": "#5B6B82",
+   "label": "11 FT"
+  },
+  "reviews": [
+   {
+    "name": "former employee",
+    "stars": 5,
+    "title": "resigned",
+    "text": "it was still leaving when i got to the lift.",
+    "verified": true
+   }
+  ]
+ },
+ "pr_hat_felt": {
+  "retailer": "properly",
+  "name": "Felt Hat for People who Look Out of Windows",
+  "category": "wearing",
+  "price": 138.0,
+  "seller": "Properly Atelier",
+  "rating": 4.4,
+  "review_count": 64,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "hat felt wide brim grey wool",
+  "desc": "the brim is two inches. the window is up to you.",
+  "specs": {
+   "felt": "rabbit-free",
+   "brim": "2 in",
+   "sizes": "pensive to large"
+  },
+  "ship": [
+   "pr_std",
+   "pr_over"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 9,
+  "art": {
+   "kind": "hat",
+   "color": "#6E7680",
+   "color2": "#3A3F45",
+   "label": ""
+  },
+  "reviews": [
+   {
+    "name": "otto",
+    "stars": 4,
+    "title": "large",
+    "text": "i am mostly pensive now.",
+    "verified": true
+   }
+  ]
+ },
+ "pr_coat_wool": {
+  "retailer": "properly",
+  "name": "Overcoat with One Deep Pocket",
+  "category": "wearing",
+  "price": 420.0,
+  "seller": "Atelier Lund",
+  "rating": 4.5,
+  "review_count": 16,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "coat overcoat wool long winter black",
+  "desc": "the other pocket is decorative. choose a hand.",
+  "specs": {
+   "wool": "heavy",
+   "pockets": "1",
+   "letters found": "1 in 40"
+  },
+  "ship": [
+   "pr_std",
+   "pr_white"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 12,
+  "art": {
+   "kind": "jacket",
+   "color": "#2B2F33",
+   "color2": "#5B6B82",
+   "label": ""
+  },
+  "reviews": [
+   {
+    "name": "dov",
+    "stars": 5,
+    "title": "there was a letter",
+    "text": "not for me. i replied.",
+    "verified": true
+   }
+  ]
+ },
+ "pr_gloves_leather": {
+  "retailer": "properly",
+  "name": "Gloves for Holding a Railing in Winter",
+  "category": "wearing",
+  "price": 96.0,
+  "seller": "Quiet Objects",
+  "rating": 4.7,
+  "review_count": 50,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "gloves leather winter warm black hand",
+  "desc": "kid leather, silk lined, for ships, stations and balconies.",
+  "specs": {
+   "lining": "silk",
+   "railing": "required",
+   "ship": "sold separately"
+  },
+  "ship": [
+   "pr_std",
+   "pr_over"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 15,
+  "art": {
+   "kind": "glove",
+   "color": "#3A2010",
+   "color2": "#5B3A1E",
+   "label": ""
+  },
+  "reviews": [
+   {
+    "name": "lena",
+    "stars": 5,
+    "title": "a balcony",
+    "text": "it was enough.",
+    "verified": true
+   }
+  ]
+ },
+ "pr_socks_grey": {
+  "retailer": "properly",
+  "name": "Socks, Pre-darned",
+  "category": "wearing",
+  "price": 34.0,
+  "seller": "Quiet Objects",
+  "rating": 4.4,
+  "review_count": 35,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "socks wool grey darned pair",
+  "desc": "we wore the hole. we mended the hole. you may begin.",
+  "specs": {
+   "pair": "1",
+   "hole": "mended",
+   "wearer": "tomas"
+  },
+  "ship": [
+   "pr_std",
+   "pr_over"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 13,
+  "art": {
+   "kind": "sock",
+   "color": "#8E97A3",
+   "color2": "#C9743F",
+   "label": ""
+  },
+  "reviews": [
+   {
+    "name": "foot",
+    "stars": 4,
+    "title": "tomas",
+    "text": "has large heels.",
+    "verified": true
+   }
+  ]
+ },
+ "pr_bag_canvas": {
+  "retailer": "properly",
+  "name": "Bag for One Book and a Bread",
+  "category": "wearing",
+  "price": 58.0,
+  "seller": "Atelier Lund",
+  "rating": 4.4,
+  "review_count": 50,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "tote bag canvas shopping bread book",
+  "desc": "a second bread is a different bag, and a different life.",
+  "specs": {
+   "canvas": "waxed",
+   "books": "1",
+   "breads": "1"
+  },
+  "ship": [
+   "pr_std",
+   "pr_over"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 4,
+  "art": {
+   "kind": "bag",
+   "color": "#E8E2D8",
+   "color2": "#B07A4A",
+   "label": ""
+  },
+  "reviews": [
+   {
+    "name": "clara",
+    "stars": 4,
+    "title": "two breads",
+    "text": "everything has changed.",
+    "verified": true
+   }
+  ]
+ },
+ "pr_glasses_reading": {
+  "retailer": "properly",
+  "name": "Reading Glasses, Prescription: Melancholy",
+  "category": "wearing",
+  "price": 88.0,
+  "seller": "Quiet Objects",
+  "rating": 4.8,
+  "review_count": 64,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "reading glasses frames round vintage",
+  "desc": "+1.5, and slightly amber, so that all letters look old.",
+  "specs": {
+   "power": "+1.5",
+   "tint": "amber",
+   "texts": "now letters"
+  },
+  "ship": [
+   "pr_std",
+   "pr_over"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 5,
+  "art": {
+   "kind": "glasses",
+   "color": "#8A5A3A",
+   "color2": "#C9A227",
+   "label": ""
+  },
+  "reviews": [
+   {
+    "name": "ray",
+    "stars": 5,
+    "title": "'ok see u at 6'",
+    "text": "i wept.",
+    "verified": true
+   }
+  ]
+ },
+ "pr_painting_corner": {
+  "retailer": "properly",
+  "name": "Painting of the Corner of Another Painting",
+  "category": "art",
+  "price": 240.0,
+  "seller": "Atelier Lund",
+  "rating": 4.8,
+  "review_count": 67,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "painting art canvas original wall abstract",
+  "desc": "the rest is elsewhere. she is probably beautiful.",
+  "specs": {
+   "oil": "on linen",
+   "size": "12 x 12 in",
+   "rest of her": "elsewhere"
+  },
+  "ship": [
+   "pr_std",
+   "pr_over"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 22,
+  "art": {
+   "kind": "picture",
+   "color": "#4A6FA5",
+   "color2": "#C98B6B",
+   "label": ""
+  },
+  "reviews": [
+   {
+    "name": "collector",
+    "stars": 5,
+    "title": "i found the elbow",
+    "text": "in ghent.",
+    "verified": true
+   }
+  ]
+ },
+ "pr_print_fog": {
+  "retailer": "properly",
+  "name": "Photograph of Fog, Taken in Fog",
+  "category": "art",
+  "price": 90.0,
+  "seller": "Atelier Lund",
+  "rating": 4.4,
+  "review_count": 14,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "photograph print fog grey landscape framed art",
+  "desc": "there is a cow. the photographer insists.",
+  "specs": {
+   "edition": "30",
+   "cow": "allegedly",
+   "size": "16 x 20 in"
+  },
+  "ship": [
+   "pr_std",
+   "pr_over"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 6,
+  "art": {
+   "kind": "picture",
+   "color": "#C9C2B8",
+   "color2": "#E8E2D8",
+   "label": ""
+  },
+  "reviews": [
+   {
+    "name": "viewer",
+    "stars": 4,
+    "title": "i see her",
+    "text": "second week.",
+    "verified": true
+   }
+  ]
+ },
+ "pr_sculpture_hand": {
+  "retailer": "properly",
+  "name": "A Hand, Plaster, About to",
+  "category": "art",
+  "price": 126.0,
+  "seller": "Maison Absence",
+  "rating": 4.7,
+  "review_count": 40,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "sculpture plaster hand cast white object",
+  "desc": "about to what, we don't say.",
+  "specs": {
+   "plaster": "white",
+   "height": "9 in",
+   "about to": "..."
+  },
+  "ship": [
+   "pr_std",
+   "pr_over"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 15,
+  "art": {
+   "kind": "arm",
+   "color": "#F4F1EA",
+   "color2": "#C9C2B8",
+   "label": ""
+  },
+  "reviews": [
+   {
+    "name": "dr. f.",
+    "stars": 5,
+    "title": "patients ask",
+    "text": "i say 'what do you think.'",
+    "verified": true
+   }
+  ]
+ },
+ "pr_mobile_still": {
+  "retailer": "properly",
+  "name": "Mobile, for Rooms Without a Draught",
+  "category": "art",
+  "price": 118.0,
+  "seller": "Properly Atelier",
+  "rating": 4.4,
+  "review_count": 57,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "mobile hanging sculpture paper brass ceiling",
+  "desc": "it does not move. it could. that is the tension.",
+  "specs": {
+   "brass": "thread",
+   "pieces": "7",
+   "movement": "pending"
+  },
+  "ship": [
+   "pr_std",
+   "pr_over"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 21,
+  "art": {
+   "kind": "tree",
+   "color": "#C9A227",
+   "color2": "#E8E2D8",
+   "label": ""
+  },
+  "reviews": [
+   {
+    "name": "hush",
+    "stars": 4,
+    "title": "it moved",
+    "text": "i was alone.",
+    "verified": true
+   }
+  ]
+ },
+ "pr_bell_small": {
+  "retailer": "properly",
+  "name": "Bell with a Very Small Opinion",
+  "category": "art",
+  "price": 46.0,
+  "seller": "Properly Atelier",
+  "rating": 4.5,
+  "review_count": 74,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "bell brass small hand ring sound",
+  "desc": "a sound just large enough for one guest.",
+  "specs": {
+   "brass": "cast",
+   "height": "2 in",
+   "opinion": "small"
+  },
+  "ship": [
+   "pr_std",
+   "pr_over"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 9,
+  "art": {
+   "kind": "bell",
+   "color": "#C9A227",
+   "color2": "#8A5A3A",
+   "label": ""
+  },
+  "reviews": [
+   {
+    "name": "inn",
+    "stars": 5,
+    "title": "'ting'",
+    "text": "and he came.",
+    "verified": true
+   }
+  ]
+ },
+ "pr_record_rain": {
+  "retailer": "properly",
+  "name": "Recording of Rain on a Borrowed Roof",
+  "category": "art",
+  "price": 38.0,
+  "seller": "Atelier Lund",
+  "rating": 4.8,
+  "review_count": 50,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "vinyl record rain sound ambient lp",
+  "desc": "side a: the rain. side b: giving back the keys.",
+  "specs": {
+   "minutes": "42",
+   "roof": "borrowed",
+   "side b": "devastating"
+  },
+  "ship": [
+   "pr_std",
+   "pr_over"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 16,
+  "art": {
+   "kind": "record",
+   "color": "#3A3F45",
+   "color2": "#8E97A3",
+   "label": ""
+  },
+  "reviews": [
+   {
+    "name": "listener",
+    "stars": 5,
+    "title": "side b",
+    "text": "side b",
+    "verified": true
+   }
+  ]
+ },
+ "pr_metronome": {
+  "retailer": "properly",
+  "name": "Metronome, Unhurried",
+  "category": "art",
+  "price": 112.0,
+  "seller": "Properly Atelier",
+  "rating": 4.4,
+  "review_count": 71,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "metronome mechanical wood pendulum tick music",
+  "desc": "it can go faster. it would like to know why.",
+  "specs": {
+   "range": "40-60 bpm",
+   "wood": "pear",
+   "faster": "why"
+  },
+  "ship": [
+   "pr_std",
+   "pr_over"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 12,
+  "art": {
+   "kind": "cone",
+   "color": "#8A5A3A",
+   "color2": "#C9A227",
+   "label": ""
+  },
+  "reviews": [
+   {
+    "name": "cellist",
+    "stars": 4,
+    "title": "48",
+    "text": "my life is now at 48.",
+    "verified": true
+   }
+  ]
+ },
+ "pr_plant_dead": {
+  "retailer": "properly",
+  "name": "A Branch, Dead, Arranged",
+  "category": "nature",
+  "price": 64.0,
+  "seller": "Studio Hesitate",
+  "rating": 4.6,
+  "review_count": 38,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "branch dried natural vase decor twig",
+  "desc": "needs no light, no water, no you.",
+  "specs": {
+   "tree": "hazel",
+   "height": "40 in",
+   "needs": "none"
+  },
+  "ship": [
+   "pr_std",
+   "pr_over"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 12,
+  "art": {
+   "kind": "tree",
+   "color": "#8A5A3A",
+   "color2": "#B8A888",
+   "label": ""
+  },
+  "reviews": [
+   {
+    "name": "gardener",
+    "stars": 5,
+    "title": "thriving",
+    "text": "first one i haven't killed.",
+    "verified": true
+   }
+  ]
+ },
+ "pr_moss_dish": {
+  "retailer": "properly",
+  "name": "Moss, in a Dish, at Its Own Pace",
+  "category": "nature",
+  "price": 52.0,
+  "seller": "Atelier Lund",
+  "rating": 4.5,
+  "review_count": 27,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "moss plant dish terrarium green living",
+  "desc": "grows one millimetre a year. you may be promoted twice.",
+  "specs": {
+   "moss": "alive",
+   "growth": "1 mm/yr",
+   "hurry": "no"
+  },
+  "ship": [
+   "pr_std",
+   "pr_over"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 14,
+  "art": {
+   "kind": "bowl",
+   "color": "#6E8A5A",
+   "color2": "#5A5148",
+   "label": ""
+  },
+  "reviews": [
+   {
+    "name": "r.",
+    "stars": 5,
+    "title": "promoted once",
+    "text": "it did not say anything.",
+    "verified": true
+   }
+  ]
+ },
+ "pr_stone_river": {
+  "retailer": "properly",
+  "name": "Stone, Carried by One River",
+  "category": "nature",
+  "price": 40.0,
+  "seller": "Properly Atelier",
+  "rating": 4.4,
+  "review_count": 70,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "stone rock river smooth object paperweight",
+  "desc": "smoothed over eight thousand years, then posted.",
+  "specs": {
+   "river": "isar",
+   "age": "old",
+   "weight": "1 lb"
+  },
+  "ship": [
+   "pr_std",
+   "pr_over"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 15,
+  "art": {
+   "kind": "egg",
+   "color": "#7A7F86",
+   "color2": "#A7A39B",
+   "label": ""
+  },
+  "reviews": [
+   {
+    "name": "bea",
+    "stars": 4,
+    "title": "it seems cross",
+    "text": "i'd be cross.",
+    "verified": true
+   }
+  ]
+ },
+ "pr_feather": {
+  "retailer": "properly",
+  "name": "A Feather, Found",
+  "category": "nature",
+  "price": 30.0,
+  "seller": "Properly Atelier",
+  "rating": 4.5,
+  "review_count": 62,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "feather found natural object bird",
+  "desc": "the bird is fine. the bird has others.",
+  "specs": {
+   "bird": "heron",
+   "length": "10 in",
+   "found": "tuesday"
+  },
+  "ship": [
+   "pr_std",
+   "pr_over"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 9,
+  "art": {
+   "kind": "pen",
+   "color": "#5B6B82",
+   "color2": "#E8E2D8",
+   "label": ""
+  },
+  "reviews": [
+   {
+    "name": "m.d.",
+    "stars": 5,
+    "title": "tuesday",
+    "text": "i was sad on tuesday. now this.",
+    "verified": true
+   }
+  ]
+ },
+ "pr_jar_air": {
+  "retailer": "properly",
+  "name": "Jar of Air from a Closed Cinema",
+  "category": "nature",
+  "price": 44.0,
+  "seller": "Studio Hesitate",
+  "rating": 4.6,
+  "review_count": 46,
+  "sponsored": false,
+  "featured": true,
+  "keywords": "jar air novelty cinema glass gift",
+  "desc": "velvet, sugar, and the last row.",
+  "specs": {
+   "volume": "250 ml",
+   "cinema": "the regal, closed",
+   "open once": "yes"
+  },
+  "ship": [
+   "pr_std",
+   "pr_over"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 4,
+  "art": {
+   "kind": "jar",
+   "color": "#CFE6F2",
+   "color2": "#8E1F1F",
+   "label": ""
+  },
+  "reviews": [
+   {
+    "name": "c. o.",
+    "stars": 5,
+    "title": "i worked there",
+    "text": "don't open it. i opened it.",
+    "verified": true
+   }
+  ]
+ },
+ "pr_seeds_unknown": {
+  "retailer": "properly",
+  "name": "Seeds. We Have Lost the Label",
+  "category": "nature",
+  "price": 20.0,
+  "seller": "Maison Absence",
+  "rating": 4.6,
+  "review_count": 22,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "seeds garden flowers unknown packet plant",
+  "desc": "you will find out in june, together.",
+  "specs": {
+   "count": "about 40",
+   "name": "lost",
+   "june": "yes"
+  },
+  "ship": [
+   "pr_std",
+   "pr_over"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 17,
+  "art": {
+   "kind": "packet",
+   "color": "#D9CBB0",
+   "color2": "#6E8A5A",
+   "label": "?"
+  },
+  "reviews": [
+   {
+    "name": "allotment",
+    "stars": 5,
+    "title": "it was beans",
+    "text": "i was so happy.",
+    "verified": true
+   }
+  ]
+ },
+ "pr_broom": {
+  "retailer": "properly",
+  "name": "Broom, for the Ritual, not the Floor",
+  "category": "household",
+  "price": 74.0,
+  "seller": "Properly Atelier",
+  "rating": 4.4,
+  "review_count": 36,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "broom natural bristle sweeping wooden house",
+  "desc": "sweeps toward the door. what leaves is up to the house.",
+  "specs": {
+   "bristle": "sorghum",
+   "height": "54 in",
+   "dust": "symbolic"
+  },
+  "ship": [
+   "pr_std",
+   "pr_over"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 13,
+  "art": {
+   "kind": "broom",
+   "color": "#C98B4F",
+   "color2": "#D9CBB0",
+   "label": ""
+  },
+  "reviews": [
+   {
+    "name": "ana",
+    "stars": 4,
+    "title": "he moved out",
+    "text": "so, five stars, actually.",
+    "verified": false
+   }
+  ]
+ },
+ "pr_dustpan": {
+  "retailer": "properly",
+  "name": "Dustpan, Brass, for Good Dust",
+  "category": "household",
+  "price": 62.0,
+  "seller": "Maison Absence",
+  "rating": 4.4,
+  "review_count": 28,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "dustpan brass cleaning brush small",
+  "desc": "ordinary dust should use another.",
+  "specs": {
+   "brass": "spun",
+   "width": "9 in",
+   "dust": "good"
+  },
+  "ship": [
+   "pr_std",
+   "pr_over"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 17,
+  "art": {
+   "kind": "shovel",
+   "color": "#C9A227",
+   "color2": "#8A5A3A",
+   "label": ""
+  },
+  "reviews": [
+   {
+    "name": "v.v.",
+    "stars": 4,
+    "title": "sorted it",
+    "text": "kept most.",
+    "verified": true
+   }
+  ]
+ },
+ "pr_hook_brass": {
+  "retailer": "properly",
+  "name": "A Hook Where There Was no Hook",
+  "category": "household",
+  "price": 28.0,
+  "seller": "Studio Hesitate",
+  "rating": 4.6,
+  "review_count": 41,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "hook brass wall coat hanging single",
+  "desc": "now there is something to be asked of the wall.",
+  "specs": {
+   "brass": "solid",
+   "screws": "2",
+   "asks": "everything"
+  },
+  "ship": [
+   "pr_std",
+   "pr_over"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 16,
+  "art": {
+   "kind": "hook",
+   "color": "#C9A227",
+   "color2": "#8A5A3A",
+   "label": ""
+  },
+  "reviews": [
+   {
+    "name": "wall",
+    "stars": 5,
+    "title": "yes",
+    "text": "yes",
+    "verified": true
+   }
+  ]
+ },
+ "pr_key_box": {
+  "retailer": "properly",
+  "name": "Key Without a Lock",
+  "category": "household",
+  "price": 32.0,
+  "seller": "Studio Hesitate",
+  "rating": 4.4,
+  "review_count": 20,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "key brass antique decorative object old",
+  "desc": "somewhere there is a disappointed door.",
+  "specs": {
+   "brass": "yes",
+   "age": "1870s",
+   "door": "waiting"
+  },
+  "ship": [
+   "pr_std",
+   "pr_over"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 16,
+  "art": {
+   "kind": "hook",
+   "color": "#8A6A2A",
+   "color2": "#C9A227",
+   "label": ""
+  },
+  "reviews": [
+   {
+    "name": "locksmith",
+    "stars": 5,
+    "title": "found it",
+    "text": "number 14. it opened. i went in. it was nice.",
+    "verified": true
+   }
+  ]
+ },
+ "pr_doorstop": {
+  "retailer": "properly",
+  "name": "Doorstop for a Door you are not Ready to Close",
+  "category": "household",
+  "price": 68.0,
+  "seller": "Maison Absence",
+  "rating": 4.7,
+  "review_count": 8,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "doorstop stone rope heavy hold door open",
+  "desc": "holds it open. says nothing about it.",
+  "specs": {
+   "stone": "basalt",
+   "weight": "6 lb",
+   "ready": "no rush"
+  },
+  "ship": [
+   "pr_std",
+   "pr_over"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 17,
+  "art": {
+   "kind": "bell",
+   "color": "#6E7680",
+   "color2": "#C98B4F",
+   "label": ""
+  },
+  "reviews": [
+   {
+    "name": "sam",
+    "stars": 5,
+    "title": "a year",
+    "text": "i moved it yesterday.",
+    "verified": false
+   }
+  ]
+ },
+ "pr_umbrella_stand": {
+  "retailer": "properly",
+  "name": "Umbrella Stand, Optimistic",
+  "category": "household",
+  "price": 120.0,
+  "seller": "Quiet Objects",
+  "rating": 4.4,
+  "review_count": 13,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "umbrella stand holder hall metal",
+  "desc": "perforated, for drama and drainage.",
+  "specs": {
+   "steel": "blackened",
+   "umbrellas": "4",
+   "weather": "soon"
+  },
+  "ship": [
+   "pr_std",
+   "pr_over"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 5,
+  "art": {
+   "kind": "bucket",
+   "color": "#3A3F45",
+   "color2": "#8E97A3",
+   "label": ""
+  },
+  "reviews": [
+   {
+    "name": "hall",
+    "stars": 4,
+    "title": "soon",
+    "text": "yes.",
+    "verified": false
+   }
+  ]
+ },
+ "pr_clothes_peg": {
+  "retailer": "properly",
+  "name": "Clothes Pegs, Twelve, Each Made by a Different Person",
+  "category": "household",
+  "price": 48.0,
+  "seller": "Properly Atelier",
+  "rating": 4.7,
+  "review_count": 67,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "clothes pegs laundry wooden line pins",
+  "desc": "you can tell which one is marguerite's.",
+  "specs": {
+   "count": "12",
+   "makers": "12",
+   "marguerite's": "yes"
+  },
+  "ship": [
+   "pr_std",
+   "pr_over"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 6,
+  "art": {
+   "kind": "clip",
+   "color": "#C98B4F",
+   "color2": "#D9CBB0",
+   "label": "x12"
+  },
+  "reviews": [
+   {
+    "name": "line",
+    "stars": 5,
+    "title": "the tight one",
+    "text": "is marguerite's.",
+    "verified": true
+   }
+  ]
+ },
+ "pr_basket": {
+  "retailer": "properly",
+  "name": "Basket, for Something Light you are Fond of",
+  "category": "household",
+  "price": 86.0,
+  "seller": "Quiet Objects",
+  "rating": 4.5,
+  "review_count": 69,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "basket woven willow storage bread laundry",
+  "desc": "willow, woven wet, in a mood.",
+  "specs": {
+   "willow": "yes",
+   "diameter": "16 in",
+   "mood": "audible"
+  },
+  "ship": [
+   "pr_std",
+   "pr_over"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 5,
+  "art": {
+   "kind": "bowl",
+   "color": "#C98B4F",
+   "color2": "#8A5A3A",
+   "label": ""
+  },
+  "reviews": [
+   {
+    "name": "cat",
+    "stars": 5,
+    "title": "cat",
+    "text": "cat.",
+    "verified": false
+   }
+  ]
+ },
+ "pr_dog_portrait": {
+  "retailer": "properly",
+  "name": "Portrait of Your Dog as He Sees Himself",
+  "category": "art",
+  "price": 210.0,
+  "seller": "Studio Hesitate",
+  "rating": 4.6,
+  "review_count": 39,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "dog portrait painting pet art custom animal",
+  "desc": "send nothing. we will know.",
+  "specs": {
+   "oil": "on board",
+   "size": "11 x 14 in",
+   "crown": "likely"
+  },
+  "ship": [
+   "pr_std",
+   "pr_over"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 16,
+  "art": {
+   "kind": "picture",
+   "color": "#8A5A3A",
+   "color2": "#C9A227",
+   "label": ""
+  },
+  "reviews": [
+   {
+    "name": "biscuit's person",
+    "stars": 5,
+    "title": "he's a general",
+    "text": "of course he is.",
+    "verified": true
+   }
+  ]
+ },
+ "pr_dog_bowl": {
+  "retailer": "properly",
+  "name": "Dog Bowl, for a Dog with an Inner Life",
+  "category": "household",
+  "price": 58.0,
+  "seller": "Properly Atelier",
+  "rating": 4.5,
+  "review_count": 58,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "dog bowl ceramic pet dish food",
+  "desc": "the glaze pools at the bottom, like a question.",
+  "specs": {
+   "glaze": "celadon",
+   "volume": "1 l",
+   "question": "more?"
+  },
+  "ship": [
+   "pr_std",
+   "pr_over"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 15,
+  "art": {
+   "kind": "bowl",
+   "color": "#8E97A3",
+   "color2": "#E8E2D8",
+   "label": ""
+  },
+  "reviews": [
+   {
+    "name": "rex",
+    "stars": 5,
+    "title": "more",
+    "text": "more.",
+    "verified": true
+   }
+  ]
+ },
+ "pr_toy_rattle": {
+  "retailer": "properly",
+  "name": "Rattle that Makes no Sound",
+  "category": "household",
+  "price": 42.0,
+  "seller": "Studio Hesitate",
+  "rating": 4.8,
+  "review_count": 73,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "baby rattle wooden toy quiet gift newborn",
+  "desc": "for infants who would rather listen.",
+  "specs": {
+   "wood": "maple",
+   "sound": "no",
+   "age": "0+"
+  },
+  "ship": [
+   "pr_std",
+   "pr_over"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 18,
+  "art": {
+   "kind": "mic",
+   "color": "#E9C27A",
+   "color2": "#C98B4F",
+   "label": ""
+  },
+  "reviews": [
+   {
+    "name": "new father",
+    "stars": 5,
+    "title": "thank you",
+    "text": "thank you. thank you.",
+    "verified": true
+   }
+  ]
+ },
+ "pr_wrapping": {
+  "retailer": "properly",
+  "name": "A Square of Cloth, for Wrapping a Small Secret",
+  "category": "stationery",
+  "price": 36.0,
+  "seller": "Properly Atelier",
+  "rating": 4.4,
+  "review_count": 69,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "furoshiki cloth gift wrap fabric square",
+  "desc": "the knot tells them everything. tie another knot.",
+  "specs": {
+   "cotton": "indigo",
+   "size": "28 in",
+   "secrets": "small"
+  },
+  "ship": [
+   "pr_std",
+   "pr_over"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 16,
+  "art": {
+   "kind": "gift",
+   "color": "#4A6FA5",
+   "color2": "#E8E2D8",
+   "label": ""
+  },
+  "reviews": [
+   {
+    "name": "aya",
+    "stars": 4,
+    "title": "they knew",
+    "text": "it was the knot.",
+    "verified": false
+   }
+  ]
+ },
+ "pr_incense": {
+  "retailer": "properly",
+  "name": "Incense: 'Tax Office, 1974'",
+  "category": "objects",
+  "price": 30.0,
+  "seller": "Atelier Lund",
+  "rating": 4.5,
+  "review_count": 44,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "incense sticks scent smoke room",
+  "desc": "carpet, radiator, stamp ink. unexpectedly tender.",
+  "specs": {
+   "sticks": "30",
+   "burn": "25 min",
+   "year": "1974"
+  },
+  "ship": [
+   "pr_std",
+   "pr_over"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 14,
+  "art": {
+   "kind": "candle",
+   "color": "#8A6A2A",
+   "color2": "#5B3A1E",
+   "label": "'74"
+  },
+  "reviews": [
+   {
+    "name": "civil servant",
+    "stars": 5,
+    "title": "i was there",
+    "text": "desk by the window.",
+    "verified": false
+   }
+  ]
+ },
+ "pr_weight_paper": {
+  "retailer": "properly",
+  "name": "Paperweight, for One Page that Matters",
+  "category": "stationery",
+  "price": 54.0,
+  "seller": "Maison Absence",
+  "rating": 4.4,
+  "review_count": 57,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "paperweight glass desk object heavy paper",
+  "desc": "the others may blow away. that's how you'll know.",
+  "specs": {
+   "glass": "solid",
+   "diameter": "3 in",
+   "pages": "1"
+  },
+  "ship": [
+   "pr_std",
+   "pr_over"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 15,
+  "art": {
+   "kind": "ball",
+   "color": "#CFE6F2",
+   "color2": "#4A6FA5",
+   "label": ""
+  },
+  "reviews": [
+   {
+    "name": "author",
+    "stars": 5,
+    "title": "page 212",
+    "text": "the rest was, yes.",
+    "verified": true
+   }
+  ]
+ }
+}

@@ -286,8 +286,9 @@ func test_expiry_and_referral() -> void:
 	G.process_events()
 	G.spend(1, "t")
 	eq(G.state.phase, "eval", "eval")
-	G.next_day() # Friday is the last day built: goes to the week recap
-	eq(G.state.phase, "ending", "week ends after Friday")
+	G.next_day()
+	eq(G.state.phase, "work", "Friday rolls over to the next week")
+	eq(G.state.day, 7, "Monday")
 
 func test_save_load_roundtrip() -> void:
 	G.read_case("c002")
@@ -335,7 +336,7 @@ func test_gerald_paths() -> void:
 	ok(G.state.news.any(func(n): return n.id == "n4_voss_escape"), "Ledger: wife reports him missing")
 	G.clock_out()
 	G.next_day()
-	eq(G.state.ending.id, "escape", "escape outcome")
+	eq(G.pick_ending().id, "escape", "escape outcome")
 
 func test_report_path() -> void:
 	G.state.day = 3
@@ -351,7 +352,7 @@ func test_report_path() -> void:
 	ok(G.state.news.any(func(n): return n.id == "n4_fenwick"), "Dale is back")
 	G.clock_out()
 	G.next_day()
-	eq(G.state.ending.id, "reported", "reported outcome")
+	eq(G.pick_ending().id, "reported", "reported outcome")
 
 func test_text_fill() -> void:
 	G.state.flags["c006.pids"] = ["en_hasp"]
@@ -571,7 +572,7 @@ func test_deals_are_future_answers() -> void:
 		if not future:
 			decoys += 1
 	ok(useful >= 4, "at least four deal uses (%d)" % useful)
-	eq(decoys, 2, "two decoy deals (Friday's, arriving after the week), the rest answer a later case")
+	eq(decoys, 7, "seven decoy deals in four weeks; the rest answer a later case")
 	# The deal is the only on-time, on-budget 5-star for these.
 	for cid in ["c015", "c016", "c017", "c018", "c020", "c021"]:
 		var c: Dictionary = Data.cases[cid]
@@ -629,10 +630,10 @@ func test_second_locker_sweep() -> void:
 	var left: Array = G.locker_items().map(func(e): return e.pid)
 	eq(left, ["wh_slippers"], "Friday sweep took Thursday's delivery, kept Friday's")
 	ok(G.state.inbox.any(func(m): return m.id == "locker_sweep_2"), "Facilities wrote again")
-	ok(G.next_sweep().is_empty(), "no more sweeps scheduled")
+	ok(G.next_sweep().is_empty(), "no sweep is known until Facilities announces the next one")
 
 func test_five_day_week() -> void:
-	eq(int(Data.balance.demo_days), 5, "the week runs Monday to Friday")
+	eq(int(Data.balance.demo_days), 26, "four working weeks are built")
 	for d in 4:
 		G.clock_out()
 		G.next_day()
@@ -646,8 +647,9 @@ func test_five_day_week() -> void:
 	ok(G.state.cases.has("c022"), "nobody helped Gerald: the freezer is for Desk 5")
 	G.clock_out()
 	G.next_day()
-	eq(G.state.phase, "ending", "content stops after Friday")
-	eq(G.state.ending.id, "bystander", "nothing done for Gerald")
+	eq(G.state.phase, "work", "week two follows")
+	eq(G.state.day, 7, "and skips the weekend")
+	eq(G.pick_ending().id, "bystander", "nothing done for Gerald")
 	# Days per case: no day carries more than five new cases.
 	var per_day := {}
 	for cid in Data.cases:
@@ -676,7 +678,18 @@ func test_interest_is_nightly() -> void:
 	var before := G.debt()
 	G.clock_out()
 	G.next_day() # Fri -> Mon: three nights
-	ok(G.state.phase == "ending" or G.debt() > before, "weekend interest or week over")
+	# Friday's desk fee and the late fee (nothing was paid) earn interest too.
+	# Referral fees for the cases that expired are posted after it.
+	var ledger: Array = G.state.wallet.ledger
+	var interest: Dictionary = ledger.filter(func(l): return l.kind == "interest")[-1]
+	var expect := (before + 40.0 + 50.0) * (pow(1.01, 3) - 1.0)
+	ok(String(interest.label).contains("3 nights"), "three nights charged: %s" % interest.label)
+	ok(absf(-float(interest.amount) - expect) < 0.02, "weekend interest %.2f, expected %.2f" % [-float(interest.amount), expect])
+	var referrals := 0.0
+	for l in ledger.slice(ledger.find(interest) + 1):
+		ok(String(l.label).contains("referral fee"), "only referral fees after the interest: %s" % l.label)
+		referrals -= float(l.amount)
+	ok(absf(G.debt() - (before + 90.0 + expect + referrals)) < 0.03, "the weekend adds up: %.2f" % G.debt())
 
 func test_pay_debt_moves_pay_to_balance() -> void:
 	_earn(200.0)
@@ -743,7 +756,7 @@ func test_collectibles_and_set() -> void:
 	for pid in ["wh_bud_owl", "wh_bud_duck", "wh_bud_mole", "wh_bud_cat"]:
 		G.state.desk.append({"iid": "x" + pid, "pid": pid, "bought_at": 0, "arrive_at": 0, "status": "transit"})
 	G.process_events()
-	ok(G.state.flags.get("desk.set_complete", false), "set complete")
+	ok(G.state.flags.get("desk.set.desk_buddies", false), "set complete")
 	ok(G.state.inbox.any(func(m): return m.id == "p_set"), "Desk of the Week")
 
 func test_missed_minimum_payment() -> void:
@@ -881,3 +894,147 @@ func test_browser_sheet() -> void:
 	ok(desk.tabbar.visible, "tabs come back")
 	eq(desk.apps.chats.stack.size(), 2, "still in the client's chat")
 	desk.queue_free()
+
+# ------------------------------------------------------------------ weeks two to four
+
+const Weeks := preload("res://tests/week_plan.gd")
+
+func test_catalog_is_big_and_varied() -> void:
+	var counts := {}
+	var cats := {}
+	var names := {}
+	for pid in Data.products:
+		var p: Dictionary = Data.products[pid]
+		if not (p.retailer in ["everythingnow", "properly", "bargain", "industrial"]):
+			continue
+		counts[p.retailer] = int(counts.get(p.retailer, 0)) + 1
+		cats[p.retailer + "/" + p.category] = true
+		ok(not names.has(p.name), "%s has a name of its own" % pid)
+		names[p.name] = true
+		ok(p.reviews.size() >= 1 and String(p.desc).length() > 5 and not p.specs.is_empty(), "%s has a full listing" % pid)
+		ok(float(p.price) > 0.0 and int(p.stock) > 0, "%s can be bought" % pid)
+		for sid in Data.ship_options_for(pid):
+			ok(not Data.ship_option(p.retailer, sid).is_empty(), "%s ships by a real option (%s)" % [pid, sid])
+	eq(names.size(), 620, "retail catalog size")
+	ok(int(counts.everythingnow) >= 340, "EverythingNow is the big one (%d)" % counts.everythingnow)
+	ok(cats.size() >= 70, "many departments (%d)" % cats.size())
+
+func test_art_kinds_exist() -> void:
+	var src := FileAccess.get_file_as_string("res://scripts/ui/product_art.gd")
+	for pid in Data.products:
+		var kind := String(Data.products[pid].art.kind)
+		ok(ArtShapes.KINDS.has(kind) or src.contains('"%s"' % kind) or kind == "generic", "%s: drawing for '%s'" % [pid, kind])
+
+func test_every_fit_is_a_product() -> void:
+	for cid in Data.cases:
+		var c: Dictionary = Data.cases[cid]
+		ok(Data.customers.has(c.customer), "%s customer" % cid)
+		for slot in c.slots:
+			for pid in slot.fits:
+				ok(Data.products.has(pid), "%s: %s exists" % [cid, pid])
+				ok(int(slot.fits[pid][0]) in [1, 2, 3, 4, 5] and String(slot.fits[pid][1]) != "", "%s: %s has a score and a reply" % [cid, pid])
+
+func test_worked_answers() -> void:
+	# Each later case has a retail answer that a plain search finds, that arrives
+	# on time from the moment the case opens, and that fits the budget.
+	for cid in Data.cases:
+		if int(Data.cases[cid].arrive.day) < 7:
+			continue
+		ok(Weeks.PLAN.has(cid) or cid == "c316", "%s has a worked answer" % cid)
+	var shops: Array = Weeks.PLAN.keys().map(func(cid): return [cid, [Weeks.PLAN[cid].shop]])
+	shops.append(["c316", Weeks.HANDLE])
+	for row in shops:
+		var c: Dictionary = Data.cases[row[0]]
+		var total := 0.0
+		eq(row[1].size(), c.slots.size(), "%s: one purchase per part" % row[0])
+		var parts: Array = c.slots.duplicate()
+		for s: Array in row[1]:
+			var p := Data.product(s[2])
+			# Parts can be bought in any order, one purchase each.
+			var slot: Dictionary = parts[0]
+			for x in parts:
+				if x.fits.has(s[2]):
+					slot = x
+			parts.erase(slot)
+			ok(int(slot.fits.get(s[2], [0])[0]) >= 4, "%s: %s is 4+ stars" % [row[0], s[2]])
+			ok(float(p.units) * int(s[4]) >= float(slot.need), "%s: enough of it" % row[0])
+			ok(int(s[4]) >= int(p.moq), "%s: meets the minimum order" % row[0])
+			var res: Array = Search.run(s[1], Data.products_of(s[0]), s[0]).map(func(q): return q.id)
+			var at: int = res.find(s[2])
+			ok(at >= 0 and at < 12, "%s: '%s' shows %s on the first page (#%d of %d)" % [row[0], s[1], s[2], at + 1, res.size()])
+			# Ordered within the hour, or first thing next morning if that beats a 2 PM cutoff.
+			var opt := Data.ship_option(s[0], s[3])
+			var sub := float(p.price) * int(s[4])
+			var q := Shipping.quote(opt, Cal.abs_time(int(c.arrive.day), int(c.arrive.minute)) + 60, "t", sub)
+			if not q.available or q.latest > G.case_deadline(row[0]):
+				q = Shipping.quote(opt, Cal.abs_time(int(c.arrive.day) + 1, 570), "t", sub)
+			ok(q.available and q.latest <= G.case_deadline(row[0]), "%s: %s arrives in time" % [row[0], s[2]])
+			total += float(p.price) * int(s[4]) + float(q.price)
+		ok(total <= float(c.budget) + 0.005, "%s: %.2f fits $%s" % [row[0], total, str(c.budget)])
+
+func test_case_requests_do_not_name_the_answer_deal() -> void:
+	# The name of the WHAAT? answer never appears in the request.
+	for cid in Weeks.PLAN:
+		if Weeks.PLAN[cid].deal == "":
+			continue
+		var p := Data.product(G.deal(Weeks.PLAN[cid].deal).pid)
+		var head := String(p.name).get_slice(" (", 0).to_lower()
+		ok(not String(Data.cases[cid].message).to_lower().contains(head), "%s doesn't name '%s'" % [cid, head])
+
+func test_every_day_has_content() -> void:
+	for wk in 4:
+		for wd in 5:
+			var day := wk * 7 + wd
+			var n := 0
+			for cid in Data.cases:
+				if int(Data.cases[cid].arrive.day) == day and not Data.cases[cid].has("if"):
+					n += 1
+			ok(n >= 2 and n <= 5, "day %d has %d cases" % [day, n])
+			ok(Data.deals.deals.any(func(d): return int(d.day) == day and d.kind == "daily"), "day %d has a daily deal" % day)
+			ok(Data.story.emails.any(func(e): return int(e.day) == day), "day %d has mail" % day)
+			ok(Data.story.news.any(func(e): return int(e.day) == day), "day %d has news" % day)
+	eq(load("res://scripts/ui/story_view.gd").DAY_LINES.size(), 20, "a line for every morning")
+
+func test_story_ids_are_unique() -> void:
+	var seen := {}
+	for list in [Data.story.emails, Data.story.news, Data.story.interrupts, Data.deals.deals, Data.deals.locker.sweeps]:
+		for e in list:
+			ok(not seen.has(e.id), "id %s is used once" % e.id)
+			seen[e.id] = true
+	for sw in Data.deals.locker.sweeps:
+		ok(seen.has(sw.announce), "sweep %s is announced" % sw.id)
+
+func test_new_year_dates() -> void:
+	eq(Cal.fmt_date(0), "Dec 7", "first day")
+	eq(Cal.fmt_date(18), "Dec 25", "Christmas is a working day")
+	eq(Cal.fmt_date(25), "Jan 1", "the month rolls over")
+
+func test_finished_week_one_save_continues() -> void:
+	# A 0.2.x save that stopped at the Friday recap picks up on Monday.
+	for d in 4:
+		G.clock_out()
+		G.next_day()
+	G.clock_out()
+	G.state.phase = "ending"
+	G.state.ending = {"id": "bystander", "if": []}
+	G.save()
+	G.state = {}
+	ok(G.load_game(), "loads")
+	eq(G.state.phase, "work", "back at work")
+	eq(G.state.day, 7, "on Monday of week two")
+	ok(not G.state.has("ending"), "no ending left behind")
+	ok(G.state.cases.has("c101") or int(G.state.minute) < 585, "week two is live")
+
+func test_credit_recovers_when_paid() -> void:
+	for d in 5:
+		G.clock_out()
+		G.next_day()
+	ok(G.state.flags.get("credit.restricted", false), "missed week one's minimum")
+	G.state.wallet.cash = 400.0
+	ok(G.pay_debt(150.0).ok, "pays in week two")
+	for d in 5:
+		if G.state.day < 11:
+			G.clock_out()
+			G.next_day()
+	_wait_to(725)
+	ok(not G.state.flags.get("credit.restricted", false), "back in good standing on Friday")

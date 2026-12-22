@@ -236,7 +236,7 @@
  "bb_freezer": {
   "retailer": "bargain",
   "name": "BIG CHEST FREEZER LOCKABLE!!! HUGE CAPACITY FAMILY SIZE (PHOTO FOR REFERENCE)",
-  "category": "APPLIANCE",
+  "category": "HOME CLEAN",
   "price": 99,
   "seller": "COLDKING HOME APPLIANCE",
   "rating": 4.5,
@@ -349,7 +349,7 @@
  "bb_dryice": {
   "retailer": "bargain",
   "name": "DRY ICE 50KG BULK FAST COOL?? SUPER COLD SCIENCE PARTY FOG",
-  "category": "PARTY SCIENCE",
+  "category": "PARTY!!",
   "price": 19.99,
   "seller": "ARCTIC EXPRESS WHOLESALE",
   "rating": 4.4,
@@ -630,7 +630,7 @@
  "bb_trophies": {
   "retailer": "bargain",
   "name": "TROPHY #1 EMPOLYEE GOLD 6PK OFFICE AWARD STAFF TEAM GIFT WINNER",
-  "category": "OFFICE PARTY",
+  "category": "PARTY!!",
   "price": 11,
   "seller": "WINNERCUP PROMOTIONAL",
   "rating": 4.6,
@@ -757,7 +757,7 @@
   "moq": 1,
   "stock": 999,
   "art": {
-   "kind": "generic",
+   "kind": "umbrella",
    "color": "#1B1B6B",
    "color2": "#E8261C",
    "label": "PREM"
@@ -805,7 +805,7 @@
   "moq": 1,
   "stock": 999,
   "art": {
-   "kind": "generic",
+   "kind": "watch",
    "color": "#D4AF37",
    "color2": "#2A1400",
    "label": "LUX"
@@ -899,7 +899,7 @@
   "moq": 1,
   "stock": 999,
   "art": {
-   "kind": "generic",
+   "kind": "cable",
    "color": "#E8261C",
    "color2": "#1A1A1A",
    "label": "3IN1"
@@ -946,7 +946,7 @@
   "moq": 1,
   "stock": 999,
   "art": {
-   "kind": "generic",
+   "kind": "slippers",
    "color": "#F4B6C2",
    "color2": "#E8261C",
    "label": "CLOUD"
@@ -1019,7 +1019,7 @@
  "bb_cashbox": {
   "retailer": "bargain",
   "name": "LOCKBOX!! Cash Box With Key METAL!! Honest Money Safe For Stall Shop Fete",
-  "category": "HOME!!",
+  "category": "HOME CLEAN",
   "price": 6.0,
   "seller": "TOP DEAL WAREHOUSE 88",
   "rating": 3.6,
@@ -1055,7 +1055,7 @@
  "bb_glow_eyes": {
   "retailer": "bargain",
   "name": "GLOW EYES!! 200PC Glow In The Dark Wiggle Eye Sticker NIGHT FUN Craft!!",
-  "category": "CRAFT!!",
+  "category": "TOY KIDS",
   "price": 4.0,
   "seller": "GLOWMAX GLOBAL",
   "rating": 3.9,
@@ -1102,7 +1102,7 @@
   "stock": 40,
   "units": 1,
   "name": "BEWARE OF DOG!!! Metal Sign (Dog Not Included!!)",
-  "category": "Home Security",
+  "category": "SECURITY SPY",
   "price": 3.5,
   "seller": "SIGNZ4LESS",
   "rating": 3.4,

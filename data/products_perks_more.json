@@ -1,0 +1,410 @@
+{
+ "pk_monitor3": {
+  "name": "PanelPro 34 Curve (ProvisionOS 4.3 Certified)",
+  "category": "Gear",
+  "price": 360.0,
+  "seller": "Provision Associate Store",
+  "rating": 0,
+  "review_count": 0,
+  "keywords": "",
+  "units": 1,
+  "moq": 1,
+  "stock": 1,
+  "desc": "Wraps gently round your field of view, so that work is wherever you look. You won't see anyone come up behind you. You won't mind.",
+  "specs": {
+   "Size": "34 in",
+   "Curve": "Yes",
+   "Rest of room": "Not displayed"
+  },
+  "art": {
+   "kind": "monitor",
+   "color": "#1E1E1E",
+   "color2": "#6EC6E8",
+   "label": "34"
+  },
+  "ship": [
+   "pk_desk"
+  ],
+  "sponsored": false,
+  "featured": false,
+  "reviews": [],
+  "perk": {
+   "kind": "gear",
+   "release_day": 16,
+   "obsolete_day": -1,
+   "effects": {
+    "inspect": -4,
+    "compare": -7,
+    "reviews": -3
+   },
+   "obsolete_effects": {},
+   "interrupt_mult": 1.0,
+   "instant": false,
+   "tag": "Listings −4, compare −7, reviews −3 min"
+  },
+  "retailer": "perks"
+ },
+ "pk_tablet": {
+  "name": "CaseMate Tablet with Read-Aloud",
+  "category": "Gear",
+  "price": 130.0,
+  "seller": "Provision Associate Store",
+  "rating": 0,
+  "review_count": 0,
+  "keywords": "",
+  "units": 1,
+  "moq": 1,
+  "stock": 1,
+  "desc": "It reads your cases to you in the voice of a colleague. We didn't say which colleague.",
+  "specs": {
+   "Voice": "Familiar",
+   "Storage": "Enough"
+  },
+  "art": {
+   "kind": "tablet",
+   "color": "#2B2F33",
+   "color2": "#3BA7A0",
+   "label": ""
+  },
+  "ship": [
+   "pk_desk"
+  ],
+  "sponsored": false,
+  "featured": false,
+  "reviews": [],
+  "perk": {
+   "kind": "gear",
+   "release_day": 9,
+   "obsolete_day": -1,
+   "effects": {
+    "read_case": -2,
+    "reviews": -2
+   },
+   "obsolete_effects": {},
+   "interrupt_mult": 1.0,
+   "instant": false,
+   "tag": "Cases −2, reviews −2 min"
+  },
+  "retailer": "perks"
+ },
+ "pk_door": {
+  "name": "Pop-Up Cubicle Door (Fabric)",
+  "category": "Gear",
+  "price": 145.0,
+  "seller": "Provision Associate Store",
+  "rating": 0,
+  "review_count": 0,
+  "keywords": "",
+  "units": 1,
+  "moq": 1,
+  "stock": 1,
+  "desc": "A fabric door for a desk with no walls. People still come in, but they knock first, on the fabric, with no sound.",
+  "specs": {
+   "Privacy": "Symbolic",
+   "Lock": "No"
+  },
+  "art": {
+   "kind": "curtain",
+   "color": "#5B6B82",
+   "color2": "#8E97A3",
+   "label": ""
+  },
+  "ship": [
+   "pk_desk"
+  ],
+  "sponsored": false,
+  "featured": false,
+  "reviews": [],
+  "perk": {
+   "kind": "gear",
+   "release_day": 14,
+   "obsolete_day": -1,
+   "effects": {},
+   "obsolete_effects": {},
+   "interrupt_mult": 0.7,
+   "instant": false,
+   "tag": "Interruptions take 30% less time"
+  },
+  "retailer": "perks"
+ },
+ "pk_aquarium": {
+  "name": "Digital Aquarium (One Fish)",
+  "category": "Desk décor",
+  "price": 65.0,
+  "seller": "Provision Associate Store",
+  "rating": 0,
+  "review_count": 0,
+  "keywords": "",
+  "units": 1,
+  "moq": 1,
+  "stock": 1,
+  "desc": "One fish, on a screen, for ever. He follows your finger. If you go home, he stops.",
+  "specs": {
+   "Fish": "1",
+   "Water": "None"
+  },
+  "art": {
+   "kind": "fishtank",
+   "color": "#2F8FCE",
+   "color2": "#F2A93B",
+   "label": ""
+  },
+  "ship": [
+   "pk_desk"
+  ],
+  "sponsored": false,
+  "featured": false,
+  "reviews": [],
+  "perk": {
+   "kind": "vanity",
+   "release_day": 8,
+   "obsolete_day": -1,
+   "effects": {},
+   "obsolete_effects": {},
+   "interrupt_mult": 1.0,
+   "instant": false,
+   "tag": "Looks nice"
+  },
+  "retailer": "perks"
+ },
+ "pk_lavalamp": {
+  "name": "Lava Lamp, Corporate Teal",
+  "category": "Desk décor",
+  "price": 38.0,
+  "seller": "Provision Associate Store",
+  "rating": 0,
+  "review_count": 0,
+  "keywords": "",
+  "units": 1,
+  "moq": 1,
+  "stock": 1,
+  "desc": "Slow, warm and going nowhere. You'll be good friends.",
+  "specs": {
+   "Lava": "Teal",
+   "Heat": "Some"
+  },
+  "art": {
+   "kind": "lamp",
+   "color": "#1E7F74",
+   "color2": "#8FD0A8",
+   "label": ""
+  },
+  "ship": [
+   "pk_desk"
+  ],
+  "sponsored": false,
+  "featured": false,
+  "reviews": [],
+  "perk": {
+   "kind": "vanity",
+   "release_day": 10,
+   "obsolete_day": -1,
+   "effects": {},
+   "obsolete_effects": {},
+   "interrupt_mult": 1.0,
+   "instant": false,
+   "tag": "Looks nice"
+  },
+  "retailer": "perks"
+ },
+ "pk_globe": {
+  "name": "Desk Globe (Oakhaven Only)",
+  "category": "Desk décor",
+  "price": 44.0,
+  "seller": "Provision Associate Store",
+  "rating": 0,
+  "review_count": 0,
+  "keywords": "",
+  "units": 1,
+  "moq": 1,
+  "stock": 1,
+  "desc": "A globe of the whole world, if the whole world were Oakhaven. Spin it. Wherever your finger lands, we deliver there.",
+  "specs": {
+   "Countries": "0",
+   "Lanes": "61"
+  },
+  "art": {
+   "kind": "globe",
+   "color": "#6CC24A",
+   "color2": "#2F8FCE",
+   "label": ""
+  },
+  "ship": [
+   "pk_desk"
+  ],
+  "sponsored": false,
+  "featured": false,
+  "reviews": [],
+  "perk": {
+   "kind": "vanity",
+   "release_day": 11,
+   "obsolete_day": -1,
+   "effects": {},
+   "obsolete_effects": {},
+   "interrupt_mult": 1.0,
+   "instant": false,
+   "tag": "Looks nice"
+  },
+  "retailer": "perks"
+ },
+ "pk_tree": {
+  "name": "Tiny Desk Christmas Tree (Pre-Decorated)",
+  "category": "Desk décor",
+  "price": 26.0,
+  "seller": "Provision Associate Store",
+  "rating": 0,
+  "review_count": 0,
+  "keywords": "",
+  "units": 1,
+  "moq": 1,
+  "stock": 1,
+  "desc": "Nine inches tall, with four baubles and one very small parcel underneath. The parcel's addressed to Desk 4. It doesn't open.",
+  "specs": {
+   "Height": "9 in",
+   "Parcel": "Sealed"
+  },
+  "art": {
+   "kind": "tree",
+   "color": "#2F6B3A",
+   "color2": "#C0392B",
+   "label": ""
+  },
+  "ship": [
+   "pk_desk"
+  ],
+  "sponsored": false,
+  "featured": false,
+  "reviews": [],
+  "perk": {
+   "kind": "vanity",
+   "release_day": 14,
+   "obsolete_day": -1,
+   "effects": {},
+   "obsolete_effects": {},
+   "interrupt_mult": 1.0,
+   "instant": false,
+   "tag": "Looks nice"
+  },
+  "retailer": "perks"
+ },
+ "pk_trophy": {
+  "name": "Trophy: PARTICIPATED (Engraved)",
+  "category": "Desk décor",
+  "price": 30.0,
+  "seller": "Provision Associate Store",
+  "rating": 0,
+  "review_count": 0,
+  "keywords": "",
+  "units": 1,
+  "moq": 1,
+  "stock": 1,
+  "desc": "You did. It's in metal now.",
+  "specs": {
+   "Finish": "Gold-tone",
+   "Achievement": "Attendance"
+  },
+  "art": {
+   "kind": "trophy",
+   "color": "#C9A227",
+   "color2": "#6B4226",
+   "label": ""
+  },
+  "ship": [
+   "pk_desk"
+  ],
+  "sponsored": false,
+  "featured": false,
+  "reviews": [],
+  "perk": {
+   "kind": "vanity",
+   "release_day": 15,
+   "obsolete_day": -1,
+   "effects": {},
+   "obsolete_effects": {},
+   "interrupt_mult": 1.0,
+   "instant": false,
+   "tag": "Looks nice"
+  },
+  "retailer": "perks"
+ },
+ "pk_window": {
+  "name": "Framed Window (Photograph of a View)",
+  "category": "Desk décor",
+  "price": 85.0,
+  "seller": "Provision Associate Store",
+  "rating": 0,
+  "review_count": 0,
+  "keywords": "",
+  "units": 1,
+  "moq": 1,
+  "stock": 1,
+  "desc": "A photograph of a view, in a window frame, for desks that don't have one. The light in it changes a little in the afternoons. We've had that looked into.",
+  "specs": {
+   "View": "A field, a tree, a path",
+   "Opens": "No"
+  },
+  "art": {
+   "kind": "picture",
+   "color": "#8EC9F2",
+   "color2": "#6CC24A",
+   "label": ""
+  },
+  "ship": [
+   "pk_desk"
+  ],
+  "sponsored": false,
+  "featured": false,
+  "reviews": [],
+  "perk": {
+   "kind": "vanity",
+   "release_day": 21,
+   "obsolete_day": -1,
+   "effects": {},
+   "obsolete_effects": {},
+   "interrupt_mult": 1.0,
+   "instant": false,
+   "tag": "Looks nice"
+  },
+  "retailer": "perks"
+ },
+ "pk_calendar": {
+  "name": "2027 Desk Calendar (Working Days Only)",
+  "category": "Desk décor",
+  "price": 14.0,
+  "seller": "Provision Associate Store",
+  "rating": 0,
+  "review_count": 0,
+  "keywords": "",
+  "units": 1,
+  "moq": 1,
+  "stock": 1,
+  "desc": "It's got every working day of the year, so it's the full set.",
+  "specs": {
+   "Days": "365",
+   "Weekends": "See days"
+  },
+  "art": {
+   "kind": "calendar",
+   "color": "#C0392B",
+   "color2": "#F4F1EA",
+   "label": "2027"
+  },
+  "ship": [
+   "pk_desk"
+  ],
+  "sponsored": false,
+  "featured": false,
+  "reviews": [],
+  "perk": {
+   "kind": "vanity",
+   "release_day": 22,
+   "obsolete_day": -1,
+   "effects": {},
+   "obsolete_effects": {},
+   "interrupt_mult": 1.0,
+   "instant": false,
+   "tag": "Looks nice"
+  },
+  "retailer": "perks"
+ }
+}

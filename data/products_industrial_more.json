@@ -1,0 +1,2667 @@
+{
+ "isd_num_15": {
+  "retailer": "industrial",
+  "name": "NL-40/15 Equipment ID Labels, Numbered 1-15, Rated -40 F, 3 in",
+  "category": "Signage & Labels",
+  "price": 22.0,
+  "seller": "Industrial Solutions Direct",
+  "rating": 4.7,
+  "review_count": 338,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "number labels equipment id numbered 1 15 cold freezer adhesive vinyl",
+  "desc": "Model NL-40/15. Cryogenic acrylic adhesive. Applies to painted steel at temperature. One set, sequential, 1 through 15.",
+  "specs": {
+   "Model": "NL-40/15",
+   "Range": "1-15",
+   "Rating": "-40 F",
+   "Height": "3 in"
+  },
+  "ship": [
+   "isd_ltl",
+   "isd_will"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 395,
+  "art": {
+   "kind": "tag",
+   "color": "#F2B705",
+   "color2": "#1A1D20",
+   "label": "1-15"
+  },
+  "reviews": [
+   {
+    "name": "Cold store mgr.",
+    "stars": 5,
+    "title": "Hold",
+    "text": "Year three. None lifted. We have fourteen freezers and one spare label. I keep it in my wallet.",
+    "verified": true
+   }
+  ]
+ },
+ "isd_num_14": {
+  "retailer": "industrial",
+  "name": "NL-40/14 Equipment ID Labels, Numbered 1-14, Rated -40 F, 3 in",
+  "category": "Signage & Labels",
+  "price": 20.5,
+  "seller": "Industrial Solutions Direct",
+  "rating": 4.2,
+  "review_count": 414,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "number labels equipment id numbered 1 14 cold freezer adhesive",
+  "desc": "Model NL-40/14. As NL-40/15, less one.",
+  "specs": {
+   "Model": "NL-40/14",
+   "Range": "1-14",
+   "Rating": "-40 F",
+   "Height": "3 in"
+  },
+  "ship": [
+   "isd_ltl",
+   "isd_will"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 337,
+  "art": {
+   "kind": "tag",
+   "color": "#F2B705",
+   "color2": "#1A1D20",
+   "label": "1-14"
+  },
+  "reviews": [
+   {
+    "name": "Purchasing",
+    "stars": 4,
+    "title": "As described",
+    "text": "Stops at 14. Reordered the other one in spring.",
+    "verified": true
+   }
+  ]
+ },
+ "isd_pen_cold": {
+  "retailer": "industrial",
+  "name": "PM-20C Permanent Marker, Low-Temp Ink, Writes to -20 C, Black",
+  "category": "Marking",
+  "price": 3.4,
+  "seller": "Industrial Solutions Direct",
+  "rating": 4.5,
+  "review_count": 414,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "marker pen permanent cold freezer ink low temperature write black",
+  "desc": "Model PM-20C. Alcohol-ester ink, permanent on frosted steel, card and nylon tag. Priced each. MOQ 5.",
+  "specs": {
+   "Model": "PM-20C",
+   "Ink": "Permanent",
+   "Low temp": "-20 C",
+   "MOQ": "5"
+  },
+  "ship": [
+   "isd_ltl",
+   "isd_spec",
+   "isd_will"
+  ],
+  "units": 1,
+  "moq": 5,
+  "stock": 89,
+  "art": {
+   "kind": "pen",
+   "color": "#1A1D20",
+   "color2": "#6EC6E8",
+   "label": "-20C"
+  },
+  "reviews": [
+   {
+    "name": "Line lead, frozen",
+    "stars": 5,
+    "title": "Writes",
+    "text": "Writes first time. Doesn't come off. Check your spelling, or their spelling.",
+    "verified": true
+   }
+  ]
+ },
+ "isd_pen_std": {
+  "retailer": "industrial",
+  "name": "PM-05 Industrial Marker, Permanent, Black",
+  "category": "Marking",
+  "price": 1.1,
+  "seller": "Industrial Solutions Direct",
+  "rating": 3.8,
+  "review_count": 158,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "marker pen permanent industrial black writing",
+  "desc": "Model PM-05. General purpose. Priced each. MOQ 15.",
+  "specs": {
+   "Model": "PM-05",
+   "Ink": "Permanent",
+   "Low temp": "+5 C",
+   "MOQ": "15"
+  },
+  "ship": [
+   "isd_ltl",
+   "isd_spec",
+   "isd_will"
+  ],
+  "units": 1,
+  "moq": 15,
+  "stock": 45,
+  "art": {
+   "kind": "pen",
+   "color": "#1A1D20",
+   "color2": "#8E97A3",
+   "label": "PM-05"
+  },
+  "reviews": [
+   {
+    "name": "Stores",
+    "stars": 3,
+    "title": "Seized",
+    "text": "Fine at the desk. Stopped the moment the door closed behind me.",
+    "verified": true
+   }
+  ]
+ },
+ "isd_release": {
+  "retailer": "industrial",
+  "name": "SR-1 Inside Safety Release Handle, Walk-In Cold Room, Photoluminescent",
+  "category": "Door Hardware",
+  "price": 38.0,
+  "seller": "Industrial Solutions Direct",
+  "rating": 4.8,
+  "review_count": 114,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "inside safety release handle cold room freezer door push open glow walk-in",
+  "desc": "Model SR-1. Operates from inside whether or not the door is locked. Glows eight hours after lights-out. Two bolts, no trade required.",
+  "specs": {
+   "Model": "SR-1",
+   "Side": "Inside",
+   "Overrides lock": "Yes",
+   "Glow": "8 hrs"
+  },
+  "ship": [
+   "isd_spec",
+   "isd_will"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 278,
+  "art": {
+   "kind": "device",
+   "color": "#6CC24A",
+   "color2": "#C0C6CC",
+   "label": "PUSH"
+  },
+  "reviews": [
+   {
+    "name": "Butcher, Lowfield",
+    "stars": 5,
+    "title": "Fitted in ten minutes",
+    "text": "Never needed it. That's not the same as not needing it.",
+    "verified": true
+   }
+  ]
+ },
+ "isd_hasp": {
+  "retailer": "industrial",
+  "name": "HS-90 Hasp and Staple, Outside Mount, Hardened Steel",
+  "category": "Door Hardware",
+  "price": 14.0,
+  "seller": "Industrial Solutions Direct",
+  "rating": 4.5,
+  "review_count": 135,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "hasp lock staple outside door padlock cold room",
+  "desc": "Model HS-90. Secures from outside only.",
+  "specs": {
+   "Model": "HS-90",
+   "Side": "Outside",
+   "Padlock": "Not included",
+   "Finish": "Zinc"
+  },
+  "ship": [
+   "isd_ltl",
+   "isd_will"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 224,
+  "art": {
+   "kind": "lock",
+   "color": "#C0C6CC",
+   "color2": "#1A1D20",
+   "label": "HS-90"
+  },
+  "reviews": [
+   {
+    "name": "Facilities",
+    "stars": 5,
+    "title": "Secure",
+    "text": "From the outside.",
+    "verified": true
+   }
+  ]
+ },
+ "isd_desk_beige": {
+  "retailer": "industrial",
+  "name": "DK-48B Steel Office Desk, 48 in, Beige, Single Drawer (Non-Locking)",
+  "category": "Office Fit-Out",
+  "price": 142.0,
+  "seller": "Industrial Solutions Direct",
+  "rating": 4.5,
+  "review_count": 270,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "desk steel office 48 in beige single drawer",
+  "desc": "Model DK-48B. Supplied to institutions since 1961 without revision. One drawer. The drawer does not lock. This is not a fault.",
+  "specs": {
+   "Model": "DK-48B",
+   "Width": "48 in",
+   "Color": "Beige",
+   "Drawer": "1, non-locking"
+  },
+  "ship": [
+   "isd_ltl",
+   "isd_will"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 101,
+  "art": {
+   "kind": "desk",
+   "color": "#D8CBAE",
+   "color2": "#B8A888",
+   "label": "48B"
+  },
+  "reviews": [
+   {
+    "name": "Provisioning, name withheld",
+    "stars": 5,
+    "title": "Identical",
+    "text": "Ordered one to match the others. Nobody could tell which was new. Including the person sitting at it.",
+    "verified": true
+   }
+  ]
+ },
+ "isd_desk_lock": {
+  "retailer": "industrial",
+  "name": "DK-48BL Steel Office Desk, 48 in, Beige, Single Locking Drawer",
+  "category": "Office Fit-Out",
+  "price": 149.0,
+  "seller": "Industrial Solutions Direct",
+  "rating": 4.2,
+  "review_count": 23,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "desk steel office 48 in beige locking drawer key",
+  "desc": "Model DK-48BL. As DK-48B with cam lock, two keys.",
+  "specs": {
+   "Model": "DK-48BL",
+   "Width": "48 in",
+   "Color": "Beige",
+   "Drawer": "1, locking"
+  },
+  "ship": [
+   "isd_ltl",
+   "isd_will"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 373,
+  "art": {
+   "kind": "desk",
+   "color": "#D8CBAE",
+   "color2": "#C9A227",
+   "label": "48BL"
+  },
+  "reviews": [
+   {
+    "name": "Site office",
+    "stars": 4,
+    "title": "Locks",
+    "text": "One key's in the drawer.",
+    "verified": true
+   }
+  ]
+ },
+ "isd_desk_60": {
+  "retailer": "industrial",
+  "name": "DK-60B Steel Office Desk, 60 in, Beige, Two Drawers",
+  "category": "Office Fit-Out",
+  "price": 178.0,
+  "seller": "Industrial Solutions Direct",
+  "rating": 4.4,
+  "review_count": 39,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "desk steel office 60 in beige large two drawer",
+  "desc": "Model DK-60B. Supervisor grade.",
+  "specs": {
+   "Model": "DK-60B",
+   "Width": "60 in",
+   "Color": "Beige",
+   "Drawers": "2"
+  },
+  "ship": [
+   "isd_ltl"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 366,
+  "art": {
+   "kind": "desk",
+   "color": "#D8CBAE",
+   "color2": "#8E97A3",
+   "label": "60B"
+  },
+  "reviews": [
+   {
+    "name": "Supervisor",
+    "stars": 5,
+    "title": "Bigger",
+    "text": "Than theirs.",
+    "verified": true
+   }
+  ]
+ },
+ "isd_casters": {
+  "retailer": "industrial",
+  "name": "SC-4H Swivel Casters, 4 in, Heavy Duty, Set of 4, Locking",
+  "category": "Material Handling",
+  "price": 24.0,
+  "seller": "Industrial Solutions Direct",
+  "rating": 4.1,
+  "review_count": 50,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "casters wheels swivel heavy duty locking set cart trolley",
+  "desc": "Model SC-4H. 300 lb per wheel. Plate mount.",
+  "specs": {
+   "Model": "SC-4H",
+   "Wheel": "4 in",
+   "Load": "1,200 lb per set",
+   "Brakes": "2"
+  },
+  "ship": [
+   "isd_ltl",
+   "isd_will"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 39,
+  "art": {
+   "kind": "wheel",
+   "color": "#1A1D20",
+   "color2": "#C0C6CC",
+   "label": "x4"
+  },
+  "reviews": [
+   {
+    "name": "Shop fitter",
+    "stars": 4,
+    "title": "They roll",
+    "text": "Put them on a bench. It's a trolley now. Paperwork's different for a trolley.",
+    "verified": true
+   }
+  ]
+ },
+ "isd_floodlight": {
+  "retailer": "industrial",
+  "name": "FL-200W LED Floodlight, 200 W, 6000 K, Tripod",
+  "category": "Lighting",
+  "price": 72.0,
+  "seller": "Industrial Solutions Direct",
+  "rating": 4.0,
+  "review_count": 135,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "floodlight led work light bright tripod site",
+  "desc": "Model FL-200W. 26,000 lumens. On or off. No intermediate setting.",
+  "specs": {
+   "Model": "FL-200W",
+   "Output": "26,000 lm",
+   "Color": "6000 K",
+   "Dimming": "None"
+  },
+  "ship": [
+   "isd_ltl",
+   "isd_will"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 179,
+  "art": {
+   "kind": "lamp",
+   "color": "#F2B705",
+   "color2": "#1A1D20",
+   "label": "200W"
+  },
+  "reviews": [
+   {
+    "name": "Night crew",
+    "stars": 4,
+    "title": "Daylight",
+    "text": "A cockerel two farms over started up at 1 AM.",
+    "verified": true
+   }
+  ]
+ },
+ "isd_bench": {
+  "retailer": "industrial",
+  "name": "BN-48 Outdoor Bench, 48 in, Recycled Plastic, Bolt-Down",
+  "category": "Site Furniture",
+  "price": 118.0,
+  "seller": "Industrial Solutions Direct",
+  "rating": 4.3,
+  "review_count": 114,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "bench outdoor seat park garden two person",
+  "desc": "Model BN-48. Seats two upright. Bolts included.",
+  "specs": {
+   "Model": "BN-48",
+   "Width": "48 in",
+   "Seats": "2",
+   "Comfort": "Compliant"
+  },
+  "ship": [
+   "isd_ltl",
+   "isd_will"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 155,
+  "art": {
+   "kind": "sofa",
+   "color": "#6B4226",
+   "color2": "#3A2E22",
+   "label": "BN-48"
+  },
+  "reviews": [
+   {
+    "name": "Parks Dept.",
+    "stars": 4,
+    "title": "Durable",
+    "text": "Nobody's stolen it. Nobody's stayed long either.",
+    "verified": true
+   }
+  ]
+ },
+ "isd_lockout": {
+  "retailer": "industrial",
+  "name": "LK-10 Lockout/Tagout Kit, 10 Padlocks, 50 Tags",
+  "category": "Safety",
+  "price": 64.0,
+  "seller": "Industrial Solutions Direct",
+  "rating": 4.5,
+  "review_count": 23,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "lockout tagout kit padlock tags maintenance safety",
+  "desc": "Model LK-10. DANGER: DO NOT OPERATE. Tag has a space for your name so they know who to ask.",
+  "specs": {
+   "Model": "LK-10",
+   "Padlocks": "10, keyed different",
+   "Tags": "50",
+   "Name space": "Yes"
+  },
+  "ship": [
+   "isd_ltl",
+   "isd_will"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 274,
+  "art": {
+   "kind": "lock",
+   "color": "#C0392B",
+   "color2": "#F2B705",
+   "label": "LOTO"
+  },
+  "reviews": [
+   {
+    "name": "Maint. lead",
+    "stars": 5,
+    "title": "Clear",
+    "text": "Someone wrote 'why' in the space.",
+    "verified": true
+   }
+  ]
+ },
+ "isd_cones": {
+  "retailer": "industrial",
+  "name": "TC-28 Traffic Cones, 28 in, Reflective, Each",
+  "category": "Site Safety",
+  "price": 9.5,
+  "seller": "Industrial Solutions Direct",
+  "rating": 4.6,
+  "review_count": 210,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "traffic cone orange reflective road parking",
+  "desc": "Model TC-28. Priced each. MOQ 5.",
+  "specs": {
+   "Model": "TC-28",
+   "Height": "28 in",
+   "Collar": "Reflective",
+   "MOQ": "5"
+  },
+  "ship": [
+   "isd_ltl",
+   "isd_will"
+  ],
+  "units": 1,
+  "moq": 5,
+  "stock": 101,
+  "art": {
+   "kind": "cone",
+   "color": "#F2772B",
+   "color2": "#FFFFFF",
+   "label": "TC-28"
+  },
+  "reviews": [
+   {
+    "name": "Student (ex-)",
+    "stars": 5,
+    "title": "Found three",
+    "text": "On my way home. Buying the rest seemed fair.",
+    "verified": true
+   }
+  ]
+ },
+ "isd_barrier": {
+  "retailer": "industrial",
+  "name": "QB-7 Retractable Belt Barrier, 7 ft, Black Post",
+  "category": "Crowd Control",
+  "price": 44.0,
+  "seller": "Industrial Solutions Direct",
+  "rating": 4.3,
+  "review_count": 639,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "queue barrier belt post rope stanchion crowd line",
+  "desc": "Model QB-7. Priced per post. A single post is a decoration. MOQ 2.",
+  "specs": {
+   "Model": "QB-7",
+   "Belt": "7 ft",
+   "Base": "Weighted",
+   "MOQ": "2"
+  },
+  "ship": [
+   "isd_ltl",
+   "isd_will"
+  ],
+  "units": 1,
+  "moq": 2,
+  "stock": 44,
+  "art": {
+   "kind": "rope",
+   "color": "#1A1D20",
+   "color2": "#C0392B",
+   "label": "QB-7"
+  },
+  "reviews": [
+   {
+    "name": "Bank, front of house",
+    "stars": 4,
+    "title": "Orderly",
+    "text": "People follow it round even when there's no one here.",
+    "verified": true
+   }
+  ]
+ },
+ "isd_drums_poly": {
+  "retailer": "industrial",
+  "name": "DR-30P 30-Gallon Poly Drum, Closed Head, Blue",
+  "category": "Containers",
+  "price": 58.0,
+  "seller": "Industrial Solutions Direct",
+  "rating": 4.4,
+  "review_count": 303,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "drum barrel plastic poly 30 gallon blue container",
+  "desc": "Model DR-30P. UN rated. Previous contents: none.",
+  "specs": {
+   "Model": "DR-30P",
+   "Volume": "30 gal",
+   "Head": "Closed",
+   "Bungs": "2"
+  },
+  "ship": [
+   "isd_ltl",
+   "isd_will"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 162,
+  "art": {
+   "kind": "barrel",
+   "color": "#2F6FB0",
+   "color2": "#1A1D20",
+   "label": "30G"
+  },
+  "reviews": [
+   {
+    "name": "Rain collector",
+    "stars": 4,
+    "title": "Fine",
+    "text": "I asked twice about the contents.",
+    "verified": true
+   }
+  ]
+ },
+ "isd_pallet": {
+  "retailer": "industrial",
+  "name": "PL-4840 Hardwood Pallet, 48 x 40 in, Grade A",
+  "category": "Material Handling",
+  "price": 16.0,
+  "seller": "Industrial Solutions Direct",
+  "rating": 4.8,
+  "review_count": 455,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "pallet wood 48 40 shipping warehouse",
+  "desc": "Model PL-4840. Not furniture. MOQ 10.",
+  "specs": {
+   "Model": "PL-4840",
+   "Size": "48 x 40 in",
+   "Load": "4,600 lb",
+   "Furniture": "No"
+  },
+  "ship": [
+   "isd_ltl"
+  ],
+  "units": 1,
+  "moq": 10,
+  "stock": 417,
+  "art": {
+   "kind": "pallet",
+   "color": "#C98B4F",
+   "color2": "#8A5A3A",
+   "label": "4840"
+  },
+  "reviews": [
+   {
+    "name": "Cafe owner",
+    "stars": 5,
+    "title": "Furniture",
+    "text": "It's a sofa.",
+    "verified": true
+   }
+  ]
+ },
+ "isd_stretchwrap": {
+  "retailer": "industrial",
+  "name": "SW-80 Stretch Wrap, 18 in x 1,500 ft, 80 Gauge, 4 Rolls",
+  "category": "Packaging",
+  "price": 41.0,
+  "seller": "Industrial Solutions Direct",
+  "rating": 4.3,
+  "review_count": 135,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "stretch wrap film pallet plastic clear rolls",
+  "desc": "Model SW-80. Holds a load to a pallet, or a pallet to a load.",
+  "specs": {
+   "Model": "SW-80",
+   "Rolls": "4",
+   "Gauge": "80",
+   "Cling": "One side"
+  },
+  "ship": [
+   "isd_ltl",
+   "isd_will"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 250,
+  "art": {
+   "kind": "spool",
+   "color": "#CFE6F2",
+   "color2": "#8E97A3",
+   "label": "SW-80"
+  },
+  "reviews": [
+   {
+    "name": "Dispatch",
+    "stars": 4,
+    "title": "Clings",
+    "text": "To Kevin, mostly.",
+    "verified": true
+   }
+  ]
+ },
+ "isd_bubblewrap": {
+  "retailer": "industrial",
+  "name": "BW-316 Bubble Wrap, 3/16 in, 48 in x 300 ft",
+  "category": "Packaging",
+  "price": 52.0,
+  "seller": "Industrial Solutions Direct",
+  "rating": 4.8,
+  "review_count": 135,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "bubble wrap roll cushioning packing fragile",
+  "desc": "Model BW-316. Approx. 172,000 bubbles.",
+  "specs": {
+   "Model": "BW-316",
+   "Length": "300 ft",
+   "Bubble": "3/16 in",
+   "Recreational use": "Not covered"
+  },
+  "ship": [
+   "isd_ltl"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 50,
+  "art": {
+   "kind": "spool",
+   "color": "#CFE6F2",
+   "color2": "#6EC6E8",
+   "label": "300FT"
+  },
+  "reviews": [
+   {
+    "name": "Mailroom",
+    "stars": 5,
+    "title": "About 171,000 left",
+    "text": "Slow week.",
+    "verified": true
+   }
+  ]
+ },
+ "isd_boxes": {
+  "retailer": "industrial",
+  "name": "CB-18 Corrugated Cartons, 18 x 18 x 18 in, Bundle of 25",
+  "category": "Packaging",
+  "price": 38.0,
+  "seller": "Industrial Solutions Direct",
+  "rating": 4.7,
+  "review_count": 18,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "cardboard boxes cartons moving shipping corrugated",
+  "desc": "Model CB-18. ECT-32.",
+  "specs": {
+   "Model": "CB-18",
+   "Size": "18 in cube",
+   "Strength": "ECT-32",
+   "Count": "25"
+  },
+  "ship": [
+   "isd_ltl",
+   "isd_will"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 243,
+  "art": {
+   "kind": "box",
+   "color": "#C98B5A",
+   "color2": "#8A5A3A",
+   "label": "x25"
+  },
+  "reviews": [
+   {
+    "name": "Cat rescue",
+    "stars": 5,
+    "title": "Occupied",
+    "text": "All twenty-five.",
+    "verified": true
+   }
+  ]
+ },
+ "isd_tape_gun": {
+  "retailer": "industrial",
+  "name": "TG-2 Tape Dispenser, 2 in, Pistol Grip",
+  "category": "Packaging",
+  "price": 13.0,
+  "seller": "Industrial Solutions Direct",
+  "rating": 3.5,
+  "review_count": 239,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "tape gun dispenser packing carton sealing",
+  "desc": "Model TG-2. Audible at sixty feet.",
+  "specs": {
+   "Model": "TG-2",
+   "Width": "2 in",
+   "Blade": "Exposed",
+   "Noise": "Unavoidable"
+  },
+  "ship": [
+   "isd_ltl",
+   "isd_spec",
+   "isd_will"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 383,
+  "art": {
+   "kind": "tape",
+   "color": "#C0392B",
+   "color2": "#C98B4F",
+   "label": "TG-2"
+  },
+  "reviews": [
+   {
+    "name": "Neighbor of buyer",
+    "stars": 2,
+    "title": "Sixty feet",
+    "text": "Seventy.",
+    "verified": true
+   }
+  ]
+ },
+ "isd_labels_fragile": {
+  "retailer": "industrial",
+  "name": "LB-F Labels, 'FRAGILE', 3 x 5 in, Roll of 500",
+  "category": "Signage & Labels",
+  "price": 17.0,
+  "seller": "Industrial Solutions Direct",
+  "rating": 3.7,
+  "review_count": 239,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "fragile labels stickers shipping roll red",
+  "desc": "Model LB-F. Advisory only.",
+  "specs": {
+   "Model": "LB-F",
+   "Size": "3 x 5 in",
+   "Count": "500",
+   "Effect": "None measured"
+  },
+  "ship": [
+   "isd_ltl",
+   "isd_will"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 266,
+  "art": {
+   "kind": "tag",
+   "color": "#C0392B",
+   "color2": "#FFFFFF",
+   "label": "FRAG"
+  },
+  "reviews": [
+   {
+    "name": "Ceramics studio",
+    "stars": 3,
+    "title": "Advisory",
+    "text": "We measured. None.",
+    "verified": true
+   }
+  ]
+ },
+ "isd_labels_thisup": {
+  "retailer": "industrial",
+  "name": "LB-U Labels, 'THIS WAY UP', 3 x 5 in, Roll of 500",
+  "category": "Signage & Labels",
+  "price": 17.0,
+  "seller": "Industrial Solutions Direct",
+  "rating": 4.2,
+  "review_count": 303,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "this way up labels arrows stickers shipping",
+  "desc": "Model LB-U. Arrows point one way. Apply accordingly.",
+  "specs": {
+   "Model": "LB-U",
+   "Size": "3 x 5 in",
+   "Count": "500",
+   "Arrows": "2"
+  },
+  "ship": [
+   "isd_ltl",
+   "isd_will"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 403,
+  "art": {
+   "kind": "tag",
+   "color": "#1A1D20",
+   "color2": "#FFFFFF",
+   "label": "UP"
+  },
+  "reviews": [
+   {
+    "name": "Dispatch",
+    "stars": 4,
+    "title": "Sideways",
+    "text": "Every time.",
+    "verified": true
+   }
+  ]
+ },
+ "isd_hardhat": {
+  "retailer": "industrial",
+  "name": "HH-6 Hard Hat, 6-Point Ratchet, White",
+  "category": "PPE",
+  "price": 14.5,
+  "seller": "Industrial Solutions Direct",
+  "rating": 4.5,
+  "review_count": 210,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "hard hat helmet safety construction white",
+  "desc": "Model HH-6. White denotes supervisory grade at most sites.",
+  "specs": {
+   "Model": "HH-6",
+   "Class": "E",
+   "Suspension": "6-point",
+   "Color": "White"
+  },
+  "ship": [
+   "isd_ltl",
+   "isd_will"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 337,
+  "art": {
+   "kind": "helmet",
+   "color": "#FFFFFF",
+   "color2": "#8E97A3",
+   "label": "HH-6"
+  },
+  "reviews": [
+   {
+    "name": "Visitor",
+    "stars": 5,
+    "title": "Promoted",
+    "text": "I was asked to sign something. I signed it.",
+    "verified": true
+   }
+  ]
+ },
+ "isd_goggles": {
+  "retailer": "industrial",
+  "name": "SG-3 Safety Goggles, Indirect Vent, Anti-Fog",
+  "category": "PPE",
+  "price": 6.2,
+  "seller": "Industrial Solutions Direct",
+  "rating": 4.4,
+  "review_count": 78,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "safety goggles glasses eye protection lab",
+  "desc": "Model SG-3. Fits over spectacles. Priced each. MOQ 6.",
+  "specs": {
+   "Model": "SG-3",
+   "Vent": "Indirect",
+   "Impact": "Z87+",
+   "MOQ": "6"
+  },
+  "ship": [
+   "isd_ltl",
+   "isd_will"
+  ],
+  "units": 1,
+  "moq": 6,
+  "stock": 131,
+  "art": {
+   "kind": "glasses",
+   "color": "#CFE6F2",
+   "color2": "#1A1D20",
+   "label": "SG-3"
+  },
+  "reviews": [
+   {
+    "name": "Onion prep",
+    "stars": 5,
+    "title": "No tears",
+    "text": "First time since I started here.",
+    "verified": true
+   }
+  ]
+ },
+ "isd_boots": {
+  "retailer": "industrial",
+  "name": "SB-11 Steel Toe Boots, Slip-Resistant, Black",
+  "category": "PPE",
+  "price": 68.0,
+  "seller": "Industrial Solutions Direct",
+  "rating": 4.1,
+  "review_count": 414,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "steel toe boots safety work shoes black",
+  "desc": "Model SB-11. Toe cap rated 75 lbf. The remainder of the foot is unrated.",
+  "specs": {
+   "Model": "SB-11",
+   "Toe": "Steel",
+   "Sole": "Oil resistant",
+   "Sizes": "7-14"
+  },
+  "ship": [
+   "isd_ltl",
+   "isd_will"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 300,
+  "art": {
+   "kind": "boot",
+   "color": "#1A1D20",
+   "color2": "#F2B705",
+   "label": "ST"
+  },
+  "reviews": [
+   {
+    "name": "Forklift 2",
+    "stars": 4,
+    "title": "Toe's fine",
+    "text": "The unrated part is less fine.",
+    "verified": true
+   }
+  ]
+ },
+ "isd_coldcoat": {
+  "retailer": "industrial",
+  "name": "FJ-50 Freezer Jacket, Rated -50 F, Navy",
+  "category": "PPE",
+  "price": 96.0,
+  "seller": "Industrial Solutions Direct",
+  "rating": 4.8,
+  "review_count": 639,
+  "sponsored": false,
+  "featured": true,
+  "keywords": "freezer jacket cold storage coat warm insulated",
+  "desc": "Model FJ-50. For sustained occupancy. Two chest pockets.",
+  "specs": {
+   "Model": "FJ-50",
+   "Rating": "-50 F",
+   "Shift": "8 hrs",
+   "Pockets": "2"
+  },
+  "ship": [
+   "isd_ltl",
+   "isd_will"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 134,
+  "art": {
+   "kind": "jacket",
+   "color": "#22304F",
+   "color2": "#F2B705",
+   "label": "-50F"
+  },
+  "reviews": [
+   {
+    "name": "Cold store, nights",
+    "stars": 5,
+    "title": "Warm",
+    "text": "You stop noticing the cold. Then you stop noticing the time. The jacket's good.",
+    "verified": false
+   }
+  ]
+ },
+ "isd_kneepads": {
+  "retailer": "industrial",
+  "name": "KP-9 Knee Pads, Gel Core",
+  "category": "PPE",
+  "price": 21.0,
+  "seller": "Industrial Solutions Direct",
+  "rating": 4.7,
+  "review_count": 375,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "knee pads gel flooring work kneeling",
+  "desc": "Model KP-9. For tiling, roofing and apology.",
+  "specs": {
+   "Model": "KP-9",
+   "Core": "Gel",
+   "Straps": "2",
+   "Pair": "Yes"
+  },
+  "ship": [
+   "isd_ltl",
+   "isd_will"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 145,
+  "art": {
+   "kind": "pads",
+   "color": "#1A1D20",
+   "color2": "#2F6FB0",
+   "label": "KP-9"
+  },
+  "reviews": [
+   {
+    "name": "Tiler",
+    "stars": 5,
+    "title": "Good",
+    "text": "Used them at home the once.",
+    "verified": true
+   }
+  ]
+ },
+ "isd_extinguisher": {
+  "retailer": "industrial",
+  "name": "FE-5ABC Fire Extinguisher, 5 lb, ABC Dry Chemical",
+  "category": "Safety",
+  "price": 49.0,
+  "seller": "Industrial Solutions Direct",
+  "rating": 4.0,
+  "review_count": 95,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "fire extinguisher abc safety emergency",
+  "desc": "Model FE-5ABC. Inspect monthly. Do not test for curiosity.",
+  "specs": {
+   "Model": "FE-5ABC",
+   "Type": "ABC",
+   "Weight": "5 lb",
+   "Discharge": "14 sec"
+  },
+  "ship": [
+   "isd_ltl",
+   "isd_will"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 297,
+  "art": {
+   "kind": "spray",
+   "color": "#C0392B",
+   "color2": "#1A1D20",
+   "label": "ABC"
+  },
+  "reviews": [
+   {
+    "name": "Curious",
+    "stars": 4,
+    "title": "14 sec",
+    "text": "Confirmed.",
+    "verified": true
+   }
+  ]
+ },
+ "isd_firstaid": {
+  "retailer": "industrial",
+  "name": "FA-50 First Aid Cabinet, 50 Person, Stocked",
+  "category": "Safety",
+  "price": 78.0,
+  "seller": "Industrial Solutions Direct",
+  "rating": 4.2,
+  "review_count": 338,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "first aid kit cabinet medical workplace",
+  "desc": "Model FA-50. For fifty people, one at a time.",
+  "specs": {
+   "Model": "FA-50",
+   "Persons": "50",
+   "Shelves": "3",
+   "Tweezers": "Missing by Friday"
+  },
+  "ship": [
+   "isd_ltl",
+   "isd_will"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 69,
+  "art": {
+   "kind": "box",
+   "color": "#FFFFFF",
+   "color2": "#3F8D4A",
+   "label": "+"
+  },
+  "reviews": [
+   {
+    "name": "HR",
+    "stars": 4,
+    "title": "Friday",
+    "text": "Thursday.",
+    "verified": true
+   }
+  ]
+ },
+ "isd_eyewash": {
+  "retailer": "industrial",
+  "name": "EW-32 Eyewash Station, Twin Bottle, Wall Mount",
+  "category": "Safety",
+  "price": 46.0,
+  "seller": "Industrial Solutions Direct",
+  "rating": 4.4,
+  "review_count": 270,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "eyewash station emergency bottle wall",
+  "desc": "Model EW-32. Saline, 32 oz x 2. Not for comment on what was seen.",
+  "specs": {
+   "Model": "EW-32",
+   "Volume": "2 x 32 oz",
+   "Shelf life": "36 mo",
+   "Mount": "Wall"
+  },
+  "ship": [
+   "isd_ltl",
+   "isd_will"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 326,
+  "art": {
+   "kind": "bottle",
+   "color": "#3F8D4A",
+   "color2": "#FFFFFF",
+   "label": "EYE"
+  },
+  "reviews": [
+   {
+    "name": "Print room",
+    "stars": 5,
+    "title": "Relief",
+    "text": "Some things you can wash out.",
+    "verified": false
+   }
+  ]
+ },
+ "isd_sign_exit": {
+  "retailer": "industrial",
+  "name": "XS-R Exit Sign, LED, Red, Battery Backup",
+  "category": "Signage & Labels",
+  "price": 34.0,
+  "seller": "Industrial Solutions Direct",
+  "rating": 3.8,
+  "review_count": 543,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "exit sign led red emergency battery",
+  "desc": "Model XS-R. Remains lit ninety minutes after power loss. Exit not supplied.",
+  "specs": {
+   "Model": "XS-R",
+   "Backup": "90 min",
+   "Color": "Red",
+   "Exit": "Not supplied"
+  },
+  "ship": [
+   "isd_ltl",
+   "isd_will"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 221,
+  "art": {
+   "kind": "sign",
+   "color": "#C0392B",
+   "color2": "#FFFFFF",
+   "label": "EXIT"
+  },
+  "reviews": [
+   {
+    "name": "Basement tenant",
+    "stars": 3,
+    "title": "Not supplied",
+    "text": "It's a wall behind it. Nice light, though.",
+    "verified": true
+   }
+  ]
+ },
+ "isd_sign_days": {
+  "retailer": "industrial",
+  "name": "DS-1 Safety Scoreboard, 'DAYS SINCE LAST INCIDENT', Digital",
+  "category": "Signage & Labels",
+  "price": 110.0,
+  "seller": "Industrial Solutions Direct",
+  "rating": 4.4,
+  "review_count": 39,
+  "sponsored": false,
+  "featured": true,
+  "keywords": "days since last incident sign scoreboard safety digital",
+  "desc": "Model DS-1. Four digits. The first two are aspirational.",
+  "specs": {
+   "Model": "DS-1",
+   "Digits": "4",
+   "Reset": "Keyed",
+   "Average reading": "6"
+  },
+  "ship": [
+   "isd_ltl",
+   "isd_will"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 280,
+  "art": {
+   "kind": "monitor",
+   "color": "#1A1D20",
+   "color2": "#F2B705",
+   "label": "0000"
+  },
+  "reviews": [
+   {
+    "name": "Plant mgr.",
+    "stars": 4,
+    "title": "Fell off the wall",
+    "text": "Reset it.",
+    "verified": true
+   }
+  ]
+ },
+ "isd_mirror_convex": {
+  "retailer": "industrial",
+  "name": "CM-26 Convex Safety Mirror, 26 in, Indoor/Outdoor",
+  "category": "Safety",
+  "price": 37.0,
+  "seller": "Industrial Solutions Direct",
+  "rating": 4.8,
+  "review_count": 135,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "convex mirror security corner blind spot",
+  "desc": "Model CM-26. Eliminates blind corners and surprises.",
+  "specs": {
+   "Model": "CM-26",
+   "Diameter": "26 in",
+   "View": "160 degrees",
+   "Bracket": "Yes"
+  },
+  "ship": [
+   "isd_ltl",
+   "isd_will"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 215,
+  "art": {
+   "kind": "mirror",
+   "color": "#1A1D20",
+   "color2": "#CFE6F2",
+   "label": "26IN"
+  },
+  "reviews": [
+   {
+    "name": "Corner shop",
+    "stars": 5,
+    "title": "No surprises",
+    "text": "I miss them a bit.",
+    "verified": true
+   }
+  ]
+ },
+ "isd_wetfloor": {
+  "retailer": "industrial",
+  "name": "WF-A 'Caution Wet Floor' A-Frame Sign, Yellow",
+  "category": "Janitorial",
+  "price": 11.0,
+  "seller": "Industrial Solutions Direct",
+  "rating": 3.5,
+  "review_count": 375,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "wet floor sign caution slip yellow a-frame",
+  "desc": "Model WF-A. The leading cause of trips in its class.",
+  "specs": {
+   "Model": "WF-A",
+   "Height": "26 in",
+   "Languages": "2",
+   "Trips": "Included in count"
+  },
+  "ship": [
+   "isd_ltl",
+   "isd_will"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 134,
+  "art": {
+   "kind": "sign",
+   "color": "#F2D230",
+   "color2": "#1A1D20",
+   "label": "WET"
+  },
+  "reviews": [
+   {
+    "name": "Lobby",
+    "stars": 3,
+    "title": "Tripped",
+    "text": "On the sign.",
+    "verified": true
+   }
+  ]
+ },
+ "isd_mopbucket": {
+  "retailer": "industrial",
+  "name": "MB-35 Mop Bucket with Side-Press Wringer, 35 qt",
+  "category": "Janitorial",
+  "price": 62.0,
+  "seller": "Industrial Solutions Direct",
+  "rating": 4.2,
+  "review_count": 18,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "mop bucket wringer yellow cleaning janitor",
+  "desc": "Model MB-35. Four casters, three of which agree.",
+  "specs": {
+   "Model": "MB-35",
+   "Capacity": "35 qt",
+   "Wringer": "Side press",
+   "Casters": "4 (3)"
+  },
+  "ship": [
+   "isd_ltl",
+   "isd_will"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 179,
+  "art": {
+   "kind": "bucket",
+   "color": "#F2D230",
+   "color2": "#1A1D20",
+   "label": "35QT"
+  },
+  "reviews": [
+   {
+    "name": "Night janitor",
+    "stars": 4,
+    "title": "The fourth",
+    "text": "Has its own plans.",
+    "verified": true
+   }
+  ]
+ },
+ "isd_squeegee": {
+  "retailer": "industrial",
+  "name": "FS-30 Floor Squeegee, 30 in, Curved",
+  "category": "Janitorial",
+  "price": 24.0,
+  "seller": "Industrial Solutions Direct",
+  "rating": 4.6,
+  "review_count": 15,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "floor squeegee water rubber cleaning wide",
+  "desc": "Model FS-30. Moves water from where it is to where it is next.",
+  "specs": {
+   "Model": "FS-30",
+   "Width": "30 in",
+   "Blade": "Neoprene",
+   "Handle": "54 in"
+  },
+  "ship": [
+   "isd_ltl",
+   "isd_will"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 364,
+  "art": {
+   "kind": "broom",
+   "color": "#1A1D20",
+   "color2": "#C0C6CC",
+   "label": "30IN"
+  },
+  "reviews": [
+   {
+    "name": "Car wash",
+    "stars": 5,
+    "title": "Next door",
+    "text": "Now it's their water.",
+    "verified": true
+   }
+  ]
+ },
+ "isd_paper_towel": {
+  "retailer": "industrial",
+  "name": "PT-6 Roll Towel, 800 ft, Brown, Case of 6",
+  "category": "Janitorial",
+  "price": 44.0,
+  "seller": "Industrial Solutions Direct",
+  "rating": 3.1,
+  "review_count": 135,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "paper towel roll brown bulk restroom hand",
+  "desc": "Model PT-6. Absorbency: nominal.",
+  "specs": {
+   "Model": "PT-6",
+   "Length": "800 ft x 6",
+   "Color": "Brown",
+   "Softness": "Not specified"
+  },
+  "ship": [
+   "isd_ltl",
+   "isd_will"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 415,
+  "art": {
+   "kind": "towel",
+   "color": "#C98B5A",
+   "color2": "#8A5A3A",
+   "label": "x6"
+  },
+  "reviews": [
+   {
+    "name": "School",
+    "stars": 2,
+    "title": "Not specified",
+    "text": "Like drying your hands on a letter.",
+    "verified": true
+   }
+  ]
+ },
+ "isd_soap_dispense": {
+  "retailer": "industrial",
+  "name": "SD-1G Hand Cleaner, Pumice, 1 Gallon, Orange",
+  "category": "Janitorial",
+  "price": 19.0,
+  "seller": "Industrial Solutions Direct",
+  "rating": 4.7,
+  "review_count": 158,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "hand cleaner soap pumice orange mechanic grease",
+  "desc": "Model SD-1G. Removes grease, ink, paint and the first layer.",
+  "specs": {
+   "Model": "SD-1G",
+   "Volume": "1 gal",
+   "Grit": "Pumice",
+   "Scent": "Orange"
+  },
+  "ship": [
+   "isd_ltl",
+   "isd_will"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 308,
+  "art": {
+   "kind": "jug",
+   "color": "#F2772B",
+   "color2": "#FFFFFF",
+   "label": "1GAL"
+  },
+  "reviews": [
+   {
+    "name": "Mechanic",
+    "stars": 5,
+    "title": "New hands",
+    "text": "Phone doesn't know me.",
+    "verified": true
+   }
+  ]
+ },
+ "isd_locker": {
+  "retailer": "industrial",
+  "name": "LK-3T Steel Locker, Triple Tier, Grey",
+  "category": "Office Fit-Out",
+  "price": 138.0,
+  "seller": "Industrial Solutions Direct",
+  "rating": 4.1,
+  "review_count": 375,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "locker steel storage grey tier staff",
+  "desc": "Model LK-3T. Vented, so that whatever is in there can be known about.",
+  "specs": {
+   "Model": "LK-3T",
+   "Tiers": "3",
+   "Vents": "Louvered",
+   "Hasp": "Padlock type"
+  },
+  "ship": [
+   "isd_ltl"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 369,
+  "art": {
+   "kind": "lock",
+   "color": "#8E97A3",
+   "color2": "#5B6B82",
+   "label": "LK-3T"
+  },
+  "reviews": [
+   {
+    "name": "Gym",
+    "stars": 4,
+    "title": "Vented",
+    "text": "It's a tuna matter.",
+    "verified": false
+   }
+  ]
+ },
+ "isd_shelving": {
+  "retailer": "industrial",
+  "name": "RK-72 Boltless Rack, 5 Shelf, 4,000 lb",
+  "category": "Storage",
+  "price": 124.0,
+  "seller": "Industrial Solutions Direct",
+  "rating": 4.2,
+  "review_count": 239,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "shelving rack boltless garage warehouse steel",
+  "desc": "Model RK-72. Rubber mallet not included. You will hit it with something.",
+  "specs": {
+   "Model": "RK-72",
+   "Shelves": "5",
+   "Load": "4,000 lb",
+   "Assembly": "Percussive"
+  },
+  "ship": [
+   "isd_ltl"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 54,
+  "art": {
+   "kind": "shelf",
+   "color": "#2F6FB0",
+   "color2": "#F2B705",
+   "label": "RK-72"
+  },
+  "reviews": [
+   {
+    "name": "Garage",
+    "stars": 4,
+    "title": "Percussive",
+    "text": "Used a shoe.",
+    "verified": true
+   }
+  ]
+ },
+ "isd_bins": {
+  "retailer": "industrial",
+  "name": "SB-24 Stackable Parts Bins, Blue, 24 Pack",
+  "category": "Storage",
+  "price": 46.0,
+  "seller": "Industrial Solutions Direct",
+  "rating": 4.3,
+  "review_count": 63,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "parts bins stackable storage small blue screws",
+  "desc": "Model SB-24. For sorting. Sorting not included.",
+  "specs": {
+   "Model": "SB-24",
+   "Count": "24",
+   "Size": "11 x 5 in",
+   "Label slot": "Yes"
+  },
+  "ship": [
+   "isd_ltl",
+   "isd_will"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 393,
+  "art": {
+   "kind": "box",
+   "color": "#2F6FB0",
+   "color2": "#1A1D20",
+   "label": "x24"
+  },
+  "reviews": [
+   {
+    "name": "Workshop",
+    "stars": 4,
+    "title": "Labelled",
+    "text": "All of them say MISC.",
+    "verified": true
+   }
+  ]
+ },
+ "isd_handtruck": {
+  "retailer": "industrial",
+  "name": "HT-600 Hand Truck, 600 lb, Pneumatic Tires",
+  "category": "Material Handling",
+  "price": 74.0,
+  "seller": "Industrial Solutions Direct",
+  "rating": 3.7,
+  "review_count": 498,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "hand truck dolly trolley moving heavy wheels",
+  "desc": "Model HT-600. For lifting with neither your legs nor your back.",
+  "specs": {
+   "Model": "HT-600",
+   "Load": "600 lb",
+   "Tires": "Pneumatic",
+   "Stairs": "Regrettable"
+  },
+  "ship": [
+   "isd_ltl",
+   "isd_will"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 76,
+  "art": {
+   "kind": "cart",
+   "color": "#C0392B",
+   "color2": "#1A1D20",
+   "label": "HT-600"
+  },
+  "reviews": [
+   {
+    "name": "Piano mover",
+    "stars": 3,
+    "title": "Stairs",
+    "text": "See rating.",
+    "verified": true
+   }
+  ]
+ },
+ "isd_hoist": {
+  "retailer": "industrial",
+  "name": "CH-1T Chain Hoist, 1 Ton, 10 ft Lift",
+  "category": "Material Handling",
+  "price": 88.0,
+  "seller": "Industrial Solutions Direct",
+  "rating": 4.0,
+  "review_count": 455,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "chain hoist lift one ton pulley heavy",
+  "desc": "Model CH-1T. Check what it is attached to. Then check what that is attached to.",
+  "specs": {
+   "Model": "CH-1T",
+   "Load": "1 ton",
+   "Lift": "10 ft",
+   "Beam": "Yours"
+  },
+  "ship": [
+   "isd_ltl",
+   "isd_will"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 95,
+  "art": {
+   "kind": "hook",
+   "color": "#F2B705",
+   "color2": "#1A1D20",
+   "label": "1T"
+  },
+  "reviews": [
+   {
+    "name": "Garage",
+    "stars": 4,
+    "title": "Checked",
+    "text": "Not well enough. The roof's lower.",
+    "verified": true
+   }
+  ]
+ },
+ "isd_forklift_toy": {
+  "retailer": "industrial",
+  "name": "FL-1:50 Forklift Scale Model, Training Aid, Die-Cast",
+  "category": "Training",
+  "price": 28.0,
+  "seller": "Industrial Solutions Direct",
+  "rating": 4.4,
+  "review_count": 303,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "forklift model scale training toy die cast",
+  "desc": "Model FL-1:50. For toolbox talks. Load limit 40 g.",
+  "specs": {
+   "Model": "FL-1:50",
+   "Scale": "1:50",
+   "Load": "40 g",
+   "Licence": "Not required"
+  },
+  "ship": [
+   "isd_ltl",
+   "isd_spec",
+   "isd_will"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 369,
+  "art": {
+   "kind": "forklift",
+   "color": "#F2B705",
+   "color2": "#1A1D20",
+   "label": "1:50"
+  },
+  "reviews": [
+   {
+    "name": "Trainer",
+    "stars": 5,
+    "title": "Engaged",
+    "text": "Whole class took turns. Nobody would go home.",
+    "verified": true
+   }
+  ]
+ },
+ "isd_forklift_dvd": {
+  "retailer": "industrial",
+  "name": "TV-07 Training DVD: 'It Won't Happen To Me' (Forklift Safety, 48 min)",
+  "category": "Training",
+  "price": 32.0,
+  "seller": "Industrial Solutions Direct",
+  "rating": 4.5,
+  "review_count": 590,
+  "sponsored": false,
+  "featured": true,
+  "keywords": "training video safety dvd forklift warehouse",
+  "desc": "Model TV-07. It happens to him at minute eleven.",
+  "specs": {
+   "Model": "TV-07",
+   "Runtime": "48 min",
+   "Incidents": "9",
+   "Certificate": "Yes"
+  },
+  "ship": [
+   "isd_ltl",
+   "isd_will"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 198,
+  "art": {
+   "kind": "cd",
+   "color": "#C0392B",
+   "color2": "#F2B705",
+   "label": "TV-07"
+  },
+  "reviews": [
+   {
+    "name": "Induction",
+    "stars": 5,
+    "title": "Minute eleven",
+    "text": "He was so happy at minute ten.",
+    "verified": true
+   }
+  ]
+ },
+ "isd_padlocks": {
+  "retailer": "industrial",
+  "name": "PK-40 Padlocks, 40 mm, Keyed Alike, Box of 6",
+  "category": "Door Hardware",
+  "price": 42.0,
+  "seller": "Industrial Solutions Direct",
+  "rating": 3.8,
+  "review_count": 50,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "padlock keyed alike lock security brass",
+  "desc": "Model PK-40. One key fits all six. Do not lose the one key.",
+  "specs": {
+   "Model": "PK-40",
+   "Count": "6",
+   "Keys": "1 pattern",
+   "Bolt cutter": "See BC-24"
+  },
+  "ship": [
+   "isd_ltl",
+   "isd_will"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 64,
+  "art": {
+   "kind": "lock",
+   "color": "#C9A227",
+   "color2": "#1A1D20",
+   "label": "x6"
+  },
+  "reviews": [
+   {
+    "name": "Allotment assoc.",
+    "stars": 3,
+    "title": "See BC-24",
+    "text": "Yes.",
+    "verified": true
+   }
+  ]
+ },
+ "isd_boltcutter": {
+  "retailer": "industrial",
+  "name": "BC-24 Bolt Cutters, 24 in",
+  "category": "Tools",
+  "price": 36.0,
+  "seller": "Industrial Solutions Direct",
+  "rating": 4.8,
+  "review_count": 23,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "bolt cutters cut chain padlock heavy",
+  "desc": "Model BC-24. Commonly ordered with PK-40, some weeks later.",
+  "specs": {
+   "Model": "BC-24",
+   "Length": "24 in",
+   "Cuts": "3/8 in",
+   "ID": "May be asked for"
+  },
+  "ship": [
+   "isd_ltl",
+   "isd_will"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 377,
+  "art": {
+   "kind": "wrench",
+   "color": "#C0392B",
+   "color2": "#1A1D20",
+   "label": "24IN"
+  },
+  "reviews": [
+   {
+    "name": "Allotment assoc.",
+    "stars": 5,
+    "title": "Some weeks later",
+    "text": "Hello again.",
+    "verified": true
+   }
+  ]
+ },
+ "isd_airhose": {
+  "retailer": "industrial",
+  "name": "AH-50 Air Hose, 3/8 in x 50 ft, Hybrid",
+  "category": "Tools",
+  "price": 29.0,
+  "seller": "Industrial Solutions Direct",
+  "rating": 4.2,
+  "review_count": 375,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "air hose compressor pneumatic workshop",
+  "desc": "Model AH-50. 300 psi. Do not point at colleagues.",
+  "specs": {
+   "Model": "AH-50",
+   "Length": "50 ft",
+   "Pressure": "300 psi",
+   "Fittings": "1/4 NPT"
+  },
+  "ship": [
+   "isd_ltl",
+   "isd_will"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 413,
+  "art": {
+   "kind": "hose",
+   "color": "#C0392B",
+   "color2": "#C9A227",
+   "label": "300PSI"
+  },
+  "reviews": [
+   {
+    "name": "Bodyshop",
+    "stars": 4,
+    "title": "Colleagues",
+    "text": "One. He enjoyed it.",
+    "verified": false
+   }
+  ]
+ },
+ "isd_gear": {
+  "retailer": "industrial",
+  "name": "GR-48 Spur Gear, 48 Tooth, Steel, 1/2 in Bore",
+  "category": "Power Transmission",
+  "price": 26.0,
+  "seller": "Industrial Solutions Direct",
+  "rating": 4.2,
+  "review_count": 414,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "gear spur steel teeth cog machine part",
+  "desc": "Model GR-48. If you require this you know that you do.",
+  "specs": {
+   "Model": "GR-48",
+   "Teeth": "48",
+   "Bore": "1/2 in",
+   "Pitch": "12"
+  },
+  "ship": [
+   "isd_ltl",
+   "isd_spec",
+   "isd_will"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 185,
+  "art": {
+   "kind": "gear",
+   "color": "#8E97A3",
+   "color2": "#5B6B82",
+   "label": "48T"
+  },
+  "reviews": [
+   {
+    "name": "Jeweller",
+    "stars": 4,
+    "title": "I didn't know",
+    "text": "I just liked it. It's on the mantel.",
+    "verified": true
+   }
+  ]
+ },
+ "isd_belt_v": {
+  "retailer": "industrial",
+  "name": "VB-A42 V-Belt, Classical, 42 in",
+  "category": "Power Transmission",
+  "price": 9.8,
+  "seller": "Industrial Solutions Direct",
+  "rating": 4.3,
+  "review_count": 183,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "v-belt drive rubber machine replacement",
+  "desc": "Model VB-A42. Replaces the one that broke. It will be this one next.",
+  "specs": {
+   "Model": "VB-A42",
+   "Section": "A",
+   "Length": "42 in",
+   "Life": "Finite"
+  },
+  "ship": [
+   "isd_ltl",
+   "isd_spec",
+   "isd_will"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 181,
+  "art": {
+   "kind": "belt",
+   "color": "#1A1D20",
+   "color2": "#5B6B82",
+   "label": "A42"
+  },
+  "reviews": [
+   {
+    "name": "Maint.",
+    "stars": 4,
+    "title": "Finite",
+    "text": "April.",
+    "verified": true
+   }
+  ]
+ },
+ "isd_valve": {
+  "retailer": "industrial",
+  "name": "BV-1 Ball Valve, Brass, 1 in NPT",
+  "category": "Pipe & Fittings",
+  "price": 18.5,
+  "seller": "Industrial Solutions Direct",
+  "rating": 4.5,
+  "review_count": 338,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "ball valve brass pipe water shutoff",
+  "desc": "Model BV-1. Quarter turn. Open is parallel. Everyone checks anyway.",
+  "specs": {
+   "Model": "BV-1",
+   "Size": "1 in",
+   "Rating": "600 psi",
+   "Turn": "Quarter"
+  },
+  "ship": [
+   "isd_ltl",
+   "isd_spec",
+   "isd_will"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 357,
+  "art": {
+   "kind": "pipe",
+   "color": "#C9A227",
+   "color2": "#C0392B",
+   "label": "1IN"
+  },
+  "reviews": [
+   {
+    "name": "Plumber",
+    "stars": 5,
+    "title": "Parallel",
+    "text": "I checked.",
+    "verified": true
+   }
+  ]
+ },
+ "isd_pipe": {
+  "retailer": "industrial",
+  "name": "PP-10 Black Iron Pipe, 1 in x 10 ft, Threaded",
+  "category": "Pipe & Fittings",
+  "price": 31.0,
+  "seller": "Industrial Solutions Direct",
+  "rating": 4.4,
+  "review_count": 63,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "pipe black iron threaded steel plumbing",
+  "desc": "Model PP-10. Schedule 40. Also purchased by restaurants wishing to look unfinished.",
+  "specs": {
+   "Model": "PP-10",
+   "Length": "10 ft",
+   "Schedule": "40",
+   "Ends": "Threaded"
+  },
+  "ship": [
+   "isd_ltl"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 108,
+  "art": {
+   "kind": "pipe",
+   "color": "#3A3F45",
+   "color2": "#1A1D20",
+   "label": "10FT"
+  },
+  "reviews": [
+   {
+    "name": "Restaurant",
+    "stars": 5,
+    "title": "Unfinished",
+    "text": "The food's finished.",
+    "verified": true
+   }
+  ]
+ },
+ "isd_rope": {
+  "retailer": "industrial",
+  "name": "MR-600 Manila Rope, 1/2 in x 600 ft",
+  "category": "Rigging",
+  "price": 84.0,
+  "seller": "Industrial Solutions Direct",
+  "rating": 4.1,
+  "review_count": 239,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "rope manila natural fibre rigging coil",
+  "desc": "Model MR-600. MOQ 1 coil. There is no smaller coil.",
+  "specs": {
+   "Model": "MR-600",
+   "Diameter": "1/2 in",
+   "Length": "600 ft",
+   "Load": "480 lb"
+  },
+  "ship": [
+   "isd_ltl"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 71,
+  "art": {
+   "kind": "rope",
+   "color": "#C98B4F",
+   "color2": "#8A5A3A",
+   "label": "600FT"
+  },
+  "reviews": [
+   {
+    "name": "Wedding planner",
+    "stars": 4,
+    "title": "Needed 12 ft",
+    "text": "Every table has a nautical theme now.",
+    "verified": false
+   }
+  ]
+ },
+ "isd_wire": {
+  "retailer": "industrial",
+  "name": "WR-12 Galvanized Wire, 12 Ga, 100 ft Coil",
+  "category": "Rigging",
+  "price": 16.0,
+  "seller": "Industrial Solutions Direct",
+  "rating": 4.8,
+  "review_count": 15,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "wire galvanized steel coil fence",
+  "desc": "Model WR-12.",
+  "specs": {
+   "Model": "WR-12",
+   "Gauge": "12",
+   "Length": "100 ft",
+   "Description": "Complete"
+  },
+  "ship": [
+   "isd_ltl",
+   "isd_will"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 104,
+  "art": {
+   "kind": "cable",
+   "color": "#C0C6CC",
+   "color2": "#8E97A3",
+   "label": "12GA"
+  },
+  "reviews": [
+   {
+    "name": "Fencing",
+    "stars": 5,
+    "title": "Wire",
+    "text": "Complete.",
+    "verified": false
+   }
+  ]
+ },
+ "isd_magnet": {
+  "retailer": "industrial",
+  "name": "MG-95 Pull Magnet, Neodymium, 95 lb, Eyebolt",
+  "category": "Tools",
+  "price": 17.0,
+  "seller": "Industrial Solutions Direct",
+  "rating": 4.8,
+  "review_count": 210,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "magnet neodymium strong pull eyebolt retrieve",
+  "desc": "Model MG-95. Keep from pacemakers, cards, clocks, and other MG-95s.",
+  "specs": {
+   "Model": "MG-95",
+   "Pull": "95 lb",
+   "Mount": "Eyebolt",
+   "Pairs": "Do not"
+  },
+  "ship": [
+   "isd_ltl",
+   "isd_spec",
+   "isd_will"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 40,
+  "art": {
+   "kind": "bell",
+   "color": "#C0C6CC",
+   "color2": "#C0392B",
+   "label": "95LB"
+  },
+  "reviews": [
+   {
+    "name": "Canal club",
+    "stars": 5,
+    "title": "Eleven bikes",
+    "text": "And a safe. We've not opened the safe.",
+    "verified": true
+   }
+  ]
+ },
+ "isd_thermometer_ir": {
+  "retailer": "industrial",
+  "name": "IR-750 Infrared Thermometer, -58 to 750 F",
+  "category": "Test & Measurement",
+  "price": 33.0,
+  "seller": "Industrial Solutions Direct",
+  "rating": 4.4,
+  "review_count": 414,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "infrared thermometer temperature gun laser",
+  "desc": "Model IR-750. Reads surface only.",
+  "specs": {
+   "Model": "IR-750",
+   "Range": "-58 to 750 F",
+   "Spot": "12:1",
+   "Reads": "Surface only"
+  },
+  "ship": [
+   "isd_ltl",
+   "isd_spec",
+   "isd_will"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 175,
+  "art": {
+   "kind": "drill",
+   "color": "#F2B705",
+   "color2": "#1A1D20",
+   "label": "IR"
+  },
+  "reviews": [
+   {
+    "name": "Office",
+    "stars": 4,
+    "title": "Surface only",
+    "text": "Pointed it at the boss. 61 F.",
+    "verified": false
+   }
+  ]
+ },
+ "isd_scale": {
+  "retailer": "industrial",
+  "name": "FS-500 Floor Scale, 500 lb, Digital, Stainless",
+  "category": "Test & Measurement",
+  "price": 118.0,
+  "seller": "Industrial Solutions Direct",
+  "rating": 4.3,
+  "review_count": 63,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "floor scale weighing digital platform freight",
+  "desc": "Model FS-500. Accurate to 0.1 lb. Not for personal use, though it knows.",
+  "specs": {
+   "Model": "FS-500",
+   "Capacity": "500 lb",
+   "Accuracy": "0.1 lb",
+   "Hold": "Yes"
+  },
+  "ship": [
+   "isd_ltl",
+   "isd_will"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 317,
+  "art": {
+   "kind": "device",
+   "color": "#C0C6CC",
+   "color2": "#1A1D20",
+   "label": "500LB"
+  },
+  "reviews": [
+   {
+    "name": "Loading bay",
+    "stars": 4,
+    "title": "It knows",
+    "text": "January.",
+    "verified": true
+   }
+  ]
+ },
+ "isd_beaker": {
+  "retailer": "industrial",
+  "name": "LB-5S Beaker Set, Borosilicate, 5 Piece",
+  "category": "Laboratory",
+  "price": 24.0,
+  "seller": "Industrial Solutions Direct",
+  "rating": 4.5,
+  "review_count": 270,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "beaker lab glass borosilicate science set",
+  "desc": "Model LB-5S. Graduations approximate, as with most graduates.",
+  "specs": {
+   "Model": "LB-5S",
+   "Sizes": "50-1000 ml",
+   "Glass": "3.3 boro",
+   "Food use": "No"
+  },
+  "ship": [
+   "isd_ltl",
+   "isd_spec",
+   "isd_will"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 139,
+  "art": {
+   "kind": "flask",
+   "color": "#CFE6F2",
+   "color2": "#6CC24A",
+   "label": "LB-5S"
+  },
+  "reviews": [
+   {
+    "name": "Barista",
+    "stars": 5,
+    "title": "Food use",
+    "text": "Eleven dollars a coffee now.",
+    "verified": false
+   }
+  ]
+ },
+ "isd_labcoat": {
+  "retailer": "industrial",
+  "name": "LC-W Lab Coat, White, Knee Length",
+  "category": "Laboratory",
+  "price": 18.0,
+  "seller": "Industrial Solutions Direct",
+  "rating": 4.5,
+  "review_count": 23,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "lab coat white scientist doctor uniform",
+  "desc": "Model LC-W. Confers no qualification. Reports to the contrary are anecdotal.",
+  "specs": {
+   "Model": "LC-W",
+   "Length": "Knee",
+   "Pockets": "3",
+   "Qualification": "None"
+  },
+  "ship": [
+   "isd_ltl",
+   "isd_will"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 266,
+  "art": {
+   "kind": "jacket",
+   "color": "#FFFFFF",
+   "color2": "#C0C6CC",
+   "label": "LC-W"
+  },
+  "reviews": [
+   {
+    "name": "Anecdotal",
+    "stars": 5,
+    "title": "None",
+    "text": "I've been asked to look at two rashes.",
+    "verified": true
+   }
+  ]
+ },
+ "isd_generator": {
+  "retailer": "industrial",
+  "name": "GN-3500 Portable Generator, 3,500 W, Gasoline",
+  "category": "Power",
+  "price": 389.0,
+  "seller": "Industrial Solutions Direct",
+  "rating": 4.0,
+  "review_count": 210,
+  "sponsored": false,
+  "featured": true,
+  "keywords": "generator portable gasoline power backup",
+  "desc": "Model GN-3500. Outdoor use only. OUTDOOR.",
+  "specs": {
+   "Model": "GN-3500",
+   "Output": "3,500 W",
+   "Run": "12 hrs",
+   "Indoor": "NO"
+  },
+  "ship": [
+   "isd_ltl"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 223,
+  "art": {
+   "kind": "device",
+   "color": "#C0392B",
+   "color2": "#1A1D20",
+   "label": "3500W"
+  },
+  "reviews": [
+   {
+    "name": "Market stall",
+    "stars": 4,
+    "title": "Loud",
+    "text": "Outdoor. Whole outdoor knows.",
+    "verified": true
+   }
+  ]
+ },
+ "isd_battery_d": {
+  "retailer": "industrial",
+  "name": "BT-D72 Batteries, D Cell, Alkaline, Case of 72",
+  "category": "Power",
+  "price": 68.0,
+  "seller": "Industrial Solutions Direct",
+  "rating": 4.4,
+  "review_count": 639,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "batteries d cell alkaline bulk case",
+  "desc": "Model BT-D72. For equipment last designed in 1988 and still in charge.",
+  "specs": {
+   "Model": "BT-D72",
+   "Count": "72",
+   "Size": "D",
+   "Shelf life": "10 yr"
+  },
+  "ship": [
+   "isd_ltl",
+   "isd_will"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 325,
+  "art": {
+   "kind": "battery",
+   "color": "#F2B705",
+   "color2": "#1A1D20",
+   "label": "x72"
+  },
+  "reviews": [
+   {
+    "name": "Records office",
+    "stars": 5,
+    "title": "Still in charge",
+    "text": "Yes.",
+    "verified": true
+   }
+  ]
+ },
+ "isd_punchclock_cards": {
+  "retailer": "industrial",
+  "name": "PC-M Time Cards, Monthly, Box of 1,000",
+  "category": "Workforce Management",
+  "price": 29.0,
+  "seller": "Industrial Solutions Direct",
+  "rating": 4.5,
+  "review_count": 414,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "time cards punch clock attendance payroll",
+  "desc": "Model PC-M. Thirty-one lines. No column for reason.",
+  "specs": {
+   "Model": "PC-M",
+   "Count": "1,000",
+   "Lines": "31",
+   "Reason": "No column"
+  },
+  "ship": [
+   "isd_ltl",
+   "isd_will"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 138,
+  "art": {
+   "kind": "clipboard",
+   "color": "#E9DCC9",
+   "color2": "#5B6B82",
+   "label": "TIME"
+  },
+  "reviews": [
+   {
+    "name": "Payroll",
+    "stars": 5,
+    "title": "Tidy",
+    "text": "People write very small in the margin.",
+    "verified": true
+   }
+  ]
+ },
+ "isd_suggestion_shred": {
+  "retailer": "industrial",
+  "name": "DB-32 Locking Document Console, 32 gal, Slot Lid",
+  "category": "Office Fit-Out",
+  "price": 126.0,
+  "seller": "Industrial Solutions Direct",
+  "rating": 4.8,
+  "review_count": 114,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "document console shred bin locking confidential slot",
+  "desc": "Model DB-32. Contents collected weekly. Contents not read. Contents not read.",
+  "specs": {
+   "Model": "DB-32",
+   "Volume": "32 gal",
+   "Lock": "Yes",
+   "Read": "No"
+  },
+  "ship": [
+   "isd_ltl"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 248,
+  "art": {
+   "kind": "bucket",
+   "color": "#8E97A3",
+   "color2": "#1A1D20",
+   "label": "DB-32"
+  },
+  "reviews": [
+   {
+    "name": "Head office",
+    "stars": 5,
+    "title": "Discreet",
+    "text": "We also use it for suggestions.",
+    "verified": true
+   }
+  ]
+ },
+ "isd_bollard": {
+  "retailer": "industrial",
+  "name": "BL-42 Steel Bollard, 42 in, Safety Yellow",
+  "category": "Site Safety",
+  "price": 96.0,
+  "seller": "Industrial Solutions Direct",
+  "rating": 4.5,
+  "review_count": 270,
+  "sponsored": false,
+  "featured": false,
+  "keywords": "bollard steel post yellow parking protect",
+  "desc": "Model BL-42. It has never moved for anyone.",
+  "specs": {
+   "Model": "BL-42",
+   "Height": "42 in",
+   "Fill": "Concrete, by others",
+   "Moves": "No"
+  },
+  "ship": [
+   "isd_ltl"
+  ],
+  "units": 1,
+  "moq": 1,
+  "stock": 220,
+  "art": {
+   "kind": "pipe",
+   "color": "#F2D230",
+   "color2": "#1A1D20",
+   "label": "42IN"
+  },
+  "reviews": [
+   {
+    "name": "Drive-thru",
+    "stars": 5,
+    "title": "No",
+    "text": "Eleven cars have asked.",
+    "verified": true
+   }
+  ]
+ }
+}

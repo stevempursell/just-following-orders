@@ -7,7 +7,24 @@ const DAY_LINES := [
 	"Someone has left a pastry on your desk with a sticky note: BIG DAY! — D. The pastry is still warm. Nobody saw who brought it.",
 	"The pastry is gone. The sticky note is still there. Someone has added, underneath, in different handwriting: IT IS.",
 	"Friday. Desk 5 has been cleaned overnight. Nobody sits at Desk 5. The chair has been adjusted.",
+	"Monday. Your chair has been turned to face the desk. It wasn't like that on Friday. You don't think it was like that on Friday.",
+	"There's a new laminated sign in the kitchen: THE KETTLE KNOWS. Below it there's a smaller one: Please descale the kettle.",
+	"The carpet's been cleaned. It's a slightly different color where your feet go, already.",
+	"Someone has watered the plastic plant by the lift. It's grown.",
+	"Friday again. The lights come on one row at a time as you walk in, and the last one's yours.",
+	"There's tinsel on the monitors, all cut to the same length. Yours has a tag: PROPERTY OF DESK 4.",
+	"The coffee machine's working. Everyone's standing round it, looking at it. Nobody wants to be first.",
+	"Somebody has left a card on every desk. They're all signed, 'From all of us.' You recognise your own handwriting.",
+	"Christmas Eve. The radio in the corridor's playing one carol. It's been the same one since Monday.",
+	"Christmas Day. The car park's full.",
+	"Monday, probably. The tinsel's gone. There's no sign it was ever there, apart from in your hair.",
+	"Desk 6 has a lamp now. It's switched on. It's pointing at you.",
+	"The clock over the door has stopped at five to nine. Everybody seems to be on time.",
+	"New Year's Eve. There's a countdown on the big screen in the lobby. It doesn't say what it's counting down to. There are nine hours left.",
+	"New Year's Day. The countdown got to zero, and then it started again.",
 ]
+
+const WEEK_NAMES := ["one", "two", "three", "four", "five"]
 
 const INTRO := [
 	"Congratulations.",
@@ -23,6 +40,7 @@ var desk: Node
 var on_done: Callable
 var _cards: Array = []
 var _i := 0
+var _week := 0 # which week a recap covers
 var _holder: VBoxContainer
 var _bg: ColorRect
 
@@ -99,10 +117,10 @@ func setup_day_card(d: Node) -> void:
 	var dl := UI.lbl(Cal.WEEKDAYS_LONG[Cal.weekday(day)].to_upper(), 96, Color("#F3EEE3"), "display", false)
 	_holder.add_child(dl)
 	_fade_in(dl)
-	var date := UI.lbl("%s %d  ·  9:00 AM  ·  DAY %d" % [Cal.MONTH.to_upper(), Cal.START_DATE + day, day + 1], UI.BODY, UI.MUSTARD, "mono_bold")
+	var date := UI.lbl("%s  ·  9:00 AM  ·  DAY %d" % [Cal.fmt_date(day).to_upper(), day + 1], UI.BODY, UI.MUSTARD, "mono_bold")
 	_holder.add_child(date)
 	_fade_in(date, 0.3)
-	var line := UI.lbl(DAY_LINES[mini(day, DAY_LINES.size() - 1)], UI.BODY, Color(1, 1, 1, 0.75))
+	var line := UI.lbl(DAY_LINES[mini(Cal.week_of(day) * 5 + mini(Cal.weekday(day), 4), DAY_LINES.size() - 1)], UI.BODY, Color(1, 1, 1, 0.75))
 	_holder.add_child(line)
 	_fade_in(line, 0.8)
 	var n_cases := G.open_cases().size()
@@ -124,17 +142,29 @@ func setup_day_card(d: Node) -> void:
 func setup_ending(d: Node) -> void:
 	desk = d
 	_base(Color("#0E1220"))
-	# No story ending: the week's consequences land in the mail and the Ledger
-	# during Friday. Here we just recap the week and stop where the content does.
+	# No story ending: consequences land in the mail and the Ledger. Here we just
+	# recap the last week and stop where the content does.
+	_week = Cal.week_of(int(G.state.day))
 	_cards = [{"kind": "recap"}]
 	_show_card()
+
+## The same recap between weeks, with a way on to Monday.
+func setup_week_recap(d: Node, week: int) -> void:
+	desk = d
+	_week = week
+	_base(Color("#0E1220"))
+	_build_recap()
+	_holder.add_child(UI.btn("On to week %s" % WEEK_NAMES[week + 1], func():
+		Sfx.play("thud")
+		queue_free(), "custom", UI.BODY, [UI.MUSTARD, UI.NIGHT]))
 
 func _show_card() -> void:
 	_clear()
 	if _i >= _cards.size():
 		return
 	var c: Dictionary = _cards[_i]
-	_holder.add_child(UI.spacer(0, true))
+	if String(c.kind) != "recap":
+		_holder.add_child(UI.spacer(0, true))
 	match String(c.kind):
 		"news":
 			Sfx.play("news")
@@ -179,23 +209,23 @@ func _show_card() -> void:
 			_fade_in(b, 0.6)
 		"recap":
 			_build_recap()
-	_holder.add_child(UI.spacer(0, true))
 	if String(c.kind) != "recap":
+		_holder.add_child(UI.spacer(0, true))
 		var nb := UI.btn("Continue", func():
 			_i += 1
 			_show_card(), "custom", UI.BODY, [Color("#F3EEE3"), UI.NIGHT])
 		_holder.add_child(nb)
 
 func _build_recap() -> void:
-	var t := UI.lbl("END OF WEEK ONE", UI.H1, Color("#F3EEE3"), "display")
+	var t := UI.lbl("END OF WEEK " + String(WEEK_NAMES[_week]).to_upper(), UI.H1, Color("#F3EEE3"), "display")
 	_holder.add_child(t)
-	_holder.add_child(UI.lbl("Just Following Orders  ·  Week one, Mon–Fri", UI.SMALL, Color(1, 1, 1, 0.5), "mono"))
+	_holder.add_child(UI.lbl("Just Following Orders  ·  %s – %s" % [Cal.fmt_day(_week * 7), Cal.fmt_day(_week * 7 + 4)], UI.SMALL, Color(1, 1, 1, 0.5), "mono"))
 	var p := UI.panel(Color(1, 1, 1, 0.06), 16, 24)
 	var v := UI.vbox(10)
 	v.add_child(UI.lbl("WHAT YOU DID", UI.TINY, UI.MUSTARD, "black"))
-	for cid in ["c001", "c020", "c002", "c013", "c017", "c003", "c006", "c005", "c009", "c010", "c019", "c022"]:
-		if not G.state.cases.has(cid):
-			continue
+	var mine: Array = G.state.cases.keys().filter(func(id): return Cal.week_of(int(G.case_def(id).arrive.day)) == _week)
+	mine.sort_custom(func(a, b): return int(G.state.cases[a].t) < int(G.state.cases[b].t))
+	for cid in mine:
 		var c := G.case_def(cid)
 		var ci := G.case_inst(cid)
 		var what := ""
@@ -227,10 +257,14 @@ func _build_recap() -> void:
 	var paid := ("By the time the last parcel landed, you'd paid down %s." % UI.money(moved)) if moved >= 0 else ("By the time the last parcel landed, your balance had grown by %s." % UI.money(-moved))
 	v.add_child(UI.lbl(paid, UI.SMALL, Color(1, 1, 1, 0.65)))
 	p.add_child(v)
-	_holder.add_child(p)
-	var tease := UI.lbl("Week two isn't written yet. Desk 4 will be here on Monday at 9:00 AM.\nSo will whatever Continuity has planned.", UI.SMALL, Color(1, 1, 1, 0.6), "medium")
+	# A full week is twenty-odd clients: let the list scroll.
+	var sc := UI.scroll(p)
+	sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	_holder.add_child(sc)
+	if G.state.phase != "ending":
+		return
+	var tease := UI.lbl("Week five isn't written yet. Desk 4 will be here on Monday at 9:00 AM.\nSo will whatever Continuity has planned.", UI.SMALL, Color(1, 1, 1, 0.6), "medium")
 	_holder.add_child(tease)
-	_holder.add_child(UI.spacer(0, true))
 	var h := UI.hbox(12)
 	var a := UI.btn("Title screen", func(): desk.to_title(), "custom", UI.BODY, [Color(1, 1, 1, 0.1), Color("#F3EEE3")])
 	a.size_flags_horizontal = Control.SIZE_EXPAND_FILL
