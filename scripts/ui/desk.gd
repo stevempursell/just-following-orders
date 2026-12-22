@@ -1,6 +1,6 @@
 extends Control
 ## PAL Messenger: the company phone app. Every case is a chat with the
-## client; vendor sites open in an in-app browser sheet. Hosts the tabs, the
+## client; vendor sites open in the Browser tab. Hosts the tabs, the
 ## clock, banners, incoming-call interrupts and the modal layer.
 
 const APPS := [
@@ -201,8 +201,8 @@ func go(id: String) -> void:
 	for k in apps:
 		apps[k].visible = k == id
 	apps[id].on_shown()
-	# The browser is a full-screen sheet with its own toolbar; the tabs hide.
-	tabbar.visible = id != "browser"
+	# Tacky stands on the tabs, or on the browser's controls when they're there.
+	tacky_layer.offset_bottom = -apps.browser.controls.get_combined_minimum_size().y if id == "browser" else 0.0
 	if id == "browser" and not was_browser and not G.settings.get("reduce_motion", false) and is_inside_tree():
 		var b: Control = apps.browser
 		b.modulate.a = 0.0

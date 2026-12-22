@@ -890,8 +890,11 @@ func test_browser_sheet() -> void:
 	desk.open_case("c002")
 	desk.shop_for("c002")
 	eq(desk.current, "browser", "Shop opens the browser")
-	ok(not desk.tabbar.visible, "tabs hide under the browser sheet")
+	ok(desk.tabbar.is_visible_in_tree(), "tabs stay up in the browser")
 	var b = desk.apps.browser
+	eq(b.get_child(-1), b.controls, "browser controls are the page's bottom row")
+	eq(desk.tabbar.get_index(), desk.content.get_index() + 1, "right on top of the tabs")
+	ok(desk.tacky_layer.offset_bottom < 0.0, "Tacky stands above the browser controls")
 	ok(b.tb_back.disabled, "back is off on the start page")
 	b.open_store("properly")
 	eq(b.url_lbl.text, "properly.co", "address bar shows the vendor's site")
@@ -902,8 +905,12 @@ func test_browser_sheet() -> void:
 	eq(b.url_lbl.text, "properly.co", "forward returns to the site")
 	desk.close_browser()
 	eq(desk.current, "chats", "Done returns to the chat")
-	ok(desk.tabbar.visible, "tabs come back")
+	eq(desk.tacky_layer.offset_bottom, 0.0, "Tacky comes back down")
 	eq(desk.apps.chats.stack.size(), 2, "still in the client's chat")
+	desk.go("browser")
+	eq(b.url_lbl.text, "properly.co", "the site is still open when you come back by tab")
+	desk.dock_buttons.chats.button.pressed.emit()
+	eq(desk.current, "chats", "the Chats tab works from the browser")
 	desk.queue_free()
 
 # ------------------------------------------------------------------ weeks two to four

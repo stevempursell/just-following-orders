@@ -175,3 +175,9 @@ Done ahead of the mobile builds: Google Play requires target API 36, which 4.7 u
 
 ## 0.3.1: TestFlight workflow
 Same game as `main` after the Godot upgrade and phone presets; the new number tells it apart from the 0.3.0 on itch, which is Godot 4.5.1. `.github/workflows/testflight.yml` is Square One's working Release Workflow with changes for a public repo: the export job runs repo code but gets no secrets (it exports with a placeholder team ID), the upload job gets the secrets but runs no repo code, and actions are pinned to commits. `docs/RELEASES.md` is the build log the workflow checks.
+
+## Tabs stay up in the browser
+Steve: "the bottom drawer of icons should stay even when in browser, and a second row above it should be the browser controls. I know that's not iOS but it's more user friendly." This replaces 0.2.0's rule that the tabs hide.
+- The five tabs always show. The browser's controls are one row on top of them: back, forward, address (tap for Favorites), favorites. The old toolbar's cart and chat buttons are gone because Cart and Chats are tabs.
+- Switching tabs keeps the open site. Tapping Browser while in it goes to Favorites, like the other tabs. Done still returns to the tab you came from.
+- Tacky stands above the controls row in the browser.
