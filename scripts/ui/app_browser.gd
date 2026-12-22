@@ -1,5 +1,5 @@
 extends AppView
-## Browser: an in-app, Safari-style browser sheet over PAL. The four approved
+## Browser: a Safari-style browser inside PAL, above the tabs. The four approved
 ## vendors, WHAAT?, the Associate Store and the local paper are each their own
 ## website with its own look, search behavior and voice.
 
@@ -17,7 +17,7 @@ var url_lbl: Label
 var url_lock: Icon
 var tb_back: Button
 var tb_fwd: Button
-var tb_cart_badge: PanelContainer
+var controls: Control # the row that sits on top of the tabs
 var _fwd: Array = [] # pages you went back from, for the forward button
 
 const PAGE := 12 # results per page; more on request, so long lists stay light
@@ -65,7 +65,8 @@ func setup(d: Node, name_: String) -> void:
 	var top := _sf_top()
 	add_child(top)
 	move_child(top, 0)
-	add_child(_sf_bottom())
+	controls = _sf_bottom()
+	add_child(controls)
 	render()
 
 func _sf_bg() -> Color:
@@ -119,56 +120,43 @@ func _sf_top() -> Control:
 	p.add_child(h)
 	return p
 
+## One row above the tabs: back, forward, address, favorites. Cart and Chats
+## are tabs, so they aren't repeated here.
 func _sf_bottom() -> Control:
 	var p := PanelContainer.new()
 	var sb := UI.box(_sf_bg())
 	sb.border_color = UI.LINE
 	sb.border_width_top = 2
-	sb.content_margin_left = 18
-	sb.content_margin_right = 18
-	sb.content_margin_top = 12
-	sb.content_margin_bottom = 12
+	sb.content_margin_left = 10
+	sb.content_margin_right = 10
+	sb.content_margin_top = 8
+	sb.content_margin_bottom = 8
 	p.add_theme_stylebox_override("panel", sb)
-	var v := UI.vbox(6)
-	var pill := UI.hbox(12)
-	pill.add_child(UI.lbl("aA", UI.TINY, UI.INK, "black", false))
-	var mid := HBoxContainer.new()
-	mid.add_theme_constant_override("separation", 8)
-	mid.alignment = BoxContainer.ALIGNMENT_CENTER
-	mid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	var row := UI.hbox(6)
+	tb_back = _tb_button("back", _sf_back)
+	row.add_child(tb_back)
+	tb_fwd = _tb_button("fwd", _sf_forward)
+	row.add_child(tb_fwd)
+	var pill := UI.hbox(8)
+	pill.alignment = BoxContainer.ALIGNMENT_CENTER
 	url_lock = Icon.make("lock", UI.INK2, 26)
 	url_lock.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	mid.add_child(url_lock)
+	pill.add_child(url_lock)
 	url_lbl = UI.lbl("", UI.SMALL, UI.INK, "medium", false)
-	mid.add_child(url_lbl)
-	pill.add_child(mid)
-	pill.add_child(Icon.make("search", UI.INK2, 26))
+	pill.add_child(url_lbl)
 	var url := UI.tappable(pill, func(): reset(), Color("#E6E6EA") if not UI.dark else UI.CARD, Color.TRANSPARENT, 22, 14)
-	v.add_child(url)
-	var tb := HBoxContainer.new()
-	tb.add_theme_constant_override("separation", 0)
-	tb_back = _tb_button("back", _sf_back)
-	tb.add_child(tb_back)
-	tb_fwd = _tb_button("fwd", _sf_forward)
-	tb.add_child(tb_fwd)
-	var cart := _tb_button("cart", func(): desk.go("cart"))
-	tb_cart_badge = UI.chip("", UI.CORAL, Color.WHITE, UI.TINY)
-	tb_cart_badge.position = Vector2(84, 0)
-	tb_cart_badge.visible = false
-	cart.add_child(tb_cart_badge)
-	tb.add_child(cart)
-	tb.add_child(_tb_button("book", func(): reset()))
-	tb.add_child(_tb_button("chat", func(): desk.close_browser()))
-	v.add_child(tb)
-	p.add_child(v)
+	url.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	url.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	row.add_child(url)
+	row.add_child(_tb_button("book", func(): reset()))
+	p.add_child(row)
 	return p
 
 func _tb_button(icon: String, cb: Callable) -> Button:
 	var b := Button.new()
 	b.flat = true
 	b.focus_mode = Control.FOCUS_NONE
-	b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	b.custom_minimum_size = Vector2(0, 76)
+	b.custom_minimum_size = Vector2(76, 76)
 	var cc := CenterContainer.new()
 	cc.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	cc.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -236,9 +224,6 @@ func update_chrome() -> void:
 	url_lock.visible = host != ""
 	_tb_enable(tb_back, stack.size() > 1)
 	_tb_enable(tb_fwd, not _fwd.is_empty())
-	var n := G.cart_count() if not G.state.is_empty() else 0
-	tb_cart_badge.visible = n > 0
-	(tb_cart_badge.get_child(0) as Label).text = str(n)
 
 func _strip() -> Control:
 	if desk.active_case != "" and G.case_inst(desk.active_case).get("state", "") in ["new", "open", "ordered"]:

@@ -43,7 +43,7 @@ xvfb-run -a godot --path . --rendering-driver opengl3 res://tests/screens.tscn  
 
 - `scripts/core/` pure logic: calendar, shipping quotes, search, evaluator, condition language.
 - `scripts/autoload/` `Data` (JSON loader), `G` (game state, time, saves), `Sfx` (audio).
-- `scripts/ui/` code-built UI: PAL Messenger shell (desk.gd), five tabs (Chats, Browser, Cart, Orders, Me), a Safari-style in-app browser for vendor sites, story and evaluation screens.
+- `scripts/ui/` code-built UI: PAL Messenger shell (desk.gd), five tabs (Chats, Browser, Cart, Orders, Me), a Safari-style browser for vendor sites (its controls sit above the tabs), story and evaluation screens.
 - `data/` all content as JSON: retailers, products, cases, customers, story, balance.
 - `assets/` fonts (OFL/Apache, licenses included), synthesized audio, icon.
 - `tools/make_audio.py` regenerates all SFX and music.
