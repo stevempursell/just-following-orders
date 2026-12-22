@@ -22,13 +22,16 @@ func Q(x: float, y: float) -> Vector2:
 	var s := minf(size.x, size.y)
 	return (size - Vector2(s, s)) / 2.0 + Vector2(x, y) * s
 
+func _w() -> float:
+	return UI.aa_width(thick * size.x / 40.0)
+
 func _line(pts: Array, closed: bool = false) -> void:
 	var p := PackedVector2Array()
 	for q in pts:
 		p.append(Q(q[0], q[1]))
 	if closed:
 		p.append(p[0])
-	draw_polyline(p, color, thick * size.x / 40.0, true)
+	draw_polyline(p, color, _w(), true)
 
 func _draw() -> void:
 	var s := minf(size.x, size.y)
@@ -43,19 +46,19 @@ func _draw() -> void:
 			_line([[0.32, 0.58], [0.68, 0.58]])
 			_line([[0.32, 0.74], [0.56, 0.74]])
 		"browser":
-			draw_arc(Q(0.5, 0.5), s * 0.38, 0, TAU, 32, color, thick * size.x / 40.0, true)
+			draw_arc(Q(0.5, 0.5), s * 0.38, 0, TAU, 32, color, _w(), true)
 			_line([[0.12, 0.5], [0.88, 0.5]])
 			draw_arc(Q(0.5, 0.5), s * 0.38, -PI / 2, PI / 2, 24, color, 0.1)
 			var pts := PackedVector2Array()
 			for i in 25:
 				var a := -PI / 2 + PI * i / 24.0
 				pts.append(Q(0.5, 0.5) + Vector2(cos(a) * s * 0.16, sin(a) * s * 0.38))
-			draw_polyline(pts, color, thick * size.x / 40.0, true)
+			draw_polyline(pts, color, _w(), true)
 			var pts2 := PackedVector2Array()
 			for i in 25:
 				var a := PI / 2 + PI * i / 24.0
 				pts2.append(Q(0.5, 0.5) + Vector2(cos(a) * s * 0.16, sin(a) * s * 0.38))
-			draw_polyline(pts2, color, thick * size.x / 40.0, true)
+			draw_polyline(pts2, color, _w(), true)
 		"cart":
 			_line([[0.06, 0.18], [0.2, 0.18], [0.3, 0.66], [0.82, 0.66], [0.9, 0.32], [0.24, 0.32]])
 			draw_circle(Q(0.36, 0.82), s * 0.06, color)
@@ -73,10 +76,10 @@ func _draw() -> void:
 		"back":
 			_line([[0.62, 0.16], [0.28, 0.5], [0.62, 0.84]])
 		"search":
-			draw_arc(Q(0.42, 0.42), s * 0.26, 0, TAU, 28, color, thick * size.x / 40.0, true)
+			draw_arc(Q(0.42, 0.42), s * 0.26, 0, TAU, 28, color, _w(), true)
 			_line([[0.62, 0.62], [0.88, 0.88]])
 		"clock":
-			draw_arc(Q(0.5, 0.5), s * 0.4, 0, TAU, 28, color, thick * size.x / 40.0, true)
+			draw_arc(Q(0.5, 0.5), s * 0.4, 0, TAU, 28, color, _w(), true)
 			_line([[0.5, 0.24], [0.5, 0.5], [0.7, 0.6]])
 		"news":
 			_line([[0.12, 0.2], [0.88, 0.2], [0.88, 0.84], [0.12, 0.84]], true)
@@ -98,24 +101,24 @@ func _draw() -> void:
 			for x in [0.34, 0.5, 0.66]:
 				draw_circle(Q(x, 0.44), s * 0.045, color)
 		"me":
-			draw_arc(Q(0.5, 0.34), s * 0.17, 0, TAU, 24, color, thick * size.x / 40.0, true)
+			draw_arc(Q(0.5, 0.34), s * 0.17, 0, TAU, 24, color, _w(), true)
 			var arc := PackedVector2Array()
 			for i in 21:
 				var a := PI + PI * i / 20.0
 				arc.append(Q(0.5, 0.9) + Vector2(cos(a) * s * 0.34, sin(a) * s * 0.3))
-			draw_polyline(arc, color, thick * size.x / 40.0, true)
+			draw_polyline(arc, color, _w(), true)
 		"fwd":
 			_line([[0.38, 0.16], [0.72, 0.5], [0.38, 0.84]])
 		"lock":
 			draw_rect(Rect2(Q(0.22, 0.46), Vector2(s * 0.56, s * 0.42)), color)
-			draw_arc(Q(0.5, 0.44), s * 0.19, PI, TAU, 16, color, thick * size.x / 40.0, true)
+			draw_arc(Q(0.5, 0.44), s * 0.19, PI, TAU, 16, color, _w(), true)
 			_line([[0.31, 0.44], [0.31, 0.5]])
 			_line([[0.69, 0.44], [0.69, 0.5]])
 		"book":
 			_line([[0.5, 0.24], [0.5, 0.86]])
 			_line([[0.5, 0.24], [0.1, 0.16], [0.1, 0.78], [0.5, 0.86], [0.9, 0.78], [0.9, 0.16]], true)
 		"info":
-			draw_arc(Q(0.5, 0.5), s * 0.4, 0, TAU, 28, color, thick * size.x / 40.0, true)
+			draw_arc(Q(0.5, 0.5), s * 0.4, 0, TAU, 28, color, _w(), true)
 			draw_circle(Q(0.5, 0.31), s * 0.05, color)
 			_line([[0.5, 0.44], [0.5, 0.74]])
 		"phone":

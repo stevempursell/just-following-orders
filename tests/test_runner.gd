@@ -800,6 +800,17 @@ func _contrast(a: Color, b: Color) -> float:
 	var lb := _lum(b) + 0.05
 	return maxf(la, lb) / minf(la, lb)
 
+func test_aa_width_undoes_engine_narrowing() -> void:
+	# The engine's narrowing, copied from Godot 4.7's RendererCanvasCull (feather 1.25 px).
+	var narrowed := func(w: float) -> float:
+		if w <= 2.5:
+			return w * 0.5
+		if w <= 5.0:
+			return remap(w, 2.5, 5.0, w * 0.5, w - 0.625)
+		return w - 0.625
+	for w in [0.5, 1.0, 1.25, 1.8, 3.0, 4.375, 6.0, 12.0]:
+		ok(absf(narrowed.call(UI.aa_width(w)) - w) < 0.001, "aa_width(%s) draws %s wide" % [w, w])
+
 func test_palettes_readable() -> void:
 	for dark in [false, true]:
 		UI.apply_palette(dark)

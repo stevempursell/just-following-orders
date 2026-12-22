@@ -241,5 +241,5 @@ static func draw(a: ProductArt, kind: String, c: Color, c2: Color) -> void:
 					pts.append(a.P(n[i], n[i + 1]))
 				if not Geometry2D.triangulate_polygon(pts).is_empty():
 					a.draw_colored_polygon(pts, col)
-			"l": a.draw_line(a.P(n[0], n[1]), a.P(n[2], n[3]), col, maxf(1.0, a.S(s[3])), true)
-			"a": a.draw_arc(a.P(n[0], n[1]), a.S(n[2]), deg_to_rad(n[3]), deg_to_rad(n[4]), 32, col, maxf(1.0, a.S(s[3])), true)
+			"l": a.draw_line(a.P(n[0], n[1]), a.P(n[2], n[3]), col, UI.aa_width(maxf(1.0, a.S(s[3]))), true)
+			"a": a.draw_arc(a.P(n[0], n[1]), a.S(n[2]), deg_to_rad(n[3]), deg_to_rad(n[4]), 32, col, UI.aa_width(maxf(1.0, a.S(s[3]))), true)
