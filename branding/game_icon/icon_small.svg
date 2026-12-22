@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+<rect width="1024" height="1024" fill="#C1904F"/>
+<rect width="1024" height="150" fill="#9C6F38"/><rect y="150" width="1024" height="14" fill="#7E5729"/>
+<path d="M400 0H624V318L596 300L568 318L540 300L512 318L484 300L456 318L428 300L400 318Z" fill="#E3C594"/>
+<path d="M400 150H624V164H400Z" fill="#B99763"/>
+<g transform="translate(-102 -84) scale(1.2)">
+<rect x="142" y="396" width="740" height="300" rx="150" fill="#8A6230"/><rect x="142" y="410" width="740" height="292" rx="146" fill="#11141F"/>
+<g fill="#FFF6DC"><circle cx="372" cy="560" r="98"/><circle cx="652" cy="560" r="98"/></g>
+<g fill="#11141F"><circle cx="396" cy="576" r="46"/><circle cx="676" cy="576" r="46"/><path d="M230 430H794V510Q652 478 512 510Q372 478 230 510Z"/></g>
+</g>
+</svg>
