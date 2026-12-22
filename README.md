@@ -19,6 +19,8 @@ Godot 4.7.2, GDScript, portrait phone layout (720×1280 design, scales to any po
   godot --headless --path . --export-release iOS build/ios/JustFollowingOrders.ipa   # writes an Xcode project; set the Apple team ID in the preset first
   godot --headless --path . --install-android-build-template --export-release Android build/android/JustFollowingOrders.aab   # needs Java 17, the Android SDK and a keystore
   ```
+  iPhone builds normally come from the TestFlight workflow on GitHub instead, so no Mac is needed: see `docs/RELEASES.md`.
+
   Keep the team ID, keystore and passwords out of the repo. Godot reads the keystore from `GODOT_ANDROID_KEYSTORE_RELEASE_PATH`, `_USER` and `_PASSWORD`.
 
 ## How to play
