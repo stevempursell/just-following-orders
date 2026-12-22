@@ -55,6 +55,8 @@ These hex values are approximate. They were sampled from the brand-sheet raster,
 
 ## Just Following Orders
 
+The game has its own app icon since 2026-12-22 (a parcel with eyes in the handle hole). Vector sources are in `game_icon/`; the exported files are `assets/branding/icon_1024.png`, `icon.ico` and the two `android_icon_*` layers. Don't replace them with the studio mark in `icon/`, which stays the studio's own. `icon_small.svg` (no lettering or label) is used for the 16, 32 and 48 px sizes in `icon.ico`.
+
 Only versioned build folders and zips (0.1.x–0.2.0) were found under `F:\Dev\jfo - challenge`, with no engine project. Apply the same text and asset swaps in the source project wherever it lives. If the studio name is baked into the shipped builds, it changes only from the next build onward.
 
 ## Don't change without the owner's sign-off
