@@ -185,7 +185,7 @@ func _settings() -> void:
 	add_child(layer)
 
 func _credits() -> void:
-	_dialog_info("Credits", "Just Following Orders: vertical slice demo by KnotTheory Games.\n\nDesign, writing, code, art and audio produced for this demo. All products, retailers, people and towns are fictional.\n\nBuilt with Godot 4.5. Fonts: Inter, DM Serif Display, IBM Plex Mono, Archivo Black, Bowlby One SC (SIL Open Font License) and Special Elite (Apache 2.0).")
+	_dialog_info("Credits", "Just Following Orders: vertical slice demo by KnotTheory Games.\n\nDesign, writing, code, art and audio produced for this demo. All products, retailers, people and towns are fictional.\n\nBuilt with Godot 4.7. Fonts: Inter, DM Serif Display, IBM Plex Mono, Archivo Black, Bowlby One SC (SIL Open Font License) and Special Elite (Apache 2.0).")
 
 func _dialog_info(title: String, text: String) -> void:
 	var layer := ColorRect.new()

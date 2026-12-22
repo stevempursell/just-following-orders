@@ -5,7 +5,7 @@ Built autonomously in one overnight session. The brief said not to ask questions
 ## Scope decisions
 
 - **3-day slice (Mon Dec 7 – Wed Dec 9), not an open-ended week.** Enough to land an opening, an escalating middle, a reveal, a dilemma and an ending, all tested. `balance.json: demo_days` controls the length; the ending screen teases Thursday.
-- **Godot 4.5.1, GL Compatibility renderer, portrait 720×1280 with `canvas_items` stretch, `expand` aspect.** Compatibility gives the widest support (web, older phones, iOS).
+- **Godot 4.5.1 (4.7.2 since the December 2026 upgrade, see the end), GL Compatibility renderer, portrait 720×1280 with `canvas_items` stretch, `expand` aspect.** Compatibility gives the widest support (web, older phones, iOS).
 - **All UI built in code** (`scripts/ui/ui.gd` factory, StyleBoxFlat theme) rather than .tscn scenes. Faster to iterate headless, easier to theme per retailer, and text size can be rebuilt live (S/M/L/XL in Settings).
 - **All content is JSON** in `data/`, so writers can add cases, products and mail without touching code. Story conditions use a small condition language (`scripts/core/cond.gd`) over flags the game sets automatically (`c009.state`, `c006.pids`, `c002.stars`, etc.).
 - **Art and audio are procedural.** The Higgsfield account had 0 credits, so product images are drawn by `ProductArt` (~30 object kinds over per-retailer backdrops), and all 14 SFX and 4 music loops are synthesized by `tools/make_audio.py`. Fonts are open-licensed (Inter, DM Serif Display, IBM Plex Mono, Archivo Black, Bowlby One SC, Special Elite).
@@ -159,3 +159,8 @@ Steve: "3 more weeks of in game missions", then "like 500 more items and make th
 - **c316 is tight on purpose but not a trap**: it arrives at 12:45 with two parts. EverythingNow's same-day cutoff is 2 PM and Industrial's will-call is 4 PM, so buy the warm thing first. The playthrough bot, which browses a little, misses the vest's cutoff when it buys the handle first.
 - **Content rules enforced by tests**: every case has an on-time, on-budget answer found on the first page of a search (`tests/week_plan.gd` holds one worked answer per case); useful WHAAT? deals answer a later case; requests don't name the deal that solves them.
 - **Tests**: see the PR for counts. The playthrough covers all 20 workdays on the four routes. `tests/shop_shots.tscn` screenshots the stores in week three. Balance is tuned against a bot, not a person.
+
+## Godot 4.7.2 upgrade (from 4.5.1)
+Done ahead of the mobile builds: Google Play requires target API 36, which 4.7 uses by default (4.5 uses 35), and the TestFlight workflow shared with Square One runs 4.7.2. No gameplay change; the version stays 0.3.0.
+- **Antialiased lines are thinner in 4.7.** The engine now narrows them to make up for their soft edge, which thinned every icon and some product art. `UI.aa_width()` undoes it; use it for any antialiased `draw_line`/`draw_arc`/`draw_polyline`.
+- **Paragraph gaps are a few pixels taller.** 4.7 applies line spacing after a hard line break too, where 4.5 skipped it. Long chat bubbles are slightly taller and more even. Left as is.

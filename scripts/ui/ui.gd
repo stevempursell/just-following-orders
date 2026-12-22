@@ -118,6 +118,17 @@ static func font(kind: String = "regular") -> Font:
 	_fonts[kind] = f
 	return f
 
+## Width to pass to an antialiased draw_line/arc/polyline so it looks `w` wide.
+## Godot 4.7 narrows antialiased lines to make up for their soft edge (it didn't
+## in 4.5), which thinned the icons. This is the inverse of the engine's
+## RendererCanvasCull::canvas_item_get_compensated_antialiasing_width().
+static func aa_width(w: float) -> float:
+	if w <= 1.25:
+		return w * 2.0
+	if w <= 4.375:
+		return (0.25 + sqrt(0.8 * w - 0.4375)) / 0.4
+	return w + 0.625
+
 static func s(size: int) -> int:
 	return int(round(size * float(G.settings.get("text_scale", 1.0))))
 

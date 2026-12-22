@@ -2,18 +2,18 @@
 
 A dark-comedy purchasing simulation. You are Associate 0417 at Provision Services, a remote procurement firm. Clients send requests; you shop four online retailers against budgets, deadlines and fine print, and you are graded on it. Some of the requests are not what they seem.
 
-Godot 4.5.1, GDScript, portrait phone layout (720×1280 design, scales to any portrait window). This is a one-week vertical slice (Mon–Fri) with no story ending: the week closes on a recap and the debt keeps going.
+Godot 4.7.2, GDScript, portrait phone layout (720×1280 design, scales to any portrait window). This is a one-week vertical slice (Mon–Fri) with no story ending: the week closes on a recap and the debt keeps going.
 
 ## Play it
 
-- **Godot editor:** open this folder in Godot **4.5.1** and press F5.
+- **Godot editor:** open this folder in Godot **4.7.2** and press F5.
 - **Exported builds** (not committed; `build/` is gitignored). Export from the editor or headless:
   ```
   godot --headless --path . --export-release Web     build/web/index.html
   godot --headless --path . --export-release Windows build/windows/JustFollowingOrders.exe
   godot --headless --path . --export-release Linux   build/linux/JustFollowingOrders.x86_64
   ```
-  Export templates for 4.5.1 must be installed. The web build is single-threaded (no COOP/COEP headers needed), so any static server works: `python3 -m http.server -d build/web 8060`.
+  Export templates for 4.7.2 must be installed. The web build is single-threaded (no COOP/COEP headers needed), so any static server works: `python3 -m http.server -d build/web 8060`.
 - iOS was not exported (needs macOS + Xcode + signing). The project is set to portrait handheld orientation and uses the Compatibility renderer, so it should export with the standard iOS preset.
 
 ## How to play
