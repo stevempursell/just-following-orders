@@ -26,14 +26,23 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
+      # phone keyboards capitalize the first letter, and git tags are case-sensitive
+      - name: Tidy the tag
+        id: tag
+        env:
+          TYPED: ${{ inputs.tag }}
+        run: |
+          tag="v$(printf '%s' "$TYPED" | tr -d '[:space:]' | sed 's/^[vV]//')"
+          if ! [[ "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then echo "::error::'$TYPED' isn't a version tag such as v0.3.1"; exit 1; fi
+          echo "name=$tag" >> "$GITHUB_OUTPUT"
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
-          ref: 'refs/tags/${{ inputs.tag }}'
+          ref: 'refs/tags/${{ steps.tag.outputs.name }}'
           fetch-depth: 0
           persist-credentials: false
       - name: Check the tag, version and build number
         env:
-          TAG: ${{ inputs.tag }}
+          TAG: ${{ steps.tag.outputs.name }}
         run: |
           if ! git merge-base --is-ancestor HEAD origin/main; then echo "::error::$TAG isn't on main"; exit 1; fi
           git show origin/main:docs/RELEASES.md > "$RUNNER_TEMP/log.md"
