@@ -32,6 +32,7 @@ var pending_eval := false
 var _interrupt_queue: Array = []
 
 func _ready() -> void:
+	Ads.host = self
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	theme = UI.build_theme()
 	_build()
@@ -272,7 +273,7 @@ func _update_chrome() -> void:
 		return
 	clock_lbl.text = Cal.fmt_clock(int(G.state.minute))
 	day_lbl.text = Cal.fmt_day(G.state.day).to_upper() + "  ·  OWED " + UI.money(G.debt()) + "  ·  PAY " + UI.money(G.cash())
-	var frac := float(int(G.state.minute) - Cal.DAY_START) / float(Cal.DAY_END - Cal.DAY_START)
+	var frac := float(int(G.state.minute) - Cal.DAY_START) / float(G.day_end() - Cal.DAY_START)
 	progress.anchor_right = clampf(frac, 0.0, 1.0)
 	progress.color = UI.CORAL if frac > 0.85 else UI.MUSTARD
 	_badge("chats", G.unread_count() + G.new_case_count())
@@ -324,7 +325,7 @@ func tacky(id: String) -> void:
 		return
 	G.state.flags[key] = true
 	tip = tip.format({
-		"slots": int(G.locker_cfg().get("slots", 3)),
+		"slots": G.locker_slots(),
 		"interest": str(snappedf(G.pay_cfg("interest_nightly", 0.01) * 100.0, 0.1)).trim_suffix(".0"),
 		"min": UI.money(G.pay_cfg("min_payment", 150)).trim_suffix(".00"),
 	})

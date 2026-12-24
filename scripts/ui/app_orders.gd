@@ -68,6 +68,8 @@ func _build_order(oid: String) -> Control:
 	pv.add_child(W.kv("Ship to", o.ship_to))
 	pv.add_child(W.kv("Method", o.ship_name))
 	pv.add_child(W.kv("Subtotal", UI.money(float(o.subtotal))))
+	if float(o.get("discount", 0.0)) > 0.0:
+		pv.add_child(W.kv("Partner coupon", "−" + UI.money(float(o.discount)), UI.GREEN, "bold"))
 	pv.add_child(W.kv("Shipping", UI.money(float(o.ship_cost))))
 	pv.add_child(W.kv("Total", UI.money(float(o.total)), UI.INK, "black"))
 	p.add_child(pv)

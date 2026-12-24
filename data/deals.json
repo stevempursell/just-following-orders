@@ -638,6 +638,50 @@
    "end": 650,
    "price": 24.0,
    "was": 96.0
+  },
+  {
+   "id": "ds_pop_up_pigeon",
+   "kind": "collectible",
+   "pid": "wh_bud_pop_up_pigeon",
+   "day": 2,
+   "start": 900,
+   "end": 1020,
+   "price": 4.0,
+   "was": 40.0,
+   "watch": true
+  },
+  {
+   "id": "ds_prerollipede",
+   "kind": "collectible",
+   "pid": "wh_bud_prerollipede",
+   "day": 10,
+   "start": 900,
+   "end": 1020,
+   "price": 4.0,
+   "was": 40.0,
+   "watch": true
+  },
+  {
+   "id": "ds_cookie_consent_crab",
+   "kind": "collectible",
+   "pid": "wh_bud_cookie_consent_crab",
+   "day": 15,
+   "start": 900,
+   "end": 1020,
+   "price": 4.0,
+   "was": 40.0,
+   "watch": true
+  },
+  {
+   "id": "ds_skip_ad_skunk",
+   "kind": "collectible",
+   "pid": "wh_bud_skip_ad_skunk",
+   "day": 22,
+   "start": 900,
+   "end": 1020,
+   "price": 4.0,
+   "was": 40.0,
+   "watch": true
   }
  ],
  "sets": {
@@ -669,6 +713,15 @@
     "wh_bud_eggnog_hog",
     "wh_bud_resolution_rhino",
     "wh_bud_the_night_shift"
+   ]
+  },
+  "desk_buddies_sp": {
+   "name": "Desk Buddies Sponsored Edition",
+   "pids": [
+    "wh_bud_pop_up_pigeon",
+    "wh_bud_prerollipede",
+    "wh_bud_cookie_consent_crab",
+    "wh_bud_skip_ad_skunk"
    ]
   }
  }

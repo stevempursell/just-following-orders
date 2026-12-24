@@ -940,6 +940,16 @@
    "kind": "company",
    "subject": "Desk 4: aquarium",
    "body": "Associate,\n\nAn aquarium has been noted at Desk 4. Livestock isn't permitted.\n\nWe've been told that the fish is a screen. We watched it for some time. We'd like that to be true.\n\nFacilities"
+  },
+  {
+   "id": "p_setsp",
+   "day": 2,
+   "minute": 0,
+   "trigger": "desk.set.desk_buddies_sp",
+   "from": "rewards",
+   "kind": "company",
+   "subject": "You collected all our partners!",
+   "body": "Hello Associate 0417!\n\nThe full Sponsored Edition, on one desk. Our partners have asked us to thank you, and to ask how much of the desk is left.\n\nPAL Partner Rewards"
   }
  ],
  "news": [

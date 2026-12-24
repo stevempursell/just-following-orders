@@ -202,5 +202,23 @@
   "role": "UNVERIFIED — Fulfilment. Never declined.",
   "color": "#8A8F98",
   "addr": "Security Desk, Annex B"
+ },
+ "rewards": {
+  "name": "PAL Partner Rewards",
+  "role": "Automated. Enthusiastic.",
+  "color": "#C7791F",
+  "addr": ""
+ },
+ "wellness_hr": {
+  "name": "HR Wellness",
+  "role": "Provision Services. Here for you, 9 to 5.",
+  "color": "#A9745B",
+  "addr": ""
+ },
+ "bargain_rep": {
+  "name": "Des, Bargain Basement",
+  "role": "Vendor rep. Cousin of the landlord.",
+  "color": "#E8261C",
+  "addr": ""
  }
 }

@@ -104,9 +104,12 @@ func _build_checkout(rid: String) -> Control:
 	for q in opts:
 		if q.id == co_ship:
 			ship_price = q.price
-	var total := sub + ship_price
+	var discount := snappedf(sub * Ads.coupon(rid), 0.01)
+	var total := sub - discount + ship_price
 	var sumv := UI.vbox(8)
 	sumv.add_child(W.kv("Subtotal", UI.money(sub)))
+	if discount > 0.0:
+		sumv.add_child(W.kv("Partner coupon", "−" + UI.money(discount), UI.GREEN, "bold"))
 	sumv.add_child(W.kv("Shipping", UI.money(ship_price) if co_ship != "" else "—"))
 	sumv.add_child(W.kv("Total", UI.money(total), UI.INK, "black"))
 	if co_case != "":

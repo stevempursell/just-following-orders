@@ -181,3 +181,16 @@ Steve: "the bottom drawer of icons should stay even when in browser, and a secon
 - The five tabs always show. The browser's controls are one row on top of them: back, forward, address (tap for Favorites), favorites. The old toolbar's cart and chat buttons are gone because Cart and Chats are tabs.
 - Switching tabs keeps the open site. Tapping Browser while in it goes to Favorites, like the other tabs. Done still returns to the tab you came from.
 - Tacky stands above the controls row in the browser.
+
+## Fake ads and perks
+From the plan doc "JFO ads and rewarded perks plan". Every advertiser is invented, nothing contacts a network, and no advert affects a rating. Copy, prices and timing live in `data/ads.json`.
+
+- **`Ads` autoload** (`scripts/autoload/ads.gd`): `watch(placement, brand, on_done, mode)` plays a video through a provider. `on_done` runs only if it played to the end. `FakeAds` shows an `AdPlayer` card; a real network would be another provider with the same two methods. Offers, perks and hints save in `state.ads`, which is created on demand, so older saves load.
+- **Schedule**: `Ads.daytime()` is false when ads must stay out of the working day. Then only the evening review has an advert and an offer. That is the rule on web (`schedule.after_hours_on`; Steve, 2026-12-21: the web build shows ads only after hours), and it's what the paid iPhone unlock will switch on. To test either one on any build, turn on the frame-rate readout (tap the conveyor art on the title screen five times), then use Me > Settings > Ads (test).
+- **Browser**: two sponsored tiles on the start page, a sponsored row above EverythingNow results (it quotes the search), Bargain Basement banners and a prize box, print ads at Industrial Solutions, a skippable properly. campaign on the first visit each day, and an unskippable compliance video in the Associate Store. Taps lead to a landing page that Provision IT blocks. None of it costs time.
+- **Offers**: a chat with Watch ad / Pay / No thanks. At most three a day with the evening one included, an hour apart, never the same one twice running, and only mid-morning after a delivery, at lunch, on Friday morning when the minimum is short, or on the review. An unanswered offer blocks the next one and ends with the day.
+- **Perks**: overtime (+15 min, `G.day_end()`), one night without interest, +$15 on the next 4★ case, a fourth locker slot until Friday, a missed collector drop back for the day, 10% off one Bargain Basement or WHAAT? order, $30 toward Friday's minimum. The last two kinds can't be bought.
+- **Ask Tacky**: names the department and vendor of the best answer you can still afford, never the product. One free a day, a second for a video. Hidden when Tacky is unpinned.
+- **WHAAT? Sponsored Edition**: four new Desk Buddies, one a week. A video shows each one early; at 3 PM it opens to everyone.
+- **Changed from the plan**: Desk Buddies drops aren't random, so "reroll" became the missed-drop offer. The commission bump went from $5 to $15, because its buy-out price was higher than the bonus. The print ads carry no clues.
+- **Tests**: `tests/ad_shots.tscn` screenshots everything (add `-- dark`). The playthrough bot ignores offers and Sponsored Edition figures.

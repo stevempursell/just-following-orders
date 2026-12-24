@@ -389,7 +389,7 @@ func _play_later_day(day: int) -> void:
 				todo.append([at, go])
 	if esc:
 		for d in Data.deals.deals:
-			if int(d.day) != day:
+			if int(d.day) != day or d.get("watch", false): # the bot saves its locker for clients
 				continue
 			var wanted: bool = d.kind == "collectible" or Weeks.PLAN.values().any(func(p): return p.deal == d.id)
 			if wanted:

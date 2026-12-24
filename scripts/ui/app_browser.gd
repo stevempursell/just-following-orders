@@ -258,6 +258,8 @@ func _build_home() -> Control:
 	v.add_child(_store_tile())
 	v.add_child(_whaat_tile())
 	v.add_child(_ledger_tile())
+	if Ads.daytime():
+		v.add_child(_sponsored_tiles())
 	return _wrap(v)
 
 func _tile(rid: String) -> Control:
@@ -293,6 +295,8 @@ func store_theme(rid: String) -> Dictionary:
 func open_store(rid: String) -> void:
 	stack.resize(1)
 	push({"title": THEMES[rid].logo, "sf_title": Data.retailers[rid].name, "host": HOSTS[rid], "theme": store_theme(rid), "noscroll": true, "build": func(): return _build_store(rid)})
+	if rid == "properly" and Ads.daytime() and Ads.first_today("campaign"):
+		Ads.watch("campaign", Ads.pick(Ads.cfg("sites").properly), Callable(), "skip")
 
 func _build_store(rid: String) -> Control:
 	var th: Dictionary = THEMES[rid]
@@ -332,6 +336,8 @@ func _build_store(rid: String) -> Control:
 		ab.custom_minimum_size = Vector2(0, 52)
 		flow.add_child(ab)
 	v.add_child(flow)
+	if rid == "bargain" and Ads.daytime():
+		v.add_child(_visitor_box())
 	# policy
 	var pol := UI.panel(Color(th.bg, 0.10) if rid != "properly" else UI.tint(Color("#EAE2D6")), 12, 14)
 	pol.add_child(UI.lbl("Shipping: " + r.policy, UI.TINY, th.ink if th.has("ink") else UI.INK, "medium"))
@@ -340,16 +346,21 @@ func _build_store(rid: String) -> Control:
 	var state: Dictionary = last.get(rid, {})
 	if state.is_empty():
 		v.add_child(UI.lbl({"everythingnow": "Trending now", "properly": "this season", "bargain": "HOT DEAL TODAY!!!", "industrial": "FEATURED STOCK"}[rid], UI.BODY, th.ink, th.font if rid != "industrial" else "mono_bold"))
-		for p in Search.front(Data.products_of(rid), int(G.state.day)):
-			v.add_child(_result_row(p))
+		var front := Search.front(Data.products_of(rid), int(G.state.day))
+		for i in front.size():
+			v.add_child(_result_row(front[i]))
+			_store_ad(v, rid, i)
 	else:
 		var res: Array = state.results
 		v.add_child(UI.lbl("%d results for \"%s\"" % [res.size(), state.label], UI.SMALL, UI.INK2, "medium"))
 		if res.is_empty():
 			v.add_child(UI.lbl({"everythingnow": "No results. Have you tried buying something else?", "properly": "nothing here suits that, yet.", "bargain": "NO FOUND!! TRY OTHER WORD!!", "industrial": "0 MATCHES. CHECK SPELLING OR CONTACT YOUR ACCOUNT REP."}[rid], UI.BODY, UI.INK2))
 		var shown := int(state.get("shown", PAGE))
-		for p in res.slice(0, shown):
-			v.add_child(_result_row(Data.product(p)))
+		if rid == "everythingnow" and Ads.daytime():
+			v.add_child(_search_ad(String(state.label)))
+		for i in mini(shown, res.size()):
+			v.add_child(_result_row(Data.product(res[i])))
+			_store_ad(v, rid, i)
 		if res.size() > shown:
 			v.add_child(UI.btn("Show more (%d left)" % (res.size() - shown), func():
 				last[rid]["shown"] = shown + PAGE
@@ -649,6 +660,8 @@ func _build_perks() -> Control:
 	var v := UI.vbox(14)
 	desk.tacky("store")
 	v.add_child(UI.lbl("PAY %s  ·  OWED %s" % [UI.money(G.cash()), UI.money(G.debt())], UI.SMALL, UI.INK, "mono_bold"))
+	if Ads.daytime():
+		v.add_child(_compliance_banner())
 	var last_kind := ""
 	for p in G.store_items():
 		if p.perk.kind != last_kind:
@@ -719,7 +732,7 @@ func _whaat_tile() -> Control:
 		if d.kind != "daily" and G.deal_status(d) == "live":
 			live = ("★ COLLECTOR DROP NOW" if d.kind == "collectible" else "⚡ LIGHTNING DEAL NOW") + " · ends " + Cal.fmt_clock(int(d.end))
 	v.add_child(UI.lbl(live if live != "" else "One deal a day.", UI.TINY, Color(1, 1, 1, 0.85) if live == "" else WH_FG, "bold" if live != "" else "medium"))
-	v.add_child(UI.lbl("Locker 4 · %d/%d" % [G.locker_used(), int(G.locker_cfg().get("slots", 3))], UI.TINY, Color(1, 1, 1, 0.6), "medium"))
+	v.add_child(UI.lbl("Locker 4 · %d/%d" % [G.locker_used(), G.locker_slots()], UI.TINY, Color(1, 1, 1, 0.6), "medium"))
 	return UI.tappable(v, open_whaat, WH_BG, Color.TRANSPARENT, 18, 22)
 
 func open_whaat() -> void:
@@ -733,6 +746,9 @@ func _build_whaat() -> Control:
 	v.add_child(_locker_strip())
 	var day := int(G.state.day)
 	var shown := false
+	var again := G.reopened_deal()
+	if not again.is_empty():
+		v.add_child(_deal_card(again, true))
 	for d in G.deals_on(day):
 		v.add_child(_deal_card(d))
 		shown = true
@@ -748,7 +764,7 @@ func _build_whaat() -> Control:
 func _locker_strip() -> Control:
 	var p := UI.panel(Color("#2B2F33"), 14, 16)
 	var vv := UI.vbox(6)
-	var slots := int(G.locker_cfg().get("slots", 3))
+	var slots := G.locker_slots()
 	vv.add_child(UI.lbl("LOCKER 4 · %d/%d" % [G.locker_used(), slots], UI.TINY, Color("#F2B705"), "mono_bold"))
 	var any := false
 	for e in G.state.locker:
@@ -763,7 +779,7 @@ func _locker_strip() -> Control:
 	p.add_child(vv)
 	return p
 
-func _deal_card(d: Dictionary) -> Control:
+func _deal_card(d: Dictionary, again: bool = false) -> Control:
 	var st := G.deal_status(d)
 	var lightning: bool = d.kind != "daily"
 	var drop: bool = d.kind == "collectible"
@@ -775,7 +791,7 @@ func _deal_card(d: Dictionary) -> Control:
 	var when := ""
 	match st:
 		"upcoming": when = "starts " + Cal.fmt_clock(int(d.start))
-		"live": when = "ends " + Cal.fmt_clock(int(d.end))
+		"live": when = "ends " + Cal.fmt_clock(G.day_end() if again else int(d.end))
 		"ended": when = "ended"
 		"bought": when = "bought"
 	top.add_child(UI.lbl(when, UI.TINY, UI.CORAL if st == "live" and lightning else UI.INK2, "bold", false))
@@ -783,6 +799,8 @@ func _deal_card(d: Dictionary) -> Control:
 	if lightning and st == "upcoming":
 		v.add_child(UI.lbl("???", UI.H1, THEMES.whaat.ink, "bargain"))
 		v.add_child(UI.lbl("One figure, once, ever." if drop else "That's the lightning.", UI.SMALL, UI.INK2))
+		if d.get("watch", false) and Ads.daytime():
+			v.add_child(UI.btn("Watch an ad, see it now", func(): Ads.watch_deal(d), "custom", UI.BODY, [WH_BG, WH_FG]))
 		return _card_wrap(v)
 	var h := UI.hbox(16)
 	h.add_child(ProductArt.new().setup(p, Vector2(170, 170)))
@@ -790,11 +808,11 @@ func _deal_card(d: Dictionary) -> Control:
 	tv.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	tv.add_child(UI.lbl(p.name, UI.SMALL, THEMES.whaat.ink, "bold"))
 	var pr := UI.hbox(10)
-	pr.add_child(UI.lbl(UI.money(float(d.price)), UI.H1, THEMES.whaat.price, "bargain", false))
+	pr.add_child(UI.lbl(UI.money(G.deal_price(d)), UI.H1, THEMES.whaat.price, "bargain", false))
 	if float(d.was) > float(d.price):
 		pr.add_child(UI.lbl("was " + UI.money(float(d.was)), UI.TINY, UI.INK2, "medium", false))
 	tv.add_child(pr)
-	if lightning and st == "live":
+	if lightning and st == "live" and not again and G.now() >= Cal.abs_time(int(d.day), int(d.start)):
 		var claimed := clampi(30 + int(60.0 * float(G.now() - Cal.abs_time(int(d.day), int(d.start))) / maxf(1.0, float(int(d.end) - int(d.start)))), 30, 97)
 		tv.add_child(UI.lbl("%d%% claimed" % claimed, UI.TINY, UI.CORAL, "bold"))
 	h.add_child(tv)
@@ -824,7 +842,7 @@ func _card_wrap(v: Control) -> Control:
 func _confirm_deal(d: Dictionary) -> void:
 	var p := Data.product(d.pid)
 	var q := Shipping.quote(Data.ship_option("whaat", "wh_locker"), G.now(), "wh")
-	desk.confirm("Buy it?", "%s\n\n%s on your card. Locker 4, %s.\n\n%d min." % [String(p.name).get_slice(" (", 0), UI.money(float(d.price)), Cal.fmt_abs(q.actual), G.action_cost("buy_deal")], "Buy", func():
+	desk.confirm("Buy it?", "%s\n\n%s on your card. Locker 4, %s.\n\n%d min." % [String(p.name).get_slice(" (", 0), UI.money(G.deal_price(d)), Cal.fmt_abs(q.actual), G.action_cost("buy_deal")], "Buy", func():
 		var r := G.buy_deal(d.id)
 		if r.ok:
 			Sfx.play("cash")
@@ -856,3 +874,106 @@ func _build_ledger() -> Control:
 			nv.add_child(UI.lbl("Read story  (%d min)" % G.action_cost("read_news"), UI.TINY, UI.TEAL, "bold"))
 		v.add_child(UI.tappable(nv, func(): G.read_news(i), UI.PANEL if not n.read else UI.tint(Color("#FBF8F1")), UI.LINE, 4, 18))
 	return v
+
+# ----------------------------------------------------------- adverts
+## All flavour: none of these sell anything or cost any time.
+
+## Every advert says so.
+func _ad_tag(color: Color) -> Label:
+	return UI.lbl("SPONSORED", UI.TINY, color, "bold", false)
+
+func _sponsored_tiles() -> Control:
+	var h := UI.hbox(14)
+	var ids: Array = Ads.cfg("sites").tiles
+	for n in 2:
+		var id: String = Ads.pick(ids, n * 3)
+		var b := Ads.brand(id)
+		var fg := Color(b.fg)
+		var tv := UI.vbox(6)
+		tv.add_child(_ad_tag(Color(fg, 0.7)))
+		tv.add_child(UI.lbl(b.name, UI.BODY, fg, b.font))
+		tv.add_child(UI.lbl(b.tile, UI.TINY, Color(fg, 0.9), "medium"))
+		h.add_child(UI.tappable(tv, func(): open_ad(id), Color(b.bg), Color.TRANSPARENT, 18, 18))
+	return h
+
+## Where an advert leads: one page, and a button that Provision IT has thoughts about.
+func open_ad(id: String) -> void:
+	var b := Ads.brand(id)
+	push({"title": b.name, "host": b.host, "theme": {"bg": Color(b.bg), "fg": Color(b.fg), "font": b.font, "size": UI.H2}, "build": func(): return _build_ad(id)})
+
+func _build_ad(id: String) -> Control:
+	var b := Ads.brand(id)
+	var v := UI.vbox(20)
+	v.add_child(_ad_tag(UI.INK2))
+	v.add_child(UI.lbl(b.tile, UI.H1, UI.INK, b.font))
+	v.add_child(UI.lbl(b.land, UI.BODY, UI.INK))
+	v.add_child(UI.btn(b.button, func(): desk.toast("error", "Blocked by Provision IT", "This site is not an approved vendor. Nice try."), "custom", UI.BODY, [Color(b.bg), Color(b.fg)]))
+	return v
+
+func _search_ad(query: String) -> Control:
+	var row: Dictionary = Ads.pick(Ads.cfg("sites").everythingnow, absi(hash(query)) % 97)
+	var b := Ads.brand(row.brand)
+	var tv := UI.vbox(4)
+	tv.add_child(_ad_tag(UI.INK2))
+	tv.add_child(UI.lbl(String(row.text).replace("{q}", query), UI.SMALL, UI.INK, "medium"))
+	tv.add_child(UI.lbl(b.name + "  ·  " + b.host, UI.TINY, UI.TEAL if not UI.dark else UI.TEAL_DARK, "bold"))
+	return UI.tappable(tv, func(): open_ad(row.brand), UI.tint(Color("#EAF1F6")), Color.TRANSPARENT, 10, 16)
+
+## Banners and classifieds between listings, after the 3rd and the 8th.
+func _store_ad(v: VBoxContainer, rid: String, i: int) -> void:
+	if not (i in [2, 7]) or not (rid in ["bargain", "industrial"]) or not Ads.daytime():
+		return
+	var ad: Dictionary = Ads.pick(Ads.cfg("sites")[rid], i)
+	var tv := UI.vbox(4)
+	var p: PanelContainer
+	if rid == "bargain":
+		p = UI.panel(Color("#FFF200"), 0, 18, Color("#E8261C"), 6)
+		tv.add_child(_ad_tag(Color("#7A1200")))
+		tv.add_child(UI.lbl(ad.title, UI.BODY, Color("#C4150C"), "bargain"))
+		tv.add_child(UI.lbl(ad.text, UI.SMALL, Color("#2A1400"), "bold"))
+	else:
+		p = UI.panel(UI.tint(Color("#F7F3E6")), 0, 18, UI.INK2, 2)
+		tv.add_child(UI.lbl("ADVERTISEMENT", UI.TINY, UI.INK2, "mono"))
+		tv.add_child(UI.lbl(ad.title, UI.SMALL, UI.INK, "mono_bold"))
+		tv.add_child(UI.lbl(ad.text, UI.TINY, UI.INK, "mono"))
+	p.add_child(tv)
+	v.add_child(p)
+
+## Bargain Basement's prize box. Closing it, or claiming, lasts all day.
+func _visitor_box() -> Control:
+	var ad: Dictionary = Ads.cfg("sites").visitor
+	if Ads.seen_today("visitor_closed"):
+		return UI.gap(0)
+	var p := UI.panel(Color("#1FA34A"), 0, 18, Color("#FFF200"), 6)
+	var tv := UI.vbox(10)
+	var top := UI.hbox(10)
+	top.add_child(UI.lbl(ad.title, UI.BODY, Color("#FFF200"), "bargain"))
+	var x := UI.btn("X", _close_visitor, "custom", UI.SMALL, [Color("#0E5C28"), Color.WHITE])
+	x.custom_minimum_size = Vector2(72, 72)
+	x.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+	top.add_child(x)
+	tv.add_child(top)
+	tv.add_child(UI.lbl(ad.text, UI.SMALL, Color.WHITE, "bold"))
+	tv.add_child(UI.btn(ad.claim, func():
+		desk.toast("deal", ad.claimed, "")
+		_close_visitor(), "custom", UI.SMALL, [Color("#FFF200"), Color("#C4150C")]))
+	p.add_child(tv)
+	return p
+
+func _close_visitor() -> void:
+	Ads.first_today("visitor_closed")
+	refresh()
+
+func _compliance_banner() -> Control:
+	var c := Ads.cfg("compliance")
+	var done := Ads.seen_today("compliance")
+	var tv := UI.vbox(4)
+	tv.add_child(UI.lbl(c.done_banner if done else c.banner, UI.SMALL, Color.WHITE, "black"))
+	tv.add_child(UI.lbl(c.done_text if done else c.text, UI.TINY, Color(1, 1, 1, 0.85), "medium"))
+	var watch := func():
+		if not Ads.seen_today("compliance"):
+			Ads.watch("compliance", "compliance", func():
+				Ads.first_today("compliance")
+				G.commit()
+				desk.toast("order", c.done_banner, c.toast), "forced")
+	return UI.tappable(tv, watch, UI.PAL if done else Color("#B3362C"), Color.TRANSPARENT, 12, 18)

@@ -105,6 +105,9 @@ func _build(v: VBoxContainer) -> void:
 	memo.add_child(memv)
 	v.add_child(memo)
 	if final:
+		var after := AfterHours.build()
+		if after:
+			v.add_child(after)
 		var label := "Go home" if not G.is_last_day() else "Go home (end of week four)"
 		v.add_child(UI.btn(label, func():
 			Sfx.play("thud")

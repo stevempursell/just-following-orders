@@ -10,6 +10,7 @@ var story: Dictionary = {}
 var balance: Dictionary = {}
 var deals: Dictionary = {}
 var tacky: Dictionary = {} # Tacky the thumbtack: one tip per mechanic, shown once
+var ads: Dictionary = {} # fake advertisers, where they run, and the rewarded offers
 var retailer_order := ["everythingnow", "properly", "bargain", "industrial"]
 
 func _ready() -> void:
@@ -23,6 +24,7 @@ func reload() -> void:
 	balance = _load("res://data/balance.json")
 	deals = _load("res://data/deals.json")
 	tacky = _load("res://data/tacky.json")
+	ads = _load("res://data/ads.json")
 	products.clear()
 	Search.clear_cache()
 	# WHAAT? isn't an approved vendor: its stock loads but never shows in vendor search.

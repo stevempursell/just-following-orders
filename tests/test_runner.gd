@@ -1149,3 +1149,310 @@ func test_mobile_presets() -> void:
 				eq(cfg.get_value(o, "version/name"), version, "Android version matches the project")
 				ok(not cfg.has_section_key(o, "keystore/release_password"), "no keystore password committed")
 	ok(seen.has("iOS") and seen.has("Android"), "both phone presets exist")
+
+# ------------------------------------------------------------------ adverts and perks
+
+## Stands in for the video player: finishes or closes at once.
+class StubAds extends RefCounted:
+	var finish := true
+	var fill := true
+	var played: Array = []
+	func ready_for(_ads: Node) -> bool:
+		return fill
+	func play(_ads: Node, brand_id: String, mode: String, done: Callable) -> void:
+		played.append([brand_id, mode])
+		done.call(finish)
+
+func _stub_ads() -> StubAds:
+	var s := StubAds.new()
+	Ads.provider = s
+	Ads._playing = false # earlier tests free their screens only at the end of the frame
+	G.settings.ad_schedule = "all_day"
+	return s
+
+func _real_ads() -> void:
+	Ads.provider = FakeAds.new()
+	G.settings.ad_schedule = ""
+
+## Put an offer on the table without waiting for its moment.
+func _offer(id: String) -> Dictionary:
+	return Ads._new_offer(id, "chat", G.now())
+
+func test_ad_data() -> void:
+	var brands: Dictionary = Data.ads.brands
+	for id in brands:
+		var b: Dictionary = brands[id]
+		ok(b.lines.size() >= 3 and b.style in ["shout", "drift"], "%s has a video" % id)
+		ok(b.art == "" or Data.products.has(b.art), "%s art exists" % id)
+		ok(_contrast(Color(b.fg), Color(b.bg)) >= 3.0, "%s is readable (%.1f)" % [id, _contrast(Color(b.fg), Color(b.bg))])
+	for id in Data.ads.offers:
+		var o: Dictionary = Data.ads.offers[id]
+		ok(Data.customers.has(o["from"]), "%s has a sender" % id)
+		for b in o.brands:
+			ok(brands.has(b), "%s: brand %s" % [id, b])
+		ok(id == "relief" or id in Ads.PERK_KEYS, "%s has an effect" % id)
+	for b in Data.ads.sites.tiles + Data.ads.sites.review:
+		ok(brands[b].tile != "" and brands[b].land != "", "%s has a landing page" % b)
+	for row in Data.ads.sites.everythingnow:
+		ok(brands[row.brand].land != "", "search ad %s leads somewhere" % row.brand)
+
+func test_offers_come_at_breaks() -> void:
+	_stub_ads()
+	_wait_to(700)
+	eq(Ads.offers_today().size(), 0, "nothing on Monday morning: nothing was delivered")
+	_wait_to(740)
+	eq(Ads.offers_today().size(), 1, "one at lunch")
+	var o: Dictionary = Ads.offers_today()[0]
+	ok(G.state.inbox.any(func(m): return m.id == "offer_" + o.oid and m.kind == "offer"), "it arrives as a chat")
+	Ads.decline_offer(o.oid)
+	_wait_to(1015)
+	eq(Ads.offers_today().size(), 1, "no second lunch")
+	G.clock_out()
+	var r := Ads.recap_offer()
+	ok(not r.is_empty() and r.id != o.id, "the review has a different one")
+	eq(Ads.recap_offer().oid, r.oid, "and only one, however often it's shown")
+	# Four weeks: never over the cap, never the same offer twice running.
+	while not G.is_last_day():
+		G.next_day()
+		for m in range(560, 1020, 20):
+			_wait_to(m)
+			for x in Ads.offers_today():
+				if x.status == "open":
+					Ads.decline_offer(x.oid)
+		G.clock_out()
+		Ads.recap_offer()
+		ok(Ads.offers_today().size() <= 3, "day %d: at most three offers" % G.state.day)
+	var all: Array = Ads.st().offers
+	for i in range(1, all.size()):
+		ok(all[i].id != all[i - 1].id, "offer %d isn't a repeat of the last" % i)
+	ok(all.size() > 25, "offers keep coming (%d)" % all.size())
+	_real_ads()
+
+func test_after_hours_schedule() -> void:
+	_stub_ads()
+	G.settings.ad_schedule = "after_hours"
+	_wait_to(1000)
+	eq(Ads.offers_today().size(), 0, "no offers during the shift")
+	Ads.first_today("hint_free")
+	eq(Ads.hint_mode("c002"), "", "no hint for a video either")
+	var desk: Node = load("res://scenes/desk.tscn").instantiate()
+	add_child(desk)
+	desk.apps.browser.open_store("properly")
+	ok(not Ads.seen_today("campaign"), "no campaign on properly.")
+	desk.queue_free()
+	G.clock_out()
+	ok(not Ads.recap_offer().is_empty(), "the evening offer stays")
+	_real_ads()
+
+func test_reward_needs_the_whole_video() -> void:
+	var s := _stub_ads()
+	var o := _offer("overtime")
+	s.finish = false
+	Ads.watch_offer(o.oid)
+	eq(o.status, "open", "closed early: still on offer")
+	eq(G.day_end(), 1020, "and nothing earned")
+	s.fill = false
+	Ads.watch_offer(o.oid)
+	eq(o.status, "open", "no video available: still on offer")
+	s.fill = true
+	s.finish = true
+	Ads.watch_offer(o.oid)
+	eq(o.status, "watched", "watched")
+	eq(G.day_end(), 1035, "fifteen more minutes")
+	Ads.watch_offer(o.oid)
+	eq(s.played.size(), 2, "can't be watched twice")
+	_real_ads()
+
+func test_overtime_shift() -> void:
+	_stub_ads()
+	Ads.watch_offer(_offer("overtime").oid)
+	_wait_to(720) # past the wellness call, which takes time of its own
+	_wait_to(1025)
+	ok(G.is_working(), "still working at 5:05")
+	eq(G.minutes_left(), 10, "ten minutes left")
+	G.spend(30, "test")
+	ok(not G.is_working(), "the day ends")
+	eq(int(G.state.minute), 1035, "at 5:15")
+	G.next_day()
+	eq(G.day_end(), 1020, "back to normal tomorrow")
+	_real_ads()
+
+func test_interest_holiday() -> void:
+	_stub_ads()
+	G.clock_out()
+	var debt := G.debt()
+	Ads.watch_offer(_offer("interest").oid)
+	G.next_day()
+	ok(absf(G.debt() - debt) < 0.01, "no interest that night")
+	G.clock_out()
+	debt = G.debt()
+	G.next_day()
+	ok(absf(G.debt() - debt * 1.01) < 0.02, "interest again the next")
+	_real_ads()
+
+func test_commission_bonus() -> void:
+	_stub_ads()
+	Ads.watch_offer(_offer("commission").oid)
+	var cash := G.cash()
+	G._settle_pay("c001", {"spend": 45.0, "stars": 3}, G.now())
+	ok(Ads.perk("commission") != null, "a poor rating doesn't use it")
+	cash = G.cash()
+	G._settle_pay("c002", {"spend": 60.0, "stars": 4}, G.now())
+	ok(absf(G.cash() - cash - 25.0) < 0.01, "$10 commission + $15 bonus")
+	ok(Ads.perk("commission") == null, "used up")
+	_real_ads()
+
+func test_paying_instead() -> void:
+	_stub_ads()
+	G.state.wallet.cash = 4.0
+	var debt := G.debt()
+	var o := _offer("locker")
+	Ads.pay_offer(o.oid)
+	eq(o.status, "paid", "paid")
+	eq(G.cash(), 0.0, "PAY first")
+	ok(absf(G.debt() - debt - 6.0) < 0.01, "the rest on the balance")
+	eq(G.locker_slots(), 4, "fourth slot")
+	for d in 5:
+		G.clock_out()
+		G.next_day()
+	eq(G.locker_slots(), 3, "gone the week after")
+	var c := _offer("coupon_bargain")
+	Ads.pay_offer(c.oid)
+	eq(c.status, "open", "a coupon can't be bought")
+	_real_ads()
+
+func test_vendor_coupon() -> void:
+	_stub_ads()
+	Ads.watch_offer(_offer("coupon_bargain").oid)
+	Ads.watch_offer(_offer("coupon_whaat").oid)
+	G.read_case("c002")
+	G.cart_add("en_dino_costume")
+	var full: Dictionary = G.checkout("everythingnow", "c002", "en_exp").order
+	eq(float(full.discount), 0.0, "not at other vendors")
+	G.cart_add("bb_robo_dino")
+	var ship: String = G.checkout_options("bargain").filter(func(q): return q.available)[0].id
+	var o: Dictionary = G.checkout("bargain", "c002", ship).order
+	ok(absf(o.total - (o.subtotal * 0.9 + o.ship_cost)) < 0.011, "10% off the goods")
+	eq(Ads.coupon("bargain"), 0.0, "one order only")
+	var debt := G.debt()
+	var r := G.buy_deal("d0_daily")
+	ok(absf(G.debt() - debt - 12.6) < 0.01 and is_equal_approx(r.entry.price, 12.6), "$14 deal for $12.60")
+	eq(Ads.coupon("whaat"), 0.0, "one deal only")
+	_real_ads()
+
+func test_second_chance() -> void:
+	_stub_ads()
+	ok(not Ads._eligible("second_chance"), "nothing missed yet")
+	_wait_to(945)
+	ok(Ads._eligible("second_chance"), "missed the sloth")
+	var o := _offer("second_chance")
+	ok(Ads.text(o, "body").contains("Stapler Sloth"), "names the figure")
+	eq(G.deal_status(G.deal("dc0")), "ended", "gone")
+	Ads.watch_offer(o.oid)
+	eq(G.deal_status(G.deal("dc0")), "live", "back up")
+	ok(G.buy_deal("dc0").ok, "bought")
+	eq(G.deal_status(G.deal("dc0")), "bought", "once")
+	_real_ads()
+
+func test_sponsored_figures() -> void:
+	_stub_ads()
+	for d in 2:
+		G.clock_out()
+		G.next_day()
+	var d := G.deal("ds_pop_up_pigeon")
+	eq(G.deal_status(d), "upcoming", "hidden in the morning")
+	Ads.watch_deal(d)
+	eq(G.deal_status(d), "live", "a video opens it early")
+	Ads.st().seen.erase("deal_" + d.id)
+	_wait_to(905)
+	eq(G.deal_status(d), "live", "at three it opens for everyone")
+	_real_ads()
+
+func test_relief_counts_as_payment() -> void:
+	_stub_ads()
+	for d in 4:
+		G.clock_out()
+		G.next_day()
+	_wait_to(565)
+	var o: Dictionary = Ads.offers_today()[0]
+	eq(o.id, "relief", "HR writes on Friday morning")
+	var debt := G.debt()
+	Ads.watch_offer(o.oid)
+	eq(float(G.state.wallet.paid_week), 30.0, "counts toward the minimum")
+	ok(absf(debt - G.debt() - 30.0) < 0.01, "and comes off the balance")
+	ok(not Ads._eligible("relief"), "once a week")
+	_real_ads()
+
+func test_tacky_hints() -> void:
+	var s := _stub_ads()
+	var got: Array = []
+	var hear := func(t): got.append(t)
+	Ads.ask_hint("c002", hear)
+	eq(s.played.size(), 0, "the first is free")
+	Ads.ask_hint("c002", hear)
+	eq(got[0], got[1], "asking again repeats it")
+	eq(Ads.hint_mode("c001"), "ad", "the second costs a video")
+	Ads.ask_hint("c001", hear)
+	eq(s.played.size(), 1, "played")
+	eq(Ads.hint_mode("c012"), "", "two a day")
+	# Every case has a hint that holds a real answer and doesn't name it.
+	for cid in Data.cases:
+		var c: Dictionary = Data.cases[cid]
+		G.state.day = int(c.arrive.day)
+		G.state.minute = int(c.arrive.minute) + 5
+		var h := Ads.hint_for(cid)
+		eq(h.kind, "shop", "%s has a hint" % cid)
+		var found := false
+		for slot in c.slots:
+			for pid in slot.fits:
+				var p := Data.product(pid)
+				if int(slot.fits[pid][0]) >= 4 and h.text.contains('"%s"' % p.category):
+					found = true
+				ok(not h.text.contains(p.name), "%s: hint doesn't name %s" % [cid, pid])
+		ok(found, "%s: the department has an answer" % cid)
+	_real_ads()
+
+func test_ads_survive_a_save() -> void:
+	_stub_ads()
+	Ads.watch_offer(_offer("overtime").oid)
+	_offer("interest")
+	G.save()
+	G.state = {}
+	ok(G.load_game(), "loads")
+	eq(G.day_end(), 1035, "perk kept")
+	eq(Ads.offers_today().size(), 2, "offers kept")
+	eq(Ads.offer("a2").status, "open", "still open")
+	G.state.erase("ads")
+	eq(G.day_end(), 1020, "a save from before ads still works")
+	G.delete_save()
+	_real_ads()
+
+func test_ad_player() -> void:
+	_real_ads()
+	Ads._playing = false
+	G.settings.ad_schedule = "all_day"
+	var desk: Node = load("res://scenes/desk.tscn").instantiate()
+	add_child(desk)
+	for c in desk.overlay.get_children():
+		c.free()
+	var o := _offer("overtime")
+	Ads.watch_offer(o.oid)
+	var p: AdPlayer = desk.overlay.get_child(0)
+	p._process(2.0)
+	desk.handle_back()
+	eq(o.status, "open", "Back closes the video with no reward")
+	p.free()
+	Ads.watch_offer(o.oid)
+	p = desk.overlay.get_child(0)
+	p._process(6.1)
+	eq(o.status, "watched", "the reward lands when the video ends")
+	p.free()
+	Ads.watch("compliance", "compliance", Callable(), "forced")
+	p = desk.overlay.get_child(0)
+	desk.handle_back()
+	ok(not p.is_queued_for_deletion(), "compliance can't be skipped")
+	p.free()
+	Ads.watch("x", "gristle")
+	eq(desk.overlay.get_child_count(), 1, "a screen torn down mid-video doesn't block the next one")
+	desk.free()
+	_real_ads()

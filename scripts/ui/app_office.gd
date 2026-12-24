@@ -62,6 +62,15 @@ func _build_root() -> Control:
 		pv.add_child(h)
 	pp.add_child(pv)
 	v.add_child(pp)
+	var perks := Ads.perk_lines()
+	if not perks.is_empty():
+		v.add_child(section("Partner perks"))
+		var kp := UI.panel(UI.PANEL, 16, 20, UI.LINE, 2)
+		var kv := UI.vbox(6)
+		for line in perks:
+			kv.add_child(UI.lbl("•  " + line, UI.SMALL, UI.INK, "medium"))
+		kp.add_child(kv)
+		v.add_child(kp)
 	# Desk 4
 	v.add_child(section("Desk 4"))
 	var dp := UI.panel(UI.PANEL, 16, 12, UI.LINE, 2)
@@ -93,7 +102,7 @@ func _build_root() -> Control:
 	v.add_child(section("Locker 4"))
 	var lp := UI.panel(Color("#2B2F33"), 16, 20)
 	var lv := UI.vbox(6)
-	lv.add_child(UI.lbl("%d/%d slots · label still says 0416" % [G.locker_used(), int(G.locker_cfg().get("slots", 3))], UI.SMALL, Color("#F2B705"), "mono_bold"))
+	lv.add_child(UI.lbl("%d/%d slots · label still says 0416" % [G.locker_used(), G.locker_slots()], UI.SMALL, Color("#F2B705"), "mono_bold"))
 	var listed := false
 	for e in G.state.locker:
 		var nm := String(Data.product(e.pid).name).get_slice(" (", 0)
@@ -163,11 +172,26 @@ func _build_root() -> Control:
 		G.settings.tacky = on
 		G.save_settings())
 	v.add_child(tk)
+	if Fps.visible: # testing aid, on with the hidden frame-rate readout
+		v.add_child(_ad_schedule())
 	v.add_child(UI.btn("Save and return to title", func():
 		G.save()
 		desk.to_title(), "secondary"))
 	v.add_child(UI.lbl("Your progress saves automatically after every action.", UI.TINY, UI.INK2))
 	return v
+
+## Testing only: try the ad schedule that the paid unlock (or the web build) uses.
+func _ad_schedule() -> Control:
+	var h := UI.hbox(10)
+	h.add_child(UI.lbl("Ads (test)", UI.SMALL, UI.INK, "bold"))
+	for opt in [["Default", ""], ["All day", "all_day"], ["After 5", "after_hours"]]:
+		var b := UI.btn(opt[0], func():
+			G.settings.ad_schedule = opt[1]
+			G.save_settings()
+			render(), "primary" if String(G.settings.get("ad_schedule", "")) == opt[1] else "secondary", UI.SMALL)
+		b.custom_minimum_size = Vector2(110, 64)
+		h.add_child(b)
+	return h
 
 func _slider(label: String, key: String) -> Control:
 	var h := UI.hbox(14)
