@@ -4,7 +4,7 @@ config_version=5
 [application]
 
 config/name="Just Following Orders"
-config/version="0.3.2"
+config/version="0.4.0"
 config/description="A purchasing-agent simulation about doing your job very, very well."
 run/main_scene="res://scenes/studio_splash.tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")
@@ -18,6 +18,7 @@ config/quit_on_go_back=false
 
 Data="*res://scripts/autoload/data.gd"
 G="*res://scripts/autoload/game.gd"
+Ads="*res://scripts/autoload/ads.gd"
 Sfx="*res://scripts/autoload/audio.gd"
 Fps="*res://scripts/ui/fps_overlay.gd"
 

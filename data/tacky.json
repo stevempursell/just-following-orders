@@ -7,7 +7,8 @@
   "whaat": "It looks like you're shopping off the books! WHAAT? goes on your own card, never a case. It all lands in Locker 4 overnight. {slots} slots. I don't get a locker. I get a wall.",
   "locker_case": "It looks like Locker 4 has something in it! Send it to this client and the case pays nothing. Unspent budget is yours. Don't tell Facilities. I'm technically Facilities property.",
   "store": "It looks like you deserve a treat! It comes out of your PAY first, then goes on your balance at {interest}% a night. Compound interest is a kind of magic. The bad kind.",
-  "friday": "It looks like Friday's coming! {min} toward your balance by noon Friday, right here in Me. Or don't. I'm not your mom. I'm a thumbtack."
+  "friday": "It looks like Friday's coming! {min} toward your balance by noon Friday, right here in Me. Or don't. I'm not your mom. I'm a thumbtack.",
+  "offers": "It looks like someone wants your attention! Watch it, pay instead, or say no thanks. All three are fine. Nobody has ever offered me anything. I hold up a memo."
  },
  "unpin": "Unpinning myself. You can pin me again in Me, under Settings. I'll be on the corkboard. Thinking."
 }

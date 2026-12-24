@@ -1382,5 +1382,137 @@
   "featured": false,
   "reviews": [],
   "collectible": "desk_buddies_h"
+ },
+ "wh_bud_pop_up_pigeon": {
+  "name": "DESK BUDDIES Sponsored Edition: Pop-Up Pigeon (1 of 4)",
+  "category": "Collectibles",
+  "price": 4.0,
+  "was": 40.0,
+  "seller": "WHAAT?",
+  "rating": 5.0,
+  "review_count": 88,
+  "keywords": "desk buddies figure collectible",
+  "units": 1,
+  "moq": 1,
+  "stock": 1,
+  "desc": "Arrives without being asked. Covers whatever you were reading.",
+  "specs": {
+   "Height": "3 in",
+   "Series": "Sponsored Edition",
+   "Figure": "1 of 4",
+   "Rarity": "Common"
+  },
+  "art": {
+   "kind": "figure",
+   "color": "#8A93A6",
+   "color2": "#F2B705",
+   "label": "1/4"
+  },
+  "ship": [
+   "wh_locker"
+  ],
+  "sponsored": false,
+  "featured": false,
+  "reviews": [],
+  "collectible": "desk_buddies_sp"
+ },
+ "wh_bud_prerollipede": {
+  "name": "DESK BUDDIES Sponsored Edition: Pre-Rollipede (2 of 4)",
+  "category": "Collectibles",
+  "price": 4.0,
+  "was": 40.0,
+  "seller": "WHAAT?",
+  "rating": 5.0,
+  "review_count": 101,
+  "keywords": "desk buddies figure collectible",
+  "units": 1,
+  "moq": 1,
+  "stock": 1,
+  "desc": "Thirty legs. You have to see five of them before it moves.",
+  "specs": {
+   "Height": "3 in",
+   "Series": "Sponsored Edition",
+   "Figure": "2 of 4",
+   "Rarity": "Common"
+  },
+  "art": {
+   "kind": "figure",
+   "color": "#6CBF4B",
+   "color2": "#E8261C",
+   "label": "2/4"
+  },
+  "ship": [
+   "wh_locker"
+  ],
+  "sponsored": false,
+  "featured": false,
+  "reviews": [],
+  "collectible": "desk_buddies_sp"
+ },
+ "wh_bud_cookie_consent_crab": {
+  "name": "DESK BUDDIES Sponsored Edition: Cookie Consent Crab (3 of 4)",
+  "category": "Collectibles",
+  "price": 4.0,
+  "was": 40.0,
+  "seller": "WHAAT?",
+  "rating": 5.0,
+  "review_count": 114,
+  "keywords": "desk buddies figure collectible",
+  "units": 1,
+  "moq": 1,
+  "stock": 1,
+  "desc": "Holds out both claws. Both of them mean yes.",
+  "specs": {
+   "Height": "3 in",
+   "Series": "Sponsored Edition",
+   "Figure": "3 of 4",
+   "Rarity": "Uncommon"
+  },
+  "art": {
+   "kind": "figure",
+   "color": "#E2574C",
+   "color2": "#F6E3B4",
+   "label": "3/4"
+  },
+  "ship": [
+   "wh_locker"
+  ],
+  "sponsored": false,
+  "featured": false,
+  "reviews": [],
+  "collectible": "desk_buddies_sp"
+ },
+ "wh_bud_skip_ad_skunk": {
+  "name": "DESK BUDDIES Sponsored Edition: Skip Ad Skunk (Chase Figure) (4 of 4)",
+  "category": "Collectibles",
+  "price": 4.0,
+  "was": 40.0,
+  "seller": "WHAAT?",
+  "rating": 5.0,
+  "review_count": 127,
+  "keywords": "desk buddies figure collectible",
+  "units": 1,
+  "moq": 1,
+  "stock": 1,
+  "desc": "The chase figure. You can leave in five, four, four, four.",
+  "specs": {
+   "Height": "3 in",
+   "Series": "Sponsored Edition",
+   "Figure": "4 of 4",
+   "Rarity": "Chase"
+  },
+  "art": {
+   "kind": "figure",
+   "color": "#23252B",
+   "color2": "#FFFFFF",
+   "label": "4/4"
+  },
+  "ship": [
+   "wh_locker"
+  ],
+  "sponsored": false,
+  "featured": false,
+  "reviews": [],
+  "collectible": "desk_buddies_sp"
  }
 }

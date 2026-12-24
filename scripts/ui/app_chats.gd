@@ -396,6 +396,16 @@ func _mail_bubble(i: int) -> Control:
 	var col := UI.vbox(6)
 	col.add_child(_sys(Cal.fmt_abs(int(e.t))))
 	col.add_child(_bubble(v, false, bg, String(e.from)))
+	if kind == "offer":
+		var o := Ads.offer(String(e.id).trim_prefix("offer_"))
+		if not o.is_empty():
+			if o.status == "open":
+				col.add_child(OfferCard.buttons(o))
+				desk.tacky("offers")
+			else:
+				col.add_child(_sys(Ads.status_line(o)))
+				if o.status in ["watched", "paid"]:
+					col.add_child(_bubble(UI.lbl(OfferCard.outcome(o), UI.BODY, fg), false, bg, String(e.from)))
 	return col
 
 ## Quick replies along the bottom of a case chat.
@@ -425,6 +435,10 @@ func _chips(cid: String) -> Control:
 		flow.add_child(_chip("Send from Locker 4 · %d" % stock.size(), func(): _pick_locker(cid), "locker"))
 	if not stock.is_empty():
 		desk.tacky("locker_case")
+	if ci.state in ["new", "open"] and G.settings.get("tacky", true):
+		var hm := Ads.hint_mode(cid)
+		if hm != "":
+			flow.add_child(_chip({"seen": "Tacky's hint", "free": "Ask Tacky", "ad": "Ask Tacky · watch ad"}[hm], func(): Ads.ask_hint(cid, desk.tacky_layer.say)))
 	if ci.state in ["new", "open"]:
 		var acts: Array = c.get("actions", [])
 		if "report" in acts:
