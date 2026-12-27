@@ -1,13 +1,13 @@
 class_name EmployeeId
 extends RefCounted
-## The player's permanent employee ID, e.g. 0417-7K3QM-X9D2T.
-## "0417" is the associate number the story uses for everyone; the ten
+## The player's permanent employee ID, e.g. 0417-7K3QMX.
+## "0417" is the associate number the story uses for everyone; the six
 ## characters after it are random and belong to this player. There is no
-## server to hand out numbers, so uniqueness comes from the range: 28^10,
-## about 296 trillion.
+## server to hand out numbers, so uniqueness comes from the range: 28^6,
+## about 482 million. Any clash at all: 0.1% among 1,000 players, 10% among 10,000.
 
 const PREFIX := "0417"
-const GROUP := 5
+const CODE_LENGTH := 6
 ## No vowels (so no accidental words), and no 0, 1 or L to misread.
 const ALPHABET := "23456789BCDFGHJKMNPQRSTVWXYZ"
 
@@ -15,21 +15,21 @@ static func generate() -> String:
 	var crypto := Crypto.new()
 	var limit := 256 - 256 % ALPHABET.length() # above this, some characters would come up more often
 	var code := ""
-	while code.length() < GROUP * 2:
+	while code.length() < CODE_LENGTH:
 		var bytes := crypto.generate_random_bytes(16)
 		if bytes.is_empty(): # no system randomness; never hang the launch over it
 			for i in 16:
 				bytes.append(randi() % 256)
 		for b in bytes:
-			if b < limit and code.length() < GROUP * 2:
+			if b < limit and code.length() < CODE_LENGTH:
 				code += ALPHABET[b % ALPHABET.length()]
-	return "%s-%s-%s" % [PREFIX, code.left(GROUP), code.right(GROUP)]
+	return "%s-%s" % [PREFIX, code]
 
 static func is_valid(id: String) -> bool:
 	var parts := id.split("-")
-	if parts.size() != 3 or parts[0] != PREFIX or parts[1].length() != GROUP or parts[2].length() != GROUP:
+	if parts.size() != 2 or parts[0] != PREFIX or parts[1].length() != CODE_LENGTH:
 		return false
-	for ch in parts[1] + parts[2]:
+	for ch in parts[1]:
 		if not ALPHABET.contains(ch):
 			return false
 	return true

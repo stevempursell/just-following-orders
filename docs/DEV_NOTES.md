@@ -197,7 +197,7 @@ From the plan doc "JFO ads and rewarded perks plan". Every advertiser is invente
 
 ## Permanent employee IDs
 Steve: "make it so every player has a unique employee ID and it's always theirs."
-- **Format**: `0417-XXXXX-XXXXX` (`scripts/core/employee_id.gd`). 0417 stays the associate number everyone is called by, because 0416 before you and 0418 after you carry the story. The ten random characters (28^10, about 296 trillion) are the player's own. No server checks them; a clash is unlikely, not impossible.
+- **Format**: `0417-XXXXXX` (`scripts/core/employee_id.gd`). 0417 stays the associate number everyone is called by, because 0416 before you and 0418 after you carry the story. The six random characters (28^6, about 482 million) are the player's own; Steve wanted it short. No server checks them: the chance of any clash is about 0.1% among 1,000 players and 10% among 10,000.
 - **Storage**: made once on first launch, in `user://employee_id.txt`, outside the save, so a new game doesn't touch it. Every save carries a spare copy, used only when that file is missing or damaged. Never write to `G.employee_id` or delete that file.
 - **Shown** on the offer letter, Continuity's first email, Me and performance reviews. Use `{employee_id}` in mail and case text.
 - **Not covered**: deleting the app, clearing browser data, or a second device. Those need Keychain/iCloud on iOS, or accounts.
