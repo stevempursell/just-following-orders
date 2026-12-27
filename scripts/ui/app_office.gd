@@ -6,6 +6,7 @@ func root_page() -> Dictionary:
 
 func _build_root() -> Control:
 	var v := UI.vbox(16)
+	v.add_child(UI.lbl("EMPLOYEE ID  " + G.employee_id, UI.SMALL, UI.INK2, "mono_bold"))
 	# Today
 	var today := G.build_eval(int(G.state.day))
 	var tp := UI.panel(UI.SLAB, 18, 24)

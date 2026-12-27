@@ -31,6 +31,7 @@ func _build(v: VBoxContainer) -> void:
 	v.add_child(UI.lbl("PROVISION SERVICES", UI.SMALL, UI.INK2, "display"))
 	v.add_child(UI.lbl("Performance Review", UI.H1, UI.INK, "black"))
 	v.add_child(UI.lbl("Associate 0417  ·  " + Cal.fmt_day_long(int(ev.day)), UI.SMALL, UI.INK2, "medium"))
+	v.add_child(UI.lbl("Employee ID " + G.employee_id, UI.TINY, UI.INK2, "mono"))
 	# Grade stamp
 	var gh := UI.hbox(24)
 	var stamp := Label.new()

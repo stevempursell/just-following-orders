@@ -203,7 +203,7 @@
    "from": "continuity",
    "kind": "continuity",
    "subject": "Acknowledgment",
-   "body": "Associate 0417 provisioned.\nDesk 4. Formerly 0416.\nPersonal effects of the prior associate have been retained.\n\nWe look forward to your work.\n\n— C."
+   "body": "Associate 0417 provisioned.\nEmployee ID {employee_id}. Not transferable.\nDesk 4. Formerly 0416.\nPersonal effects of the prior associate have been retained.\n\nWe look forward to your work.\n\n— C."
   },
   {
    "id": "d1_delia",

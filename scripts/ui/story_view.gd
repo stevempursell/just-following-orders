@@ -32,7 +32,7 @@ const INTRO := [
 	"Provision is a concierge purchasing firm. Clients tell us what they need. We provide it. Discreetly, on time, and within budget.",
 	"You will not need to meet the clients. You will not need to know why.",
 	"You will be issued a company tablet, a desk, and an associate number.",
-	"Your number is 0417.",
+	"Your number is 0417.\n\nEmployee ID\n{employee_id}\n\nIt has never been anyone else's. It will always be yours.",
 	"Please arrive at 9:00 AM. Please leave at 5:00 PM.\nPlease do not be here after five.",
 ]
 
@@ -83,7 +83,7 @@ func _intro_step() -> void:
 		return
 	_holder.add_child(UI.spacer(0, true))
 	_holder.add_child(UI.lbl("PROVISION SERVICES  ·  OFFER OF EMPLOYMENT", UI.TINY, Color(1, 1, 1, 0.4), "mono"))
-	var l := UI.lbl(INTRO[_i], UI.H2 if _i != 5 else UI.H1, Color("#F3EEE3"), "mono" if _i != 5 else "display")
+	var l := UI.lbl(G.fill(INTRO[_i]), UI.H2 if _i != 5 else UI.H1, Color("#F3EEE3"), "mono" if _i != 5 else "display")
 	_holder.add_child(l)
 	_type_in(l)
 	_holder.add_child(UI.spacer(0, true))

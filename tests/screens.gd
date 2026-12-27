@@ -42,6 +42,13 @@ func _run() -> void:
 	await shot("credits")
 	title.queue_free()
 	G.new_game()
+	var intro := preload("res://scripts/ui/story_view.gd").new()
+	add_child(intro)
+	intro._i = 5
+	intro.setup_intro(func(): pass)
+	await get_tree().create_timer(2.5).timeout
+	await shot("intro_id")
+	intro.queue_free()
 	desk = load("res://scenes/desk.tscn").instantiate()
 	add_child(desk)
 	await shot("daycard")
