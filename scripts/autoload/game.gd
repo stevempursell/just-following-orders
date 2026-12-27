@@ -10,15 +10,19 @@ signal day_over
 
 const SAVE_PATH := "user://save.json"
 const SETTINGS_PATH := "user://settings.json"
+const EMPLOYEE_ID_PATH := "user://employee_id.txt"
 const SAVE_VERSION := 1
 
 var state: Dictionary = {}
 var settings := {"sfx": 0.8, "music": 0.6, "text_scale": 1.0, "reduce_motion": false, "theme": "system", "tacky": true, "ad_schedule": ""}
 var autosave := true
 var save_path := SAVE_PATH
+## The player's own ID. Kept outside the save, so a new game never changes it.
+var employee_id := ""
 
 func _ready() -> void:
 	load_settings()
+	employee_id = EmployeeId.load_or_create(EMPLOYEE_ID_PATH, save_path)
 	apply_theme()
 	get_tree().set_auto_accept_quit(false)
 
@@ -68,6 +72,7 @@ func has_save() -> bool:
 func save() -> bool:
 	if state.is_empty():
 		return false
+	state["employee_id"] = employee_id # a spare copy, in case the ID file is lost
 	var tmp := save_path + ".tmp"
 	var f := FileAccess.open(tmp, FileAccess.WRITE)
 	if f == null:
@@ -304,8 +309,9 @@ func add_mail(from: String, subject: String, body: String, kind: String, t: int,
 	if Cal.day_of(t) == int(state.day) and is_working():
 		notify.emit("mail", cust.name, subject)
 
-## Replace {var} placeholders using story.vars (conditional text blocks).
+## Replace {employee_id}, and {var} placeholders using story.vars (conditional text blocks).
 func fill(text: String) -> String:
+	text = text.replace("{employee_id}", employee_id)
 	var vars: Dictionary = Data.story.get("vars", {})
 	for k in vars:
 		var tag: String = "{" + k + "}"

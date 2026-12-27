@@ -354,6 +354,58 @@ func test_report_path() -> void:
 	G.next_day()
 	eq(G.pick_ending().id, "reported", "reported outcome")
 
+func test_employee_id() -> void:
+	var path := "user://test_employee_id.txt"
+	var save := "user://test_employee_save.json"
+	var wipe := func():
+		for p in [path, path + ".tmp", save]:
+			if FileAccess.file_exists(p):
+				DirAccess.remove_absolute(ProjectSettings.globalize_path(p))
+	var write := func(p: String, text: String):
+		var f := FileAccess.open(p, FileAccess.WRITE)
+		f.store_string(text)
+		f.close()
+	wipe.call()
+	var seen := {}
+	for i in 500:
+		var made := EmployeeId.generate()
+		if not EmployeeId.is_valid(made):
+			ok(false, "generated ID is valid: " + made)
+			break
+		seen[made] = true
+	ok(seen.size() >= 499, "500 generated IDs, no pattern of repeats")
+	for bad in ["", "0417", "0417-7K3QM", "0416-7K3QMX", "0417-7K3QM-X9D2T", "0417-7K3QMA"]:
+		ok(not EmployeeId.is_valid(bad), "rejects '%s'" % bad)
+	var id := EmployeeId.load_or_create(path, save)
+	ok(EmployeeId.is_valid(id), "first launch makes an ID")
+	eq(EmployeeId.load_or_create(path, save), id, "next launch keeps it")
+	# An existing save from before IDs: gets one, once.
+	wipe.call()
+	write.call(save, '{"version": 1}')
+	id = EmployeeId.load_or_create(path, save)
+	ok(EmployeeId.is_valid(id), "older save gets an ID")
+	eq(EmployeeId.load_or_create(path, save), id, "and keeps it")
+	# Lost or damaged ID file: comes back from the save.
+	write.call(save, JSON.stringify({"version": 1, "employee_id": id}))
+	write.call(path, "garbage")
+	eq(EmployeeId.load_or_create(path, save), id, "damaged file recovers from the save")
+	eq(FileAccess.get_file_as_string(path), id, "and is rewritten")
+	# Crash between removing the old file and renaming the new one.
+	wipe.call()
+	write.call(path + ".tmp", id)
+	eq(EmployeeId.load_or_create(path, save), id, "interrupted write recovers")
+	wipe.call()
+	# Through the game: resets and other people's saves don't touch it.
+	var mine := G.employee_id
+	ok(EmployeeId.is_valid(mine), "the game has an ID at startup")
+	ok(G.save(), "saves")
+	eq(String(G.state.employee_id), mine, "save carries a copy")
+	G.state.employee_id = id
+	G.delete_save()
+	G.new_game()
+	eq(G.employee_id, mine, "new game keeps the ID")
+	eq(G.fill("{employee_id}"), mine, "text placeholder")
+
 func test_text_fill() -> void:
 	G.state.flags["c006.pids"] = ["en_hasp"]
 	ok(G.fill("{gerald_found}").find("padlock") < 0, "gerald text ignores a hasp that hasn't arrived")
