@@ -96,8 +96,20 @@ func run() -> void:
 	await frames(40)
 	var v := s.get_v_scroll_bar().value
 	ok(v > 100 and v < 140, "one wheel notch scrolls ~120px (got %d, page %d)" % [v, s.get_v_scroll_bar().page])
+	# Wall-clock wait: the page used to snap back once the wheel animation ended,
+	# which a short frame count can miss at high frame rates.
+	await get_tree().create_timer(1.0).timeout
+	v = s.get_v_scroll_bar().value
+	ok(absf(v - 120.0) < 1.0 and not s.is_moving(), "page stays put after the wheel stops (got %d)" % v)
+	for i in 30:
+		wheel(mid, true, 0.1)
+		await frames(1)
+	await get_tree().create_timer(1.0).timeout
+	v = s.get_v_scroll_bar().value
+	ok(absf(v - 240.0) < 1.0 and not s.is_moving(), "page stays put after a trackpad scroll (got %d)" % v)
 	wheel(mid, false, 3.0)
-	await frames(40)
+	wheel(mid, false, 3.0)
+	await get_tree().create_timer(1.0).timeout
 	ok(s.get_v_scroll_bar().value < 1, "wheel up returns to top")
 
 	# 2. Drag starting on a button scrolls and does not click it.
@@ -118,8 +130,13 @@ func run() -> void:
 	await frames(10)
 	var after := s.get_v_scroll_bar().value
 	ok(after > dragged + 20, "fling continues after release (%d -> %d)" % [dragged, after])
-	await frames(150)
+	await get_tree().create_timer(4.0).timeout
 	ok(not s.is_moving(), "fling comes to rest")
+	var rest := s.get_v_scroll_bar().value
+	wheel(mid, false, 3.0)
+	await get_tree().create_timer(1.0).timeout
+	v = s.get_v_scroll_bar().value
+	ok(absf(v - (rest - 120.0)) < 1.0, "wheel after a fling moves one notch and stays (%d -> %d)" % [rest, v])
 
 	# 4. A plain tap still clicks.
 	s.get_v_scroll_bar().value = 0

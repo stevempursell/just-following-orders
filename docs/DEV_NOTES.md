@@ -201,3 +201,6 @@ Steve: "make it so every player has a unique employee ID and it's always theirs.
 - **Storage**: made once on first launch, in `user://employee_id.txt`, outside the save, so a new game doesn't touch it. Every save carries a spare copy, used only when that file is missing or damaged. Never write to `G.employee_id` or delete that file.
 - **Shown** on the offer letter, Continuity's first email, Me and performance reviews. Use `{employee_id}` in mail and case text.
 - **Not covered**: deleting the app, clearing browser data, or a second device. Those need Keychain/iCloud on iOS, or accounts.
+
+## Fix: wheel and trackpad scrolling snapped back to the top
+Steve: "when I scroll down, it instantly returns back to the top." When the wheel animation finished, `DragScroll` left `_animating` on, so the next frame ran the fling physics from a stale position: 0, or wherever the last drag ended. It had been there since 0.1.4, on every list, but only with a wheel or trackpad; touch and drag were fine. `scroll_test` missed it by checking after a fixed number of frames, so it now waits on the clock. That also cleared its long-standing failures.
