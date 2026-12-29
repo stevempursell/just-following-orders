@@ -235,6 +235,8 @@ func _on_wheel(mb: InputEventMouseButton) -> void:
 	_velocity = 0.0
 	_set_over(0.0)
 	_pending = -1
+	if _wheel_target < 0.0:
+		_pos = _bar().value
 	_wheel_target = target
 	_animating = true
 	set_process(true)
@@ -244,12 +246,12 @@ func _process(delta: float) -> void:
 	if _pending >= 0:
 		_tick_restore()
 	if _wheel_target >= 0.0:
-		var v := _bar().value
-		var nv := lerpf(v, _wheel_target, 1.0 - exp(-WHEEL_EASE * delta))
-		if absf(nv - _wheel_target) < 0.5:
-			nv = _wheel_target
+		_pos = lerpf(_pos, _wheel_target, 1.0 - exp(-WHEEL_EASE * delta))
+		if absf(_pos - _wheel_target) < 0.5:
+			_pos = _wheel_target
 			_wheel_target = -1.0
-		_set_value(nv)
+			_animating = false  # done: don't fall through to the fling physics
+		_set_value(_pos)
 	elif _animating:
 		_step_physics(minf(delta, 0.05))
 	if _wheel_target < 0.0 and not _animating and _pending < 0:
