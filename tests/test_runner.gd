@@ -1185,6 +1185,8 @@ func test_mobile_presets() -> void:
 	var cfg := ConfigFile.new()
 	eq(cfg.load("res://export_presets.cfg"), OK, "presets load")
 	var version := str(ProjectSettings.get_setting("application/config/version"))
+	# Between releases the project is on the next "-dev" version, and the store versions stay on the last release.
+	var released := not version.ends_with("-dev")
 	var seen := {}
 	for s in cfg.get_sections():
 		if s.ends_with(".options"):
@@ -1194,11 +1196,13 @@ func test_mobile_presets() -> void:
 		match cfg.get_value(s, "platform"):
 			"iOS":
 				eq(cfg.get_value(o, "application/bundle_identifier"), "com.stevepursell.justfollowingorders", "iOS bundle ID")
-				eq(cfg.get_value(o, "application/short_version"), version, "iOS version matches the project")
+				if released:
+					eq(cfg.get_value(o, "application/short_version"), version, "iOS version matches the project")
 				eq(cfg.get_value(o, "application/app_store_team_id"), "", "no team ID committed")
 			"Android":
 				eq(cfg.get_value(o, "package/unique_name"), "com.stevepursell.justfollowingorders", "Android package name")
-				eq(cfg.get_value(o, "version/name"), version, "Android version matches the project")
+				if released:
+					eq(cfg.get_value(o, "version/name"), version, "Android version matches the project")
 				ok(not cfg.has_section_key(o, "keystore/release_password"), "no keystore password committed")
 	ok(seen.has("iOS") and seen.has("Android"), "both phone presets exist")
 

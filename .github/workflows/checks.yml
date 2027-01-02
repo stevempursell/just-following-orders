@@ -1,0 +1,34 @@
+# Runs the game's tests on every pull request. The same file in every game: what it runs is set in game.json.
+# The job is called "test". That's the name to require in the rule on main.
+name: Checks
+on:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      # Art is in Git LFS, and every download counts against the monthly allowance, so unchanged files are kept between runs.
+      - name: List the large files
+        id: lfs
+        run: echo "key=$(git lfs ls-files --long | cut -d ' ' -f1 | sort | sha256sum | cut -d ' ' -f1)" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
+        with:
+          path: .git/lfs
+          key: lfs-${{ steps.lfs.outputs.key }}
+          restore-keys: lfs-
+      - name: Get the large files
+        run: git lfs pull
+      - name: Test the release commands
+        run: node --test tools/tests/game.test.mjs
+      - name: Get the engine
+        run: bash tools/ci/setup.sh
+      - name: Test the game
+        run: node tools/game.mjs test

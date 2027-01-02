@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "ask": [
+      "Bash(git commit:*)", "Bash(git push:*)", "Bash(gh workflow run:*)", "Bash(gh run rerun:*)",
+      "PowerShell(git commit:*)", "PowerShell(git push:*)", "PowerShell(gh workflow run:*)", "PowerShell(gh run rerun:*)"
+    ],
+    "deny": [
+      "Bash(gh api *pending_deployments*)", "PowerShell(gh api *pending_deployments*)"
+    ]
+  }
+}

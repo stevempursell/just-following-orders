@@ -15,3 +15,7 @@ itch*.txt
 *.mobileprovision
 butler_creds*
 .env
+
+# Claude Code personal settings and worktrees
+.claude/worktrees/
+.claude/settings.local.json

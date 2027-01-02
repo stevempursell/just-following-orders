@@ -1,30 +1,32 @@
 # Builds a tagged version for iPhone and uploads it to App Store Connect, where it lands in TestFlight.
-# Adapted from Square One's Release Workflow. It only runs when started by hand, and never submits anything for App Store review.
+# The same file in every game, based on Just Following Orders' and Square One's. It never submits anything for App Store review.
 #
-# This repo is public, so treat the logs and the exported project as public too. The signing key can manage the whole
-# Apple account: only the upload job may touch the testflight environment, and that job must never run code from this
-# repo or from a third-party action. Never remove the checksums or the pinned action commits.
+# NOTHING GOES TO APPLE WITHOUT STEVE'S APPROVAL OF THAT BUILD.
+#   Public repo:  Claude may start this. The upload waits until Steve taps "Approve and deploy", because he is the required
+#                 reviewer on the "testflight" environment. Check that's set before the first run.
+#   Private repo: GitHub can't hold the upload, so only Steve presses "Run workflow".
+#
+# In a public repo the logs and the exported project are public too. The signing key can manage the whole Apple account:
+# only the upload job may use the testflight environment, and that job must never run this repo's scripts or a third-party
+# action. Never remove the checksums or the pinned action commits.
 #
 # Needs four secrets in the "testflight" environment: ASC_KEY_ID, ASC_ISSUER_ID, ASC_KEY_P8, APPLE_TEAM_ID.
 name: TestFlight
+run-name: TestFlight ${{ inputs.tag }}
 on:
   workflow_dispatch:
     inputs:
       tag:
-        description: 'Tag to build, such as v0.3.1'
+        description: 'Version to send to TestFlight, such as v1.4.2'
         required: true
 permissions:
   contents: read
 concurrency: testflight
-env:
-  GODOT: 4.7.2
-  GODOT_SHA512: 9aa00f7a605200940bce3027a567b782f49bd8e940dd06ae9e987bd65aee1b1467edd56ed84fcdcbdd44354bf613bdbb4e5d2913e925850368e150c59ed54c65
-  TEMPLATES_SHA512: ca4d71c4d7b81dfc15d1a98baa07534aa95b03fdda78a0075b06672e1648d2e5f40980c9adc28d23e1b92e732ee7bf3461997aa804af74ec2fcd7a93ccb84079
 jobs:
   export:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     steps:
       # phone keyboards capitalize the first letter, and git tags are case-sensitive
       - name: Tidy the tag
@@ -33,49 +35,34 @@ jobs:
           TYPED: ${{ inputs.tag }}
         run: |
           tag="v$(printf '%s' "$TYPED" | tr -d '[:space:]' | sed 's/^[vV]//')"
-          if ! [[ "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then echo "::error::'$TYPED' isn't a version tag such as v0.3.1"; exit 1; fi
+          if ! [[ "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then echo "::error::'$TYPED' isn't a version tag such as v1.4.2"; exit 1; fi
           echo "name=$tag" >> "$GITHUB_OUTPUT"
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           ref: 'refs/tags/${{ steps.tag.outputs.name }}'
           fetch-depth: 0
+          lfs: true
           persist-credentials: false
       - name: Check the tag, version and build number
         env:
           TAG: ${{ steps.tag.outputs.name }}
         run: |
-          if ! git merge-base --is-ancestor HEAD origin/main; then echo "::error::$TAG isn't on main"; exit 1; fi
+          on=no
+          for b in $(git for-each-ref --format='%(refname)' refs/remotes/origin/main 'refs/remotes/origin/release/*'); do
+            if git merge-base --is-ancestor HEAD "$b"; then on=yes; fi
+          done
+          if [ "$on" != yes ]; then echo "::error::$TAG isn't on main or a release branch"; exit 1; fi
+          if [ "$(node -p "require('./game.json').apple")" != true ]; then echo "::error::game.json says this game doesn't go to Apple"; exit 1; fi
           git show origin/main:docs/RELEASES.md > "$RUNNER_TEMP/log.md"
-          version=$(sed -n 's/^config\/version="\(.*\)"/\1/p' project.godot)
-          short=$(sed -n 's/^application\/short_version="\(.*\)"/\1/p' export_presets.cfg)
-          build=$(sed -n 's/^application\/version="\(.*\)"/\1/p' export_presets.cfg)
-          last=$( (grep -oE 'iOS, build [0-9]+' "$RUNNER_TEMP/log.md" || echo 'build 0') | grep -oE '[0-9]+' | sort -n | tail -n 1)
-          echo "tag $TAG, project $version, iOS $short build $build, last build in the log $last"
-          if [ "v$version" != "$TAG" ] || [ "$short" != "$version" ]; then echo "::error::The tag, project.godot and the iOS preset don't agree on the version"; exit 1; fi
-          if [ "$build" -le "$last" ]; then echo "::error::Build $build was already used; raise the iOS application/version above $last"; exit 1; fi
-      - name: Get Godot
+          node tools/game.mjs check --tag "$TAG" --log "$RUNNER_TEMP/log.md"
+      - name: Get the engine
+        run: bash tools/ci/setup.sh ios
+      - name: Test the game
+        run: node tools/game.mjs test
+      - name: Make the Xcode project
         run: |
-          cd "$RUNNER_TEMP"
-          from=https://github.com/godotengine/godot/releases/download/$GODOT-stable
-          curl -fsSL --retry 3 -o godot.zip "$from/Godot_v$GODOT-stable_linux.x86_64.zip"
-          curl -fsSL --retry 3 -o templates.tpz "$from/Godot_v$GODOT-stable_export_templates.tpz"
-          printf '%s  godot.zip\n%s  templates.tpz\n' "$GODOT_SHA512" "$TEMPLATES_SHA512" | sha512sum -c -
-          unzip -q godot.zip
-          to="$HOME/.local/share/godot/export_templates/$GODOT.stable"
-          mkdir -p "$to"; unzip -qoj templates.tpz templates/ios.zip templates/version.txt -d "$to"
-      - name: Run the unit tests
-        run: |
-          godot="$RUNNER_TEMP/Godot_v$GODOT-stable_linux.x86_64"
-          "$godot" --headless --path . --import
-          "$godot" --headless --path . res://tests/test_runner.tscn
-      # Godot won't export without a team ID, but the archive is unsigned, so a placeholder does. The real one is used when signing.
-      - name: Export the Xcode project
-        run: |
-          godot="$RUNNER_TEMP/Godot_v$GODOT-stable_linux.x86_64"; out="$RUNNER_TEMP/xcode"; mkdir "$out"
-          sed -i 's/^application\/app_store_team_id=""/application\/app_store_team_id="0000000000"/' export_presets.cfg
-          "$godot" --headless --path . --export-release iOS "$out/JustFollowingOrders.xcodeproj"
-          test -s "$out/JustFollowingOrders.pck" && test -f "$out/JustFollowingOrders.xcodeproj/project.pbxproj"
-          tar -czf "$RUNNER_TEMP/xcode.tgz" -C "$out" .
+          node tools/game.mjs ios --out "$RUNNER_TEMP/xcode"
+          tar -czf "$RUNNER_TEMP/xcode.tgz" -C "$RUNNER_TEMP/xcode" .
           ls -la "$RUNNER_TEMP/xcode.tgz"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with: { name: xcode, path: '${{ runner.temp }}/xcode.tgz', retention-days: 1, compression-level: 0 }
@@ -96,9 +83,11 @@ jobs:
       - name: Archive
         run: |
           mkdir xcode && tar -xzf xcode.tgz -C xcode
-          xcodebuild -project xcode/JustFollowingOrders.xcodeproj -scheme JustFollowingOrders -configuration Release -sdk iphoneos \
-            -destination 'generic/platform=iOS' -archivePath JustFollowingOrders.xcarchive CODE_SIGNING_ALLOWED=NO -quiet archive
-          plutil -p JustFollowingOrders.xcarchive/Products/Applications/*.app/Info.plist | grep -E 'CFBundle(Identifier|DisplayName|ShortVersionString|Version)"'
+          project=$(find xcode -name node_modules -prune -o -name '*.xcodeproj' -print)
+          if [ "$(printf '%s\n' "$project" | grep -c .)" != 1 ]; then echo "::error::Expected one Xcode project, found: $project"; exit 1; fi
+          xcodebuild -project "$project" -scheme "$(basename "$project" .xcodeproj)" -configuration Release -sdk iphoneos \
+            -destination 'generic/platform=iOS' -archivePath game.xcarchive CODE_SIGNING_ALLOWED=NO -quiet archive
+          plutil -p game.xcarchive/Products/Applications/*.app/Info.plist | grep -E 'CFBundle(Identifier|DisplayName|ShortVersionString|Version)"'
       - name: Sign and upload
         env:
           KEY_ID: ${{ secrets.ASC_KEY_ID }}
@@ -115,5 +104,5 @@ jobs:
           plutil -insert signingStyle -string automatic $opts
           plutil -insert teamID -string "$TEAM_ID" $opts
           plutil -insert manageAppVersionAndBuildNumber -bool false $opts
-          xcodebuild -exportArchive -archivePath JustFollowingOrders.xcarchive -exportOptionsPlist $opts -exportPath export \
+          xcodebuild -exportArchive -archivePath game.xcarchive -exportOptionsPlist $opts -exportPath export \
             -allowProvisioningUpdates -authenticationKeyPath "$key" -authenticationKeyID "$KEY_ID" -authenticationKeyIssuerID "$ISSUER_ID"
