@@ -27,3 +27,4 @@ One row per upload, added by `tools/game.mjs`. Keep the wording `iOS, build N`, 
 | 0.4.0 | itch, html5 | ff6e1c5 | 2026-12-29 | Fixes the wheel and trackpad scroll that snapped back to the top. First itch build with in-game fake ads and perks, employee IDs and the new icon |
 | 0.4.0 | itch, windows | ff6e1c5 | 2026-12-29 |  |
 | 0.4.0 | itch, linux | ff6e1c5 | 2026-12-29 |  |
+| 0.4.0 | iOS, build 3 | ff6e1c5 | 2027-01-01 | TestFlight |
