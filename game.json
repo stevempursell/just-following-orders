@@ -1,0 +1,19 @@
+{
+	"name": "Just Following Orders",
+	"engine": "godot",
+	"project": ".",
+	"handsOff": false,
+	"apple": true,
+	"itch": "neon-arterial/just-following-orders",
+	"builds": "F:/Dev/_builds",
+	"test": [
+		["godot", "--headless", "--path", ".", "--import"],
+		["godot", "--headless", "--path", ".", "res://tests/test_runner.tscn"],
+		["godot", "--headless", "--path", ".", "res://tests/scroll_test.tscn"]
+	],
+	"targets": {
+		"web": { "preset": "Web", "file": "index.html", "channel": "html5" },
+		"windows": { "preset": "Windows", "file": "JustFollowingOrders.exe", "channel": "windows", "start": true, "embedded": true },
+		"linux": { "preset": "Linux", "file": "JustFollowingOrders.x86_64", "channel": "linux", "embedded": true }
+	}
+}

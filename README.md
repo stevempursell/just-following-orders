@@ -14,12 +14,12 @@ Godot 4.7.2, GDScript, portrait phone layout (720×1280 design, scales to any po
   godot --headless --path . --export-release Linux   build/linux/JustFollowingOrders.x86_64
   ```
   Export templates for 4.7.2 must be installed. The web build is single-threaded (no COOP/COEP headers needed), so any static server works: `python3 -m http.server -d build/web 8060`.
-- **Phones:** the `iOS` and `Android` presets use the ID `com.stevepursell.justfollowingorders`. Never change it after the first store upload. Raise the version in `project.godot` and both presets for each release, plus the iOS build number and Android version code for each upload.
+- **Phones:** the `iOS` and `Android` presets use the ID `com.stevepursell.justfollowingorders`. Never change it after the first store upload. `node tools/game.mjs version` raises the version and the store build numbers together.
   ```
   godot --headless --path . --export-release iOS build/ios/JustFollowingOrders.ipa   # writes an Xcode project; set the Apple team ID in the preset first
   godot --headless --path . --install-android-build-template --export-release Android build/android/JustFollowingOrders.aab   # needs Java 17, the Android SDK and a keystore
   ```
-  iPhone builds normally come from the TestFlight workflow on GitHub instead, so no Mac is needed: see `docs/RELEASES.md`.
+  iPhone builds normally come from the TestFlight workflow on GitHub instead, so no Mac is needed: see `docs/standards/git-workflow.md`.
 
   Keep the team ID, keystore and passwords out of the repo. Godot reads the keystore from `GODOT_ANDROID_KEYSTORE_RELEASE_PATH`, `_USER` and `_PASSWORD`.
 
@@ -33,8 +33,11 @@ Godot 4.7.2, GDScript, portrait phone layout (720×1280 design, scales to any po
 
 ## Tests
 
+`node tools/game.mjs test` runs the checks that GitHub runs on every pull request: the first two below. Releases are in `docs/standards/git-workflow.md`.
+
 ```
 godot --headless --path . res://tests/test_runner.tscn          # 557 unit/integration checks
+godot --headless --path . res://tests/scroll_test.tscn          # wheel, trackpad and touch scrolling
 xvfb-run -a godot --path . res://tests/playthrough.tscn -- escape   # full 3-day bot: escape | report | bystander | sloppy
 xvfb-run -a godot --path . --rendering-driver opengl3 res://tests/screens.tscn   # 30 screenshots to /tmp/shots
 ```
